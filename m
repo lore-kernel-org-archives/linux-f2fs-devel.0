@@ -1,90 +1,87 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BFA1606A31C
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 30 Nov 2026 09:24:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2782D606A33C
+	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:03:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=QhuY7NQD;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=YvTakfTk;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=gVrPFY3h;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R/8QSU7G
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=eIXK0nI1;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Bp16wtVb;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=g9Ya3nhQ;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DadsJCzM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:In-Reply-To:References:To:MIME-Version:Date:
-	Message-ID:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=DuL4UJYrL20BqVdpAFLe4lKK7mv3zXuvVp7k8AOAm/8=; b=QhuY7NQDTEGrUv
-	iPqA8qCP13yk3WzYAjifTdYpZm3ZXCFI76uLEV+Lt7RhuW8fLtD9VkV71iLhPWTszXhTmlF3TwjbF
-	n5CB1PmXeHTc/zBc05nKyqvXNNj1AleQ7F+ZCrnjnQiGYR4zSuts7WJZ5hhINEOeY4NqWxbW6U37Y
-	+68=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Unsubscribe:List-Id:Subject:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=AGOMIwBG9frqMftKu3Z4iU6Qi6Yhb/WgfFNZjZh+4kE=; b=eIXK0nI1GXBvJzGsOA6p0tPBnI
+	Wzat/kFeBx1C0E2EV0LI7Zc5v7Rw5WHK3SZPoYB1FqkpcioWXcic0voec6oZTUSYst3SgYn8MMdEA
+	8bkDoc9KmCtFnac/3WPnO9mY6QHIYulD3bhlIrS23MlnbP9vHGR8vGC5ApLW8LIXw/uo=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xXxcD-0000000010C-3Sx3;
-	Mon, 30 Nov 2026 09:24:05 +0000
+	id 1xXzAi-000000005zS-1Qbq;
+	Mon, 30 Nov 2026 11:03:48 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <asj@kernel.org>) id 1xXxcD-00000000105-04SM
+ (envelope-from <asj@kernel.org>) id 1xXzAh-000000005zM-18jV
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 09:24:05 +0000
+ Mon, 30 Nov 2026 11:03:47 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:
- Cc:References:To:Subject:From:MIME-Version:Date:Message-ID:Sender:Reply-To:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:MIME-Version
+ :References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=iPoMig1rfJZ9wRp7FsVtixGcfN2U0InTiCzkR2kN24A=; b=YvTakfTkfFls1vRlj7L8Hwcg/b
- 0mrW6zR/U9TyouxTdD9bFsn0Vk9E8RUhBmm2tBp0e7sMsP8IFpW6Ks/OWUh60nAjRy3H0DCkut3mt
- UpVOC1slM92rfHyh6t85/7JVNovP1WsABCuaTAslYU+sKVp/p61GBMumLuYQ4Vhcm/kY=;
+ bh=mdj1eSEl9+KRlSFe+yr0uu43RC28ri1yAjsgzqxpR1c=; b=Bp16wtVbQ7Mqj5x/O8KdxnOhjW
+ 8Pz7XtAG4YA8vce0pjOidyyYtLUYEFWnXyLwESz/YiyTeeKxdn1A+haUm6lSHuGK9FKlGzmfJk6/v
+ SxG1aikQ2Od6CAUl2mIKXZVGUuiyhS0Xv1TmIHDFG0Bz1VkHQQqlYrdnzZzudgEHNbC0=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:Content-Type:In-Reply-To:Cc:References:To:
- Subject:From:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
+ h=Content-Transfer-Encoding:Content-Type:MIME-Version:References:
+ In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=iPoMig1rfJZ9wRp7FsVtixGcfN2U0InTiCzkR2kN24A=; b=gVrPFY3hwzBLVFiFHwhVGZFeYk
- Ci4vpPaSe9lMeghq+lOtSxvQu2jLv2tmtF+b3nkdzaXV14MqLavTP3QFFMr5oMtNiirWzkQ1Nns91
- NQcmNNcaUFacWz/nb6zf9ebCoORQwnSTtCSIJBV3/frD6XgduVbH0sj50VjIhOi0dPHU=;
-Received: from tor.source.kernel.org ([172.105.4.254])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=mdj1eSEl9+KRlSFe+yr0uu43RC28ri1yAjsgzqxpR1c=; b=g9Ya3nhQOeit+FaKnq1ZIkFlVw
+ kw3GTvWHK2Me1L8I3eQRowy0G6oVd+LfrrIsjHeIe/fyPmO8iIYc+n7Sh8yHXW9kBorTsClBXMwhi
+ wYGRi4zXZ5MgVmKTgsqOeYPIJTnb24h5Ok4gHWKAGyMbQfoJtXnEtr7MnhUali/i6AM4=;
+Received: from sea.source.kernel.org ([172.234.252.31])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xXxcB-000000006v0-1zdK
+ id 1xXzAg-0000000030y-3ecv
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 09:24:04 +0000
+ Mon, 30 Nov 2026 11:03:47 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C480961E3F
+ by sea.source.kernel.org (Postfix) with ESMTP id 7A38A41E9C
  for <linux-f2fs-devel@lists.sourceforge.net>;
- Mon, 30 Nov 2026 09:23:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0510C1F00898;
- Mon, 30 Nov 2026 09:23:55 +0000 (UTC)
+ Mon, 30 Nov 2026 11:03:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB88C1F00896;
+ Mon, 30 Nov 2026 11:03:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796030637;
- bh=iPoMig1rfJZ9wRp7FsVtixGcfN2U0InTiCzkR2kN24A=;
- h=Date:From:Subject:To:References:Cc:In-Reply-To;
- b=R/8QSU7GI/GeOa8/d5kgpy+oCDekP+tTz2qSK46ct0AGqBMSqr2Ag4Le33P20uyVk
- UBcAYh6Yx1iWKyvoFAFZE7cnxJfYcuQ7aaLllhI77wdkhiz+TvkfdfxN3mZtBvcmPH
- 3XPHx64cD73JvckmyvyJamAafy3IsNa/IBSMMqmHkkbKCaDtmb2ZRktboakPglNfZ9
- Hfgo+Yt8b9sKx6VMKqIvJ+7x5rHeL/kr+Gkj8/b887iKmJsm7Z1+MhpL58xjngohCj
- WUtzmGBgCpZX2iOWL9VSJe6hH2wHbYm2fqhi7WzYNjLUuH9wMWPNMlFMGao0U5EPvl
- 0omnaRXwehiiQ==
-Message-ID: <5219b829-d42e-4c8d-a55e-24e14f0d2e15@kernel.org>
-Date: Mon, 30 Nov 2026 17:23:54 +0800
+ s=k20260515; t=1796036621;
+ bh=mdj1eSEl9+KRlSFe+yr0uu43RC28ri1yAjsgzqxpR1c=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=DadsJCzMu7tYnHJLdqE9Dml++YO9CX3hkluJFS9wTuVT6iRNPu9ZDfO/1G+1S/V87
+ A+hJgpH8cY3a81/wzQlQMnluI20KRyXresla4KbIioAURbR4dV9FbpLdm2APxrKjXa
+ Yo4u21JgHJDt6nfBSGJQO3x4QJBQl/jLaKjrzngKJVZvqzA8SpVHI8BNsFAWNekrAm
+ aDFQZczQNiCHJQ3izzWgHGELbFTbRDZyAl2TuzTHaG+WkQqNqPM5jKaa+VXTFS3G50
+ XY27hq/QGpO+aCgvgxcnQZs4w0a0tbU7NSDb0vWNNxuRx6IfySXqFoZzfTQcTkJvrm
+ mp0lpLGX89SgQ==
+To: fstests@vger.kernel.org
+Date: Mon, 30 Nov 2026 19:03:03 +0800
+Message-ID: <20261130-f_fsid-v2-1-c11fd1a5eaeb@kernel.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
+References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Zorro Lang <zlang@kernel.org>
-References: <cover.1791272793.git.asj@kernel.org>
- <768152d1-4215-4f27-a3ca-50252c5b5d9a@kernel.org>
- <awSPgGGZv7u6_SGM@zlang-mailbox>
-Content-Language: en-US
-In-Reply-To: <awSPgGGZv7u6_SGM@zlang-mailbox>
-X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xXxcB-000000006v0-1zdK
-Subject: Re: [f2fs-dev] [PATCH 0/21] fstests: tests for cloned filesystem
- validation and f_fsid
+X-Spam-Score: 0.8 (/)
+X-Headers-End: 1xXzAg-0000000030y-3ecv
+Subject: [f2fs-dev] [PATCH v2 01/20] fstests: introduce
+ _require_clone_mount() helper
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -96,191 +93,57 @@ List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>,
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
 From: Anand Jain via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
 Reply-To: Anand Jain <asj@kernel.org>
-Cc: linux-xfs@vger.kernel.org, linux-ext4@vger.kernel.org,
- linux-btrfs@vger.kernel.org, fstests@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net
+Cc: linux-xfs@vger.kernel.org, linux-ext4@vger.kernel.org, zlang@kernel.org,
+ linux-btrfs@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Zorro,
+Add _require_clone_mount() to common/rc to check whether the filesystem
+supports mounting cloned block devices simultaneously. For Btrfs, it
+verifies kernel support for the temp_fsid feature, while skipping
+unsupported filesystem types with _notrun.
 
-Thanks for taking the time to look through despite the busy queue.
-Sounds good to me, those two IMA related patches
-(_require_security_ima() and the IMA isolation test)
-are self-contained, so dropping them won't affect the rest of the
-series. I'll drop them and send them separately later.
+Reviewed-by: Zorro Lang <zlang@kernel.org>
+Signed-off-by: Anand Jain <asj@kernel.org>
+---
+ common/rc | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Rebased and sent v2 (along with any updates from this round's review).
+diff --git a/common/rc b/common/rc
+index 750a8d836ccd..e6d2acf84dc6 100644
+--- a/common/rc
++++ b/common/rc
+@@ -6193,6 +6193,21 @@ _force_inplace_writes()
+ 	esac
+ }
+ 
++_require_clone_mount()
++{
++	case "$FSTYP" in
++	xfs|ext4|f2fs)
++		# No kernel-side restriction; always supported
++		;;
++	btrfs)
++		_require_fs_sysfs_feature_attr temp_fsid
++		;;
++	*)
++		_notrun "$FSTYP does not support mounting cloned devices simultaneously"
++		;;
++	esac
++}
++
+ # Test that a filesystem can do writes to a file in place (without allocating
+ # new extents, without Copy-On-Write semantics).
+ _require_inplace_writes()
 
-Rb added.
-
-Thanks, Anand
-
-On 24/11/26 03:18, Zorro Lang wrote:
-> On Mon, Nov 23, 2026 at 10:01:03AM +0800, Anand Jain wrote:
->> Zorro,
->>
->>  Could we merge the patches in stages? What's your plan?
-> 
-> Hi Anand,
-> 
-> Sorry for the long delay in reviewing v9 since the last round. The review
-> queue has been getting quite heavy lately, so large patchsets with a lot
-> of changes often end up getting pushed back. I just did a quick, high-level
-> review of this series. If you agree to drop the two IMA-related patches from
-> the next version (and send them separately later), that should help get the
-> rest of this patchset merged much faster :)
-> 
-> Thanks,
-> Zorro
-> 
->>
->> Regards, Anand
->>
->>
->> On 6/10/26 16:55, Anand Jain wrote:
->>> This series continues the work from the earlier "test coverage for cloned
->>> filesystem ids" series (last posted as v8 [1]) and has been tested against
->>> the major filesystems: Btrfs, XFS, ext4, and f2fs.
->>>
->>> Although this version incorporates the review feedback received on v8, it
->>> expands substantially with additional infrastructure helpers, an extra test
->>> case to cover the recent regression report, and migration/cleanup of
->>> existing generic/744. Because the patch count grew from 13 to 21 patches,
->>> disrupting the previous patch numbering and scope, I have reset the
->>> versioning and updated the subject line to better reflect the broader
->>> validation coverage.
->>>
->>> The core motivation remains identical: testing that mounting a block-level
->>> cloned filesystem concurrently with the original filesystem behaves
->>> correctly across filesystems and VFS subsystems (fanotify, statfs/f_fsid,
->>> libblkid resolution, IMA measurement, exportfs file handles, and
->>> metadata_uuid handling).
->>>
->>> Summary of major changes since v8:
->>> - Added 1 new regression test case to verify statfs f_fsid derivation against FS UUID.
->>> - Dropped the test case verifying f_fsid persistence across mount cycles on
->>>   cloned filesystems, as this assumption is no longer valid following the Btrfs kernel
->>>   regression fix [2].
->>> - Introduced common helpers:
->>>   . _require_security_ima() and _require_metadata_uuid().
->>>   . _scratch_mkfs_uuid() and helpers for f_fsid verification.
->>> - Migrated generic/744 to utilize the new common clone helpers.
->>> - Worked on the review comments.
->>>
->>> Details of changes:
->>> - _create_cloned_loop_devs():
->>>   . Renamed from _loop_image_create_clone() to _create_cloned_loop_devs().
->>>   . Relocated backing image files from "$TEST_DIR/${seq}.*" to a dedicated
->>>     directory "$TEST_DIR/${seq}/*".
->>>   . Added internal call to _require_clone_mount().
->>>   . Switched from _create_loop_device() to _create_loop_device_like_bdev()
->>>     to guarantee identical logical/physical sector sizes (512 vs 4096)
->>>     between the original and cloned loop devices.
->>>   . Used an intermediate local setup step to ensure consistent Direct I/O
->>>     attributes across both loop devices (preventing the first device from
->>>     enabling DIO while the cloned device fell back to buffered mode).
->>>   . Added device geometry and DIO attribute dump to $seqres.full for debugging.
->>>   . Renamed teardown helper _loop_image_destroy() to _destroy_cloned_loop_devs().
->>> - _clone_mount_options():
->>>   . Renamed from _clone_mount_option() to _clone_mount_options().
->>> - _require_metadata_uuid():
->>>   . Factored out prerequisite checks from _change_metadata_uuid() into a new
->>>     dedicated helper _require_metadata_uuid() and invoked it accordingly.
->>> - _require_clone_mount():
->>>   . Introduced new helper to check kernel support for concurrent clone mounts.
->>>   . Removed obsolete _require_duplicate_fsid() in favor of _require_clone_mount().
->>> - _require_security_ima():
->>>   . Introduced new helper to check securityfs and IMA policy availability.
->>> - _create_loop_device_like_bdev():
->>>   . Removed unused local variable 'dev'.
->>>
->>> - Test Cases common update:
->>>   - Adjusted test groups: replaced 'clone' with 'tempfsid'.
->>>   - Standardized test exits: replaced open-coded "status=0; exit" with "_exit 0".
->>>   - Dropped stale "_require_block_device $TEST_DEV" checks left over from before
->>>     migrating tests to loop devices.
->>>   - Percolated helper renames across all tests:
->>>     . _loop_image_create_clone -> _create_cloned_loop_devs
->>>     . _loop_image_destroy      -> _destroy_cloned_loop_devs
->>>     . _clone_mount_option      -> _clone_mount_options
->>>   - Added cleanup of "$TEST_DIR/$seq" in test exit/cleanup handlers.
->>>
->>> - Test Cases Individual Updates:
->>>   - generic/744:
->>>     . Replaced _require_duplicate_fsid with _require_clone_mount().
->>>     . Migrated to common _create_cloned_loop_devs() and _clone_mount_options().
->>>   - generic/902:
->>>     . New regression test case added to verify statfs f_fsid derivation against filesystem UUID.
->>>   - generic/903:
->>>     . Added --noheadings flag to findmnt queries for cleaner output parsing.
->>>   - generic/904:
->>>     . Dropped 'auto' and 'quick' from test groups due to runtime and policy requirements.
->>>     . Updated referenced kernel commit IDs.
->>>
->>> [1] https://lore.kernel.org/fstests/cover.1784949154.git.asj@kernel.org
->>> [2] 72de4807ba84 ("btrfs: derive f_fsid with dev_t only when temp_fsid is active")
->>>
->>> Anand Jain (21):
->>>   fstests: introduce _require_clone_mount() helper
->>>   fstests: introduce _create_cloned_loop_devs() helper
->>>   fstests: add _clone_mount_options() helper
->>>   fstests: add FSNOTIFYWAIT_PROG
->>>   fstests: add _require_fanotify_function
->>>   fstests: add _require_unique_f_fsid() helper
->>>   fstests: add SEMANAGE_PROG
->>>   fstests: verify fanotify isolation on cloned filesystems
->>>   fstests: introduce helper _scratch_mkfs_uuid()
->>>   fstests: add helpers to verify the expected f_fsid
->>>   fstests: verify statfs f_fsid is derived from the filesystem UUID
->>>   fstests: verify libblkid resolution of duplicate UUIDs
->>>   fstests: introduce _require_security_ima() helper
->>>   fstests: verify IMA isolation on cloned filesystems
->>>   fstests: verify exportfs file handles on cloned filesystems
->>>   fstests: introduce _require_metadata_uuid() helper
->>>   fstests: add _change_metadata_uuid helper
->>>   fstests: test UUID consistency for clones with metadata_uuid
->>>   fstests: generic/744: use new helper _require_clone_mount()
->>>   fstests: generic/744: migrate to _create_cloned_loop_devs()
->>>   fstests: _create_loop_device_like_bdev() remove unused variable
->>>
->>>  common/config         |   2 +
->>>  common/rc             | 262 +++++++++++++++++++++++++++++++++++++++---
->>>  tests/generic/744     |  72 +++++-------
->>>  tests/generic/901     | 142 +++++++++++++++++++++++
->>>  tests/generic/901.out |   7 ++
->>>  tests/generic/902     |  38 ++++++
->>>  tests/generic/902.out |   2 +
->>>  tests/generic/903     |  71 ++++++++++++
->>>  tests/generic/903.out |   6 +
->>>  tests/generic/904     | 113 ++++++++++++++++++
->>>  tests/generic/904.out |  10 ++
->>>  tests/generic/905     |  79 +++++++++++++
->>>  tests/generic/905.out |   2 +
->>>  tests/generic/906     |  74 ++++++++++++
->>>  tests/generic/906.out |   6 +
->>>  15 files changed, 827 insertions(+), 59 deletions(-)
->>>  create mode 100644 tests/generic/901
->>>  create mode 100644 tests/generic/901.out
->>>  create mode 100644 tests/generic/902
->>>  create mode 100644 tests/generic/902.out
->>>  create mode 100644 tests/generic/903
->>>  create mode 100644 tests/generic/903.out
->>>  create mode 100644 tests/generic/904
->>>  create mode 100644 tests/generic/904.out
->>>  create mode 100644 tests/generic/905
->>>  create mode 100644 tests/generic/905.out
->>>  create mode 100644 tests/generic/906
->>>  create mode 100644 tests/generic/906.out
->>>
->>
-
+-- 
+2.43.0
 
 
 _______________________________________________
