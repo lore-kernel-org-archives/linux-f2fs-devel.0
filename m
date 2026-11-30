@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B8F606A336
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:04:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC0CB606A329
+	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:04:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=KYe/nb2r;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=alW1bdQL;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=AXXvPvng;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMk8R0Id
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=On0o2ls3;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=hXzo1z6Y;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=CTPbhFOj;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFbXIUm4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XaerZILfMrI3Xi1ZEZxQ3LaDXFwdN1Gp5ZZyZYAj9y0=; b=KYe/nb2r5GbQZGlfKa/Ww3q/3H
-	SZ0QjKlVTpCZGMNNqj62h1lQypAttGJxRJAL5S/rIuRlvHiRRf3o1LPiWWg/up6mtKssFG7rWR3qV
-	p+/7hJKXPI1HuEP2fTSCPrsEcIKIe717JsMcUFsXfCemf5RAu9hdWlVU6Z8LfHvlGR1s=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=C3S3r37YH5EWJttaSlXAqqjdZ8CwkAT1qYVDbUaRzI4=; b=On0o2ls3jJoOvELaxAwbG2bRkE
+	q03ZcJvg92Wi6//u/kD4X+TIr2OQ3Cjoy4APNTcSS8fjo8dNsxIBnLugqeWBW3P9fm8QUQUvLjAYF
+	P6+uXIccvwwqyW2b0Wp3OMCUOGQ2JRYXUbSeyLT0mpOTr5Dye6GsqPKXBo0sMURbQ3e8=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xXzAv-000000003a1-075j;
-	Mon, 30 Nov 2026 11:04:01 +0000
+	id 1xXzAw-0000000061n-2c7c;
+	Mon, 30 Nov 2026 11:04:02 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <asj@kernel.org>) id 1xXzAt-000000003Zl-15gj
+ (envelope-from <asj@kernel.org>) id 1xXzAv-0000000061H-2a7P
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 11:03:59 +0000
+ Mon, 30 Nov 2026 11:04:01 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:MIME-Version
  :References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=dg6M1oTrai5wpBHxcZv9gtoYokVLb+POHtQqwOMr85k=; b=alW1bdQLlSZ8Z4B1zY/4sJ4kX3
- K3bPHOBxS+qt7qwJfjCRqZDgvR4ydGciKyaB6Kk6BUrNelJcyPqCqJYfNjCeJxEk5N/HV2Cj/yyWZ
- SPuaZnk3EA75iadD9iWzQ6i+nuTFJJ2y1gLnJTCCFHsfEOafuYJS1kTn8vxfdNiSNZF0=;
+ bh=G6QYBPBjpTHvD8iY/FB7OdFlNR/q5vv/zBXmcSxKHWI=; b=hXzo1z6YOf30nXEWtU6jO5e/Hr
+ 228bP2InpvlG629LTOYmUnOdpCLkZU/AWgzrykUgHBZou/mOMBSqqeC51JC712E728w29njeZnhTj
+ MrFCKcblxbnsztA0P53ZXPM4TsWmI7ZuTK82RMfsmrFJVv1W8PX1KHB7zfXnlaxiuVN0=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:Content-Type:MIME-Version:References:
@@ -45,43 +45,42 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=dg6M1oTrai5wpBHxcZv9gtoYokVLb+POHtQqwOMr85k=; b=AXXvPvngoawv6KbiyXlSLO74Ue
- KUkLNuhs5Pr2qrANH0QpdWTQag5zUMzNL/u8SzSxpxpYxlP2J1zyr9S+mDrTn39XUt1Hqw4hnA8uM
- q3HjZyJpTRnDJ/nT0G1dM/mGYPbp8njqunO42NxTPGBY4vTBMZ8FL8iem2uRwb+V1iZs=;
+ bh=G6QYBPBjpTHvD8iY/FB7OdFlNR/q5vv/zBXmcSxKHWI=; b=CTPbhFOjmbpZsPmG3KNvDbN24S
+ 4hmhEDmuAvRUXw5CNB3OQetoN4di0pZNu1Qrw5JbmBLTSWDpk9OnK9N5pov55Xmjw/usAdTlxwADj
+ iaYnqvpMEQAXMMpBJxxFDZ+AIECzRmAFkfVYwlhzeDSYWPorso5NWUXIwtxHg3wHfKOI=;
 Received: from tor.source.kernel.org ([172.105.4.254])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xXzAs-000000000hi-2UE3
+ id 1xXzAv-000000000hp-0YSJ
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 11:03:59 +0000
+ Mon, 30 Nov 2026 11:04:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0D62361F2C
+ by tor.source.kernel.org (Postfix) with ESMTP id 72696605E7
  for <linux-f2fs-devel@lists.sourceforge.net>;
+ Mon, 30 Nov 2026 11:03:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C2421F0093A;
  Mon, 30 Nov 2026 11:03:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16E4B1F0093A;
- Mon, 30 Nov 2026 11:03:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796036632;
- bh=dg6M1oTrai5wpBHxcZv9gtoYokVLb+POHtQqwOMr85k=;
+ s=k20260515; t=1796036635;
+ bh=G6QYBPBjpTHvD8iY/FB7OdFlNR/q5vv/zBXmcSxKHWI=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=EMk8R0IdLvf0MHQj/Kei7lv90ZhEHES9qOwmIe24A3mmnzYSGC6+xMM91T45DnjVI
- 02ws6hOqwehxQ9eCSii4jtElmCUeGZvNVrarg6MuKh2xR/GMZMEnIRhww68l9JUxI5
- CZzWm3ygvWB8kk+UqpzuVC3D1HiVj5YunnzwXrFcSAfzm+wtJ8iTl2hGWNsSj1PNIs
- uDpBuKjpKFW8e/ENfNifeSEJi2zgDaiBizYkiVGTb2cdoh2aLK0bONrU/0Ov5ZVBRN
- cZ6K/RRshzWdDcN1NAwGwJQgLoCDQbExnMQrh1bcnvZGUbkN/f1vDMppgKeZg+I6LR
- udF9vL0+d7lRg==
+ b=AFbXIUm47dz1J96BnmyazOYF0jOWX6BDy5b4yX8MWi64heQf9Xdn2+8xbTOQed0If
+ LouQuaGZRNWQTWnzWIpJc1Czja6sWaEN1XS7ljPBCj6FCG7P2FL0OszgzNHWGwX17Q
+ gT/70I8FqAgA5x23KA+RotqTpjFbcTAJs83wCMDaBVA7EIO1pL/H0+sYA29ObPHO9H
+ lSxbRTahF+koaJ3QnDxkiovSMyW4cg7bjQSwpPXGJAKcw4SUR8tskXdou6UG2Tu8pf
+ klzrOSTHN1/4XHLhTYacUdZe5j4fN7cCNA+jHAqvsr5/+0Jui5udSk9zrMzIr+WXX2
+ h1mmC43utdWDg==
 To: fstests@vger.kernel.org
-Date: Mon, 30 Nov 2026 19:03:08 +0800
-Message-ID: <20261130-f_fsid-v2-6-c11fd1a5eaeb@kernel.org>
+Date: Mon, 30 Nov 2026 19:03:09 +0800
+Message-ID: <20261130-f_fsid-v2-7-c11fd1a5eaeb@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
 References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xXzAs-000000000hi-2UE3
-Subject: [f2fs-dev] [PATCH v2 06/20] fstests: add _require_unique_f_fsid()
- helper
+X-Headers-End: 1xXzAv-000000000hp-0YSJ
+Subject: [f2fs-dev] [PATCH v2 07/20] fstests: add SEMANAGE_PROG
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -104,61 +103,26 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a helper to check if the target filesystem supports unique f_fsid
-tracking across cloned or snapshot instances.
-
-Certain filesystems like XFS, Btrfs, and F2FS ensure unique f_fsid
-identifiers per filesystem instance. However, Ext4 derives its f_fsid
-directly from its superblock UUID, which leads to identical f_fsid
-values on cloned images until the UUID is manually modified by userspace.
-
-Introduce _require_unique_f_fsid() to allow test cases requiring strict
-f_fsid uniqueness to skip gracefully on unsupported filesystems.
+Define `SEMANAGE_PROG` for an upcoming test case that uses `semanage(8)`.
 
 Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/rc | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ common/config | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/common/rc b/common/rc
-index 47079bc0c60e..52f884902c7c 100644
---- a/common/rc
-+++ b/common/rc
-@@ -6495,6 +6495,33 @@ _require_fanotify_ioerrors()
- 	_notrun "$FSTYP does not support fanotify ioerrors"
- }
+diff --git a/common/config b/common/config
+index 76b43b8c6ad9..e8fecc168e5a 100644
+--- a/common/config
++++ b/common/config
+@@ -243,6 +243,7 @@ export PARTED_PROG="$(type -P parted)"
+ export XFS_PROPERTY_PROG="$(type -P xfs_property)"
+ export FSCRYPTCTL_PROG="$(type -P fscryptctl)"
+ export FSNOTIFYWAIT_PROG="$(type -P fsnotifywait)"
++export SEMANAGE_PROG="$(type -P semanage)"
  
-+# Skip the test if the filesystem does not enforce unique f_fsids
-+# natively. Checking this dynamically requires recreating a clone
-+# layout, so we use a static lookup based on FSTYP.
-+#
-+# Across all filesystems, a UUID collision causes libblkid tools to return
-+# non-deterministic device mappings. It is ultimately the responsibility
-+# of the userspace utility or use-case to enforce uniqueness when a clone
-+# diverges. For details, see mailing list thread discussions:
-+#   Link: https://lore.kernel.org/linux-ext4/20260409131238.GC18443@macsyma-wired.lan/
-+_require_unique_f_fsid()
-+{
-+	case "$FSTYP" in
-+	ext*)
-+		# Ext4 derives f_fsid from the superblock UUID, meaning
-+		# clones share the same f_fsid until their UUIDs
-+		# diverge.
-+		_notrun "Target filesystem ($FSTYP) does not guarantee unique f_fsid on clones."
-+		;;
-+	*)
-+		# Conversely, XFS, Btrfs, and F2FS ensure f_fsid remains
-+		# unique per filesystem instance (often by deriving it
-+		# from the UUID and underlying block device.)
-+		;;
-+	esac
-+}
-+
-+
- # Computes a percentage of the available space in a filesystem and
- # returns that quantity in MB. The percentage must not contain a percent
- # sign ("%").
+ # udev wait functions.
+ #
 
 -- 
 2.43.0
