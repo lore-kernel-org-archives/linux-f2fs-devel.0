@@ -1,87 +1,116 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6912A606A336
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:04:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA160606A325
+	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 30 Nov 2026 17:07:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=mcRFGDF8;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=BPEOodgh;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=fG7RG9BO;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvePQSEw
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=eFspBYTG;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=JJ/Ae+3/;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=QfBg/7pg;
+	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OCmL4Kk5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
-	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=kOLorV6wynrou2V5wOXMVwhFjy6bHpJg7x9e6FwEMes=; b=mcRFGDF8ErL+mvwVoAs0hQbWET
-	qmd/4A6DcNOLBqTeDF9nTbiBvag0cBTekph9O7ccVqMzoYnqPUFpM8RxX5HvN2mznWHjrq2lfEBLe
-	dzurKStSHDokuoItTl1It5GmCyiF7kER+Guqr6Q5clsA3wWZh82cudD2iwfH9Kve5gV0=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Subject:MIME-Version:Message-ID:Date:To:From:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Unsubscribe-Post:List-Owner;
+	bh=IWEVHaS3NkS64+fgqtZ0RRfD/3g4CGg9U8DMWNFVjRU=; b=eFspBYTGRxVK8+jEkKfwnsKJPi
+	kvvxJboNqVVGx89fWuDnb7/k/be6SYCL3oXQW9MAZwTv1Kx2v8W+mX2EjOiZxOLn3kxkgAVmZ4MjV
+	nF2KzCk361FBi6ienjDN/Y7RttAcyfoTEZxc4OkXqKYJnUbNM8SJ3+j2E0DrnZF7TcRU=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xXzBT-00000000690-0ddA;
-	Mon, 30 Nov 2026 11:04:35 +0000
+	id 1xY4qG-000000007Ke-2fhw;
+	Mon, 30 Nov 2026 17:07:04 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <asj@kernel.org>) id 1xXzBS-0000000068i-0qDx
+ (envelope-from <vanzha.kirill@gmail.com>) id 1xY4qE-000000007KV-3q3l
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 11:04:34 +0000
+ Mon, 30 Nov 2026 17:07:02 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:MIME-Version
- :References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-ID:
+ Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=OVI4wo6uiU1e9k7yv854VHmCyLx/fETT6qttJg4Mzf0=; b=BPEOodghOGKLu93OZQCpzanV0t
- 4ZVsrAnyGqeD2M+Fe9H//hjJWdQXlvu+1GvfJWMVBzt+VM243520XN7vbPJMmH1j6PnTXV8k0HXPY
- MpVNNQ7BOGRLt9Y+8gQA8TGPD6Kbs4kD2FneQYwvoKzP/9NxOEBL6Ls/codKk/3sCGm8=;
+ bh=cfnXvviFz9mf1kvovRS8Hceb1o9AK1VxWbrdmRDSjRE=; b=JJ/Ae+3/II9tqxHsgy1M+vvHtd
+ G0wGeiCqVgjvm/wIp0wDPab574IMMO1sz7KygJXWoGIXQOl/oN6qbmQMe/Z/yA89I6Y0/t24HNifP
+ Sa1k4XdzcReBPO15/spfnT7vOGLX6wfbIl7yQ35macfhlDlIVs8ptMxQRTTmRbR4IZU4=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:Content-Type:MIME-Version:References:
- In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From
+ :Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+ References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=OVI4wo6uiU1e9k7yv854VHmCyLx/fETT6qttJg4Mzf0=; b=fG7RG9BOdslfLCUlRv2SU8Ux9o
- B/yTUrt25nhytegT/PDlLxWLimvgrnQ7XVtWW7qIv/4/cr0zBsGZU/hik0otZpWMNBPG3t6ODmKy4
- 7GLmRXRNPLd/TZvhor9rmYUJDTy1EgsvtrHzvY6szmcmteACZ2xAgwgPToykgiFBlt1s=;
-Received: from sea.source.kernel.org ([172.234.252.31])
+ bh=cfnXvviFz9mf1kvovRS8Hceb1o9AK1VxWbrdmRDSjRE=; b=QfBg/7pg+2DZO9BFGdgNi/3rQY
+ yXNe+DB0GDXX4cQX8ubYDnBXyXvzwv3rLclg+IbpyhdI6+C7DMpiGnCKTgHDP7iGlJ2jgU0oCm/vn
+ za+VCptvMCVOz+1wTLp4nsyfU0xWsTPFr3DKp4UucQTuTwM2pevQUzkCwB2HDc3MFB9E=;
+Received: from mail-lj1-f175.google.com ([209.85.208.175])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
- (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xXzBQ-0000000033D-38EH
+ (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
+ id 1xY4qD-000000004yj-2g4P
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 11:04:34 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6105840BD8
+ Mon, 30 Nov 2026 17:07:02 +0000
+Received: by mail-lj1-f175.google.com with SMTP id
+ 38308e7fff4ca-3ae854fd0f5so82910761fa.3
  for <linux-f2fs-devel@lists.sourceforge.net>;
- Mon, 30 Nov 2026 11:04:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97A3A1F00934;
- Mon, 30 Nov 2026 11:04:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796036667;
- bh=OVI4wo6uiU1e9k7yv854VHmCyLx/fETT6qttJg4Mzf0=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=EvePQSEwdEGLSvFK5JFmD9J3us5FJ2nnuPM3DkvsIsylMXBQGPM8NgvdX6QSDq+XP
- zTWPpOdsUfVIlEgz0dcz/f5FBIjxlFAEDHSQcPgxvHyFZQ/wR8QiUAN1g6lq7HC/vm
- ut2oXuwNADKIXP+Z41pyrswg2V9NLt2fBSNY4CecDpytzZzrS40LDM/k05z8suEmzX
- 8xle34R8uyOrmODpJZNf+mlCN80cY67OxqTfB8447A1Gcs5HdwFs5OlEsslmi7oJO7
- 2AoDTrpo/tq40jTkjy2Y0ng3XEXIdFD0pR8X7nCILs6VvmLokexzpyZJXLqoenp+Ov
- isp3ftbt7glyg==
-To: fstests@vger.kernel.org
-Date: Mon, 30 Nov 2026 19:03:22 +0800
-Message-ID: <20261130-f_fsid-v2-20-c11fd1a5eaeb@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
-References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
+ Mon, 30 Nov 2026 09:07:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796058415; x=1796663215; darn=lists.sourceforge.net;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=cfnXvviFz9mf1kvovRS8Hceb1o9AK1VxWbrdmRDSjRE=;
+ b=OCmL4Kk54JaAl8L/R+qjYw+09BiPpm8vlJTzR2P3Nx6VuDBiSES3/x3o+LKCU6gIDW
+ wpQ0dWK519zb2saA0+AJHYKSooMqvJ2tHK/lmqmSAyTQ8ouHGAZaWHCyXSsYtduZcd9f
+ nb6WdnauebgX6TA68xYZ9qK88hZSP4iB5Zj4fgqw5SwmqenHpN//e73wU1uLwI9oe7ZP
+ 4xRauKfBwi+GFfw3kOq7LbE9hGxQ5Le/Y4dMQItVdJozTlN9y9QacoTtFlsNdiInYHaP
+ nAeyjtwHqT+nNmtj1BRPst/y/XiBRZDpVO3RNYDZWfxVIKgCFQDg7ltVjhxLXpLfYUcq
+ H4GA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796058415; x=1796663215;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=cfnXvviFz9mf1kvovRS8Hceb1o9AK1VxWbrdmRDSjRE=;
+ b=VQJbsZbwy6dBX01dwNOYWCOaZiUZf8bGh1b0+XJaeU/8WJCUAeFc3rFxU5TMu7Kjy/
+ nViA8lM45aMVQE7Kh4/Z39ymt0umIdy+gkZFLDgDqC5Axm/GbkVJn8dI5Vw1nbaH2+6I
+ 9f7JyzrpbQd78sIyBUOgtjo6VRYLpAj5vpXamXnAhk3Yi4Z3ktmwLIpZYhamkM6EAaav
+ fNddj2W/l0nNePVsV+WYn/kZkqCk5W+Fkq1psa9rCxN2wVxUmTDr6zZmK6n0SzEI8v/V
+ qrICTVkicfOI7oQJ0HdbhN60fKIM1Eo8uJ6dd6QctChnhdWxhaCv0U7Nevj07fkbrJFD
+ 6Qcg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEbFfhbmfjo1lu5VxrClMtRi2T5teKWa3p2B7gQMaY/QZUqhCRZiYXzPoitwrCzcyBKOVmxb5YgmtNQ+GAUKwfT@lists.sourceforge.net
+X-Gm-Message-State: APuU4Z9ekszsZsPt1MUHimfzM4Fbaykzahp22Wr8QV3CwUmY6bVnyRuT
+ hpf7nhgUrCKk04OkLNS79pSddFpPDPQikF6hjVcVx7IwDq8tdBMsW1wF
+X-Gm-Gg: AZFdTZfVn+5mulMZH9XRNU/i51HCnNrL4ZVmvLEv3yLgM+KySvT9yIP9R120qFcXIrW
+ LKlAs/DdVUHgm5FXLMRJcdoM4qGJO9OTjSBosI5tqFIxVhmG94WdF1lwUIgKBT0we9C5uWAjwFy
+ Y0GWk7pq0m1zzAlYoiXlh13ROy0rolI8Q9O/f3ilYfi03umxMBlSbRpUb0dt1H9NNeLlls9sYT8
+ VCHTtNyOQov6IWVyzys/dsN2yewEQPNZJCJho+vFI3ilWTdkYNq2Kzzs2O5K2yhCcwqqDVnydnZ
+ 9hiwf1sc7VhvTiWqAy7PZng5QlGI2wdi9bx0Fs9dy7JuyY/cXo4ei7SX9OK1yJjfeSqQDmZuSm/
+ q32fjRtkj/GrTs/sF8p7bOdN1+YOPOF+HSVn5L5W1Ln3AFgU/dl9p9af7/USGcmp97ZrRN+D9xK
+ Qc2nPf86iAnSA0BfACJ8heJjs+OrS2DIM2WdrEYkAORDChquSH+08ElsTTCUa2HZTdeSEVgbymz
+ +2VvLyDl4aXIkQcCokHaEMP1M68Bj8k5Kkv2eZfmDByE8PAoC31anLpY0to0VF1fP6XUlR6UaMf
+ bYTQa57+2Z03cWvkTY/lLjDpMLT78kw=
+X-Received: by 2002:a05:651c:418c:b0:3ab:716d:6406 with SMTP id
+ 38308e7fff4ca-3ae7f9f4057mr74302401fa.17.1796058414677; 
+ Mon, 30 Nov 2026 09:06:54 -0800 (PST)
+Received: from archlinux ([92.36.107.34]) by smtp.gmail.com with ESMTPSA id
+ 38308e7fff4ca-3ae805575aasm85403981fa.33.2026.11.30.09.06.52
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 09:06:54 -0800 (PST)
+From: Kirill Vanzha <vanzha.kirill@gmail.com>
+To: jaegeuk@kernel.org,
+	chao@kernel.org
+Date: Mon, 30 Nov 2026 20:06:11 +0300
+Message-ID: <20261130170615.150247-2-vanzha.kirill@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xXzBQ-0000000033D-38EH
-Subject: [f2fs-dev] [PATCH v2 20/20] fstests: verify f_fsid for cloned
- filesystems
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xY4qD-000000004yj-2g4P
+Subject: [f2fs-dev] [PATCH] f2fs: flush s_error_work on early mount failures
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -91,133 +120,92 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: Anand Jain via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: Anand Jain <asj@kernel.org>
-Cc: linux-xfs@vger.kernel.org, linux-ext4@vger.kernel.org, zlang@kernel.org,
- linux-btrfs@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
+Cc: linux-f2fs-devel@lists.sourceforge.net,
+ Kirill Vanzha <vanzha.kirill@gmail.com>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, frank.li@vivo.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Verify that the cloned filesystem provides an f_fsid that is persistent
-across mount cycles, yet unique from the original filesystem's f_fsid.
+f2fs_fill_super() initializes s_error_work early, but the only
+flush_work() on the mount failure paths sits at the stop_ckpt_thread
+label.  Failure exits that jump to labels located after it in source
+order skip the flush while still freeing raw_super and sbi, a pending
+f2fs_record_error_work() can run afterwards and touch freed memory.
 
-Signed-off-by: Anand Jain <asj@kernel.org>
+A crafted image with a single-segment checkpoint area and zero-length
+SIT/NAT/SSA areas passes sanity_check_area_boundary(), which makes
+main_blkaddr == cp_blkaddr + 512.  f2fs_get_valid_checkpoint() then
+reads checkpoint pack 2 at cp_blkaddr + 512,
+f2fs_is_valid_blkaddr(META_GENERIC) rejects the address and calls
+f2fs_handle_error(ERROR_INVALID_BLKADDR), which schedules
+s_error_work.  Both checkpoint packs are unusable, the mount fails
+with -EFSCORRUPTED, and the cleanup frees raw_super/sbi with the work
+still queued.
+
+Flush s_error_work at free_sb_buf before raw_super and sbi are freed.
+Also move INIT_WORK() above read_raw_super_block(), the
+sb_set_blocksize() failure path jumps to free_sb_buf before the
+current INIT_WORK() site flushing a never-initialized work.  On these
+early failure paths no background threads are running and the error
+worker does not requeue itself, so a plain flush_work() is sufficient
+and preserves pending error recording.
+
+Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
+
+Fixes: ca8b201f2854 ("f2fs: fix to avoid potential deadlock")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kirill Vanzha <vanzha.kirill@gmail.com>
 ---
- tests/generic/908     | 88 +++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/generic/908.out |  2 ++
- 2 files changed, 90 insertions(+)
+The patch is based on the bugfix/common branch of the f2fs development
+tree:
+https://git.kernel.org/pub/scm/linux/kernel/git/chao/linux.git/log/?h=bugfix/common
+ fs/f2fs/super.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/tests/generic/908 b/tests/generic/908
-new file mode 100644
-index 000000000000..ae30c0c263e4
---- /dev/null
-+++ b/tests/generic/908
-@@ -0,0 +1,88 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Anand Jain <asj@kernel.org>.  All Rights Reserved.
-+#
-+# FS QA Test No. 908
-+# Check that the cloned filesystem provides an f_fsid that is persistent
-+# across mount cycles if the block device maj:min remains unchanged.
-+#
-+# Currently, there are three different approaches for deriving statfs f_fsid:
-+#   - XFS and F2FS: f_fsid is a hash of the uuid and dev_t.
-+#   - Ext4: f_fsid is a hash of the uuid only.
-+#   - Btrfs: f_fsid is a hash of the uuid for the original filesystem,
-+#            and a hash of the uuid and dev_t for cloned filesystems.
-+#            Mount order determines which is identified as the original
-+#            versus the cloned filesystem.
-+#
-+# For Btrfs and Ext4, use external tools to update the uuid
-+# and ensure a unique/consistent f_fsid for cloned filesystems.
-+
-+. ./common/preamble
-+
-+_begin_fstest auto quick mount tempfsid
-+
-+_require_test
-+_require_loop
-+
-+_fixed_by_fs_commit btrfs df84f6c77377 \
-+        "btrfs: use on-disk uuid for s_uuid in temp_fsid mounts"
-+_fixed_by_fs_commit btrfs c2a74ed0494c \
-+        "btrfs: derive f_fsid from on-disk fsuuid and dev_t"
-+_fixed_by_fs_commit btrfs 72de4807ba84 \
-+        "btrfs: derive f_fsid with dev_t only when temp_fsid is active"
-+
-+_cleanup()
-+{
-+	cd /
-+	rm -r -f $tmp.*
-+	umount $mnt1 $mnt2 2>/dev/null
-+	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
-+}
-+
-+rm -rf $TEST_DIR/$seq 2>/dev/null
-+mkdir -p $TEST_DIR/$seq
-+# Setup base loop device and its clone
-+devs=()
-+_create_cloned_loop_devs devs
-+mnt1=$TEST_DIR/$seq/mnt1
-+mnt2=$TEST_DIR/$seq/mnt2
-+mkdir -p $mnt1
-+mkdir -p $mnt2
-+
-+# Mount both filesystems simultaneously using mandatory clone mount options
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-+						_fail "Failed to mount dev1"
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-+						_fail "Failed to mount dev2"
-+
-+# Capture baseline filesystem IDs for comparison
-+fsid_scratch=$(stat -f -c "%i" $mnt1)
-+fsid_clone=$(stat -f -c "%i" $mnt2)
-+
-+# Verify that the fsids remain stable after a mount cycle, even when the
-+# mount order is reversed.
-+_unmount $mnt1
-+_unmount $mnt2
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-+						_fail "Failed to mount dev2"
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-+						_fail "Failed to mount dev1"
-+
-+# Compare post mount-cycle values against the baseline
-+fsid_mnt1=$(stat -f -c "%i" $mnt2)
-+fsid_mnt2=$(stat -f -c "%i" $mnt1)
-+
-+case "$FSTYP" in
-+btrfs)
-+	[[ "$fsid_mnt1" != "$fsid_scratch" ]] && \
-+		_fail "fsid does not match the original filesystem"
-+	;;
-+xfs|f2fs|ext4)
-+	[[ "$fsid_mnt1" != "$fsid_clone" ]] && \
-+		_fail "Cloned filesystem f_fsid is inconsistent"
-+	;;
-+esac
-+
-+echo Silence is golden
-+
-+_exit 0
-diff --git a/tests/generic/908.out b/tests/generic/908.out
-new file mode 100644
-index 000000000000..e07ef7c28d50
---- /dev/null
-+++ b/tests/generic/908.out
-@@ -0,0 +1,2 @@
-+QA output created by 908
-+Silence is golden
-
+diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+index 0cbcc1bc9c42..e300e5445641 100644
+--- a/fs/f2fs/super.c
++++ b/fs/f2fs/super.c
+@@ -5245,6 +5245,7 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	init_f2fs_rwsem(&sbi->quota_sem);
+ 	init_waitqueue_head(&sbi->cp_wait);
+ 	spin_lock_init(&sbi->error_lock);
++	INIT_WORK(&sbi->s_error_work, f2fs_record_error_work);
+ 
+ 	for (i = 0; i < NR_INODE_TYPE; i++) {
+ 		INIT_LIST_HEAD(&sbi->inode_list[i]);
+@@ -5268,7 +5269,6 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 		goto free_sb_buf;
+ 	}
+ 
+-	INIT_WORK(&sbi->s_error_work, f2fs_record_error_work);
+ 	memcpy(sbi->errors, raw_super->s_errors, MAX_F2FS_ERRORS);
+ 	memcpy(sbi->stop_reason, raw_super->s_stop_reason, MAX_STOP_REASON);
+ 
+@@ -5702,6 +5702,12 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	/* no need to free dummy_enc_policy, we just keep it in ctx when failed */
+ 	swap(F2FS_CTX_INFO(ctx).dummy_enc_policy, F2FS_OPTION(sbi).dummy_enc_policy);
+ free_sb_buf:
++	/*
++	 * s_error_work may be scheduled on early error paths that bypass
++	 * stop_ckpt_thread's flush, make sure it is flushed before
++	 * freeing raw_super
++	 */
++	flush_work(&sbi->s_error_work);
+ 	kfree(raw_super);
+ free_sbi:
+ #ifdef CONFIG_DEBUG_LOCK_ALLOC
 -- 
-2.43.0
+2.56.1
+
 
 
 _______________________________________________
