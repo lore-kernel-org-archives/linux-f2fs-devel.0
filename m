@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C84CD606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB4E7606A33F
 	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=lz1opfPv;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=doCRXjnA;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=J4qJEjH8;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B60Tclpk
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=cQ87e13O;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=WMLECYp+;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=jHUXjWLA;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VjG/BzHN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,18 +15,18 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CcWgfLpXeMj4Gf0ttgbE5v4bdOJ+A2HHMQialCCSroc=; b=lz1opfPvxFcPY1SEGqdl2zHJdL
-	jyOwYi4PqUjgSM1xeFI9h+I9XyAtZLGELYSnk7KrN1UCAGiw9ZcKDKYJBZvcRHPWjLWWF/2+ZLH2d
-	agMqh6defcK5lERuqP6x6OAZSORmWCE0/nrgKgdok5A4LuHm/jf+Rs/Du6Eue9jsIOYY=;
+	bh=aarwgreYfDHGCrz0WSNp7EGry0fEv87ms38/eSzPazo=; b=cQ87e13OrsarveEsPo4pu47Vcq
+	3YqU/GzqF46ik3etj5xqxvgmaU6lzsKBn77e1fozzPLw+qHnbsGZcf/VI2cj6vuGq+ZUBC5xX1qg4
+	fO1HbU8+BriFxwRFBWeFnbxfv7uLeXuy8C2hCba5s0ns4/nDsHQSV7i7luRAnyfo1D00=;
 Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
 	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xXzBK-000000003er-2GbS;
+	id 1xXzBK-000000003fD-2sKC;
 	Mon, 30 Nov 2026 11:04:26 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <asj@kernel.org>) id 1xXzBI-000000003dO-0i9h
+ (envelope-from <asj@kernel.org>) id 1xXzBI-000000003cp-0hgZ
  for linux-f2fs-devel@lists.sourceforge.net;
  Mon, 30 Nov 2026 11:04:24 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
@@ -35,9 +35,9 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=6/M+XGSchMaxNC8BnxKzrnysSYEAIxImaydXBVc7Ixo=; b=doCRXjnAwxTo8XUJufBN+SNxtu
- uwQ+r53Y+YczCqMceAB+NO5WbY41YRP94JKaGw/1o+JAKg8sxH9vF4BCCe1xCAp7miYRdCyaNphRs
- /qnatofivZxnLVjiSLp9czNjc2XPUzxxBnyyd9XqS2FN/4dbRxRqhcn6DsHCTl+EnPec=;
+ bh=Jpy2wSVkdjw6p94YCpr7Ytc7QkvWWy9M2QRan/vs2H8=; b=WMLECYp+wRSkMTSPswsIakYM/6
+ /AOOtwe9vQeC3zIKf7qzfUNXprZPEU/Oj4b/MAM91XaVzBiCQisJZx7NfjGkExSw8WI8YCsBbHd7X
+ amr2uZdsKtwe1n8rYxJ2lJrE8yoN8433Ilvcr0VC/kPxeWoCbMcEL4XY1ZwhG6GXysDs=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:Content-Type:MIME-Version:References:
@@ -45,43 +45,43 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=6/M+XGSchMaxNC8BnxKzrnysSYEAIxImaydXBVc7Ixo=; b=J4qJEjH8rDWfQOr0OuVt1UJriJ
- tdnquPsxkfs4r01cjaXhv1mfHiAE4Q8N1xQWSGcz6bpMSbBuattRv53gFy6seeJCF7gx9YN7Y5XVI
- diHbJWdfuTuoRgDo1yl2SoXidJNuwTMrUJEf6FSVNpvT3TN+Tgw8xZyWN9sSimKlRY74=;
+ bh=Jpy2wSVkdjw6p94YCpr7Ytc7QkvWWy9M2QRan/vs2H8=; b=jHUXjWLALE6wpJvg448Xk8hMJS
+ nxrLWFnMNBgf6LNJ+ny9pfeRh/cqLjykIiisBb3FhrOQ+XCQWWPCg1ubVx04kg0uam7E9xN0nf4XQ
+ WrUQmwsymtF67vfalx90M/eeXjcVJMvKynrWp46pmxtaN7/xCSTa5HdULy6FmcIxzV0E=;
 Received: from tor.source.kernel.org ([172.105.4.254])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xXzB9-0000000032C-3LkM
+ id 1xXzB7-000000000iY-1t0K
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 11:04:18 +0000
+ Mon, 30 Nov 2026 11:04:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3981061EEE
+ by tor.source.kernel.org (Postfix) with ESMTP id DE56C61F37
  for <linux-f2fs-devel@lists.sourceforge.net>;
- Mon, 30 Nov 2026 11:04:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53F141F00927;
- Mon, 30 Nov 2026 11:04:08 +0000 (UTC)
+ Mon, 30 Nov 2026 11:04:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D46231F00937;
+ Mon, 30 Nov 2026 11:04:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796036649;
- bh=6/M+XGSchMaxNC8BnxKzrnysSYEAIxImaydXBVc7Ixo=;
+ s=k20260515; t=1796036647;
+ bh=Jpy2wSVkdjw6p94YCpr7Ytc7QkvWWy9M2QRan/vs2H8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=B60TclpkP6dGu814WvAANzfqnYNjqECfuzIqCesDC70WqOEBNOJFDa5jNGg3s8Rfg
- 6K/g/a4cObqG7wJsbOR6/qoR7UKdpkf5FpOtzGb8HmY6vGJWqIqDNCnEaUEeXkB+ft
- +/l8ff2UoiDAq311/K8Hxh1kFKQuQiWc5zTLpyaI8MWHB7SAA3DSV5MH2He6fyGnYj
- mRetrR+WHzB8PW7bInmoW1nVm+qrf0ykE3Ub4OX4gc4+aCXOqJ+pr6ZmBtEFXRDwWu
- cRU4GfYqF3eQHEdi77aMlgaoL1LjksXDXYB/xUEl7GHMM4xfxvKN359nMGXSvZJ3AX
- 5IOJAnYV/oIMQ==
+ b=VjG/BzHNIoq/BeA3Li5AewMl72nbTz1Dl2kYjf+QbUyxAfEKRLt+ukpOVUiN+Lnet
+ LOdaP5sKTophRIuVyGvuGTxgOzvgEPlSoK5UxTULLjeIR16ffTxgzP0aKpoRxzhn1+
+ yexwgGo6TU1Fx5eDnrYCAtP1UGlkao15HkC3WRc2OSOtNQzJYG3Bt3EnFnSlpWzAnL
+ BoICFl4v5otED1aBcDrXrXe0OKkfd2nKbptwXETD0+KzHUXLZV5NHF6HIn+oQCRHU/
+ 0MI0wITIGZ0fuc3qbVwpUIk7Za31eFPGmPaNyPGOyfhG6ttSTkErtCNdFgs9BxjGeY
+ +hSlsA9HEYPoQ==
 To: fstests@vger.kernel.org
-Date: Mon, 30 Nov 2026 19:03:15 +0800
-Message-ID: <20261130-f_fsid-v2-13-c11fd1a5eaeb@kernel.org>
+Date: Mon, 30 Nov 2026 19:03:14 +0800
+Message-ID: <20261130-f_fsid-v2-12-c11fd1a5eaeb@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
 References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xXzB9-0000000032C-3LkM
-Subject: [f2fs-dev] [PATCH v2 13/20] fstests: verify exportfs file handles
- on cloned filesystems
+X-Headers-End: 1xXzB7-000000000iY-1t0K
+Subject: [f2fs-dev] [PATCH v2 12/20] fstests: verify libblkid resolution of
+ duplicate UUIDs
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -104,65 +104,50 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ensure that exportfs can correctly decode file handles on a cloned
-filesystem across a mount cycle, by file handles generated on a
-cloned device remain valid after mount cycle.
+Verify how findmnt, df (libblkid) resolve device paths when multiple
+block devices share the same FSUUID.
 
-Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- tests/generic/905     | 79 +++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/generic/905.out |  2 ++
- 2 files changed, 81 insertions(+)
+ tests/generic/903     | 71 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/generic/903.out |  6 +++++
+ 2 files changed, 77 insertions(+)
 
-diff --git a/tests/generic/905 b/tests/generic/905
+diff --git a/tests/generic/903 b/tests/generic/903
 new file mode 100644
-index 000000000000..d69c613110db
+index 000000000000..915a0a07f476
 --- /dev/null
-+++ b/tests/generic/905
-@@ -0,0 +1,79 @@
++++ b/tests/generic/903
+@@ -0,0 +1,71 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (c) 2026 Anand Jain <asj@kernel.org>.  All Rights Reserved.
 +#
-+# FS QA Test No. 905
-+# Verify that file handles encoded on a cloned filesystem remain valid and
-+# resolvable via open_by_handle across a mount cycle and mount order swap.
++# FS QA Test No. 903
++# Check if the mountinfo based findmnt would resolve to the common uuid
++# as per the blkid (libblkid based).
 +
 +. ./common/preamble
++. ./common/filter
 +
-+_begin_fstest auto quick exportfs tempfsid
++_begin_fstest auto quick mount tempfsid
 +
 +_require_test
-+_require_exportfs
 +_require_loop
-+_require_test_program "open_by_handle"
 +
 +_cleanup()
 +{
 +	cd /
 +	rm -r -f $tmp.*
-+	_unmount $mnt1 2>/dev/null
-+	_unmount $mnt2 2>/dev/null
++	_unmount $mnt1 $mnt2 2>/dev/null
 +	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
 +}
 +
-+# Create test dir and test files, encode file handles and store to tmp file
-+create_test_files()
++# Normalize pool devices and mount points names
++filter_pool()
 +{
-+	rm -rf $testdir
-+	mkdir -p $testdir
-+	$here/src/open_by_handle -cwp -o $tmp.handles_file $testdir $NUMFILES
-+}
-+
-+# Attempt to read and decode the saved file handles on the targeted mount point.
-+test_file_handles()
-+{
-+	local opt=$1
-+	local when=$2
-+
-+	echo test_file_handles after $when
-+	$here/src/open_by_handle $opt -i $tmp.handles_file $mnt2 $NUMFILES
++	sed -e "s|${devs[0]}|DEV1|g" -e "s|${mnt1}|MNT1|g" \
++	    -e "s|${devs[1]}|DEV2|g" -e "s|${mnt2}|MNT2|g" | _filter_spaces
 +}
 +
 +rm -rf $TEST_DIR/$seq 2>/dev/null
@@ -175,20 +160,23 @@ index 000000000000..d69c613110db
 +mkdir -p $mnt1
 +mkdir -p $mnt2
 +
++# Get the uuid from the source device
++fsuuid=$(blkid -s UUID -o value ${devs[0]})
++
 +# Mount both identical UUID filesystems simultaneously
 +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
 +						_fail "Failed to mount dev1"
 +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
 +						_fail "Failed to mount dev2"
 +
-+NUMFILES=1
-+testdir=$mnt2/testdir
++findmnt --noheadings -o SOURCE,TARGET,UUID "${devs[0]}" | \
++				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
++findmnt --noheadings -o SOURCE,TARGET,UUID "${devs[1]}" | \
++				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
 +
-+# Decode file handles of files/dir after cycle mount
-+create_test_files
-+
-+# Cycle mounts and reverse initialization sequence to check if
-+# file handle lookups are okay
++# Btrfs assigned a random uuid for the clone fs before the fix.
++# Cycle mounts and reverse the initialization (source and clone fs) order.
++echo "**** mount cycle ****"
 +_unmount $mnt1
 +_unmount $mnt2
 +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
@@ -196,18 +184,24 @@ index 000000000000..d69c613110db
 +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
 +						_fail "Failed to mount dev1"
 +
-+# Verify file handles can still be resolved post-mount-cycle
-+test_file_handles -rp "cycle mount"
++findmnt --noheadings -o SOURCE,TARGET,UUID "${devs[0]}" | \
++				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
++findmnt --noheadings -o SOURCE,TARGET,UUID "${devs[1]}" | \
++				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
 +
 +_exit 0
-diff --git a/tests/generic/905.out b/tests/generic/905.out
+diff --git a/tests/generic/903.out b/tests/generic/903.out
 new file mode 100644
-index 000000000000..234f5ec35863
+index 000000000000..7683506e1c94
 --- /dev/null
-+++ b/tests/generic/905.out
-@@ -0,0 +1,2 @@
-+QA output created by 905
-+test_file_handles after cycle mount
++++ b/tests/generic/903.out
+@@ -0,0 +1,6 @@
++QA output created by 903
++DEV1 MNT1 FSUUID
++DEV2 MNT2 FSUUID
++**** mount cycle ****
++DEV1 MNT1 FSUUID
++DEV2 MNT2 FSUUID
 
 -- 
 2.43.0
