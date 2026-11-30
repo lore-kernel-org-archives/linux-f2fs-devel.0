@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A230E606A691
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:04:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F6E2606A699
+	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:04:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=W1hiSKlo;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Kvop64RE;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Hof8rfIR;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfPcJ3rQ
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ORd0h1kV;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=gtIblTmd;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=mIMl9ISv;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHjwh5Z5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uYFfD9vbKU54qqmnutToC+cNwC1GRGS7ipxaELAROBY=; b=W1hiSKloLu4+kSwW2J4n4Nr5Eu
-	kD/A8HYOLM1ieYzi8fr54cF+8Ttk5LSETCLJ8rB1XHL175AuknZvfb7qB1Bk2xAOl5JauF0EJC8io
-	aHmyyG12MznA9ps20bDwk0vGO4qSfA9NZo9eb3PJdNmNwwYhOQlm97+Gh0dx2DdA07xI=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=RwbArXLn6F+6LQqv6jaM8N2XF2rK3VR0tqyfxbUyRPo=; b=ORd0h1kV6GIFvvEpxF6EDEv2w2
+	EEAI7U8D+1cN2eZLpoRKiOwOYfeWPkd3nN+HOypPSXHciFkKAojZv341xSIoMTYxpzG59Ab6dxp9a
+	ag6QliLUuPzCdjrh9FRlmo5pQBuO2xyDBQM6mIWjEImWLAm2iJzdovYDBeXEqSNHorAo=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xXzBL-000000003Jm-1cVz;
-	Mon, 30 Nov 2026 11:04:27 +0000
+	id 1xXzBM-0000000066O-3IgX;
+	Mon, 30 Nov 2026 11:04:28 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <asj@kernel.org>) id 1xXzBI-000000003ID-0jwI
+ (envelope-from <asj@kernel.org>) id 1xXzBJ-0000000065J-2StB
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 11:04:24 +0000
+ Mon, 30 Nov 2026 11:04:25 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:MIME-Version
  :References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=W+FbVUTX6Sy70yIlbfzmYLSNaxFp3tUrie2vRfJerEw=; b=Kvop64REgukpGh0/Gsd5D0esq2
- 3djqzukTyrojaDr1XykaewzlNZNTPKY6c8mzasGzp37Q0smSlAUU7WPFLKzVsBMMv6PefJyPOc/is
- T5EHDCsfEhZ7y6ZsXJqJIBCvfNBgwFs7c1JzCxFoC0ISUx8vo77Ubjod4VHiZHsDui8g=;
+ bh=oA+A/L2KTcjhSqtyHN+l2YSXGLk9nDGKqVc2r0YbiiY=; b=gtIblTmd3uZM/2fRybMaxxJ5FD
+ OCX5QMIeNsWH3TJx85Mog3MqyibunnEk2RiaIcjMqZARn4UwBxLY/q+m6/C7QdWw0PtHMWdNlOAKH
+ mICy1d5BFvhaQgRo3hD4U6R7ZzrNSSayUIkKRy1ILD/QwwJPRtnxUFAKkWsUVwoFNTns=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:Content-Type:MIME-Version:References:
@@ -45,43 +45,43 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=W+FbVUTX6Sy70yIlbfzmYLSNaxFp3tUrie2vRfJerEw=; b=Hof8rfIRzvLgQ2GWBKfPq2HHuu
- Q+lOeEbN3W6gW/oXKcGAAjV09e4zDqBOkRHyzEKt00nFG1EfVyoJRUErafBzXa5awu0Qv9x/NQkxG
- +OvkIroP+v41nUEpK/ckI/61Bw5K5C2qrlvt0pXDCvG+HEF9ueAshQZOZI4e+S8z6KDs=;
+ bh=oA+A/L2KTcjhSqtyHN+l2YSXGLk9nDGKqVc2r0YbiiY=; b=mIMl9ISvFllhLyihVFCTBWp77t
+ yDYnuvyervRQjHPtgykumWDRJz8z/7NNdev9nSESeRMljHqphhqKC1jyS0NhrMVyCm8CRBlGqigVe
+ YNaiaw8PWzPHJaLutHoCOOS9XXY3LGULhK44c0tlyT4Lql2tom0mQwgi8hq8Uw3QzHGQ=;
 Received: from sea.source.kernel.org ([172.234.252.31])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xXzBB-0000000032L-1daD
+ id 1xXzBG-000000000jB-30LG
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 11:04:18 +0000
+ Mon, 30 Nov 2026 11:04:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 17CA143347
+ by sea.source.kernel.org (Postfix) with ESMTP id 5989843B60
  for <linux-f2fs-devel@lists.sourceforge.net>;
- Mon, 30 Nov 2026 11:04:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 682541F0089A;
- Mon, 30 Nov 2026 11:04:10 +0000 (UTC)
+ Mon, 30 Nov 2026 11:04:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9746E1F00919;
+ Mon, 30 Nov 2026 11:04:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796036652;
- bh=W+FbVUTX6Sy70yIlbfzmYLSNaxFp3tUrie2vRfJerEw=;
+ s=k20260515; t=1796036657;
+ bh=oA+A/L2KTcjhSqtyHN+l2YSXGLk9nDGKqVc2r0YbiiY=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=lfPcJ3rQcf39Mpnr2H3cCcF7YNjwJgB/IqVR25kTFhs0dFusmfKXSGYlbPGujTYTl
- 1TDFRGaT3rNv52riYMV1LV870zjdtzY+p9QGmU09Os5dzr1k4QFO6Mlg7ovEhT5Wy/
- QMbLCzcQPlkr7GUqSpLMDAK+i9vOMBzISact35+O/9TaKEkAJnKsiQLplBTmCkfjhU
- QS8zRXLXXF9wi2nlqY0raUbr3ag1+5eBof00jxlm6eLnvo7NOG/UoR1YFBLrZhba7X
- 55EIS7SsnAmRtbE6U8oD+YCQmlOh99Kevj9UJKi590wRRT9bLc4IIdz07s8B9gHFTn
- KNK0LZE5AAeDw==
+ b=HHjwh5Z5A/754d8CipPQlB0B1CarI57k3obmJJQ9htuwcXDgGMf0BtnxGnbqVIsGa
+ /B13z+FlU0DLw1YYwSfsaNLureuVNaUQxrFA2kjglzIoSvlv0g8BWhEScf0f4gESQE
+ J9SVNlXmC6yeaLONiQF1PwKkvLSCimF2hK75xAS6C8hdzgI1KCjlK04LanpGrl/IBt
+ E6845FM1Jkpm89s+PSxFY/wCgrCyhq06AuY/9JnkwAkZaPP9WmB3Xx+fsiJcsMlJSk
+ elQJMuVfwEwksYV20FN1WKV10ddXbzxEcxQ2falsFxmz0b6O91le6c4C4cQCUjRkwx
+ 426cljSkIOGmA==
 To: fstests@vger.kernel.org
-Date: Mon, 30 Nov 2026 19:03:16 +0800
-Message-ID: <20261130-f_fsid-v2-14-c11fd1a5eaeb@kernel.org>
+Date: Mon, 30 Nov 2026 19:03:18 +0800
+Message-ID: <20261130-f_fsid-v2-16-c11fd1a5eaeb@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
 References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xXzBB-0000000032L-1daD
-Subject: [f2fs-dev] [PATCH v2 14/20] fstests: introduce
- _require_metadata_uuid() helper
+X-Headers-End: 1xXzBG-000000000jB-30LG
+Subject: [f2fs-dev] [PATCH v2 16/20] fstests: test UUID consistency for
+ clones with metadata_uuid
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -104,46 +104,109 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add _require_metadata_uuid() to common/rc to check for the required
-userspace tools (xfs_admin and btrfstune) on XFS and Btrfs, and verify
-kernel metadata_uuid feature support on Btrfs before testing filesystem
-UUID changes.
+Btrfs and xfs uses the metadata_uuid superblock feature to change the
+on-disk UUID without rewriting every block header. This patch adds a
+sanity check to ensure UUID consistency when a filesystem with
+metadata_uuid enabled is cloned.
 
-Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/rc | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ tests/generic/906     | 74 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/generic/906.out |  6 +++++
+ 2 files changed, 80 insertions(+)
 
-diff --git a/common/rc b/common/rc
-index 5d28f6b3b780..1f58a15283cf 100644
---- a/common/rc
-+++ b/common/rc
-@@ -6582,6 +6582,24 @@ _require_unique_f_fsid()
- 	esac
- }
- 
-+_require_metadata_uuid()
+diff --git a/tests/generic/906 b/tests/generic/906
+new file mode 100644
+index 000000000000..66cdc1f23168
+--- /dev/null
++++ b/tests/generic/906
+@@ -0,0 +1,74 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Anand Jain <asj@kernel.org>.  All Rights Reserved.
++#
++# FS QA Test No. 906
++#
++# Verify that the cloned filesystem UUID remains consistent, even when the
++# `metadata_uuid` feature is enabled.
++#
++
++. ./common/preamble
++. ./common/filter
++
++_begin_fstest auto quick mount tempfsid
++
++_require_test
++_require_loop
++_require_metadata_uuid
++
++_cleanup()
 +{
-+	case $FSTYP in
-+	xfs)
-+		# The xfs_admin utility is required to modify the filesystem UUID.
-+		# Kernel support for metadata_uuid has been present since 4.16, so
-+		# it is assumed to be available.
-+		_require_command "$XFS_ADMIN_PROG" "xfs_admin"
-+		;;
-+	btrfs)
-+		_require_fs_sysfs_feature_attr metadata_uuid
-+		_require_command "$BTRFS_TUNE_PROG" "btrfstune"
-+		;;
-+	*)
-+		_notrun "Require filesystem with metadata_uuid feature"
-+		;;
-+	esac
++	cd /
++	rm -r -f $tmp.*
++	_unmount $mnt1 $mnt2 2>/dev/null
++	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
 +}
- 
- # Computes a percentage of the available space in a filesystem and
- # returns that quantity in MB. The percentage must not contain a percent
++
++filter_pool()
++{
++	sed -e "s|${devs[0]}|DEV1|g" -e "s|${mnt1}|MNT1|g" \
++	    -e "s|${devs[1]}|DEV2|g" -e "s|${mnt2}|MNT2|g" | _filter_spaces
++}
++
++rm -rf $TEST_DIR/$seq 2>/dev/null
++mkdir -p $TEST_DIR/$seq
++# Create base loop device and its clone, applying the metadata_uuid tuning
++# callback to the base filesystem before the copy occurs.
++devs=()
++_create_cloned_loop_devs devs _change_metadata_uuid
++mnt1=$TEST_DIR/$seq/mnt1
++mnt2=$TEST_DIR/$seq/mnt2
++mkdir -p $mnt1
++mkdir -p $mnt2
++
++# Get the uuid from the source device
++fsuuid=$(blkid -s UUID -o value ${devs[0]})
++
++# Mount both clone and baseline
++_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
++						_fail "Failed to mount dev1"
++_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
++						_fail "Failed to mount dev2"
++
++findmnt -o SOURCE,TARGET,UUID "${devs[0]}" | tail -n +2 | \
++				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
++findmnt -o SOURCE,TARGET,UUID "${devs[1]}" | tail -n +2 | \
++				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
++
++# Cycle mounts and reverse the initialization order to ensure UUID tracking
++# doesn't mismatch or flip when metadata_uuid optimization is active.
++echo "**** mount cycle ****"
++_unmount $mnt1
++_unmount $mnt2
++_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
++						_fail "Failed to mount dev2"
++_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
++						_fail "Failed to mount dev1"
++
++findmnt -o SOURCE,TARGET,UUID "${devs[0]}" | tail -n +2 | \
++				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
++findmnt -o SOURCE,TARGET,UUID "${devs[1]}" | tail -n +2 | \
++				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
++
++_exit 0
+diff --git a/tests/generic/906.out b/tests/generic/906.out
+new file mode 100644
+index 000000000000..b484c86d8e7f
+--- /dev/null
++++ b/tests/generic/906.out
+@@ -0,0 +1,6 @@
++QA output created by 906
++DEV1 MNT1 FSUUID
++DEV2 MNT2 FSUUID
++**** mount cycle ****
++DEV1 MNT1 FSUUID
++DEV2 MNT2 FSUUID
 
 -- 
 2.43.0
