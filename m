@@ -1,116 +1,88 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA160606A325
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 30 Nov 2026 17:07:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E57C606A31A
+	for <linux-f2fs-devel@archiver.kernel.org>; Tue,  1 Dec 2026 02:55:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=eFspBYTG;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=JJ/Ae+3/;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=QfBg/7pg;
-	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OCmL4Kk5
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=GD2bwrfw;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=LHRad1SZ;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=WcoYkQPJ;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQ0WUCaz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:Date:To:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References:List-Unsubscribe-Post:List-Owner;
-	bh=IWEVHaS3NkS64+fgqtZ0RRfD/3g4CGg9U8DMWNFVjRU=; b=eFspBYTGRxVK8+jEkKfwnsKJPi
-	kvvxJboNqVVGx89fWuDnb7/k/be6SYCL3oXQW9MAZwTv1Kx2v8W+mX2EjOiZxOLn3kxkgAVmZ4MjV
-	nF2KzCk361FBi6ienjDN/Y7RttAcyfoTEZxc4OkXqKYJnUbNM8SJ3+j2E0DrnZF7TcRU=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:Subject:In-Reply-To:MIME-Version:References:
+	Message-ID:To:Date:Sender:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=TQkmGx+CwgkLjSuFl/7+k1hxL6hEpsq7/ajqG1e4X+I=; b=GD2bwrfw1nmPxEGFUIrEwJNsmG
+	es9IqJOCd0u7iPr5OpzwGZ77QZ6qTVblIyebtmkb9S9U6PRV+61ZkuMZxWjlCeT2OxY8zSvs7iYWb
+	sGoym+wW4x5LH1kTRHQZHUJlnO1zu1fh79orz4CuaeB++OYnkYQlr95K3Z44BoHIhODo=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xY4qG-000000007Ke-2fhw;
-	Mon, 30 Nov 2026 17:07:04 +0000
+	id 1xYE1C-000000002Em-3oBG;
+	Tue, 01 Dec 2026 02:54:58 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <vanzha.kirill@gmail.com>) id 1xY4qE-000000007KV-3q3l
+ (envelope-from <jaegeuk@kernel.org>) id 1xYE1B-000000002Ef-15cB
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 17:07:02 +0000
+ Tue, 01 Dec 2026 02:54:57 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-ID:
- Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=In-Reply-To:Content-Type:MIME-Version:References:
+ Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:
+ Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=cfnXvviFz9mf1kvovRS8Hceb1o9AK1VxWbrdmRDSjRE=; b=JJ/Ae+3/II9tqxHsgy1M+vvHtd
- G0wGeiCqVgjvm/wIp0wDPab574IMMO1sz7KygJXWoGIXQOl/oN6qbmQMe/Z/yA89I6Y0/t24HNifP
- Sa1k4XdzcReBPO15/spfnT7vOGLX6wfbIl7yQ35macfhlDlIVs8ptMxQRTTmRbR4IZU4=;
+ bh=gu7ZgSelnzzn5d6ReK48fTgtckcAMYexQMZqSTWcnvI=; b=LHRad1SZtnTmUyFf6vjDIz9RM5
+ psqgA1ZvUP0DnnQ/hHFIS05hC4VewzlJOPUE3fRlDNFKkjf/edi33z0R/ZBhxEHAUGmGDhCn1atw1
+ P2627vLN0+lsx06WL/w4fgl9B5L/wLMqxkS/66biEH/8zb1/7WWvU0ftvBFkqeMzYiZc=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From
- :Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
- Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
- References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To
+ :From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=cfnXvviFz9mf1kvovRS8Hceb1o9AK1VxWbrdmRDSjRE=; b=QfBg/7pg+2DZO9BFGdgNi/3rQY
- yXNe+DB0GDXX4cQX8ubYDnBXyXvzwv3rLclg+IbpyhdI6+C7DMpiGnCKTgHDP7iGlJ2jgU0oCm/vn
- za+VCptvMCVOz+1wTLp4nsyfU0xWsTPFr3DKp4UucQTuTwM2pevQUzkCwB2HDc3MFB9E=;
-Received: from mail-lj1-f175.google.com ([209.85.208.175])
+ bh=gu7ZgSelnzzn5d6ReK48fTgtckcAMYexQMZqSTWcnvI=; b=WcoYkQPJ7WU2W0Oqs/UUmKAYRN
+ sHzWH3AjxxEOwtTKiguMKAHi+QMawsA/zsmkdrb1PKbx3Wg6aNRWHk6YkgQRtnF9S9hlHsDz7u/7P
+ aFjxbcRadcH5CE0bpH7mqbhujYgqZPSPfLdhz+BiK+lV1ildo0LvKEfJ7GjbtFO8mSj0=;
+Received: from tor.source.kernel.org ([172.105.4.254])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
- (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xY4qD-000000004yj-2g4P
+ (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
+ id 1xYE19-000000001lQ-3Pkg
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 17:07:02 +0000
-Received: by mail-lj1-f175.google.com with SMTP id
- 38308e7fff4ca-3ae854fd0f5so82910761fa.3
+ Tue, 01 Dec 2026 02:54:57 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id F34CF60ED1
  for <linux-f2fs-devel@lists.sourceforge.net>;
- Mon, 30 Nov 2026 09:07:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796058415; x=1796663215; darn=lists.sourceforge.net;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=cfnXvviFz9mf1kvovRS8Hceb1o9AK1VxWbrdmRDSjRE=;
- b=OCmL4Kk54JaAl8L/R+qjYw+09BiPpm8vlJTzR2P3Nx6VuDBiSES3/x3o+LKCU6gIDW
- wpQ0dWK519zb2saA0+AJHYKSooMqvJ2tHK/lmqmSAyTQ8ouHGAZaWHCyXSsYtduZcd9f
- nb6WdnauebgX6TA68xYZ9qK88hZSP4iB5Zj4fgqw5SwmqenHpN//e73wU1uLwI9oe7ZP
- 4xRauKfBwi+GFfw3kOq7LbE9hGxQ5Le/Y4dMQItVdJozTlN9y9QacoTtFlsNdiInYHaP
- nAeyjtwHqT+nNmtj1BRPst/y/XiBRZDpVO3RNYDZWfxVIKgCFQDg7ltVjhxLXpLfYUcq
- H4GA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796058415; x=1796663215;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=cfnXvviFz9mf1kvovRS8Hceb1o9AK1VxWbrdmRDSjRE=;
- b=VQJbsZbwy6dBX01dwNOYWCOaZiUZf8bGh1b0+XJaeU/8WJCUAeFc3rFxU5TMu7Kjy/
- nViA8lM45aMVQE7Kh4/Z39ymt0umIdy+gkZFLDgDqC5Axm/GbkVJn8dI5Vw1nbaH2+6I
- 9f7JyzrpbQd78sIyBUOgtjo6VRYLpAj5vpXamXnAhk3Yi4Z3ktmwLIpZYhamkM6EAaav
- fNddj2W/l0nNePVsV+WYn/kZkqCk5W+Fkq1psa9rCxN2wVxUmTDr6zZmK6n0SzEI8v/V
- qrICTVkicfOI7oQJ0HdbhN60fKIM1Eo8uJ6dd6QctChnhdWxhaCv0U7Nevj07fkbrJFD
- 6Qcg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEbFfhbmfjo1lu5VxrClMtRi2T5teKWa3p2B7gQMaY/QZUqhCRZiYXzPoitwrCzcyBKOVmxb5YgmtNQ+GAUKwfT@lists.sourceforge.net
-X-Gm-Message-State: APuU4Z9ekszsZsPt1MUHimfzM4Fbaykzahp22Wr8QV3CwUmY6bVnyRuT
- hpf7nhgUrCKk04OkLNS79pSddFpPDPQikF6hjVcVx7IwDq8tdBMsW1wF
-X-Gm-Gg: AZFdTZfVn+5mulMZH9XRNU/i51HCnNrL4ZVmvLEv3yLgM+KySvT9yIP9R120qFcXIrW
- LKlAs/DdVUHgm5FXLMRJcdoM4qGJO9OTjSBosI5tqFIxVhmG94WdF1lwUIgKBT0we9C5uWAjwFy
- Y0GWk7pq0m1zzAlYoiXlh13ROy0rolI8Q9O/f3ilYfi03umxMBlSbRpUb0dt1H9NNeLlls9sYT8
- VCHTtNyOQov6IWVyzys/dsN2yewEQPNZJCJho+vFI3ilWTdkYNq2Kzzs2O5K2yhCcwqqDVnydnZ
- 9hiwf1sc7VhvTiWqAy7PZng5QlGI2wdi9bx0Fs9dy7JuyY/cXo4ei7SX9OK1yJjfeSqQDmZuSm/
- q32fjRtkj/GrTs/sF8p7bOdN1+YOPOF+HSVn5L5W1Ln3AFgU/dl9p9af7/USGcmp97ZrRN+D9xK
- Qc2nPf86iAnSA0BfACJ8heJjs+OrS2DIM2WdrEYkAORDChquSH+08ElsTTCUa2HZTdeSEVgbymz
- +2VvLyDl4aXIkQcCokHaEMP1M68Bj8k5Kkv2eZfmDByE8PAoC31anLpY0to0VF1fP6XUlR6UaMf
- bYTQa57+2Z03cWvkTY/lLjDpMLT78kw=
-X-Received: by 2002:a05:651c:418c:b0:3ab:716d:6406 with SMTP id
- 38308e7fff4ca-3ae7f9f4057mr74302401fa.17.1796058414677; 
- Mon, 30 Nov 2026 09:06:54 -0800 (PST)
-Received: from archlinux ([92.36.107.34]) by smtp.gmail.com with ESMTPSA id
- 38308e7fff4ca-3ae805575aasm85403981fa.33.2026.11.30.09.06.52
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 09:06:54 -0800 (PST)
-From: Kirill Vanzha <vanzha.kirill@gmail.com>
-To: jaegeuk@kernel.org,
-	chao@kernel.org
-Date: Mon, 30 Nov 2026 20:06:11 +0300
-Message-ID: <20261130170615.150247-2-vanzha.kirill@gmail.com>
-X-Mailer: git-send-email 2.56.1
+ Tue,  1 Dec 2026 02:54:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 830FB1F000C1;
+ Tue,  1 Dec 2026 02:54:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796093689;
+ bh=gu7ZgSelnzzn5d6ReK48fTgtckcAMYexQMZqSTWcnvI=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=lQ0WUCazDSKChzQJmK2UlH8Z1Tggx5CqO+aCnCKcosTecX2EeVcrczux0ZO1k2e7F
+ jRLdd/+jjF5qKHSdC2HwLBg05qmAtnEcgS9n2G6rrpLI0bL7WrMuInwxbPcE/+zAJp
+ lAuLmhXg6x5lbQMEY3s/tdOSY+fDFQKpeC7lIJXtdMY8t7NyQT42/p6FlWaXTX5r+t
+ vIzUSzt4dVR1s/cSF4SzFhjDFsLdy934r6lQbJEcVmDew63Dir5wISCzDNLJv4Q4M1
+ mx0N9N9GvLN4+SYD07DmfB16MIacOJcaKv8HtbDf3Pdevs7qARhSSBFzYB9p81DEgW
+ L3b0tENarscEA==
+Date: Tue, 1 Dec 2026 02:54:48 +0000
+To: Chao Yu <chao@kernel.org>
+Message-ID: <aw4293w3v2NMmHUU@google.com>
+References: <20261127105608.537148-8-chao@kernel.org>
+ <20261127105608.537148-11-chao@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <20261127105608.537148-11-chao@kernel.org>
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xY4qD-000000004yj-2g4P
-Subject: [f2fs-dev] [PATCH] f2fs: flush s_error_work on early mount failures
+X-Headers-End: 1xYE19-000000001lQ-3Pkg
+Subject: Re: [f2fs-dev] [PATCH v2 4/7] f2fs: fix to truncate stale meta
+ cache entry on in-place update
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -120,92 +92,181 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-Cc: linux-f2fs-devel@lists.sourceforge.net,
- Kirill Vanzha <vanzha.kirill@gmail.com>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, frank.li@vivo.com
+From: Jaegeuk Kim via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
+Reply-To: Jaegeuk Kim <jaegeuk@kernel.org>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-f2fs_fill_super() initializes s_error_work early, but the only
-flush_work() on the mount failure paths sits at the stop_ckpt_thread
-label.  Failure exits that jump to labels located after it in source
-order skip the flush while still freeing raw_super and sbi, a pending
-f2fs_record_error_work() can run afterwards and touch freed memory.
+Hi Chao,
 
-A crafted image with a single-segment checkpoint area and zero-length
-SIT/NAT/SSA areas passes sanity_check_area_boundary(), which makes
-main_blkaddr == cp_blkaddr + 512.  f2fs_get_valid_checkpoint() then
-reads checkpoint pack 2 at cp_blkaddr + 512,
-f2fs_is_valid_blkaddr(META_GENERIC) rejects the address and calls
-f2fs_handle_error(ERROR_INVALID_BLKADDR), which schedules
-s_error_work.  Both checkpoint packs are unusable, the mount fails
-with -EFSCORRUPTED, and the cleanup frees raw_super/sbi with the work
-still queued.
+Let's consider this along with 6/7 patch.
 
-Flush s_error_work at free_sb_buf before raw_super and sbi are freed.
-Also move INIT_WORK() above read_raw_super_block(), the
-sb_set_blocksize() failure path jumps to free_sb_buf before the
-current INIT_WORK() site flushing a never-initialized work.  On these
-early failure paths no background threads are running and the error
-worker does not requeue itself, so a plain flush_work() is sufficient
-and preserves pending error recording.
-
-Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
-
-Fixes: ca8b201f2854 ("f2fs: fix to avoid potential deadlock")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kirill Vanzha <vanzha.kirill@gmail.com>
----
-The patch is based on the bugfix/common branch of the f2fs development
-tree:
-https://git.kernel.org/pub/scm/linux/kernel/git/chao/linux.git/log/?h=bugfix/common
- fs/f2fs/super.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index 0cbcc1bc9c42..e300e5445641 100644
---- a/fs/f2fs/super.c
-+++ b/fs/f2fs/super.c
-@@ -5245,6 +5245,7 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	init_f2fs_rwsem(&sbi->quota_sem);
- 	init_waitqueue_head(&sbi->cp_wait);
- 	spin_lock_init(&sbi->error_lock);
-+	INIT_WORK(&sbi->s_error_work, f2fs_record_error_work);
- 
- 	for (i = 0; i < NR_INODE_TYPE; i++) {
- 		INIT_LIST_HEAD(&sbi->inode_list[i]);
-@@ -5268,7 +5269,6 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
- 		goto free_sb_buf;
- 	}
- 
--	INIT_WORK(&sbi->s_error_work, f2fs_record_error_work);
- 	memcpy(sbi->errors, raw_super->s_errors, MAX_F2FS_ERRORS);
- 	memcpy(sbi->stop_reason, raw_super->s_stop_reason, MAX_STOP_REASON);
- 
-@@ -5702,6 +5702,12 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	/* no need to free dummy_enc_policy, we just keep it in ctx when failed */
- 	swap(F2FS_CTX_INFO(ctx).dummy_enc_policy, F2FS_OPTION(sbi).dummy_enc_policy);
- free_sb_buf:
-+	/*
-+	 * s_error_work may be scheduled on early error paths that bypass
-+	 * stop_ckpt_thread's flush, make sure it is flushed before
-+	 * freeing raw_super
-+	 */
-+	flush_work(&sbi->s_error_work);
- 	kfree(raw_super);
- free_sbi:
- #ifdef CONFIG_DEBUG_LOCK_ALLOC
--- 
-2.56.1
-
+On 11/27, Chao Yu via Linux-f2fs-devel wrote:
+> From: Chao Yu <chao@kernel.org>
+> 
+> GC migrates data blocks of the inode which requires meta inode GC via
+> meta cache, and it trusts an uptodate entry w/o reading the block from
+> disk again, in both ra_data_block() and move_data_block().
+> 
+> However, in-place update paths only truncate the entry if the inode
+> requires meta inode GC at the time of writing:
+> - f2fs_inplace_write_data() checks fio->meta_gc
+> - f2fs_wait_on_block_writeback_range() for DIO checks
+> f2fs_meta_inode_gc_required()
+> 
+> f2fs_meta_inode_gc_required() returns true for atomic and COW files,
+> which is a temporary state, so an entry cached during atomic write, or
+> cached before the block was donated by F2FS_IOC_MOVE_RANGE, can survive
+> in-place update once the owner does not require meta inode GC, then GC
+> will migrate stale data from the entry once the owner requires meta
+> inode GC again, resulting in overwriting valid data.
+> 
+> Case #1: atomic write
+> 
+> - App (file F)				- GC
+> - ioctl(F2FS_IOC_START_ATOMIC_WRITE)
+>  : f2fs_meta_inode_gc_required(F) is true
+> - write F[k], k != j
+> 					- gc_data_segment() phase 3
+> 					 - ra_data_block(F, j)
+> 					  : cache F[j] in META[P]
+> - ioctl(F2FS_IOC_COMMIT_ATOMIC_WRITE)
+>  - f2fs_commit_atomic_write()
+>   - f2fs_down_write(i_gc_rwsem[WRITE])
+> 					- gc_data_segment() phase 4
+> 					 - f2fs_down_write_trylock(i_gc_rwsem[WRITE])
+> 					 : fail, skip F[j]
+>   - __f2fs_commit_atomic_write()
+>   : only F[k] is replaced, F[j] is still mapped to P
+>   - f2fs_up_write(i_gc_rwsem[WRITE])
+>  - f2fs_abort_atomic_write()
+>   - clear_inode_flag(FI_ATOMIC_FILE)
+> - write F[j] w/ new data, fdatasync()
+>  - f2fs_inplace_write_data()
+>  : fio->meta_gc is false, META[P] becomes stale
+> - ioctl(F2FS_IOC_START_ATOMIC_WRITE)
+> 					- gc_data_segment() phase 3
+> 					 - ra_data_block(F, j)
+> 					 : META[P] is uptodate, skip reading
+> 					- gc_data_segment() phase 4
+> 					 - move_data_block(F, j)
+> 					 : META[P] is uptodate, skip reading
+> 					  - memcpy(tentry, sentry)
+> 					  - f2fs_update_data_blkaddr(newaddr)
+> 					 : F[j] was rolled back to old data
+> 
+> Case #2: F2FS_IOC_MOVE_RANGE
+> 
+> - Thread A (src)			- GC			- Thread B (dst)
+> - write src[i], P is not checkpointed
+> - ioctl(F2FS_IOC_START_ATOMIC_WRITE)
+> 					- gc_data_segment() phase 3
+> 					 - ra_data_block(src, i)
+> 					 : cache src[i] in META[P]
+> 					- gc_data_segment() phase 4
+> 					 : fail to lock i_gc_rwsem, skip src[i]
+> - ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
+>  - f2fs_abort_atomic_write()
+>   - clear_inode_flag(FI_ATOMIC_FILE)
+> - ioctl(F2FS_IOC_MOVE_RANGE, src[i] -> dst[j])
+>  - f2fs_move_file_range()
+>   - __exchange_data_block()
+>    - __read_out_blkaddrs()
+>    : P is not checkpointed, do not invalidate it
+>    - __clone_blkaddrs()
+>     - f2fs_replace_block(dst[j], P)
+> 									- write dst[j] w/ new data, fdatasync()
+> 									 - f2fs_inplace_write_data()
+> 									 : fio->meta_gc is false, META[P] becomes stale
+> 									- ioctl(F2FS_IOC_START_ATOMIC_WRITE)
+> 					- gc_data_segment()
+> 					 - ra_data_block(dst, j)
+> 					 - move_data_block(dst, j)
+> 					 : migrate stale data in META[P]
+> 					 : dst[j] was overwritten w/ src[i]'s old data
+> 
+> DIO overwrite has the same issue, since f2fs_map_blocks() w/
+> F2FS_GET_BLOCK_DIO calls f2fs_wait_on_block_writeback_range() for the
+> block which will be overwritten in place.
+> 
+> Before commit 570e2ccc7cb3 ("f2fs: avoid reading already updated pages
+> during GC"), ra_data_block() always read the block from disk, then the
+> stale entry would be updated before move_data_block() used it.
+> 
+> Let's always truncate the meta cache entry in f2fs_inplace_write_data()
+> and f2fs_wait_on_block_writeback_range() regardless of current state of
+> the inode, and only wait for writeback of the cache entry when the inode
+> requires meta inode GC.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: b40a2b003709 ("f2fs: use meta inode for GC of atomic file")
+> Signed-off-by: Chao Yu <chao@kernel.org>
+> ---
+> v2:
+> - rebase to the latest dev-test branch.
+> 
+>  fs/f2fs/segment.c | 23 ++++++++++++++++-------
+>  1 file changed, 16 insertions(+), 7 deletions(-)
+> 
+> diff --git a/fs/f2fs/segment.c b/fs/f2fs/segment.c
+> index 73dc88aa6dde..1bfe1802f7dd 100644
+> --- a/fs/f2fs/segment.c
+> +++ b/fs/f2fs/segment.c
+> @@ -4305,8 +4305,13 @@ int f2fs_inplace_write_data(struct f2fs_io_info *fio)
+>  		goto drop_bio;
+>  	}
+>  
+> -	if (fio->meta_gc)
+> -		f2fs_truncate_meta_caches(sbi, fio->new_blkaddr, 1);
+> +	/*
+> +	 * GC may have cached this block in meta cache while its owner was in
+> +	 * atomic write or before it was donated by F2FS_IOC_MOVE_RANGE, so
+> +	 * truncate it regardless of fio->meta_gc to avoid that GC migrates
+> +	 * stale data from meta cache later.
+> +	 */
+> +	f2fs_truncate_meta_caches(sbi, fio->new_blkaddr, 1);
+>  
+>  	stat_inc_inplace_blocks(fio->sbi);
+>  
+> @@ -4494,12 +4499,16 @@ void f2fs_wait_on_block_writeback_range(struct inode *inode, block_t blkaddr,
+>  	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+>  	block_t i;
+>  
+> -	if (!f2fs_meta_inode_gc_required(inode))
+> -		return;
+> -
+> -	for (i = 0; i < len; i++)
+> -		f2fs_wait_on_block_writeback(inode, blkaddr + i);
+> +	if (f2fs_meta_inode_gc_required(inode)) {
+> +		for (i = 0; i < len; i++)
+> +			f2fs_wait_on_block_writeback(inode, blkaddr + i);
+> +	}
+>  
+> +	/*
+> +	 * GC may have cached these blocks in meta cache while their owner
+> +	 * required meta inode GC, truncate them regardless of current state
+> +	 * of the inode, since DIO may overwrite them in place.
+> +	 */
+>  	f2fs_truncate_meta_caches(sbi, blkaddr, len);
+>  }
+>  
+> -- 
+> 2.49.0
+> 
+> 
+> 
+> _______________________________________________
+> Linux-f2fs-devel mailing list
+> Linux-f2fs-devel@lists.sourceforge.net
+> https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
 
 
 _______________________________________________
