@@ -1,31 +1,31 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4085606A690
-	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  2 Dec 2026 17:34:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23760606A327
+	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  2 Dec 2026 17:34:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=BL0E/nO6;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=gsnk665f;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=gORUOtOZ;
-	dkim=neutral header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=E4hXEoBK
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ChiaHuZ1;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=UgmRynTS;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=dRHboo0D;
+	dkim=neutral header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=dH5Suagb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:References:To:In-Reply-To:Message-Id:MIME-Version:Date:From:Sender:
 	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
 	:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=u493mfZ/eZ5gIgjukiIEnFOICadWtbUPS8D7w84rIF4=; b=BL0E/nO6oxXcPrABu1/B1Zzl1Y
-	zZgyGQuqp9encdOVPzzdUkEHAojsI3/k4Q9GlVaRAZqaLLWYtANQX63iVuNzwzvIboo6iKvslrRDi
-	6UMAMVA1tPasoL00DS7hleGb/3vSjL1Nt+29uHWiMNO/2ci2iXJuR4AnyzGWaB8RQAAU=;
+	bh=534d/T9hW2v0oqF7pUgwfPt5Z4aKA4UJjuUXgui2p6k=; b=ChiaHuZ1A6om2pdb6/3guJOsMR
+	3l2bTSFYun+oyxEjgyytZ4qKPnT+y6Uho78AoYigUrcbUYmpWOnXu8+1d2puGWEfdy1X6j6tg8S1z
+	4nryreEnVx4ntjm8jRMtXm+neNBGzE8gNLjmd7Zl8UItJLRwLwSVRSZunm+SaXVy06F4=;
 Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
 	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xYoEF-000000001iF-32pG;
+	id 1xYoEF-000000001iU-3bC9;
 	Wed, 02 Dec 2026 17:34:51 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <m.wilczynski@samsung.com>) id 1xYoE9-000000001hN-3yaP
+ (envelope-from <m.wilczynski@samsung.com>) id 1xYoE9-000000001hF-3yb4
  for linux-f2fs-devel@lists.sourceforge.net;
  Wed, 02 Dec 2026 17:34:45 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
@@ -34,50 +34,50 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
  :Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=OeQgX8awhbtZ1cd3RnDYN4Y9iQ4KHx/t6zYFA4+NnoM=; b=gsnk665fZiQsjeT80mv+WpcD/M
- IV2FEGLhY3lwS+eBPSUpgenXU1uLr6+K27uOTaR8RwU27TpsLAkoJF6LIGI/qaoSlxqyfxmsBk4dA
- 9XuajlZV70bCUFBFynTghDeB18KZQDkZx2k1vSjUCxsKD/ClpZpqBOGFyl5+qSjl+uO8=;
+ bh=r+t1JmAI2hcrigdKLJyHxywE6evcwjjdrSs6Dj5/SO8=; b=UgmRynTSh7bYGiKBCG+FX5eR/R
+ 64NTZUiyJKBUUO2xpvanzOnUqfi7wheIoBL83BYuUahY6BJ5FKE3L7sK7jqniXEBiHWlNohsLB0Ez
+ KNgjX3i1ad9ryAphfNwV7sImlE2wiF4AbGphvi2lOhqGzwblbEEp180H74YKHu6VSce0=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ; h=References:Content-Type:Cc:To:In-Reply-To:Message-Id:
  Content-Transfer-Encoding:MIME-Version:Subject:Date:From:Sender:Reply-To:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=OeQgX8awhbtZ1cd3RnDYN4Y9iQ4KHx/t6zYFA4+NnoM=; b=gORUOtOZNvbFq5l+IDVCDKg1Gl
- cXARbitQj8Uh5zp2NioparfFQexs5fFb83uItxVR1IoFS9OHGYfArjTvBAGhn0vCtPFdMk/Y8HQJd
- QzVk++lC7LsfjO40T38o5mvtbPXi7SJjI7sMLB7j5xMnnyviBn49ftWLFU5UUJXVR1Xg=;
-Received: from mailout1.w1.samsung.com ([210.118.77.11])
+ bh=r+t1JmAI2hcrigdKLJyHxywE6evcwjjdrSs6Dj5/SO8=; b=dRHboo0DN0BwxJeHSFW/Ci04Qb
+ /NuFgS8LkAPr8larsD0ZfNm40WMZPyBhbNSpf2RR93Q1t1MNmFqYX2Lwa490i+6DzUJTI7i2xTJCk
+ 8tG6l2ueO6HZcyU90JbEnPayVhwVwZikoY7QiUnKG17iPll6o183Wfbyh552iFDBIvMY=;
+Received: from mailout2.w1.samsung.com ([210.118.77.12])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xYoDt-000000001tP-3KbX
+ id 1xYoDq-000000001t4-43G3
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 02 Dec 2026 17:34:33 +0000
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
- by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id
- 20261202173423euoutp015f3c617005bb0c0391ca7c1d32a8fa20~tgEXEw-Yg1896918969euoutp01r;
- Wed,  2 Dec 2026 17:34:23 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com
- 20261202173423euoutp015f3c617005bb0c0391ca7c1d32a8fa20~tgEXEw-Yg1896918969euoutp01r
+ Wed, 02 Dec 2026 17:34:30 +0000
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+ by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id
+ 20261202173420euoutp025239a35ab2632c00d64c786419fda5a5~tgEUadK9Q0309303093euoutp02Y;
+ Wed,  2 Dec 2026 17:34:20 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com
+ 20261202173420euoutp025239a35ab2632c00d64c786419fda5a5~tgEUadK9Q0309303093euoutp02Y
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
- s=mail20170921; t=1796232863;
- bh=OeQgX8awhbtZ1cd3RnDYN4Y9iQ4KHx/t6zYFA4+NnoM=;
+ s=mail20170921; t=1796232860;
+ bh=r+t1JmAI2hcrigdKLJyHxywE6evcwjjdrSs6Dj5/SO8=;
  h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
- b=E4hXEoBKCe7freN8u6bzh0R7pP0qv3XTcAnxq2ROoAr3Qz+cq9A6zoI74wWgFeuXL
- GXWpgqf9lgnchzxvdBhFYUGcpWmImsQwNfgDTlT/VRVw+S5BsovK+IgmNdo45PkWDW
- 8BAMoDO+5QKquLfeVsdL9oPyA34FBgI8k54cWbdE=
+ b=dH5SuagbfLZWc+dFrvs4sFqoCbnkIVj9tLpX6+B2pL++W45rDahnpv5ZY2aAC0mcz
+ Z0STyWgTTU+KjesigjATWFvXLOXWePuqHZzPYCtYjxQ5jnIvEkRvMLh6CjjqAbFL2R
+ yrPKQ7pbG5LWDdlGj+Bpa7hvYQA7TUQWud94jl7k=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
- eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
- 20261202173422eucas1p1c0bded15d94152e6de9c610fee428531~tgEWPDw3r2217822178eucas1p1l;
- Wed,  2 Dec 2026 17:34:22 +0000 (GMT)
+ eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+ 20261202173420eucas1p2f0e4d9314ca748978e7c12fdd96a4b49~tgEUIg9DZ2481824818eucas1p2M;
+ Wed,  2 Dec 2026 17:34:20 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
  [106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
- 20261202173420eusmtip2ed0a8144b1650ac721bd003c389ec8bf~tgEUMdS8f1126211262eusmtip2Q;
- Wed,  2 Dec 2026 17:34:20 +0000 (GMT)
+ 20261202173418eusmtip2a63672f237ede2bf519b4a7309abf380~tgESM69pE1324313243eusmtip25;
+ Wed,  2 Dec 2026 17:34:18 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 18:33:02 +0100
+Date: Wed, 02 Dec 2026 18:33:01 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261202-lz4-vendor-upstream-v3-18-a53bffa82fbb@samsung.com>
+Message-Id: <20261202-lz4-vendor-upstream-v3-17-a53bffa82fbb@samsung.com>
 In-Reply-To: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
  <nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
@@ -95,26 +95,26 @@ To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
  Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, 
  Andrew Morton <akpm@linux-foundation.org>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2643;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3290;
  i=m.wilczynski@samsung.com; h=from:subject:message-id;
- bh=8wb6e0uoA5gPwA1KVgByG3xERlmnvrsB3+hBIcJJS8s=;
- b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJU1CxbXns/YPCXkMsPfuFvcEw+8Lcm5flzJb3ru0
- uAnDBnOHaUsDGIcDLJiiixnN0YbSf5jeFp+/PEvmDmsTCBDGLg4BWAioQsZGR6d3X3u86f5l6/6
- vHvIe/9mb7j2gb5GtyLrxUfe/Yiee7Ob4X+BYMHLrt5fWR9DLmw8cq1htgxrgtiFglkGU47Pn/Z
- 3kSY/AA==
+ bh=YJFeQyF6EfueuXhf+jM5rJ/v1IoMHa7g+JkdZjXYkbQ=;
+ b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJUtV96+IKbAlK/E7sIBV0Huwz/yjSzOmKjvCbv81
+ LChYuqrjlIWBjEOBlkxRZazG6ONJP8xPC0//vgXzBxWJpAhDFycAjCRq5oM/4O1krZGftn++Caj
+ pMD2qVHTOWMfHW7d+Yw1uWZaZ6XndxGG//7rN/p0KFY/qF7BoV5evKpxfd/21Vd37zbq2pqje3y
+ 6KAsA
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
  fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202173422eucas1p1c0bded15d94152e6de9c610fee428531
+X-CMS-MailID: 20261202173420eucas1p2f0e4d9314ca748978e7c12fdd96a4b49
 X-Msg-Generator: CA
-X-RootMTR: 20261202173422eucas1p1c0bded15d94152e6de9c610fee428531
+X-RootMTR: 20261202173420eucas1p2f0e4d9314ca748978e7c12fdd96a4b49
 X-EPHeader: CA
-X-CMS-RootMailID: 20261202173422eucas1p1c0bded15d94152e6de9c610fee428531
+X-CMS-RootMailID: 20261202173420eucas1p2f0e4d9314ca748978e7c12fdd96a4b49
 References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
- <CGME20261202173422eucas1p1c0bded15d94152e6de9c610fee428531@eucas1p1.samsung.com>
+ <CGME20261202173420eucas1p2f0e4d9314ca748978e7c12fdd96a4b49@eucas1p2.samsung.com>
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xYoDt-000000001tP-3KbX
-Subject: [f2fs-dev] [PATCH v3 18/18] lib/lz4: leave out lz4hc pattern
- analysis
+X-Headers-End: 1xYoDq-000000001t4-43G3
+Subject: [f2fs-dev] [PATCH v3 17/18] lib/lz4: take lz4 PR #2217's
+ LZ4HC_PATTERN_ANALYSIS build macro
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -138,68 +138,88 @@ Cc: linux-doc@vger.kernel.org, llvm@lists.linux.dev,
  linux-alpha@vger.kernel.org, linux-erofs@lists.ozlabs.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Pattern analysis lets lz4hc levels 9 and up jump over long runs of a
-single byte. The fork never had it. In v1.11.1 its code sits in the
-match search every level runs. It causes most of lz4hc's slowdown at
-level 9, zram's default: with a dictionary, v1.11.1 is a third slower
-than the fork there on the memory of real programs.
+single byte instead of following the hash chain through them. It only
+runs at those levels, but its code sits in the match search every
+level runs.
 
-zram stores pages that hold a single repeated value without
-compressing them, so pattern analysis seldom pays off there. Set
-LZ4HC_PATTERN_ANALYSIS to 0 in lz4_deps.h.
+Take the lz4hc.c change of upstream pull request #2217, "lz4hc: add
+LZ4HC_PATTERN_ANALYSIS build macro", which lets a build leave it out.
+The macro defaults to 1, which builds the same code as before, so this
+patch on its own changes nothing.
 
-With this commit and the two before it, zram's write speed on the
-anonymous memory of four programs (headless Firefox and Chrome, cc1
-compiling kernel/sched/core.c, Python running scripts/kernel-doc), in
-a KVM guest on one core, median of 5 boots of 20 passes each, against
-today's kernel, before and after these three commits:
+The pull request is not merged yet. If upstream changes it, this patch
+follows; once a release has it, the next re-sync replaces this patch.
 
-                lz4hc:3        lz4hc:6        lz4hc:9   9, 16K dict
-  Firefox     -6.0  -1.3     -4.2  +2.3     -1.0 +10.9    -32.2 +10.4
-  Chrome      -6.1  -0.7     -3.1  +3.0     +2.5 +10.8    -31.4  +8.2
-  gcc (cc1)   -6.1  -1.1     -2.5  +4.1     -2.5 +14.4    -33.8 +12.5
-  Python      -5.0  -0.5     -2.2  +4.5     -5.8 +12.1    -40.4  +9.0
-
-in percent. Compressed size stays within 0.05% of today's.
-
-The other lz4hc users are f2fs and the crypto API's lz4hc. They lose
-the speedup on long runs of one byte too: at levels 9 to 12 such input
-compresses up to 22 times slower and up to 7% larger in upstream's own
-benchmark, and level 12 on source text is 8-18% slower. Levels 9 and
-10 on binaries and text get 6-29% faster. On other input, output at
-levels 9 to 12 grows slightly: by under 1% in most cases tested, up to
-1.8% at level 10 on a 4K block with a dictionary. Levels below 9
-compress the same.
-
+Link: https://github.com/lz4/lz4/pull/2217
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- lib/lz4/lz4_deps.h | 6 ++++++
- 1 file changed, 6 insertions(+)
+ lib/lz4/lz4_deps.h       |  8 ++++----
+ lib/lz4/upstream/lz4hc.c | 17 ++++++++++++++++-
+ 2 files changed, 20 insertions(+), 5 deletions(-)
 
 diff --git a/lib/lz4/lz4_deps.h b/lib/lz4/lz4_deps.h
-index 2c6f5ecdccc6566e4433962149988e2b91fa9e48..baa9a75fd22e8f4f2d44a2e916f77b62ad952532 100644
+index 65ed729be6158fba6a6974f35cb185e7a0a7adf9..2c6f5ecdccc6566e4433962149988e2b91fa9e48 100644
 --- a/lib/lz4/lz4_deps.h
 +++ b/lib/lz4/lz4_deps.h
-@@ -45,6 +45,12 @@
- #define LZ4_HEAPMODE 1
- #define LZ4HC_HEAPMODE 1
+@@ -5,10 +5,10 @@
+  *
+  * Build environment for the vendored upstream LZ4 sources.
+  *
+- * upstream/ is LZ4 v1.11.1, plus the lz4hc change of upstream pull
+- * request #2216, not yet merged.  Replace it with a later release rather
+- * than patch it further.  The three entry point files include this
+- * header first.
++ * upstream/ is LZ4 v1.11.1, plus two lz4hc changes from upstream pull
++ * requests #2216 and #2217, not yet merged.  Replace it with a later
++ * release rather than patch it further.  The three entry point files
++ * include this header first.
+  */
  
-+/* Pattern analysis only helps lz4hc levels 9 and up on long runs of one
-+ * byte, and its code slows the match search of every level.  zram stores
-+ * pages of a single value without compressing them, so leave it out.
-+ */
-+#define LZ4HC_PATTERN_ANALYSIS 0
+ #ifndef __LZ4_DEPS_H__
+diff --git a/lib/lz4/upstream/lz4hc.c b/lib/lz4/upstream/lz4hc.c
+index 9f8985a7b166917c629b1e5673e9a409d6fb71ac..e8557ead3eeec92ccbb66d47b7306db7891b7abd 100644
+--- a/lib/lz4/upstream/lz4hc.c
++++ b/lib/lz4/upstream/lz4hc.c
+@@ -54,6 +54,21 @@
+ #  endif
+ #endif
+ 
++/*! LZ4HC_PATTERN_ANALYSIS :
++ *  Select whether levels 9+ look for runs of a repeated byte, to jump over
++ *  them instead of following the chain through them (1:default).
++ *  It speeds up inputs with long runs a lot. Its code sits in the match
++ *  search of levels 3 and up though : at 0, it isn't compiled, the lower
++ *  levels compress up to 8% faster and levels 9-10 6-29% faster on
++ *  binaries and text (gcc 15 and clang 21, x86-64), while inputs with long
++ *  runs compress up to 22 times slower at levels 9-12 and up to 7% larger,
++ *  and level 12 compresses text up to 18% slower.
++ *  Levels 1-8 produce the same output either way.
++**/
++#ifndef LZ4HC_PATTERN_ANALYSIS
++#  define LZ4HC_PATTERN_ANALYSIS 1
++#endif
 +
- /* Failing stubs; nothing in the kernel reaches these. */
- static void *LZ4_malloc(size_t s) { return NULL; }
- static void *LZ4_calloc(size_t n, size_t s) { return NULL; }
+ 
+ /*===    Dependency    ===*/
+ #define LZ4_HC_STATIC_LINKING_ONLY
+@@ -1146,7 +1161,7 @@ LZ4HC_InsertAndGetWiderMatch (
+         }   }
+ 
+         {   U32 const distNextMatch = DELTANEXTU16(chainTable, matchIndex);
+-            if (patternAnalysis && distNextMatch==1 && matchChainPos==0) {
++            if (LZ4HC_PATTERN_ANALYSIS && patternAnalysis && distNextMatch==1 && matchChainPos==0) {
+                 U32 const matchCandidateIdx = matchIndex-1;
+                 size_t forwardPatternLength, backLength;
+                 /* may be a repeated pattern */
 
 -- 
 2.34.1
