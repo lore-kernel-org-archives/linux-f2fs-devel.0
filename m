@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B8B6606A322
-	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:58:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BAC0606A68A
+	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:58:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=YnTGrumV;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=AHgUSoeS;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=OGoKtMKX;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HARm27jt
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=c7hRivSS;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=HAPp/kgx;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=K0aJbE8D;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcjwBFDx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ioiuf4IjBBQtSAdcfiXmkWPBNMGjmlupvnevs9GJjQE=; b=YnTGrumVdySg2Wh9xSDlvuLUuu
-	Hb0U8ohuXMXWtTj1vemk2YtQQTMXDvZs9nF0KyGiQa1uQsZJccDPIbA0A/DFy2ig0PjRWaYQf83dV
-	gychOyKhTls+XITig/oJBwpldJWcXr23ZC95jW30kUEoh2BIb3VJse7DALplPU9ubs1g=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=WieJW6KA7EMW4ZKlEZfRZv5fkLV34xUoN8W/gyjrxEk=; b=c7hRivSSqUk4EawALaoBYZ6kmB
+	FsA7OtGUCqKmQF5bYXq5PbvNQ6WinCviOnxT22fyK2Ij8j3UMRyPgofcdKfVvf9HqzLBJxx+8pXui
+	yVwIuep50esV5v2hpbOJH29CzC3L13VqYGRXHLrQr7i9k7OwSThAhh4OgJFrOUpuF3F8=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xYneg-000000004XW-3Seb;
-	Wed, 02 Dec 2026 16:58:06 +0000
+	id 1xYnej-000000001Lo-3VKn;
+	Wed, 02 Dec 2026 16:58:09 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <aalbersh@kernel.org>) id 1xYneZ-000000004Wt-0vPe
+ (envelope-from <aalbersh@kernel.org>) id 1xYnei-000000001La-0hUr
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 02 Dec 2026 16:57:59 +0000
+ Wed, 02 Dec 2026 16:58:08 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=b2SBl9/Tsl3k8c196AyWWRA86ZP4i+TTnelhECsJT68=; b=AHgUSoeSHzBfTODD3GpQTVuwt3
- gJAL3i1KcGIMzQLxFvn9D9/J7D3/qlEKFAObgiz+fFeux6w701Bwb07M7XA9pnhpR9K8jhzUzgdOb
- 69OTJSibb71vlZDdmH3ObGZw4nVFpVr0RuD0C5QxOf0JeOzGn4hGP7UQZXG13OHPYQwg=;
+ bh=lizTcuSYWUIopycLWQe3gYcaIwLecJSICxRsK0lO5ko=; b=HAPp/kgxsLPxFlPY1gK741nnZG
+ TbGNrV9LN3OXvvxAyN0XwwTGCzobV5NzFvH0cDzmZxtirtSErzKnE1EuaOl+MEKAHGRe4gKSoxGS9
+ 0ETcMsFFJbqxtmkpw9DbRnTDA9zhv4cr6cLbcON9/v0T8pnXbc7+EkZ4l8fQN2w5zOYU=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,30 +45,30 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=b2SBl9/Tsl3k8c196AyWWRA86ZP4i+TTnelhECsJT68=; b=OGoKtMKXOXdzFYbZ1qTe45E8bq
- 2S7b1W+SNvV6reHYq4Amz+8xOF3fD3ZprFKEjD3rXJpcM+Ez7dUMd+Ai57qe9ZEBgWLhed8OH/Fgu
- UtJsv9tJ3+4VdR4T3dPxC95ciqshnpWxaVwO/Ik+AXelpl544RN0sg+XGNw9KeaX4tio=;
+ bh=lizTcuSYWUIopycLWQe3gYcaIwLecJSICxRsK0lO5ko=; b=K0aJbE8DoQIMfa4v6oQba88hAi
+ Yn3U8gozbUT++5OoeJtP23CHLadptw2YrGSKbAS7FgVbEGcfJrnDTqhgDPMSmlSoR/Apqomgz/Ll2
+ LOwtVIcYCpVOA6gG4UfLjCBIV9VQQNncqvWs+X8ya3JeSaELIqfHErr3CbXP7DRT7VPs=;
 Received: from sea.source.kernel.org ([172.234.252.31])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xYneY-000000005se-3S3o
+ id 1xYneh-000000005ud-11p9
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 02 Dec 2026 16:57:59 +0000
+ Wed, 02 Dec 2026 16:58:07 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B656640819;
+ by sea.source.kernel.org (Postfix) with ESMTP id EDD0C42E3B;
+ Wed,  2 Dec 2026 16:58:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABB31F00899;
  Wed,  2 Dec 2026 16:57:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81F2B1F00899;
- Wed,  2 Dec 2026 16:57:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796230678;
- bh=b2SBl9/Tsl3k8c196AyWWRA86ZP4i+TTnelhECsJT68=;
+ s=k20260515; t=1796230681;
+ bh=lizTcuSYWUIopycLWQe3gYcaIwLecJSICxRsK0lO5ko=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=HARm27jtvrftUkt6d6XCJPF1B5Hkyrv08esBAFmDHHLhebSSSJYOif9fXE9MRKxbE
- 2J/9TUEi+3/Gn9WsByaQFBnyWcd6rFLwB4s59TtP2SykLrszU/MoGlDdGSqyfSxs9T
- KwvhjwvvHx42F4reRTIguCWHelT8F09Q0XmyYVB/xsGB9UhVZDrCmrO+dv1UnIyw1r
- 6LYSh9P1q53o8A/8PeUJ+1/0YwY7JPpQzPWFFE4uZ2qESDC6e4EcMtFb5eoXRdNNxY
- ZgwFh8egeC0om8HgpPaLaiWZ5aJOfV0g5OO9wSO7ibYdMAV1SdMS4pT325xcC19IiB
- 8/tT2xPTpBWzg==
+ b=DcjwBFDxGs4mLctIJdtkatnxASZS/O+C5qmZ2BbciqWVupNiGfHDQg+5zf3Q1fJFq
+ TIUTmm5cEPqkbsvEguTdaeJd0FLpcdD6qKDMNgmEUpfUf+LHLO6Vh3CaoAj+KuyZnH
+ kVHN5xf9C0OeR8xCfH52SD1NNyG9Q+fwI7l+gBBp64B4ifwSH22t1JEdSQL4KhQuNs
+ y49siVlpjhlcBLd0xPQ1voucyBTtapasi+6FGH5uHC2JcL1Y72DX6c9nV2NwoPVJ9O
+ IAtsqd/V0sb4sXxlEKFPOge2FEy+gMEucYjiV1j0r/OfjG3QSWri9tqiOViakJC4lR
+ 7XHCp+YLPKKRA==
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "linux-ext4" <linux-ext4@vger.kernel.org>,
  "linux-btrfs" <linux-btrfs@vger.kernel.org>,
@@ -76,17 +76,17 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "Eric Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>,
  "Carlos Maiolino" <cem@kernel.org>, "fsverity" <fsverity@lists.linux.dev>,
  "linux-xfs" <linux-xfs@vger.kernel.org>
-Date: Wed,  2 Dec 2026 17:56:35 +0100
-Message-ID: <20261202165653.767961-6-aalbersh@kernel.org>
+Date: Wed,  2 Dec 2026 17:56:36 +0100
+Message-ID: <20261202165653.767961-7-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261202165653.767961-1-aalbersh@kernel.org>
 References: <20261202165653.767961-1-aalbersh@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xYneY-000000005se-3S3o
-Subject: [f2fs-dev] [PATCH v20 05/23] iomap: use fsverity_is_building() to
- check for fsverity IO
+X-Headers-End: 1xYneh-000000005ud-11p9
+Subject: [f2fs-dev] [PATCH v20 06/23] btrfs: use I_VERITY_BUILDING instead
+ of private flags
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -110,49 +110,97 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Recently, inode gained new I_VERITY_BUILDING flag. This flag indicates
-that inode is undergoing fsverity metadata construction. Previously, it
-was indicated by stale iomap flag on the IO, now we can check the inode
-instead.
+Now that the VFS tracks an inode whose Merkle tree is under construction
+via I_VERITY_BUILDING and handles the concurrent-enable guard in the
+generic fs-verity enable path, drop the inode runtime flags that
+duplicated this.
+
+btrfs only used BTRFS_INODE_VERITY_IN_PROGRESS internally, so remove it
+outright.
 
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/iomap/buffered-io.c | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ fs/btrfs/btrfs_inode.h |  7 -------
+ fs/btrfs/verity.c      | 12 ++----------
+ 2 files changed, 2 insertions(+), 17 deletions(-)
 
-diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-index 25915c0f5e1c..3e91b4849c7b 100644
---- a/fs/iomap/buffered-io.c
-+++ b/fs/iomap/buffered-io.c
-@@ -1950,16 +1950,13 @@ static int iomap_writeback_range(struct iomap_writepage_ctx *wpc,
-  * i_size, adjust end_pos and zero all data beyond i_size. Don't skip fsverity
-  * folios as those are beyond i_size.
+diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
+index 0782f917fccc..5c752b947b56 100644
+--- a/fs/btrfs/btrfs_inode.h
++++ b/fs/btrfs/btrfs_inode.h
+@@ -78,13 +78,6 @@ enum {
+ 	 * the file range, inode's io_tree).
+ 	 */
+ 	BTRFS_INODE_NO_DELALLOC_FLUSH,
+-	/*
+-	 * Set when we are working on enabling verity for a file. Computing and
+-	 * writing the whole Merkle tree can take a while so we want to prevent
+-	 * races where two separate tasks attempt to simultaneously start verity
+-	 * on the same file.
+-	 */
+-	BTRFS_INODE_VERITY_IN_PROGRESS,
+ 	/* Set when this inode is a free space inode. */
+ 	BTRFS_INODE_FREE_SPACE_INODE,
+ 	/* Set when there are no capabilities in XATTs for the inode. */
+diff --git a/fs/btrfs/verity.c b/fs/btrfs/verity.c
+index 79ace98714ad..c7eec8886e49 100644
+--- a/fs/btrfs/verity.c
++++ b/fs/btrfs/verity.c
+@@ -461,7 +461,6 @@ static int rollback_verity(struct btrfs_inode *inode)
+ 
+ 	btrfs_assert_inode_locked(inode);
+ 	truncate_inode_pages(inode->vfs_inode.i_mapping, inode->vfs_inode.i_size);
+-	clear_bit(BTRFS_INODE_VERITY_IN_PROGRESS, &inode->runtime_flags);
+ 	ret = btrfs_drop_verity_items(inode);
+ 	if (ret) {
+ 		btrfs_handle_fs_error(root->fs_info, ret,
+@@ -513,7 +512,6 @@ static int rollback_verity(struct btrfs_inode *inode)
+  * - mark the inode with the verity flag
+  * - delete the orphan item
+  * - mark the ro compat bit
+- * - clear the in progress bit
+  *
+  * Returns 0 on success, negative error code on failure.
   */
--static bool iomap_writeback_handle_eof(struct folio *folio,
--		struct iomap_writepage_ctx *wpc, u64 *end_pos)
-+static bool iomap_writeback_handle_eof(struct folio *folio, struct inode *inode,
-+		u64 *end_pos)
- {
--	struct inode *inode = wpc->inode;
- 	u64 isize = i_size_read(inode);
+@@ -555,7 +553,6 @@ static int finish_verity(struct btrfs_inode *inode, const void *desc,
+ 		goto end_trans;
+ 	/* Now that rollback is no longer possible, set S_VERITY. */
+ 	btrfs_sync_inode_flags_to_i_flags(inode);
+-	clear_bit(BTRFS_INODE_VERITY_IN_PROGRESS, &inode->runtime_flags);
+ 	btrfs_set_fs_compat_ro(root->fs_info, VERITY);
+ end_trans:
+ 	if (ret)
+@@ -570,8 +567,8 @@ static int finish_verity(struct btrfs_inode *inode, const void *desc,
+  *
+  * @filp:  file to enable verity on
+  *
+- * Begin enabling fsverity for the file. We drop any existing verity items, add
+- * an orphan and set the in progress bit.
++ * Begin enabling fsverity for the file. We drop any existing verity items and
++ * add an orphan.
+  *
+  * Returns 0 on success, negative error code on failure.
+  */
+@@ -587,9 +584,6 @@ static int btrfs_begin_enable_verity(struct file *filp)
+ 	if (IS_ENCRYPTED(&inode->vfs_inode))
+ 		return -EOPNOTSUPP;
  
--	if (wpc->iomap.flags & IOMAP_F_FSVERITY) {
--		WARN_ON_ONCE(folio_pos(folio) < isize);
-+	if (fsverity_is_building(inode) && folio_pos(folio) >= isize)
- 		return true;
--	}
+-	if (test_bit(BTRFS_INODE_VERITY_IN_PROGRESS, &inode->runtime_flags))
+-		return -EBUSY;
+-
+ 	/*
+ 	 * This should almost never do anything, but theoretically, it's
+ 	 * possible that we failed to enable verity on a file, then were
+@@ -606,8 +600,6 @@ static int btrfs_begin_enable_verity(struct file *filp)
+ 		return PTR_ERR(trans);
  
- 	if (*end_pos > isize) {
- 		size_t poff = offset_in_folio(folio, isize);
-@@ -2026,7 +2023,7 @@ int iomap_writeback_folio(struct iomap_writepage_ctx *wpc, struct folio *folio)
+ 	ret = btrfs_orphan_add(trans, inode);
+-	if (!ret)
+-		set_bit(BTRFS_INODE_VERITY_IN_PROGRESS, &inode->runtime_flags);
+ 	btrfs_end_transaction(trans);
  
- 	trace_iomap_writeback_folio(inode, pos, folio_size(folio));
- 
--	if (!iomap_writeback_handle_eof(folio, wpc, &end_pos))
-+	if (!iomap_writeback_handle_eof(folio, inode, &end_pos))
- 		return 0;
- 	WARN_ON_ONCE(end_pos <= pos);
- 
+ 	return ret;
 -- 
 2.54.0
 
