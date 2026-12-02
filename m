@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45342606A323
-	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:58:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A2D1606A31A
+	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:59:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=R3jTl5qY;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=jIN7IjJx;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=SRc4OEY5;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IB0lOzea
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=LsQPcqAS;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=MclfiT7C;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=fIeOKJRn;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FkkFuA4Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=v0V/ql7NL182SGvtRri/wF2UCEzqG2hxS3skPITlBSo=; b=R3jTl5qY6a8xhaX9yG5gEiAtY6
-	m+l/QZSvqGEU+JzNGi7raHU+MuegzSn2jB/jbtenWjPYB571eJeE4X6VzsklLkjskNb7iLdTciB+o
-	bqiePu5WLaJ4EP2GZNSfCyI9NI47oHrkngmpk38+y4G/j7g1mV7XkmCFj58l1ppXe6uA=;
+	bh=fNWZyZvCJMEgKIuPDytDnO7jNyZVo8uCgQ66QNvmDfY=; b=LsQPcqAS191WOldBDhjUtVGNsU
+	ZyOAXbL1KiJMgLNEmhPVMbR3ILn5EaaVcvKkg6OuRmdU1K0rS+U7oPM/yTzMRVahn5rVBRQsu+uQM
+	2fccmur6hCyD2EoH+bLfbftbmNlUvgj82CQIMjoGH4cXu7hxTCsLbvOVhKho1HbiQUpk=;
 Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
 	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xYnfO-000000008CA-01Bz;
-	Wed, 02 Dec 2026 16:58:50 +0000
+	id 1xYnfx-000000008GS-0u4W;
+	Wed, 02 Dec 2026 16:59:25 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <aalbersh@kernel.org>) id 1xYnfM-000000008Bh-1FQz
+ (envelope-from <aalbersh@kernel.org>) id 1xYnfv-000000008Fc-2gnk
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 02 Dec 2026 16:58:48 +0000
+ Wed, 02 Dec 2026 16:59:23 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=h5gLrgw/6N1aLNJHircGtagzUssbJ+Rlq5SBJ0+C5+0=; b=jIN7IjJxOrnpBy8P+QmPb09iR5
- 7u+IfveYS7jEw68aNFQU+N3MbrzFQMugDEcDYFpOJ8qZ8ugL+s0WYLVz3LOdLO6wU4+mg/BFV9R/R
- m+LQIsNcD+aSN7cmbPVqMiUx7J2gN5vhg6QAELcO0tbXVY5zq00dGOD9+Oqoi7BNKWMw=;
+ bh=17zwImK9zgURBuuFhYumnlAnnmeEEkDUVCzW8rHf0I8=; b=MclfiT7CO/yqmpZBMaLQUvpdAW
+ /S5EgTyzvzyx4IyNA47VuuFGHEqIWt3cwa9GyA6u2TyU/0sSQswX95t7iugZTWV1WJu+0St4toWTG
+ cMDTEhhXl7ejMJsieJC6ba+TXFC8V3219YZybkvqw/XnawJAh/vi4AIX226VZzlnSHlw=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,30 +45,30 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=h5gLrgw/6N1aLNJHircGtagzUssbJ+Rlq5SBJ0+C5+0=; b=SRc4OEY5ZR1F6S9M/cbwVyUKwu
- HeIaNhAYLcQ2Sd/6SCE4VGxIKyv5E4d459GML01JxAwYb9o7ZQQxJAAqRRC/RkSjgobj12DlFJ3OB
- ukNtrnG6tcUctdwlztvPTm34TrFsz2higvdwNLz0bSdrQwThRt6Y7I0e9c9EjpHAjcXc=;
-Received: from sea.source.kernel.org ([172.234.252.31])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ bh=17zwImK9zgURBuuFhYumnlAnnmeEEkDUVCzW8rHf0I8=; b=fIeOKJRnu4S1kDFk4Cp8mEP4Et
+ Chnkt8x2g1ZhvQXJsUGEAvJaQqz0uHK8jhz+KKFJW6UaexbG62+W4uQ4punxF2XcF3WxewZMEDfFQ
+ Smbe+o+yONCbvNme1ruHKyXJU0xWMnb/4S7G1bfnTXlqby9kwmI0HPNY9Q5xeAHeQ6ys=;
+Received: from tor.source.kernel.org ([172.105.4.254])
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xYnfF-000000002RM-2ITr
+ id 1xYnfQ-0000000064u-2aWB
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 02 Dec 2026 16:58:48 +0000
+ Wed, 02 Dec 2026 16:59:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3229D4420E;
- Wed,  2 Dec 2026 16:58:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD3F1F00A15;
- Wed,  2 Dec 2026 16:58:32 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 105806295C;
+ Wed,  2 Dec 2026 16:58:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6ED31F00935;
+ Wed,  2 Dec 2026 16:58:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796230715;
- bh=h5gLrgw/6N1aLNJHircGtagzUssbJ+Rlq5SBJ0+C5+0=;
+ s=k20260515; t=1796230726;
+ bh=17zwImK9zgURBuuFhYumnlAnnmeEEkDUVCzW8rHf0I8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=IB0lOzeaYItY8uh9iP9ubpf4YLprsOF6RaIpHDuKZ/Z2jA+0QcqG4vNssz5unk/KG
- Yanz5V2u1WVJN+tS5tJ3wCWrsqtCFJnSwcx+9uJihP5EkI3XfEvNuA2rJEb4tVzNfK
- At3XzhW5JKpJTREfsnp5S7PV1DCbngRN6q/jCwXX3q4yjF8HDrDHsJ0xNf9mj2+M1h
- fdvLpiybeWF8PauHCt0AwoSLJhuUuL/Q1PXWrQeenjfoVe5ixfwFVKbqhULPEcBEVY
- vm1ELXgorPKMe0JZfTony7fsWqvif24sMr5sgQWeg0ubJ6OsPJH3o8a4BLJGWTb8oP
- ak0bGStZCKCwQ==
+ b=FkkFuA4ZrQKm3kTWch1msgYHLObNNDug3G7PStTRNzRukf7f+xW/8uDc8LpVzfYGG
+ d9QwKZNwdOITwcH2zq41X7JoC9m7tvtcst4Me7nsPfGoVsNlSp76mJHf8DP1FnaMTc
+ paWjYN0FGk5tnhO5lxnzIfzCNZPeu33TdtVYVdHMkacG3EzKpBUkz+H/dlWqLznGHN
+ AldnMJyTrJJtrKO20fdv+lz0423n6BKXHKdqPMSFgBZDIgLI9/OznYT8ar7k5jnvDh
+ XBJteUgZR4o0n9RjW9xusc2zSRsm+3gbRb9eFcDHY3pqi/baofBeFThrbzx4vPxiBW
+ +VIlAFlPUR4Ow==
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "linux-ext4" <linux-ext4@vger.kernel.org>,
  "linux-btrfs" <linux-btrfs@vger.kernel.org>,
@@ -76,17 +76,16 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "Eric Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>,
  "Carlos Maiolino" <cem@kernel.org>, "fsverity" <fsverity@lists.linux.dev>,
  "linux-xfs" <linux-xfs@vger.kernel.org>
-Date: Wed,  2 Dec 2026 17:56:45 +0100
-Message-ID: <20261202165653.767961-16-aalbersh@kernel.org>
+Date: Wed,  2 Dec 2026 17:56:48 +0100
+Message-ID: <20261202165653.767961-19-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261202165653.767961-1-aalbersh@kernel.org>
 References: <20261202165653.767961-1-aalbersh@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xYnfF-000000002RM-2ITr
-Subject: [f2fs-dev] [PATCH v20 15/23] xfs: add XFS_BMAPI_UNWRITTEN to unmap
- unwritten extents in __xfs_bunmapi()
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xYnfQ-0000000064u-2aWB
+Subject: [f2fs-dev] [PATCH v20 18/23] xfs: initialize fs-verity on file open
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -111,90 +110,39 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The __xfs_bunmapi() is used to remove all extents past EOF. Add
-XFS_BMAPI_UNWRITTEN to remove only unwritten extents, while leaving
-written ones in place. This will be used in following patch to clean up
-unwritten extents on fsverity inodes.
+fs-verity will read and attach metadata (not the tree itself) from
+a disk for those inodes which already have fs-verity enabled.
 
-Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
-Reviewed-by: "Darrick J. Wong" <djwong@kernel.org>
+Signed-off-by: Darrick J. Wong <djwong@kernel.org>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 ---
- fs/xfs/libxfs/xfs_bmap.c | 22 +++++++++++++++++++++-
- fs/xfs/libxfs/xfs_bmap.h |  6 +++++-
- 2 files changed, 26 insertions(+), 2 deletions(-)
+ fs/xfs/xfs_file.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
-index f74411312901..667b693aacb8 100644
---- a/fs/xfs/libxfs/xfs_bmap.c
-+++ b/fs/xfs/libxfs/xfs_bmap.c
-@@ -5220,6 +5220,22 @@ __xfs_bunmapi(
- 	ASSERT(len > 0);
- 	ASSERT(nexts >= 0);
- 
-+	/*
-+	 * XFS_BMAPI_UNWRITTEN is only used by fs-verity to drop unwritten
-+	 * blocks past EOF while keeping written ones (fsverity metadata).
-+	 *
-+	 * The XFS_BMAPI_UNWRITTEN could not be used with realtime inodes with
-+	 * realtime extent larger than 1 filesystem block. This is because the
-+	 * realtime inode with larger extents could have EOF in the middle of
-+	 * the extent. Removing these unwritten extent beyond EOF could lead to
-+	 * removal of data before EOF.
-+	 *
-+	 * fs-verity is not allowed to be enabled on realtime files whose
-+	 * extent size is larger than 1.
-+	 */
-+	ASSERT(!((flags & XFS_BMAPI_UNWRITTEN) &&
-+		 xfs_inode_has_bigrtalloc(ip)));
+diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+index 9965e6bc044e..2d6621a8a835 100644
+--- a/fs/xfs/xfs_file.c
++++ b/fs/xfs/xfs_file.c
+@@ -1813,11 +1813,18 @@ xfs_file_open(
+ 	struct inode	*inode,
+ 	struct file	*file)
+ {
++	int		error;
 +
- 	error = xfs_iread_extents(tp, ip, whichfork);
- 	if (error)
- 		return error;
-@@ -5281,6 +5297,10 @@ __xfs_bunmapi(
- 		if (del.br_startoff + del.br_blockcount > end + 1)
- 			del.br_blockcount = end + 1 - del.br_startoff;
- 
-+		if ((flags & XFS_BMAPI_UNWRITTEN) &&
-+		    del.br_state != XFS_EXT_UNWRITTEN)
-+			goto skip;
+ 	if (xfs_is_shutdown(XFS_M(inode->i_sb)))
+ 		return -EIO;
+ 	file->f_mode |= FMODE_NOWAIT | FMODE_CAN_ODIRECT;
+ 	if (xfs_get_atomic_write_min(XFS_I(inode)) > 0)
+ 		file->f_mode |= FMODE_CAN_ATOMIC_WRITE;
 +
- 		if (!isrt || (flags & XFS_BMAPI_REMAP))
- 			goto delete;
- 
-@@ -5415,7 +5435,7 @@ __xfs_bunmapi(
- 			if (error)
- 				goto error0;
- 		}
--
-+skip:
- 		end = del.br_startoff - 1;
- nodelete:
- 		/*
-diff --git a/fs/xfs/libxfs/xfs_bmap.h b/fs/xfs/libxfs/xfs_bmap.h
-index fb7481e8190c..f1df6b4b695e 100644
---- a/fs/xfs/libxfs/xfs_bmap.h
-+++ b/fs/xfs/libxfs/xfs_bmap.h
-@@ -97,6 +97,9 @@ struct xfs_bmalloca {
-  */
- #define XFS_BMAPI_CONVERT_ONLY	(1u << 12)
- 
-+/* Process unwritten extents only. Used for unmapping */
-+#define XFS_BMAPI_UNWRITTEN	(1u << 13)
++	error = fsverity_file_open(inode, file);
++	if (error)
++		return error;
 +
- #define XFS_BMAPI_FLAGS \
- 	{ XFS_BMAPI_ENTIRE,	"ENTIRE" }, \
- 	{ XFS_BMAPI_METADATA,	"METADATA" }, \
-@@ -110,7 +113,8 @@ struct xfs_bmalloca {
- 	{ XFS_BMAPI_NODISCARD,	"NODISCARD" }, \
- 	{ XFS_BMAPI_NORMAP,	"NORMAP" },\
- 	{ XFS_BMAPI_EXTSZALIGN,	"EXTSZALIGN" }, \
--	{ XFS_BMAPI_CONVERT_ONLY,	"CONVERT_ONLY" }
-+	{ XFS_BMAPI_CONVERT_ONLY,	"CONVERT_ONLY" }, \
-+	{ XFS_BMAPI_UNWRITTEN,	"UNWRITTEN" }
+ 	return generic_file_open(inode, file);
+ }
  
- 
- static inline int xfs_bmapi_aflag(int w)
 -- 
 2.54.0
 
