@@ -1,83 +1,83 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C95FB60A260B
-	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  2 Dec 2026 17:34:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E22A460A6F64
+	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  2 Dec 2026 17:34:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=AHCiRd2K;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=C3/KtnUM;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=LEudz65u;
-	dkim=neutral header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=vHtGYXpu
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ECPdQv/u;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=iBP29HrL;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=UiRJxfP7;
+	dkim=neutral header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rl8OcWt+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:References:To:In-Reply-To:Message-Id:MIME-Version:Date:From:Sender:
 	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
 	:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=WgekweqMkGz8GVcJi6abGKeg7WS4IrFwfJiDYq1IhH4=; b=AHCiRd2KNLIepT5SJTl98Sjlfm
-	hrf2Au5Nghm7r6JSHXGdJ52L1BuQquEDQfmCL37Yaaytq2wEpIV/PiDdRA+72eDnhgbZqQckWG407
-	fBvV+AqHB9Zi/lXU43b24y/Zdd82Aa/y4K1WKwpJhTZBrQjVPpIFQLPHQQ87cF8IGaec=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=82YVZtZ9aPqRhIl6kcWQKMPqUjX2O6iBeU989klj06Q=; b=ECPdQv/uUymvGYhtho8W64N5jj
+	cBLUoBi9OyZQ5BHtukzdu4EB5XPR/z0/IOPui2992eE2LyCL3wU59z7XOH1IozUizkkpHygc1wvB7
+	O0jXwfbyajbDfC/alhzWWeLZOcGwH8i/qMea0Ejpx9BZCGAWkjmzK+gzOuUpwUobAxiQ=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xYoDb-000000001e9-2HPl;
-	Wed, 02 Dec 2026 17:34:11 +0000
+	id 1xYoDj-000000005el-2iJ9;
+	Wed, 02 Dec 2026 17:34:19 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <m.wilczynski@samsung.com>) id 1xYoDZ-000000001dr-1gzm
+ (envelope-from <m.wilczynski@samsung.com>) id 1xYoDi-000000005eM-2JjG
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 02 Dec 2026 17:34:09 +0000
+ Wed, 02 Dec 2026 17:34:18 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=References:Content-Type:Cc:To:In-Reply-To:
  Message-Id:Content-Transfer-Encoding:MIME-Version:Subject:Date:From:Sender:
  Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
  :Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=260vmRRQ0prdE8voA/WDCgzHEA876WJPngylg7BjYjA=; b=C3/KtnUMICZYerHhVvcp/qC3Oh
- 7evrukF15UMuxxJP8JnorCDDYfRf09DfmWUwi9lLcKCeoiBkDP5lOFhkD+PK0CceFYzVOQoQQmmS0
- mupclFw3eQK6Nm3euEBxjnKb0V8QWmQNfo7r3+jKyJhRXLPgewEDcCOXmEqGC8k/tKL4=;
+ bh=UuyErzS94oNWxC3vcV36Mss8kX7gP59OtT8uZ96j850=; b=iBP29HrLfMfzb+ANqaWqO6X6ZN
+ +2niRa0acBG0B2oJMzbjP1gwOMusy0QJwYw24Vlm6Pqwsu/+EtIUw0uGGYJDTHRSZm6ri2JFdpQlN
+ mAgq5XOZTMRdcyR6G7vgUQPZV2pGu3rf73Ezhz1+WyjJhRHj9of/9LWuFhxXmM/glWl4=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ; h=References:Content-Type:Cc:To:In-Reply-To:Message-Id:
  Content-Transfer-Encoding:MIME-Version:Subject:Date:From:Sender:Reply-To:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=260vmRRQ0prdE8voA/WDCgzHEA876WJPngylg7BjYjA=; b=LEudz65u6aOlrB4V7nzs30OtDP
- AdJXbFTqUvJsYsbxcuXVVrPsBo2/R2v+0eY5Z8NqCldLK8dqZkBn8Qid/qVysk7UTvrEtzbqquETM
- IlZi0EuNOF+nPiuTzVaqY7NYLbNgxiX5txE1lIot6I2BhXrQOpN3R3wBDac7bVD0bmnU=;
-Received: from mailout2.w1.samsung.com ([210.118.77.12])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=UuyErzS94oNWxC3vcV36Mss8kX7gP59OtT8uZ96j850=; b=UiRJxfP74MfJlYCXRflB1g3Icz
+ QL/+FVmO6UEw4U5yEU2pRlz19AulhNC9h16c432hLKEX5nRMXr7/RFTsvZH33ZKwbmHdAC7ijlPTl
+ 9xLLzxi05nSFINcW7dwadVR9ZxR8Tf82JruuMxjV7Httx4zESXV4LHhLArs8HTs+V5Ks=;
+Received: from mailout1.w1.samsung.com ([210.118.77.11])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xYoDY-000000001qV-0nam
+ id 1xYoDg-000000006br-2Ktg
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 02 Dec 2026 17:34:09 +0000
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
- by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id
- 20261202173401euoutp02649c68883b1fc9c1a880263fac01bdd8~tgEC9koEk0751507515euoutp02i;
- Wed,  2 Dec 2026 17:34:01 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com
- 20261202173401euoutp02649c68883b1fc9c1a880263fac01bdd8~tgEC9koEk0751507515euoutp02i
+ Wed, 02 Dec 2026 17:34:18 +0000
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+ by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id
+ 20261202173410euoutp01d528a7e70ace13487663e6c73e5ac6d0~tgEKzH9S41896318963euoutp01w;
+ Wed,  2 Dec 2026 17:34:10 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com
+ 20261202173410euoutp01d528a7e70ace13487663e6c73e5ac6d0~tgEKzH9S41896318963euoutp01w
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
- s=mail20170921; t=1796232841;
- bh=260vmRRQ0prdE8voA/WDCgzHEA876WJPngylg7BjYjA=;
+ s=mail20170921; t=1796232850;
+ bh=UuyErzS94oNWxC3vcV36Mss8kX7gP59OtT8uZ96j850=;
  h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
- b=vHtGYXpuEZ09pcj5MS7w+SDHTTuft8ZS0Vl760UVl+/5awa7u3zm58DAMvI69X2u6
- 1vkLqDK0i3eK8uyKTw+q3mbdozCW1D2lQyYRqbdaCdkKSFGP3SXYXQ/50PTBffdQSv
- 4nDaWpA4GZ+AP0X0l+rpM3VYoTDrUov5kJ4msKd8=
+ b=rl8OcWt+dCg1WM0hi/hHxCJEMnCuLxsHp/mJVPzS5cosMCVhQ7v9/GZRaCCySfhmT
+ LtYoSQuh3cb1sCP8yoSkzfKYL9YpcIMILsqisFUHGhrynKdiiLW/pQ7JDX4cUL4gu5
+ SpgJOu+bDZinxMvv/hIRcC4QfmOLUo4EfGuo7TfY=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
- eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
- 20261202173401eucas1p21fed14e6e84ce8082130a654a37ce5ea~tgECnJzQM2499924999eucas1p2A;
- Wed,  2 Dec 2026 17:34:01 +0000 (GMT)
+ eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+ 20261202173409eucas1p1bcac49f276cdcd9a8423a3f20e49e137~tgEKTcA-N2211422114eucas1p1W;
+ Wed,  2 Dec 2026 17:34:09 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
  [106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
- 20261202173359eusmtip2e77892e1c11ac6373fa616525eeefc12~tgEAqtLrK1047710477eusmtip2J;
- Wed,  2 Dec 2026 17:33:59 +0000 (GMT)
+ 20261202173407eusmtip2c644a72a96ff722d58341d07bf422176~tgEIbmRkm1126211262eusmtip2O;
+ Wed,  2 Dec 2026 17:34:07 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 18:32:52 +0100
+Date: Wed, 02 Dec 2026 18:32:56 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261202-lz4-vendor-upstream-v3-8-a53bffa82fbb@samsung.com>
+Message-Id: <20261202-lz4-vendor-upstream-v3-12-a53bffa82fbb@samsung.com>
 In-Reply-To: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
  <nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
@@ -95,26 +95,26 @@ To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
  Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, 
  Andrew Morton <akpm@linux-foundation.org>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5589;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8873;
  i=m.wilczynski@samsung.com; h=from:subject:message-id;
- bh=Dd4OlpaWavx1VEI7no9iL+k6tjbzpY87i3rYkGXT99A=;
- b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJUJh5RxrnmQvdXDW0RR/vjFGdFCDFd3/VF+4Leko
- ef23pJ3HaUsDGIcDLJiiixnN0YbSf5jeFp+/PEvmDmsTCBDGLg4BWAiESWMDGsv73h3193n1rmD
- NvoB06YdXfhtdc7cbRvLZrLqX7gd8qie4X/g3SvPOe7GdsqdfaTO8tFfTGmX7QvWKQ/qCqU9JfK
- +vuYCAA==
+ bh=8W7wy6sE6hSKMIfqX5n1G2Vd0tIts4eNtT5f7u4FGP4=;
+ b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJUF9Px9qaK2V8jl59Z1yUoyGawJ0qE2ex5/jHIRj
+ Dq+eM+ejlIWBjEOBlkxRZazG6ONJP8xPC0//vgXzBxWJpAhDFycAjCRW+sYGc4c6z91+did7eqP
+ Iq7Xn3N+y3hlT+Px2ZO5MoWltzSdfabAyHBe+cIeBZ6SgpWnF6icE2VikJm684HLvrVLjniHruS
+ 5tYkfAA==
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
  fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202173401eucas1p21fed14e6e84ce8082130a654a37ce5ea
+X-CMS-MailID: 20261202173409eucas1p1bcac49f276cdcd9a8423a3f20e49e137
 X-Msg-Generator: CA
-X-RootMTR: 20261202173401eucas1p21fed14e6e84ce8082130a654a37ce5ea
+X-RootMTR: 20261202173409eucas1p1bcac49f276cdcd9a8423a3f20e49e137
 X-EPHeader: CA
-X-CMS-RootMailID: 20261202173401eucas1p21fed14e6e84ce8082130a654a37ce5ea
+X-CMS-RootMailID: 20261202173409eucas1p1bcac49f276cdcd9a8423a3f20e49e137
 References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
- <CGME20261202173401eucas1p21fed14e6e84ce8082130a654a37ce5ea@eucas1p2.samsung.com>
+ <CGME20261202173409eucas1p1bcac49f276cdcd9a8423a3f20e49e137@eucas1p1.samsung.com>
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xYoDY-000000001qV-0nam
-Subject: [f2fs-dev] [PATCH v3 08/18] arch: boot: put the LZ4 freestanding
- headers on the decompressor path
+X-Headers-End: 1xYoDg-000000006br-2Ktg
+Subject: [f2fs-dev] [PATCH v3 12/18] lib/lz4: replace lz4_kernel_api.h's
+ prototypes with <linux/lz4.h>
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -145,109 +145,195 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-lib/decompress_unlz4.c pulls lib/lz4/lz4_decompress.c into the pre-boot
-decompressor on these six arches. A later patch makes that file include
-the vendored LZ4 sources, which include ISO C headers that -nostdinc does
-not provide, so put lib/lz4/freestanding on the include path first.
+lz4_kernel_api.h carried its own copy of the seventeen public prototypes
+because it could not include <linux/lz4.h>, which defined the stream
+types that upstream's headers also define.
 
-Only the one object that includes decompress_unlz4.c gets it, so the
-rest of each boot directory keeps -nostdinc's view.
+The types are incomplete now, so it can. Two prototype lists for one
+ABI is a drift hazard: the entry points were built against one and their
+callers against the other, so no compiler ever saw both, and MODVERSIONS
+would not catch a mismatch either, since it hashes the exporter's view
+only. Now there is one list.
+
+It also puts the public constants in scope of the entry points, so the
+size assertions can name them, and the HC entry points can size states
+by lz4hc_mem_compress(), the helper their callers allocate by, with
+LZ4HC_MEM_COMPRESS_OPT and LZ4HC_OPT_MIN_CLEVEL static_asserted against
+upstream's LZ4_STREAMHC_EXTSIZE and LZ4HC_CLEVEL_OPT_MIN.
 
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- arch/alpha/boot/compressed/Makefile  | 3 +++
- arch/arm/boot/compressed/Makefile    | 3 +++
- arch/mips/boot/compressed/Makefile   | 4 ++++
- arch/parisc/boot/compressed/Makefile | 3 +++
- arch/s390/boot/Makefile              | 3 +++
- arch/x86/boot/compressed/Makefile    | 3 +++
- 6 files changed, 19 insertions(+)
+ lib/lz4/lz4_compress.c   |  2 +-
+ lib/lz4/lz4_decompress.c |  2 +-
+ lib/lz4/lz4_kernel_api.h | 66 ++++--------------------------------------------
+ lib/lz4/lz4hc_compress.c | 18 +++++--------
+ 4 files changed, 13 insertions(+), 75 deletions(-)
 
-diff --git a/arch/alpha/boot/compressed/Makefile b/arch/alpha/boot/compressed/Makefile
-index 16119a13e53a3556ac5de3759f1e18d33c8a901e..804539143e1730e029bdb8da9baeda4d82da1f4e 100644
---- a/arch/alpha/boot/compressed/Makefile
-+++ b/arch/alpha/boot/compressed/Makefile
-@@ -23,6 +23,9 @@ KBUILD_CFLAGS += -pipe -mcpu=ev4 -mno-fp-regs -ffixed-8
- KBUILD_CFLAGS += -DDISABLE_BRANCH_PROFILING -D__DISABLE_EXPORTS
- KBUILD_CFLAGS += $(CC_FLAGS_DIALECT)
- KBUILD_AFLAGS := $(KBUILD_CFLAGS)
-+# misc.c includes decompress_unlz4.c, which builds the vendored LZ4
-+# sources; they include a few ISO C headers -nostdinc drops.
-+CFLAGS_misc.o += -I$(srctree)/lib/lz4/freestanding
+diff --git a/lib/lz4/lz4_compress.c b/lib/lz4/lz4_compress.c
+index 941e32a19ac972aef543c9a03b447a8a98bf5215..3e272584ea0c905b48b6bf0b7e77acfbad131bd1 100644
+--- a/lib/lz4/lz4_compress.c
++++ b/lib/lz4/lz4_compress.c
+@@ -30,7 +30,7 @@
  
- # The stub has no sanitizer or coverage runtime. arch/alpha/lib/lib.a is
- # built with the kernel's instrumentation and -mcpu=, so build private
-diff --git a/arch/arm/boot/compressed/Makefile b/arch/arm/boot/compressed/Makefile
-index 43cef718d3162d04307f19b54a0fbe439ff5e9b9..8c223d73274559c97913ae8d9e2579b856d008c1 100644
---- a/arch/arm/boot/compressed/Makefile
-+++ b/arch/arm/boot/compressed/Makefile
-@@ -76,6 +76,9 @@ targets       := vmlinux vmlinux.lds piggy_data piggy.o \
- 		 head.o $(OBJS)
+ /* Catch any divergence from upstream's layout at build time. */
+ static_assert(sizeof(LZ4_stream_t) == LZ4_STREAM_MINSIZE);
+-static_assert(LZ4_STREAM_MINSIZE == 16416); /* LZ4_MEM_COMPRESS */
++static_assert(LZ4_STREAM_MINSIZE == LZ4_MEM_COMPRESS);
  
- KBUILD_CFLAGS += -DDISABLE_BRANCH_PROFILING
-+# decompress.c includes decompress_unlz4.c, which builds the vendored LZ4
-+# sources; they include a few ISO C headers -nostdinc drops.
-+CFLAGS_decompress.o += -I$(srctree)/lib/lz4/freestanding
+ /* LZ4_initStream() returns NULL for a misaligned state, which
+  * LZ4_compress_fast_extState() dereferences and
+diff --git a/lib/lz4/lz4_decompress.c b/lib/lz4/lz4_decompress.c
+index 60b57862a2e387aa89fa26f6f8e2b5485b5d9995..5d68a6f59a62ddb3701dd3531cf606c05ef4e607 100644
+--- a/lib/lz4/lz4_decompress.c
++++ b/lib/lz4/lz4_decompress.c
+@@ -31,7 +31,7 @@
+ #endif
  
- ccflags-y := -fpic $(call cc-option,-mno-single-pic-base,) -fno-builtin \
- 	     -I$(srctree)/scripts/dtc/libfdt -fno-stack-protector \
-diff --git a/arch/mips/boot/compressed/Makefile b/arch/mips/boot/compressed/Makefile
-index a892aa1e1b31eecbb64f5d7250754eced7a02cab..f36ffe4b512003fcf605eddbfff4c7e5cda45c55 100644
---- a/arch/mips/boot/compressed/Makefile
-+++ b/arch/mips/boot/compressed/Makefile
-@@ -30,6 +30,10 @@ endif
- KBUILD_CFLAGS := $(KBUILD_CFLAGS) -D__KERNEL__ -D__DISABLE_EXPORTS \
- 	-DBOOT_HEAP_SIZE=$(BOOT_HEAP_SIZE) -D"VMLINUX_LOAD_ADDRESS_ULL=$(VMLINUX_LOAD_ADDRESS)ull"
+ static_assert(sizeof(LZ4_streamDecode_t) == LZ4_STREAMDECODE_MINSIZE);
+-static_assert(LZ4_STREAMDECODE_MINSIZE == 32); /* LZ4_MEM_DECOMPRESS */
++static_assert(LZ4_STREAMDECODE_MINSIZE == LZ4_MEM_DECOMPRESS);
  
-+# decompress.c includes decompress_unlz4.c, which builds the vendored LZ4
-+# sources; they include a few ISO C headers -nostdinc drops.
-+CFLAGS_decompress.o += -I$(srctree)/lib/lz4/freestanding
-+
- KBUILD_AFLAGS := $(KBUILD_AFLAGS) \
- 	-DBOOT_HEAP_SIZE=$(BOOT_HEAP_SIZE) \
- 	-DKERNEL_ENTRY=$(VMLINUX_ENTRY_ADDRESS)
-diff --git a/arch/parisc/boot/compressed/Makefile b/arch/parisc/boot/compressed/Makefile
-index a7fc7d424c00e2cf0cc0a62504d96c9438c6020e..f5396f804a704c5b5d5a6d1fbf938e868c8bec0a 100644
---- a/arch/parisc/boot/compressed/Makefile
-+++ b/arch/parisc/boot/compressed/Makefile
-@@ -12,6 +12,9 @@ targets += $(OBJECTS) sizes.h
+ int LZ4_decompress_safe(const char *source, char *dest, int compressedSize,
+ 			int maxDecompressedSize)
+diff --git a/lib/lz4/lz4_kernel_api.h b/lib/lz4/lz4_kernel_api.h
+index a36ecdcebac5fe6efc3fc1758b7e503a04814772..e748d773aa665b988ada92219a837d544beafe61 100644
+--- a/lib/lz4/lz4_kernel_api.h
++++ b/lib/lz4/lz4_kernel_api.h
+@@ -3,20 +3,11 @@
+  * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+  * Author: Michal Wilczynski <m.wilczynski@samsung.com>
+  *
+- * lz4_kernel_api.h -- the LZ4 API this directory exports
++ * lz4_kernel_api.h -- hand the LZ4 names back to the kernel
+  *
+- * lz4_deps.h renames upstream's entry points to __lz4_* so that the kernel's
+- * own definitions can use the real names; this header undoes that renaming,
+- * the optimize() override and the #undef of current, and declares what
+- * lib/lz4 exports.
+- *
+- * The same functions are declared to callers in <linux/lz4.h>, in terms of
+- * opaque stream types.  We cannot include that header here -- it and
+- * upstream's lz4.h describe the same library and collide -- so the
+- * declarations are repeated, expressed in upstream's own types.  Keep the two
+- * in step; <linux/lz4.h> is the one callers compile against.
+- *
+- * Include after upstream/lz4.c or upstream/lz4hc.c.
++ * Undo lz4_deps.h's renaming, its optimize() override and its #undef of
++ * current, and pull in <linux/lz4.h>.  Include after upstream/lz4.c or
++ * upstream/lz4hc.c.
+  */
  
- KBUILD_CFLAGS := -D__KERNEL__ -O2 -DBOOTLOADER
- KBUILD_CFLAGS += -DDISABLE_BRANCH_PROFILING
-+# misc.c includes decompress_unlz4.c, which builds the vendored LZ4
-+# sources; they include a few ISO C headers -nostdinc drops.
-+CFLAGS_misc.o += -I$(srctree)/lib/lz4/freestanding
- KBUILD_CFLAGS += -fno-strict-aliasing
- KBUILD_CFLAGS += $(cflags-y) -fno-delete-null-pointer-checks -fno-builtin-printf
- KBUILD_CFLAGS += -fno-PIE -mno-space-regs -mdisable-fpregs -Os
-diff --git a/arch/s390/boot/Makefile b/arch/s390/boot/Makefile
-index e8e43ae80dd52a734a30bb7d16a66ae56ff1dd9b..63aa62bcbf05a495dafe05b7701554460623b2eb 100644
---- a/arch/s390/boot/Makefile
-+++ b/arch/s390/boot/Makefile
-@@ -21,6 +21,9 @@ KBUILD_AFLAGS := $(filter-out $(CC_FLAGS_MARCH),$(KBUILD_AFLAGS_DECOMPRESSOR))
- KBUILD_CFLAGS := $(filter-out $(CC_FLAGS_MARCH),$(KBUILD_CFLAGS_DECOMPRESSOR))
- KBUILD_AFLAGS += $(CC_FLAGS_MARCH_MINIMUM) -D__DISABLE_EXPORTS
- KBUILD_CFLAGS += $(CC_FLAGS_MARCH_MINIMUM) -D__DISABLE_EXPORTS
-+# decompressor.c includes decompress_unlz4.c, which builds the vendored LZ4
-+# sources; they include a few ISO C headers -nostdinc drops.
-+CFLAGS_decompressor.o += -I$(srctree)/lib/lz4/freestanding
- KBUILD_CFLAGS += $(call cc-option, -Wno-default-const-init-unsafe)
+ #undef LZ4_compress_fast
+@@ -42,51 +33,4 @@
+ #undef optimize
+ #pragma pop_macro("current")
  
- CFLAGS_sclp_early_core.o += -I$(srctree)/drivers/s390/char
-diff --git a/arch/x86/boot/compressed/Makefile b/arch/x86/boot/compressed/Makefile
-index e73ef522496e13ca926e6184a6d2b2265b3d3380..92c0303c8e05c8a3d8e24f836032b1f4c77d75d6 100644
---- a/arch/x86/boot/compressed/Makefile
-+++ b/arch/x86/boot/compressed/Makefile
-@@ -30,6 +30,9 @@ KBUILD_CFLAGS += -fno-strict-aliasing -fPIE
- KBUILD_CFLAGS += -fno-jump-tables
- KBUILD_CFLAGS += -Wundef
- KBUILD_CFLAGS += -DDISABLE_BRANCH_PROFILING
-+# misc.c includes decompress_unlz4.c, which builds the vendored LZ4
-+# sources; they include a few ISO C headers -nostdinc drops.
-+CFLAGS_misc.o += -I$(srctree)/lib/lz4/freestanding
- cflags-$(CONFIG_X86_32) := -march=i386
- cflags-$(CONFIG_X86_64) := -mcmodel=small -mno-red-zone
- KBUILD_CFLAGS += $(cflags-y)
+-/*
+- * The objects that do not build lz4hc.c never see this type, and it is only
+- * ever used through a pointer here.  Upstream declares it the same way.
+- */
+-typedef union LZ4_streamHC_u LZ4_streamHC_t;
+-
+-/* Compression.  wrkmem is LZ4_MEM_COMPRESS bytes, supplied by the caller. */
+-int LZ4_compress_default(const char *source, char *dest, int inputSize,
+-			 int maxOutputSize, void *wrkmem);
+-int LZ4_compress_fast(const char *source, char *dest, int inputSize,
+-		      int maxOutputSize, int acceleration, void *wrkmem);
+-int LZ4_compress_destSize(const char *source, char *dest, int *sourceSizePtr,
+-			  int targetDestSize, void *wrkmem);
+-
+-/* Streaming compression. */
+-void LZ4_resetStream(LZ4_stream_t *LZ4_stream);
+-int LZ4_loadDict(LZ4_stream_t *streamPtr, const char *dictionary,
+-		 int dictSize);
+-int LZ4_saveDict(LZ4_stream_t *streamPtr, char *safeBuffer, int dictSize);
+-int LZ4_compress_fast_continue(LZ4_stream_t *streamPtr, const char *src,
+-			       char *dst, int srcSize, int maxDstSize,
+-			       int acceleration);
+-
+-/* Decompression. */
+-int LZ4_decompress_safe(const char *source, char *dest, int compressedSize,
+-			int maxDecompressedSize);
+-int LZ4_decompress_safe_partial(const char *source, char *dest,
+-				int compressedSize, int targetOutputSize,
+-				int maxDecompressedSize);
+-int LZ4_setStreamDecode(LZ4_streamDecode_t *LZ4_streamDecode,
+-			const char *dictionary, int dictSize);
+-int LZ4_decompress_safe_continue(LZ4_streamDecode_t *LZ4_streamDecode,
+-				 const char *source, char *dest,
+-				 int compressedSize, int maxDecompressedSize);
+-int LZ4_decompress_safe_usingDict(const char *source, char *dest,
+-				  int compressedSize, int maxDecompressedSize,
+-				  const char *dictStart, int dictSize);
+-
+-/* HC compression.  wrkmem is LZ4HC_MEM_COMPRESS bytes. */
+-int LZ4_compress_HC(const char *src, char *dst, int srcSize, int dstCapacity,
+-		    int compressionLevel, void *wrkmem);
+-void LZ4_resetStreamHC(LZ4_streamHC_t *streamHCPtr, int compressionLevel);
+-int LZ4_loadDictHC(LZ4_streamHC_t *streamHCPtr, const char *dictionary,
+-		   int dictSize);
+-int LZ4_compress_HC_continue(LZ4_streamHC_t *streamHCPtr, const char *src,
+-			     char *dst, int srcSize, int maxDstSize);
+-int LZ4_saveDictHC(LZ4_streamHC_t *streamHCPtr, char *safeBuffer,
+-		   int maxDictSize);
++#include <linux/lz4.h>
+diff --git a/lib/lz4/lz4hc_compress.c b/lib/lz4/lz4hc_compress.c
+index d16b937b2129f0b4d8e1917f6f7ded4af663b44f..9165f0d7b5a745566b18072e3615274053e2ad24 100644
+--- a/lib/lz4/lz4hc_compress.c
++++ b/lib/lz4/lz4hc_compress.c
+@@ -10,7 +10,7 @@
+  * The compressor is upstream's, in the verbatim lz4hc.c included below.
+  * LZ4_compress_HC() takes the kernel's trailing wrkmem argument and forwards
+  * to LZ4_compress_HC_extStateHC_fastReset(); the level-taking entry points
+- * initialise the state at the size its level needs (see lz4hc_state_size()).
++ * initialise the state at the size its level needs, lz4hc_mem_compress().
+  */
+ 
+ #include "lz4_deps.h"
+@@ -39,8 +39,8 @@ static int LZ4_compressBound(int isize)
+ 
+ /* Catch any divergence from upstream's layout at build time. */
+ static_assert(sizeof(LZ4_streamHC_t) == LZ4_STREAMHC_MINSIZE);
+-static_assert(LZ4_STREAMHC_MINSIZE == 262200); /* LZ4HC_MEM_COMPRESS */
+-static_assert(LZ4_STREAMHC_EXTSIZE == 327784); /* LZ4HC_MEM_COMPRESS_OPT */
++static_assert(LZ4_STREAMHC_MINSIZE == LZ4HC_MEM_COMPRESS);
++static_assert(LZ4_STREAMHC_EXTSIZE == LZ4HC_MEM_COMPRESS_OPT);
+ 
+ /* Levels >= LZ4HC_CLEVEL_OPT_MIN (10) use the optimal parser, which needs
+  * a ~64K workspace: too big for a kernel stack, and the heap mode lz4_deps.h
+@@ -51,13 +51,7 @@ static_assert(LZ4_STREAMHC_EXTSIZE == 327784); /* LZ4HC_MEM_COMPRESS_OPT */
+  * weaker than the shallow hash chain the fork used for them, and levels
+  * above 12 compress as 12.
+  */
+-static size_t lz4hc_state_size(int compressionLevel)
+-{
+-	if (compressionLevel >= LZ4HC_CLEVEL_OPT_MIN)
+-		return LZ4_STREAMHC_EXTSIZE;
+-
+-	return sizeof(LZ4_streamHC_t);
+-}
++static_assert(LZ4HC_OPT_MIN_CLEVEL == LZ4HC_CLEVEL_OPT_MIN);
+ 
+ /* LZ4_initStreamHC() returns NULL for a misaligned state, and leaves it
+  * uninitialised.  Warn, and fail the call or skip the reset.
+@@ -75,7 +69,7 @@ int LZ4_compress_HC(const char *src, char *dst, int srcSize, int dstCapacity,
+ 	if (lz4hc_state_misaligned(wrkmem))
+ 		return 0;
+ 
+-	state = LZ4_initStreamHC(wrkmem, lz4hc_state_size(compressionLevel));
++	state = LZ4_initStreamHC(wrkmem, lz4hc_mem_compress(compressionLevel));
+ 	if (!state)
+ 		return 0;
+ 
+@@ -90,7 +84,7 @@ void LZ4_resetStreamHC(LZ4_streamHC_t *streamHCPtr, int compressionLevel)
+ 	if (lz4hc_state_misaligned(streamHCPtr))
+ 		return;
+ 
+-	if (LZ4_initStreamHC(streamHCPtr, lz4hc_state_size(compressionLevel)))
++	if (LZ4_initStreamHC(streamHCPtr, lz4hc_mem_compress(compressionLevel)))
+ 		LZ4_setCompressionLevel(streamHCPtr, compressionLevel);
+ }
+ EXPORT_SYMBOL(LZ4_resetStreamHC);
 
 -- 
 2.34.1
