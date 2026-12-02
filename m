@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325E2606A699
-	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:57:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E64AE606A69C
+	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:57:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=PiRiv/o3;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=H4+0utvk;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=UvtDRRZI;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvfNdFIL
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Brc9llJ6;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=X0Ohh9r6;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=NT5EgIpd;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WbEZhCxR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YRTWtOGs3l/XCMMS4bZViC5iF79qiNH7pkIU1UhvcHI=; b=PiRiv/o3/dj/8cRgw6foWB74Q4
-	QHfPMu7hLuEZ8FcxKTENPoDcHv3mXsqZCIgrY3CQQB4KGQOECkD/AAhoRuaqyhSHW4Gh+VAoVae+H
-	bENWs7/f9caiv34dbfz3ovWmvHVfIpqcRmICR6DRIRa9e3j8mpJKyI2bwfOTFM9MILeo=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=2SVHmGE/VhPc21JeskfblM1b/MlyoMS8bod7dpul76Y=; b=Brc9llJ6NCzYDYeyIpUvBB3TCZ
+	FLgByhBwJN9t0EWbj30YpADQD9NdkwBvz7voBa6Wzpgr5Zup5HgVcNrHGgKRDJ65brgmLIpuOpsU6
+	ls3jhisqMBBiEI7vF/UrGhc0kQEnYWOL5bMjLrlMvkH9sb2hrfRcoR63fp6Fw8prkkJE=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xYneS-000000000Ev-3r35;
-	Wed, 02 Dec 2026 16:57:52 +0000
+	id 1xYneV-000000004WH-2kBr;
+	Wed, 02 Dec 2026 16:57:55 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <aalbersh@kernel.org>) id 1xYneQ-000000000Ec-2l3f
+ (envelope-from <aalbersh@kernel.org>) id 1xYneT-000000004WA-2yoC
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 02 Dec 2026 16:57:50 +0000
+ Wed, 02 Dec 2026 16:57:53 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=E5gSXNwtA5kQIUw/uoqqaybdSZDyhnTy+gYKDJ9u12s=; b=H4+0utvk9ubImGWF5xERr3MC4/
- L5UMa5ijpiMDw2xaBLTFponyizfOn0B8JuIoeXV3oGVpTwmqqbccwZDfvp+ct0JznTvvJRKZjJwNr
- ioB/zvXU0RckOpk1UWEz6pS0KXR3WGIT0f16/acrwcKkH42qXRCmD6iB5/4Bp0F4ggE4=;
+ bh=xk08TN5cx7UCzeDWHSRQhpAIAEjsXPjfy4zmotELzwo=; b=X0Ohh9r6DjZmS2U9eAirTFzD6Y
+ tihX5Z1hTQKEnEhAnqFvYGktt9Aw8n592UWTsv8IKJT6IC5HInt/ByhPzuSwQk2r9wUBSk8vC9Nay
+ cH5+f9z5hr0xvGzA3bhGAxFfCREDYlv1L6dAIf2/13hSuz+pgm2YC/COeO8ic6DrL3XU=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,30 +45,30 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=E5gSXNwtA5kQIUw/uoqqaybdSZDyhnTy+gYKDJ9u12s=; b=UvtDRRZIQQUSc7fk/5P8tRHj+G
- MX1Ogl3ZhF5J2E5xyyxO/3T3KE/W+nViJJbNnMx0nDw+sldV2fAOLLqXEejGeQ1tWspHdnJ4LvkgM
- m7RV37eVYw3S7ogfwJ4zKXPyTBRYkO1Y/I9r2OwHx9DTsMjLQ+1dNUd0+Me3K4eUuc6k=;
+ bh=xk08TN5cx7UCzeDWHSRQhpAIAEjsXPjfy4zmotELzwo=; b=NT5EgIpdPklVs5lB6UZhqe8MWq
+ GzYYaKem0qYcwJlRB/zbQ9NvDI276sfzev5R8Eanb3058/Zc4/ldq/4FvSwNVg/6szG/0WRwEwLz1
+ KNI+aFYNc/X3cyWNdn4NxcObKYCVrZY4vHXf4lwmUSXfFs+mwnWycdMOENKzdipcozmQ=;
 Received: from sea.source.kernel.org ([172.234.252.31])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xYneP-000000002GS-0XOB
+ id 1xYneT-000000002HJ-1OVi
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 02 Dec 2026 16:57:50 +0000
+ Wed, 02 Dec 2026 16:57:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id CFEC143CB9;
- Wed,  2 Dec 2026 16:57:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFA591F0089F;
- Wed,  2 Dec 2026 16:57:40 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0FB8C40057;
+ Wed,  2 Dec 2026 16:57:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908CC1F0089B;
+ Wed,  2 Dec 2026 16:57:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796230663;
- bh=E5gSXNwtA5kQIUw/uoqqaybdSZDyhnTy+gYKDJ9u12s=;
+ s=k20260515; t=1796230667;
+ bh=xk08TN5cx7UCzeDWHSRQhpAIAEjsXPjfy4zmotELzwo=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=hvfNdFILj59pCRVuxWx0qXfGamvLzh2+2G0ieJPvuhPCOgLK1ry5z2vwDhXi3EBa0
- vtVLJylbOmq62Difd/q5fpmVjvtUowpqxncR00SH5NXIDkw56sePUd8iB19stKBVx6
- G/nQfMUGI0cxDo+9ejk51AjZnBbIhIQbhKZGkjq85N/W21opC1otKKbBu3Befn+jVR
- 1vYwOIs4QLVi4TCT1ODXGj2l3V4QVxripLe+CfteihZgctc8gfj3aDRgW07KZxFoGN
- LUqFz1zSOUMq2PWTAxQCH6kRqZVw+inRvBUkUKXhJXcOCVn62BNna0doawpyrZQWYY
- 6pMNwtAD5IDzw==
+ b=WbEZhCxRGzacaIHaW4wDUp65TrDloa1x4Zk59dgMIL3b4+8Ex2qRWKZl9gHZaXaJS
+ A8L6ApJ+N3iISu/Xqlu62quGNkil/Yf0v9YYqez6XFnMpp9ouMwy7IQYRh9++VWbG3
+ Mb7Vr7n2R06mV31L7JUYLb7hpWQ5Vaadw8sqo7IvDsu1D7HKcR24afpYrzQUIA6oG2
+ bf0MWeOq4tSAPObVQCvaVJT4R1lcJ0wd8oqSYfDifixQzEg3+5r2KS5VtCC5JyDeST
+ +z/kqSN4NXBcnNLR6NEAKjVrdpBvFt1AeobWhZ+Svr+wwWzsjog+Z1Y2frMqc8Lgc1
+ BuZxiDJUHeadw==
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "linux-ext4" <linux-ext4@vger.kernel.org>,
  "linux-btrfs" <linux-btrfs@vger.kernel.org>,
@@ -76,17 +76,17 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "Eric Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>,
  "Carlos Maiolino" <cem@kernel.org>, "fsverity" <fsverity@lists.linux.dev>,
  "linux-xfs" <linux-xfs@vger.kernel.org>
-Date: Wed,  2 Dec 2026 17:56:31 +0100
-Message-ID: <20261202165653.767961-2-aalbersh@kernel.org>
+Date: Wed,  2 Dec 2026 17:56:32 +0100
+Message-ID: <20261202165653.767961-3-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261202165653.767961-1-aalbersh@kernel.org>
 References: <20261202165653.767961-1-aalbersh@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xYneP-000000002GS-0XOB
-Subject: [f2fs-dev] [PATCH v20 01/23] fs: constify inode argument of
- inode_state_read_once()
+X-Headers-End: 1xYneT-000000002HJ-1OVi
+Subject: [f2fs-dev] [PATCH v20 02/23] fs: strip FS_VERITY_FL from
+ FS_IOC_SETFLAGS
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -99,8 +99,9 @@ List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>,
 From: Andrey Albershteyn via Linux-f2fs-devel
  <linux-f2fs-devel@lists.sourceforge.net>
 Reply-To: Andrey Albershteyn <aalbersh@kernel.org>
-Cc: david@fromorbit.com, Christian Brauner <brauner@kernel.org>,
- Andrey Albershteyn <aalbersh@kernel.org>, Jan Kara <jack@suse.cz>
+Cc: Boris Burkov <boris@bur.io>, david@fromorbit.com,
+ Christian Brauner <brauner@kernel.org>,
+ Andrey Albershteyn <aalbersh@kernel.org>, David Sterba <dsterba@suse.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -110,29 +111,51 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Constify inode parameter so that callers can pass const inode. Callers
-do not need a change.
+The common use of FS_IOC_GETFLAGS/SETFLAGS is get-modify-set loop.
+Filesystems could return verity status with GETFLAGS, attempting to then
+pass FS_VERITY_FL to SETFLAGS is not allowed.
 
+The ext4 and f2fs already treat FS_VERITY_FL in the set path as no-op,
+however, BTRFS returns -EOPNOTSUPP. So, the modification of other flags
+doesn't work on BTRFS for fsverity inodes.
+
+Make FS_VERITY_FL be silently ignored if it's attempted to be set on a
+file that didn't have it before. This fixes get-modify-set loop for
+BTRFS and anyone else, the ext4 and f2fs masking becomes no-op. The
+file_get/setattr() path is fine here as this flag is cleared right
+before fileattr_set_prepare(). The future fsverity support in XFS would
+also need it.
+
+Cc: Boris Burkov <boris@bur.io>
+Cc: David Sterba <dsterba@suse.com>
+Fixes: 146054090b08 ("btrfs: initial fsverity support")
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
-Reviewed-by: Jan Kara <jack@suse.cz>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- include/linux/fs.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/file_attr.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 5b3a100aba77..5c62a968fbde 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -878,7 +878,7 @@ struct inode {
-  *
-  * We hide all of it behind helpers so that we can validate consumers.
-  */
--static inline enum inode_state_flags_enum inode_state_read_once(struct inode *inode)
-+static inline enum inode_state_flags_enum inode_state_read_once(const struct inode *inode)
- {
- 	return READ_ONCE(inode->i_state.__state);
- }
+diff --git a/fs/file_attr.c b/fs/file_attr.c
+index 833e03810b24..81bf55f9b255 100644
+--- a/fs/file_attr.c
++++ b/fs/file_attr.c
+@@ -199,6 +199,16 @@ static int fileattr_set_prepare(struct inode *inode,
+ 	if (err)
+ 		return err;
+ 
++	/*
++	 * FS_VERITY_FL is settable only via FS_IOC_ENABLE_VERITY; never through
++	 * fileattr
++	 *
++	 * Treat it as a no-op so the FS_IOC_GETFLAGS/SETFLAGS round-trip
++	 * doesn't break for other flags
++	 */
++	fa->flags &= ~FS_VERITY_FL;
++	fa->fsx_xflags &= ~FS_XFLAG_VERITY;
++
+ 	/*
+ 	 * Project Quota ID state is only allowed to change from within the init
+ 	 * namespace. Enforce that restriction only if we are trying to change
 -- 
 2.54.0
 
