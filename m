@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8876606A336
-	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1AF7606A322
+	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:58:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=RIl15FF0;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Ha9Th9QE;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=ElMxXG/Z;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+qe9KjQ
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=fIuDBr7x;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=dZUtJo0C;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=f8wEgugp;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYmVEeyh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MCrNpGy4cIdUJp6Li+NLtkMFQxE7DGysCW94ZiRSvL4=; b=RIl15FF0TyXZe282ZItoSakaQ+
-	mSFSw535MiOZS8WQ8foVgBtFO/ht36fEy3dJOZcC6DG2HnRhFFfqUf+kvAyoNr2ZnlVNgdgmlIBke
-	TV98QWd4tKEYAE8pj9g1QnxJ7HAkrJL2r05DqgsnwSVi2ImS92YU81EBRfzH9/4r3XQs=;
+	bh=yvXMY0sw5WI42dSJstxh8ZtnXcrBo/gxEkyeWTYagtk=; b=fIuDBr7xx00wt02j4dtNaYhHUd
+	W7Zr8B1FDumcokfXmYug5/eSoq83vUxH/LVMcwKhCtAgFZTtEZrkcbsQy5tFEmsInM1pidaJu5sxf
+	JT7oQA4PhjZoUsCgEi/hyVBzOboAQkBGQyunHfxXddPJoq8u/L9CmR3EHGLBvmeOoCvQ=;
 Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
 	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xYnf4-0000000085x-1hWq;
-	Wed, 02 Dec 2026 16:58:30 +0000
+	id 1xYnf8-0000000087S-2RDT;
+	Wed, 02 Dec 2026 16:58:34 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <aalbersh@kernel.org>) id 1xYnf3-0000000085g-3zbK
+ (envelope-from <aalbersh@kernel.org>) id 1xYnf7-0000000087D-3Nly
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 02 Dec 2026 16:58:29 +0000
+ Wed, 02 Dec 2026 16:58:33 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=tZe6GXOF1ULQdtgGHMHITELvVgRI49n2blmiBLhvtBo=; b=Ha9Th9QEjEMiJBG0tzvP8GnZvi
- UOwgwx2HYQBkeaeLWbcoKHF2WsfdEU3hnfAjIE9XABYNhcuPTOaJlH8S0dHUx9EB/f14Gt6Kbxfmp
- xngRpZ0M3XcoPU3w/2dqVmHmdBpq/it2zsR5Gre90sJqh8ArAJrbIRotXet/WLiW6JGI=;
+ bh=DtQWq7KfSamqvC6Cl+KjTEX8Y2e2WcJp4OGo/9mHqXw=; b=dZUtJo0CxOB/Vo/m//BEISTrbK
+ ZAIuz69UMacXCxu6p4FAmmrZI6CNV3L390s8AU+1/MxN6jz7KjCh9xN6iIG7c54oEgEVvvkfIotZ1
+ cT5nyDoMJH27dZ91PUxdWnxllGgPqiJaklsL2u3YhhGzTvCdO5nYIO0CxU8zHnKrJN3E=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,30 +45,30 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=tZe6GXOF1ULQdtgGHMHITELvVgRI49n2blmiBLhvtBo=; b=ElMxXG/ZmZmq7gC52No2nesXf0
- 4biyik1Vg1Qi0JOBIiDeUUQvcBb/iDnJUzWPvSmoyJ05wPcEpMO7F7eg6XIlMeI4chkCKgMCckQQm
- ruJqfucLFIbFvWTiWJKaicKQrBps5wFJTYuGDjksGG119gkUxZzY8DFm1zRN3jVodxdo=;
+ bh=DtQWq7KfSamqvC6Cl+KjTEX8Y2e2WcJp4OGo/9mHqXw=; b=f8wEgugpaKqSOdvigqp26NzhNj
+ MZMN1uNr5oIn+bhEjfbi9afthaJnSqMbFCS/KkLCbLB1LE5nIOw6RyaU3Oyj62BqnWxqsl0O3iUeR
+ LX/jh3t2Jl2w3aqV3ko1tTUFDMf8iIOKYcAVGdgFqK/C9/g0Z5V9sWUgi1YOuHa9PVJA=;
 Received: from tor.source.kernel.org ([172.105.4.254])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xYnf1-000000002Nu-1F2V
+ id 1xYnf4-000000002Od-3Puj
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 02 Dec 2026 16:58:29 +0000
+ Wed, 02 Dec 2026 16:58:33 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9E62162931;
+ by tor.source.kernel.org (Postfix) with ESMTP id 439CD62934;
+ Wed,  2 Dec 2026 16:58:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB7791F00896;
  Wed,  2 Dec 2026 16:58:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E98A61F00919;
- Wed,  2 Dec 2026 16:58:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796230700;
- bh=tZe6GXOF1ULQdtgGHMHITELvVgRI49n2blmiBLhvtBo=;
+ s=k20260515; t=1796230704;
+ bh=DtQWq7KfSamqvC6Cl+KjTEX8Y2e2WcJp4OGo/9mHqXw=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=P+qe9KjQ7CC7pr0ruR3YeO2okMYZPA11b835P6dKd2grDk7JusZqJJHvu+DcgOHaA
- EimrminKuvGH579de0sYS8RCTlUZ9CLZs8ETcF82fi3kewVpG+TNCO0NZ7S0UUOeOC
- TYvi0cpL+T96Xd1J4ubGGgpHm59Eavy5STnDiuM56eTnzyZadqTkKikf/JeQSxUu+i
- to8LUVOnj2pleEcc4pLCwxttlUhgjfbELWSets2ZGlhG9EOYpjAFBAmw0q4C8RAmc3
- d5dcaKu9za7FsiqxhTm2pNn3ylXsvxXSocm7htPd2C1s0tEu+g3PzWiVCwOmKs+Vo4
- MYWXRMk2UkBlA==
+ b=NYmVEeyhjASbFLu40Oh4MsSfclRWyRpQthAOcMB+BXajv8pGy/VS7bu31myYPcgD4
+ x7UoON8WQhDVnzaZLs+pFiHn/PB260tYS5ZH8aK40pAXG6cVy5NOHn0eppa5i3G3hM
+ aexGIqZHmACCdQK+G/hEyMk9gu6lDQebDZ3g1xgZ/s5kN/epXLSWiWSlB+waCkdedg
+ 8WIKoBT9wkCGAmnWvqqf/F7JMCrk0CT+gNGuqJiAdUjOMLtC22gQkg45j9aqb6icGd
+ 1NQz2PfNpNmzO+sQkgpXntEbO0f/BJAFH5bGBpkE0agl8uiD6a4V/phSKf+VN3Zqru
+ prNE1Mi2VImjg==
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "linux-ext4" <linux-ext4@vger.kernel.org>,
  "linux-btrfs" <linux-btrfs@vger.kernel.org>,
@@ -76,17 +76,17 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "Eric Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>,
  "Carlos Maiolino" <cem@kernel.org>, "fsverity" <fsverity@lists.linux.dev>,
  "linux-xfs" <linux-xfs@vger.kernel.org>
-Date: Wed,  2 Dec 2026 17:56:41 +0100
-Message-ID: <20261202165653.767961-12-aalbersh@kernel.org>
+Date: Wed,  2 Dec 2026 17:56:42 +0100
+Message-ID: <20261202165653.767961-13-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261202165653.767961-1-aalbersh@kernel.org>
 References: <20261202165653.767961-1-aalbersh@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xYnf1-000000002Nu-1F2V
-Subject: [f2fs-dev] [PATCH v20 11/23] xfs: disable direct read path for
- fs-verity files
+X-Headers-End: 1xYnf4-000000002Od-3Puj
+Subject: [f2fs-dev] [PATCH v20 12/23] xfs: don't report dio_mem_align and
+ dio_offset_align for fsverity files
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -111,131 +111,54 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The direct path is not supported on verity files. Attempts to use direct
-I/O path on such files should fall back to buffered I/O path.
+Sashiko.dev reported that while fsverity files falls back to the
+buffered IO for Direct I/O, they should not report non-zero values in
+dio_mem_align and dio_offset_align, meaning it's not supported.
 
-Add a fall back to buffered I/O at two place, in a common fast path and
-latter when lock is acquired. The second check prevents TOCTOU issue
-with reading fsverity_active() status and resetting IOCB_DIRECT flag.
+The STATX_DIOALIGN | STATX_DIO_READ_ALIGN flags are used to explicitly
+report if DIO is supported or not. They can not indicate that fallback
+to the buffered IO is used in this case. The zero alignment values also
+mean that DIO is not supported on this file, see statx(2).
 
-If one thread saw fsverity_active() to be false, and then second thread
-acquired XFS_IOLOCK_EXCL and enabled fsverity. The first thread will go
-through the DIO path.
-
-Signed-off-by: Darrick J. Wong <djwong@kernel.org>
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
+Acked-by: Eric Biggers <ebiggers@kernel.org>
+Reviewed-by: "Darrick J. Wong" <djwong@kernel.org>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/xfs/xfs_file.c | 61 +++++++++++++++++++++++++++++++----------------
- 1 file changed, 41 insertions(+), 20 deletions(-)
+ fs/xfs/xfs_iops.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-index ad1ce4f99ad8..4349e28d4641 100644
---- a/fs/xfs/xfs_file.c
-+++ b/fs/xfs/xfs_file.c
-@@ -38,6 +38,7 @@
- #include <linux/mount.h>
- #include <linux/filelock.h>
- #include <linux/bio-integrity.h>
+diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
+index bb9c1da6c852..23ec065c5001 100644
+--- a/fs/xfs/xfs_iops.c
++++ b/fs/xfs/xfs_iops.c
+@@ -35,6 +35,7 @@
+ #include <linux/security.h>
+ #include <linux/iversion.h>
+ #include <linux/fiemap.h>
 +#include <linux/fsverity.h>
  
- static const struct vm_operations_struct xfs_file_vm_ops;
+ /*
+  * Directories have different lock order w.r.t. mmap_lock compared to regular
+@@ -579,6 +580,18 @@ xfs_report_dioalign(
+ 	struct block_device	*bdev = target->bt_bdev;
  
-@@ -189,6 +190,25 @@ static const struct iomap_dio_ops xfs_dio_read_bounce_ops = {
- 	.bio_set	= &iomap_ioend_bioset,
- };
- 
-+STATIC ssize_t
-+xfs_file_buffered_read(
-+	struct kiocb		*iocb,
-+	struct iov_iter		*to)
-+{
-+	struct xfs_inode	*ip = XFS_I(file_inode(iocb->ki_filp));
-+	ssize_t			ret;
-+
-+	trace_xfs_file_buffered_read(iocb, to);
-+
-+	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
-+	if (ret)
-+		return ret;
-+	ret = generic_file_read_iter(iocb, to);
-+	xfs_iunlock(ip, XFS_IOLOCK_SHARED);
-+
-+	return ret;
-+}
-+
- STATIC ssize_t
- xfs_file_dio_read(
- 	struct kiocb		*iocb,
-@@ -207,6 +227,17 @@ xfs_file_dio_read(
- 	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
- 	if (ret)
- 		return ret;
+ 	stat->result_mask |= STATX_DIOALIGN | STATX_DIO_READ_ALIGN;
 +
 +	/*
-+	 * Re-check verity status after acquiring lock. This prevents TOCTOU in
-+	 * xfs_file_read_iter() while falling back from DIO to buffered I/O as
-+	 * now we are holding a lock
++	 * The STATX_DIOALIGN | STATX_DIO_READ_ALIGN flags are used to
++	 * explicitly report if DIO is supported or not. They can not indicate
++	 * that fallback to the buffered IO is used for fsverity.
++	 *
++	 * Return zero alignment values which also mean that DIO is not
++	 * supported on this file, see statx(2).
 +	 */
-+	if (fsverity_active(VFS_I(ip))) {
-+		xfs_iunlock(ip, XFS_IOLOCK_SHARED);
-+		iocb->ki_flags &= ~IOCB_DIRECT;
-+		return xfs_file_buffered_read(iocb, to);
-+	}
- 	if (mapping_stable_writes(iocb->ki_filp->f_mapping)) {
- 		ret = iomap_dio_rw(iocb, to, xfs_read_iomap_next,
- 				&xfs_dio_read_bounce_ops, 0, NULL, 0);
-@@ -226,7 +257,8 @@ xfs_file_dax_read(
- 	struct kiocb		*iocb,
- 	struct iov_iter		*to)
- {
--	struct xfs_inode	*ip = XFS_I(iocb->ki_filp->f_mapping->host);
-+	struct inode		*inode = iocb->ki_filp->f_mapping->host;
-+	struct xfs_inode	*ip = XFS_I(inode);
- 	ssize_t			ret = 0;
- 
- 	trace_xfs_file_dax_read(iocb, to);
-@@ -244,25 +276,6 @@ xfs_file_dax_read(
- 	return ret;
- }
- 
--STATIC ssize_t
--xfs_file_buffered_read(
--	struct kiocb		*iocb,
--	struct iov_iter		*to)
--{
--	struct xfs_inode	*ip = XFS_I(file_inode(iocb->ki_filp));
--	ssize_t			ret;
--
--	trace_xfs_file_buffered_read(iocb, to);
--
--	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
--	if (ret)
--		return ret;
--	ret = generic_file_read_iter(iocb, to);
--	xfs_iunlock(ip, XFS_IOLOCK_SHARED);
--
--	return ret;
--}
--
- STATIC ssize_t
- xfs_file_read_iter(
- 	struct kiocb		*iocb,
-@@ -277,6 +290,14 @@ xfs_file_read_iter(
- 	if (xfs_is_shutdown(mp))
- 		return -EIO;
- 
-+	/*
-+	 * In case fs-verity is enabled, we also fallback to the buffered read
-+	 * from the direct read path. Therefore, IOCB_DIRECT is set and need to
-+	 * be cleared (see generic_file_read_iter())
-+	 */
-+	if (fsverity_active(inode))
-+		iocb->ki_flags &= ~IOCB_DIRECT;
++	if (fsverity_active(VFS_I(ip)))
++		return;
 +
- 	if (IS_DAX(inode))
- 		ret = xfs_file_dax_read(iocb, to);
- 	else if (iocb->ki_flags & IOCB_DIRECT)
+ 	stat->dio_mem_align = bdev_dma_alignment(bdev) + 1;
+ 
+ 	/*
 -- 
 2.54.0
 
