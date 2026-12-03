@@ -1,88 +1,88 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E742606A322
-	for <linux-f2fs-devel@archiver.kernel.org>; Thu,  3 Dec 2026 23:20:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E274C606A322
+	for <linux-f2fs-devel@archiver.kernel.org>; Thu,  3 Dec 2026 23:20:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=d7X9ekuo;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=myXnp00Z;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=TNmhTfyo;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=am7zhziz
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=YETXkTFo;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=VcXkCT/K;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=DgpHf+2x;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHAap0Lp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
 	List-Unsubscribe:List-Id:Subject:To:In-Reply-To:References:Date:Message-Id:
 	MIME-Version:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=kcisKJMaZXP2WkGAivruLE/9vnoWUkSPrXMmvKzfzfM=; b=d7X9ekuokx1wxn
-	FvpBIvswF8DiAjBfCm6Cz6SwLQhYo0bxpwSjdixkJ/orcHdrg9KHjeVRxZ2vlp6DdBi/G8ZbRU9eK
-	QHK7rF+y87OkT8ESualRUYrOJc6V82dqUO2MJG4uSS+5UHWq+IguvQYx5N4RWXTowSjIh8mUTYG7D
-	iP8=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Owner; bh=SABVMpKWVWQaouH2SqX5of2D0geQifxUY2PWO+Eod5Q=; b=YETXkTFogCkysd
+	JgTm4B6IbiNFeNzyEy+7pgi6BYpcclQG3itC32FyxD7+rl0k5hhblXFQ1BqSqX9JdARROuCwaTI2V
+	vI0Ff7yv5p70f/AhM1qUd3wlfvJeFViMrCFWQe4jCfmD60S/hnD8rISdP/RgdZ0pGw9KIara4oN+4
+	Shg=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xZG6C-0000000073h-1Hhc;
-	Thu, 03 Dec 2026 23:20:24 +0000
+	id 1xZG6X-000000000NK-2eZT;
+	Thu, 03 Dec 2026 23:20:45 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
  (envelope-from <patchwork-bot+f2fs@kernel.org>)
- id 1xZG6A-0000000073V-0VJ0
+ id 1xZG6B-000000000Lm-3G6m
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 03 Dec 2026 23:20:22 +0000
+ Thu, 03 Dec 2026 23:20:23 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Cc:To:In-Reply-To:References:Date:Message-Id:From:
  Subject:Content-Transfer-Encoding:MIME-Version:Content-Type:Sender:Reply-To:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=AvOlj9jrMYyN9mJ4gvlzzNkGUR+9ftGgB7zSjhujna8=; b=myXnp00ZDfqSwLmVwqhGej7nS0
- 0mCgao02ER4jBKs9bV+iYbW0XEXhBVN+bBj9bT+qD6wuMv8zorhSMnNTU1uEwixjH0lmZgwz1BkFv
- 9KrUb/4YaN0SAAt+jXlmDC/KQWYmxh3nsGXbteQwpFnzgubetbfoS3rd3GHz5i+sKUas=;
+ bh=Hm6wZQzmtOWZUegh0OazsNgMYX0GVCzreXrTaWAtU+M=; b=VcXkCT/KuQnACerefH8bl0hIMG
+ 79cHaryjLhbDK6Ch8QTFg2E7boGVrWtfZE8iZBkuRM4hpHvO2Yyk8U+qsB3oF9vAPnOBWBSqZeIOQ
+ M9d6hb0SKn+XSOvK0vy3Exwnk500e4M5D1pWOE78LKShjIF1sjSuo3zWIFAZP5hOzLMQ=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ; h=Cc:To:In-Reply-To:References:Date:Message-Id:From:Subject:
  Content-Transfer-Encoding:MIME-Version:Content-Type:Sender:Reply-To:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=AvOlj9jrMYyN9mJ4gvlzzNkGUR+9ftGgB7zSjhujna8=; b=TNmhTfyoNgUGg6HmBruKo12R2/
- fniVMv/85Ve/VT9DAsRQBnfNKr1INiU06kkxo5yRmA/tdTkaPGXeMxWBIgHBZEOTADV20MOFeTwHU
- 31l8/061uRatWJc8cOWg3AxpVSPcWNc2zHh2pnZPLDcEH/DlSZZowRSEI320G0ywScG8=;
+ bh=Hm6wZQzmtOWZUegh0OazsNgMYX0GVCzreXrTaWAtU+M=; b=DgpHf+2xMR6TeNW1PB6Z63ZfAO
+ KAOA0oGFEC4yC9ugP7GZi+53HRxQuqLpozQLNE8SyxjDvh9B8Ek1Dnc4ZlPXoVchrEoWp4GaMdlvw
+ F8Qmwxg2pw99QE7hmt7aXxnmaAuafLkuMgueIIZW6vi+8bMhTcbMsHS2T3euA60bChZI=;
 Received: from sea.source.kernel.org ([172.234.252.31])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xZG69-000000007fS-2Io2
+ id 1xZG6A-000000007fS-1T7S
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 03 Dec 2026 23:20:22 +0000
+ Thu, 03 Dec 2026 23:20:23 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 40AE142E1D;
- Thu,  3 Dec 2026 23:20:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 254011F0093B;
- Thu,  3 Dec 2026 23:20:16 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4353E415B5;
+ Thu,  3 Dec 2026 23:20:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 252091F000CE;
+ Thu,  3 Dec 2026 23:20:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796340016;
- bh=AvOlj9jrMYyN9mJ4gvlzzNkGUR+9ftGgB7zSjhujna8=;
+ s=k20260515; t=1796340022;
+ bh=Hm6wZQzmtOWZUegh0OazsNgMYX0GVCzreXrTaWAtU+M=;
  h=Subject:From:Date:References:In-Reply-To:To:Cc;
- b=am7zhzizXPfmS951as32C4I7iwJIxpWXLn8Ycz51RaA0OBhWA+aCGT5EAVGnyfl3e
- PFN+vLxDv8G9WbCkFXAO1Y7H2DItIiCWE8KwKgOBt+RdDI5EvqCpH0vmNaHallYDrD
- 3uzzTCVSPros24iICQKeM+yal0BzWfTqI6ZvnU7C8uKdLLnqMXVKfCKk080ALdjFlJ
- 6axksbk/SbYDcPb2m0NJq3Qg3IQhGVeznqG+UwcqCOqbiDTRUUjpXYf2aBL+Bc/+vJ
- LJ+0lFMoME4/6qcQuiPKKkUIZKUHHyQcSoVO4Xh68dt/DN4hioxvMiDGKp4yORAh36
- 7X1Xj2apVM5gQ==
+ b=QHAap0LpbOvTqEuyKuXBhiGHbeWWA51Dda4N4IIG1DtvU6bS3PacZgAoJpqda1Irx
+ bkOHl+qmKv7V9HdZjGwE7HBu8thu6CyjvNEFhQe2Gfo6esI0oApHpbs1XialyqOBEK
+ OtlnnVFU12x6ncFUGH6tl4DhGyA+raDzPnkR3IFCjaZLZpbGMve53lyO6ZvgTBmONA
+ eIFRwqVZT+k/UP2kCstHjfJNOFsIRzJbrrmMNODErxrBWKiNktwKf0swcIywghEA4E
+ wLK084+CfgFJ5v1RtWuvsC7YuA+xhZLRVZAnWAyoHnZ4N3mWlamDGxToU8DgXOlFWe
+ w2XkW0wzYBm8Q==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
  by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id
- 1C906391B141; Thu,  3 Dec 2026 23:20:16 +0000 (UTC)
+ 1C96A391B141; Thu,  3 Dec 2026 23:20:22 +0000 (UTC)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <179634001464.710291.9991043901048783305.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 23:20:14 +0000
-References: <20261114011734.3806377-1-daeho43@gmail.com>
-In-Reply-To: <20261114011734.3806377-1-daeho43@gmail.com>
-To: Daeho Jeong <daeho43@gmail.com>
+Message-Id: <179634002064.710291.8743920298665684598.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 23:20:20 +0000
+References: <20261107061830.30764-1-jsjlee1020@gmail.com>
+In-Reply-To: <20261107061830.30764-1-jsjlee1020@gmail.com>
+To: Seongjae Jeong <jsjlee1020@gmail.com>
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xZG69-000000007fS-2Io2
-Subject: Re: [f2fs-dev] [PATCH] f2fs: avoid underflow in
- get_available_block_count()
+X-Headers-End: 1xZG6A-000000007fS-1T7S
+Subject: Re: [f2fs-dev] [PATCH v2] f2fs: skip further SIT updates for
+ already invalidated blocks
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -95,9 +95,8 @@ List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>,
 From: patchwork-bot+f2fs--- via Linux-f2fs-devel
  <linux-f2fs-devel@lists.sourceforge.net>
 Reply-To: patchwork-bot+f2fs@kernel.org
-Cc: daehojeong@google.com, kernel-team@android.com,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, yi.sun@unisoc.com, jaegeuk@kernel.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -112,19 +111,21 @@ Hello:
 This patch was applied to jaegeuk/f2fs.git (dev)
 by Jaegeuk Kim <jaegeuk@kernel.org>:
 
-On Fri, 13 Nov 2026 17:17:34 -0800 you wrote:
-> From: Daeho Jeong <daehojeong@google.com>
+On Sat,  7 Nov 2026 06:18:30 +0000 you wrote:
+> When update_sit_entry_for_release() encounters a block whose bit is
+> already cleared in cur_valid_map, it reports the inconsistency and
+> corrects se->valid_blocks and del. However, it still proceeds with
+> the discard bitmap and checkpoint accounting updates.
 > 
-> get_available_block_count() subtracts current_reserved_blocks,
-> alias_reserved_blocks and root_reserved_blocks from user_block_count
-> without checking the result. Only unusable_block_count is handled so
-> that the result does not go below 0.
+> This can clear the discard bit unnecessarily and incorrectly decrement
+> the segment and section ckpt_valid_blocks counters when the block is
+> not marked in ckpt_valid_map.
 > 
 > [...]
 
 Here is the summary with links:
-  - [f2fs-dev] f2fs: avoid underflow in get_available_block_count()
-    https://git.kernel.org/jaegeuk/f2fs/c/9d6bed44b6ed
+  - [f2fs-dev,v2] f2fs: skip further SIT updates for already invalidated blocks
+    https://git.kernel.org/jaegeuk/f2fs/c/ed3a071f78e4
 
 You are awesome, thank you!
 -- 
