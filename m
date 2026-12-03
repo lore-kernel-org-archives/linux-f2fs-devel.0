@@ -1,88 +1,88 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82682606A322
-	for <linux-f2fs-devel@archiver.kernel.org>; Thu,  3 Dec 2026 22:27:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29548606A33C
+	for <linux-f2fs-devel@archiver.kernel.org>; Thu,  3 Dec 2026 23:20:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=N0sFv29t;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=ZCPoTKSe;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=b2WsOQUT;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GiNS9B0W
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=eJG9s0PU;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=k9p0J8hO;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=EjgSMSH3;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHgrC2ZS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:In-Reply-To:MIME-Version:References:
-	Message-ID:To:Date:Sender:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=2+3HGgUdB86JIS9Hbd266q3y+uyDEzBh2/XXUr8BPZo=; b=N0sFv29tmLR+xCLEesie7kDBFZ
-	nUidsdgLKbjV0jIexXOtfI10gJxk/+502qZx5EbQHedkkRUmovDWR9on+VwzdS+T4n2Qd+lvyHH3M
-	Qm2GL5d6eF5BeW992fI8KHaxljwdnWNmovrJ7DY8YcwNkIJPG9rrCh9hm6U74bt2vtmo=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Unsubscribe:List-Id:Subject:To:In-Reply-To:References:Date:Message-Id:
+	MIME-Version:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=XxiHEsx0QrXtXOZYPw9+ErCeGxGdfsAa/cYb4AIIacU=; b=eJG9s0PUfXh/M2
+	AUJtZF/B/YmefZGviS5ql9K3KRfXkHNoly9vzUB+1mugQG2C6Oq+IDzFDAf7B1QEN5hAYnK5mlgDw
+	t6JbJP7cYvnkTtuMNHABViNkQsCg0jpgB+/5hau7sEqC5uCyjt0nEiHiu5SIjO23gNzjHMYwikzxy
+	hCo=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xZFHH-000000005u8-0F1h;
-	Thu, 03 Dec 2026 22:27:47 +0000
+	id 1xZG65-000000002Ow-1ReF;
+	Thu, 03 Dec 2026 23:20:17 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <jaegeuk@kernel.org>) id 1xZFH1-000000005tu-0qtc
+ (envelope-from <patchwork-bot+f2fs@kernel.org>)
+ id 1xZG63-000000002On-2xUT
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 03 Dec 2026 22:27:31 +0000
+ Thu, 03 Dec 2026 23:20:15 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=In-Reply-To:Content-Type:MIME-Version:References:
- Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:
+ d=sourceforge.net; s=x; h=Cc:To:In-Reply-To:References:Date:Message-Id:From:
+ Subject:Content-Transfer-Encoding:MIME-Version:Content-Type:Sender:Reply-To:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=yrsIIClADAVtCyaVlJbdoazg+t9Omu7/y2sQfjio5gY=; b=ZCPoTKSeD/Qmpi0CFzB1zRHimH
- hCbIrbaZu+qQT7F7SHw7JF2iE+0bHJt6sFS1IVjAWKP1Jpw4Bo51M+7g59YVAuxEqhVF75Oed8SS1
- yKaX0PsbCSrs2BJD+r156XAUgjoFlCkNLfrNnnGsz0BRt/RlwpzKLSl57EyHoX1rN54I=;
+ bh=Hqrsk/pOFe3RylwTTiQUMUxPXAm3ftsN7lB99Lv6Ne0=; b=k9p0J8hOQLCruxa6VgzscVfrKM
+ rUuIkTHwxgfIErs2mpFT9t8m3l280QCNHBMFeXe/YOdIEKRJjh7T5OchgOxmwuNc/xD8Sv5hKTJJH
+ u80WA4rG1R3vD7TqK9KAdZkfvSvz6S8xZL2gwj/1fiBdOFW59Fdmjd4dnR9UNjnwd3FM=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
- ;
- h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To
- :From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
- List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=yrsIIClADAVtCyaVlJbdoazg+t9Omu7/y2sQfjio5gY=; b=b2WsOQUTw2/o4FVuJsC38nOUKQ
- J5PvNj6UySc1eG8h258D8g/gpq65z4YyP9HDHWeppna26nveSJ7fnx+V+aq8nZOb6CdRrL7U7jB3P
- G3zGkYVnjiIMKkphKlM9Ws94VpTouutuskhKZq8bYTrT3ckODqBfSk4Q8a70/1gdXKYE=;
-Received: from tor.source.kernel.org ([172.105.4.254])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ ; h=Cc:To:In-Reply-To:References:Date:Message-Id:From:Subject:
+ Content-Transfer-Encoding:MIME-Version:Content-Type:Sender:Reply-To:
+ Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+ bh=Hqrsk/pOFe3RylwTTiQUMUxPXAm3ftsN7lB99Lv6Ne0=; b=EjgSMSH3y5FgdJKpyWlBrUNPiV
+ sfCfxy4wnPvDbOu/vhvyaTUoXV4nZlZT3UWYfv00iytglB0ktHzX4euJvme1he+1+wUWnupTABekm
+ dtT74oLly1ac4K2UHggyKnh+wIInN15mkS4OSN2uoWv0oASpBRIM66syeTpUkFK8FgNE=;
+Received: from sea.source.kernel.org ([172.234.252.31])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xZFH0-000000006YP-0np2
+ id 1xZG62-000000005NU-1fj2
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 03 Dec 2026 22:27:31 +0000
+ Thu, 03 Dec 2026 23:20:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8210960D24;
- Thu,  3 Dec 2026 22:27:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19BDA1F000C2;
- Thu,  3 Dec 2026 22:27:24 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0716B451F3;
+ Thu,  3 Dec 2026 23:20:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE2E51F000CE;
+ Thu,  3 Dec 2026 23:20:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796336844;
- bh=yrsIIClADAVtCyaVlJbdoazg+t9Omu7/y2sQfjio5gY=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=GiNS9B0WQuP+G+9yFgvkTjCmFrkiHVUN+g2lCC6l9XUASh7L7dQfsi+FiaJERCzB2
- Lptnt0A3I3hGRT+TI+L1jx0Rf1XPXV7G5yoioRzqf7r/RREN/HdU+2ugBBH6b0RYfg
- HEa+ciYwquMU15QNHx4/YYgKIMqAA6Jrz+mzBHQvc3u52TjlsFQJTAUOHPMl9ZdHE5
- 1Pma11KWea6WV97kh/F2ORaUBkz4rQ5cPc+wfwOanIiZ8lXLrANq88EySyDbSVHKZJ
- 3iXjEeuyeYVKKnGMBawPwrs03iVoQsCNKll+TxJ/bv7WX24yHns7iLUxX1RyVRQ/gY
- 0fmxub87840TQ==
-Date: Thu, 3 Dec 2026 22:27:22 +0000
-To: Chao Yu <chao@kernel.org>
-Message-ID: <axHsyqbpbwesSbCe@google.com>
-References: <20261104030757.1537720-1-vulab@iscas.ac.cn>
- <233616a7-798e-4229-97e4-0919cc61fc40@kernel.org>
- <3baba04b-5db7-4b97-8284-f6fcef69baa2@kernel.org>
+ s=k20260515; t=1796340008;
+ bh=Hqrsk/pOFe3RylwTTiQUMUxPXAm3ftsN7lB99Lv6Ne0=;
+ h=Subject:From:Date:References:In-Reply-To:To:Cc;
+ b=UHgrC2ZSwXBmIj9qs91xA4H9r+Wup+shdHSjR2jz1xV1ZgynOUoNMrB9rPiUlKI0l
+ 1RXwv8hZ/8Vvo3ZILdkd4tD7l3llYK3U4S+jIo8cd5YanzKdn/wVJj6xgavVO6UF+f
+ 5YQbHk5RRgmm/4bjk+OP8YzKVzbWI6DbbfdztKQsp4EnVTiX3kGnjFX/1K+cBfnEPv
+ 0pu59KsPRFJ25/Ygzv68YIpqrAPeEdge5HMQDhObsXdkRCTulaC0QM9DxJ/XErgBOh
+ /UyhbLc2/qYr2O+J1hOUKSyUHk2v0PuouASb/GKLDbtevxHoS/R9KrtKz6Uedmn0H6
+ EO6QesMswpzqA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+ by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id
+ D3CF3391B141; Thu,  3 Dec 2026 23:20:08 +0000 (UTC)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <3baba04b-5db7-4b97-8284-f6fcef69baa2@kernel.org>
-X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xZFH0-000000006YP-0np2
-Subject: Re: [f2fs-dev] [PATCH] f2fs: log the inline-data inode before
- dropping its reference
+Message-Id: <179634000765.710291.3354531576091728792.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 23:20:07 +0000
+References: <20261201183649.4162618-1-daeho43@gmail.com>
+In-Reply-To: <20261201183649.4162618-1-daeho43@gmail.com>
+To: Daeho Jeong <daeho43@gmail.com>
+X-Spam-Score: 0.8 (/)
+X-Headers-End: 1xZG62-000000005NU-1fj2
+Subject: Re: [f2fs-dev] [PATCH v2] f2fs: don't run out of free sections in
+ the dry run of resize_fs
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -92,58 +92,47 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: Jaegeuk Kim via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: Jaegeuk Kim <jaegeuk@kernel.org>
-Cc: Wentao Liang <vulab@iscas.ac.cn>, "linux-f2fs-devel@lists.sourceforge.net"
+From: patchwork-bot+f2fs--- via Linux-f2fs-devel
  <linux-f2fs-devel@lists.sourceforge.net>
+Reply-To: patchwork-bot+f2fs@kernel.org
+Cc: daehojeong@google.com, kernel-team@android.com,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/01, Chao Yu via Linux-f2fs-devel wrote:
-> Jaegeuk,
-> 
-> I think we should merge the patch from Wentao as the first one sent the patch.
+Hello:
 
-I don't see the original patch. Wentao, can you post the patch to the mailing
-list again?
+This patch was applied to jaegeuk/f2fs.git (dev)
+by Jaegeuk Kim <jaegeuk@kernel.org>:
 
+On Tue,  1 Dec 2026 10:36:49 -0800 you wrote:
+> From: Daeho Jeong <daehojeong@google.com>
 > 
-> Rather than below two:
+> f2fs_resize_fs() migrates the blocks in the range to be shrunk in a dry
+> run before freeze_super(). Checkpoint is blocked there to protect
+> MAIN_SECS, so the space freed in the meantime can't be reused, while GC
+> and other writers keep using free sections in the remaining area. On a
+> busy filesystem, free sections can run out and we hit the below.
 > 
-> https://lore.kernel.org/linux-f2fs-devel/20261118-f2fs-gc-v1-1-297612253f6c@gmail.com
-> https://lore.kernel.org/linux-f2fs-devel/20261125103502.30568-2-fourier.thomas@gmail.com
-> 
-> On 11/11/26 16:24, Chao Yu wrote:
-> > +Cc f2fs mailing list
-> > 
-> > On 11/4/26 11:07, Wentao Liang wrote:
-> >> gc_data_segment() calls iput() and then formats inode->i_ino into the
-> >> error message.  If that was the last reference, the inode has been
-> >> evicted and the inode number is read from freed memory.
-> >>
-> >> Move the message ahead of iput() so it is emitted while the inode is
-> >> still pinned.
-> >>
-> >> Fixes: fc01008c92f4 ("f2fs: fix to do sanity check on F2FS_INLINE_DATA flag in inode during GC")
-> >> Cc: stable@vger.kernel.org
-> >> Assisted-by: DeepSeek-V4.1-Flash and OpenAI Codex
-> >> Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-> > Reviewed-by: Chao Yu <chao@kernel.org>
-> > 
-> > Thanks,
-> 
-> 
-> 
-> _______________________________________________
-> Linux-f2fs-devel mailing list
-> Linux-f2fs-devel@lists.sourceforge.net
-> https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
+> [...]
+
+Here is the summary with links:
+  - [f2fs-dev,v2] f2fs: don't run out of free sections in the dry run of resize_fs
+    https://git.kernel.org/jaegeuk/f2fs/c/029b14ff22f2
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
 
 
 _______________________________________________
