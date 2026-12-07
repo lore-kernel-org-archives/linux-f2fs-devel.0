@@ -1,92 +1,101 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B4A606A31D
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon,  7 Dec 2026 17:47:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C3F6606A339
+	for <linux-f2fs-devel@archiver.kernel.org>; Mon,  7 Dec 2026 18:22:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=c8jPIQG7;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Pg0jU6xw;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=g++K/Tyx;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npB4Cc//
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=jQo87nJR;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Swr2EHpH;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=A6YDZLIP;
+	dkim=neutral header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h0Rk6ln1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
-	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:In-Reply-To:MIME-Version:References:
-	Message-ID:To:Date:Sender:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=rAkJEm1K1ibkq0rNceEOl83Xm9VHu24w1HFoFZJeaUg=; b=c8jPIQG7ojNnD9HzhGb7Lty1l3
-	UFsqxGlZiygMSK71Ok1uLIQDOeHJeTTg7k6vDxs45ma25J0N8NYiVaO5rzBiPtJK5Nkuo9zVcClV+
-	HYItJR2bG5te8+hzcJXsWijm7gxXGljycBIj+wZRdoJwBqaEG43g9GnHSqKz/lp5/HPU=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Subject:References:In-Reply-To:From:To:MIME-Version:Date:Message-ID:Sender:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
+	bh=cKcCBX1vEEk90AQlq22w3docWA/X/yYMHlIPMw7gzug=; b=jQo87nJRJAPNqHabFsWumvPY8e
+	sfFMmmkC2XO6IVpaAkd7/K1pUJRZCJhQgkkGQBsiIsD+dQEn8U01naxMxIWOSqBrhIaT0A3GldIg3
+	T/bypeSZ516DEiEVQJPwKxDSJ7O+k2M6AYaRyC0jD76S+kuPt6VZlE1Vw3ERPJt4b9xY=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xacnl-000000006BS-3GY6;
-	Mon, 07 Dec 2026 17:47:01 +0000
+	id 1xadMB-000000005Es-1kWG;
+	Mon, 07 Dec 2026 18:22:35 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <zlang@kernel.org>) id 1xacnk-000000006BB-1uA9
+ (envelope-from <m.wilczynski@samsung.com>) id 1xadM9-000000005El-3FDe
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 07 Dec 2026 17:47:00 +0000
+ Mon, 07 Dec 2026 18:22:33 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=In-Reply-To:Content-Type:MIME-Version:References:
- Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:
+ d=sourceforge.net; s=x; h=References:Content-Type:Content-Transfer-Encoding:
+ In-Reply-To:From:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=e6BpEZFbG4YHGikiLTRUl6D3VGxFz2I3XShVq/VupxU=; b=Pg0jU6xwA8tNfoAXtwSQvhDMeI
- OoU4S5CDp+TyoRzcvvpDRf3TQof+epUwC+GR0lyfro3mzdZ/CiaKTzlP1NBaxKQC8qZ0tuMUt3mnN
- cvLZqNAnJ74JmwmBKSGYA0rkl5FjMGJAg68jYRCO7wr6wuUUYngwjBmxDVv89erueMsI=;
+ bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=; b=Swr2EHpHRkvAEQ159S4JZEFEFW
+ bmvXAN82WB5TOBNEiI+c7lCI4bqHMKMEYhB3ibiNY8T5zD32SPSaUfFPjGIsxlfYYITtl/YFhIKGT
+ u3qBn7hQ+EykiY7Ekp8015HeeRChmj2DYykDG9LTKJ5ktfQ0s89y2oTMY1eC2ZV/QRuQ=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To
- :From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+ h=References:Content-Type:Content-Transfer-Encoding:In-Reply-To:From:Cc:To:
+ Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=e6BpEZFbG4YHGikiLTRUl6D3VGxFz2I3XShVq/VupxU=; b=g++K/TyxyaKsq4uC5zPJ9mjLtv
- 78rQCG5IrBcPQ1X7cDaVGZGXJ6uEYWRu7LAohsNO7BunQteJ8d7IOseK6OY91zBqNkHr77gfVE773
- p0gV0IrrpfGrrHKIQQDu+LVhIjJOt80jT0LeO12bxql+qVtooBwedksls7hHhBzx9PAU=;
-Received: from sea.source.kernel.org ([172.234.252.31])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=; b=A6YDZLIPp3RokCks+Ok0a6t4Mq
+ fn3aK8tNB6qfPKGiurLbycNCcMNNgy7XapyRxl9aSVv1i3YnGcu0DMjNVq7yrh4SPmEcp/W+f2/iO
+ QB7e/8zzKjHXgg1dfmc3JZt+wFolOIR4Et+esu9sjAhroTlHqhYKTNCTcL91ddmgZCpk=;
+Received: from mailout2.w1.samsung.com ([210.118.77.12])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xacnh-000000008Ci-3Yt9
+ id 1xadM7-000000004IX-3oit
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 07 Dec 2026 17:47:00 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7361B42A6D
- for <linux-f2fs-devel@lists.sourceforge.net>;
- Mon,  7 Dec 2026 17:46:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27A461F00936;
- Mon,  7 Dec 2026 17:46:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796665612;
- bh=e6BpEZFbG4YHGikiLTRUl6D3VGxFz2I3XShVq/VupxU=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=npB4Cc//7eC6LHD9nWhy3mlnKjb5WwiQ0pp1kM6CUHewL7rsuIeaVKfNK765LXolm
- Y4mXPPBL2KrhtldYiohlgzPXzti32xUrz0PTQM5zvmXtGENaLqZqrZ1eZBcElSTgad
- u+KSLwAU/QQmlqlKb4EgaMtRt6giV0aO5wYx72BOWEauXqpCk/HsqO6me5BV0iy45r
- wecDQN2wgytX1XpMSJHYiYeUI2soJzeKDhwgu1OTOZRHo2cGx47KpJ54tV0UbdcQ2E
- q3hO4JkYoKGFcqwyYjEhP89/Ug4sAIx3dsT+EO3+gPAHlpTtgx+WqOJezN0Ofan4c5
- XB//9fa+3bPFA==
-Date: Tue, 8 Dec 2026 01:46:43 +0800
-To: Anand Jain <asj@kernel.org>
-Message-ID: <axbjDFRo6Mfu07xl@zlang-mailbox>
-Mail-Followup-To: Anand Jain <asj@kernel.org>, fstests@vger.kernel.org, 
- linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org,
- linux-xfs@vger.kernel.org, 
- linux-f2fs-devel@lists.sourceforge.net
-References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
- <20261130-f_fsid-v2-20-c11fd1a5eaeb@kernel.org>
+ Mon, 07 Dec 2026 18:22:33 +0000
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+ by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id
+ 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027;
+ Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com
+ 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+ s=mail20170921; t=1796667744;
+ bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=;
+ h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+ b=h0Rk6ln19s80kwcezpd3wl6zDMTTNYa7eb4kfnzNfkb5qWadcZuKHKWangcMcksbH
+ VH39eXJuwp68O/lt7OZR2D6d1On56TjsoLv+oyJBTvInAHdjkp83vI1JKCxa1mAfZ3
+ mj9ln/9YlfKpK+OZkoOwAbhuw69o3AO+A03ANLWs=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+ eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+ 20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c~vC8tKtd_z1164611646eucas1p1G;
+ Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+ eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+ 20261207182222eusmtip15a8acf0127ba68b74a827892d5bd1447~vC8rOi5Mm2962829628eusmtip1a;
+ Mon,  7 Dec 2026 18:22:21 +0000 (GMT)
+Message-ID: <b4d2a4cb-50c0-45ec-9228-5cda23e21fae@samsung.com>
+Date: Mon, 7 Dec 2026 19:22:21 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261130-f_fsid-v2-20-c11fd1a5eaeb@kernel.org>
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xacnh-000000008Ci-3Yt9
-Subject: Re: [f2fs-dev] [PATCH v2 20/20] fstests: verify f_fsid for cloned
- filesystems
+User-Agent: Mozilla Thunderbird
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <axYg7RGyOhgTTheN@google.com>
+X-CMS-MailID: 20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c
+X-Msg-Generator: CA
+X-RootMTR: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <CGME20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747@eucas1p2.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-16-a53bffa82fbb@samsung.com>
+ <axYgcgKnVdGxkv2M@google.com> <axYg7RGyOhgTTheN@google.com>
+X-Spam-Score: -0.5 (/)
+X-Headers-End: 1xadM7-000000004IX-3oit
+Subject: Re: [f2fs-dev] [PATCH v3 16/18] lib/lz4: take lz4 PR #2216's lz4hc
+ hash chain search speedup
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -96,155 +105,83 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: Zorro Lang via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: Zorro Lang <zlang@kernel.org>
-Cc: linux-xfs@vger.kernel.org, linux-ext4@vger.kernel.org,
- linux-btrfs@vger.kernel.org, fstests@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net
+Cc: linux-doc@vger.kernel.org, Dave Hansen <dave.hansen@linux.intel.com>,
+ linux-mips@vger.kernel.org,
+ "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+ linux-mm@kvack.org, Bill Wendling <morbo@google.com>,
+ "H. Peter Anvin" <hpa@zytor.com>, Alexander Gordeev <agordeev@linux.ibm.com>,
+ Sungguk <sungguk.na@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ linux-s390@vger.kernel.org, Herbert Xu <herbert@gondor.apana.org.au>,
+ Magnus Lindholm <linmag7@gmail.com>, Helge Deller <deller@gmx.de>,
+ x86@kernel.org, Russell King <linux@armlinux.org.uk>,
+ Eric Biggers <ebiggers@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Yann Collet <yann.collet.73@gmail.com>, Matt Turner <mattst88@gmail.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ "S. Biplab Raut" <Biplab.Raut@amd.com>, Sven Schnelle <svens@linux.ibm.com>,
+ llvm@lists.linux.dev, Vasily Gorbik <gor@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, linux-alpha@vger.kernel.org,
+ Richard Henderson <richard.henderson@linaro.org>, linux-crypto@vger.kernel.org,
+ Nathan Chancellor <nathan@kernel.org>, Nick Terrell <terrelln@meta.com>,
+ Borislav Petkov <bp@alien8.de>, Jaegeuk Kim <jaegeuk@kernel.org>,
+ Gao Xiang <xiang@kernel.org>, linux-arm-kernel@lists.infradead.org,
+ Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, linux-parisc@vger.kernel.org,
+ Jonathan Corbet <corbet@lwn.net>, Nick Desaulniers <ndesaulniers@google.com>,
+ linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+ Minchan Kim <minchan@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+ Justin Stitt <justinstitt@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>, linux-erofs@lists.ozlabs.org,
+ David Laight <david.laight.linux@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 07:03:22PM +0800, Anand Jain wrote:
-> Verify that the cloned filesystem provides an f_fsid that is persistent
-> across mount cycles, yet unique from the original filesystem's f_fsid.
+
+
+On 12/7/26 04:01, Sergey Senozhatsky wrote:
+> On (26/12/07 11:58), Sergey Senozhatsky wrote:
+>> On (26/12/02 18:33), Michal Wilczynski wrote:
+>>> lz4hc levels 3 to 9 spend most of their time in the hash chain loop of
+>>> LZ4HC_InsertAndGetWiderMatch(). In v1.11.1 that loop reads more values
+>>> than x86_64 has general-purpose registers, and tests for an external
+>>> dictionary on every candidate, even when none is loaded. On the 4K
+>>> pages zram compresses, v1.11.1's lz4hc is slower than the fork it
+>>> replaces.
+>>>
+>>> Take the lz4hc.c change of upstream pull request #2216, "lz4hc: speed
+>>> up the hash chain search without a dictionary": input without a
+>>> dictionary gets its own copy of the search, without the external
+>>> dictionary branch, which checks the maximum match length on pointers
+>>> it already holds. Output is unchanged.
+>>>
+>>> The pull request is not merged yet. If upstream changes it, this patch
+>>> follows; once a release has it, the next re-sync replaces this patch.
+>>> Note the change in lz4_deps.h's description of upstream/.
+>>>
+>>> Link: https://protect2.fireeye.com/v1/url?k=5b5d5526-3ad64061-5b5cde69-000babff99aa-cc3caba8e94f1042&q=1&e=6caaac6b-409b-47c1-97e5-17a95b024f96&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2216
+>>
+>> Worth noting that this and next PRs are not merged upstream yet,
+>> as far as I can tell.  Do we want to wait until they are merged?
 > 
-> Signed-off-by: Anand Jain <asj@kernel.org>
-> ---
->  tests/generic/908     | 88 +++++++++++++++++++++++++++++++++++++++++++++++++++
->  tests/generic/908.out |  2 ++
->  2 files changed, 90 insertions(+)
+> Ah, #2217 was closed in favor of #2230.  It probably makes sense
+> to not take any un-merged PRs (now and in the future).
 > 
-> diff --git a/tests/generic/908 b/tests/generic/908
-> new file mode 100644
-> index 000000000000..ae30c0c263e4
-> --- /dev/null
-> +++ b/tests/generic/908
-> @@ -0,0 +1,88 @@
-> +#! /bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +# Copyright (c) 2026 Anand Jain <asj@kernel.org>.  All Rights Reserved.
-> +#
-> +# FS QA Test No. 908
-> +# Check that the cloned filesystem provides an f_fsid that is persistent
-> +# across mount cycles if the block device maj:min remains unchanged.
-> +#
-> +# Currently, there are three different approaches for deriving statfs f_fsid:
-> +#   - XFS and F2FS: f_fsid is a hash of the uuid and dev_t.
-> +#   - Ext4: f_fsid is a hash of the uuid only.
-> +#   - Btrfs: f_fsid is a hash of the uuid for the original filesystem,
-> +#            and a hash of the uuid and dev_t for cloned filesystems.
-> +#            Mount order determines which is identified as the original
-> +#            versus the cloned filesystem.
-> +#
-> +# For Btrfs and Ext4, use external tools to update the uuid
-> +# and ensure a unique/consistent f_fsid for cloned filesystems.
-> +
-> +. ./common/preamble
-> +
-> +_begin_fstest auto quick mount tempfsid
-> +
-> +_require_test
-> +_require_loop
-> +
-> +_fixed_by_fs_commit btrfs df84f6c77377 \
-> +        "btrfs: use on-disk uuid for s_uuid in temp_fsid mounts"
-> +_fixed_by_fs_commit btrfs c2a74ed0494c \
-> +        "btrfs: derive f_fsid from on-disk fsuuid and dev_t"
-> +_fixed_by_fs_commit btrfs 72de4807ba84 \
-> +        "btrfs: derive f_fsid with dev_t only when temp_fsid is active"
-> +
-> +_cleanup()
-> +{
-> +	cd /
-> +	rm -r -f $tmp.*
 
-Do this after _destroy_cloned_loop_devs. And you might want to remove
-TEST_DIR/$seq as well.
+Agreed, the intention is to carry only merged changes, ideally released
+ones (#2230 is merged already, just not released yet).
 
-> +	umount $mnt1 $mnt2 2>/dev/null
-    ^^^^^^
-_unmount
+I carried those patches in v3 so as not to regress zram, as explained in
+the cover letter. v4 will drop 16-18 and take only what upstream has
+merged.
 
-> +	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
-> +}
-> +
-> +rm -rf $TEST_DIR/$seq 2>/dev/null
-> +mkdir -p $TEST_DIR/$seq
-> +# Setup base loop device and its clone
-> +devs=()
-> +_create_cloned_loop_devs devs
-> +mnt1=$TEST_DIR/$seq/mnt1
-> +mnt2=$TEST_DIR/$seq/mnt2
-> +mkdir -p $mnt1
-> +mkdir -p $mnt2
-> +
-> +# Mount both filesystems simultaneously using mandatory clone mount options
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-> +						_fail "Failed to mount dev1"
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-> +						_fail "Failed to mount dev2"
-> +
-> +# Capture baseline filesystem IDs for comparison
-> +fsid_scratch=$(stat -f -c "%i" $mnt1)
-> +fsid_clone=$(stat -f -c "%i" $mnt2)
-
-Should we check that fsid_scratch and fsid_clone are not equal here?
-
-> +
-> +# Verify that the fsids remain stable after a mount cycle, even when the
-> +# mount order is reversed.
-> +_unmount $mnt1
-> +_unmount $mnt2
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-> +						_fail "Failed to mount dev2"
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-> +						_fail "Failed to mount dev1"
-> +
-> +# Compare post mount-cycle values against the baseline
-> +fsid_mnt1=$(stat -f -c "%i" $mnt2)
-> +fsid_mnt2=$(stat -f -c "%i" $mnt1)
-
-Assigning $mnt2 to fsid_mnt1 (and $mnt1 to fsid_mnt2) is quite confusing.
-How about naming them fsid_first and fsid_second (or others you feel better).
-
-Also, it looks like fsid_mnt2 isn't used anywhere later on. Shouldn't we
-check it?
-
-Thanks,
-Zorro
-
-> +
-> +case "$FSTYP" in
-> +btrfs)
-> +	[[ "$fsid_mnt1" != "$fsid_scratch" ]] && \
-> +		_fail "fsid does not match the original filesystem"
-> +	;;
-> +xfs|f2fs|ext4)
-> +	[[ "$fsid_mnt1" != "$fsid_clone" ]] && \
-> +		_fail "Cloned filesystem f_fsid is inconsistent"
-> +	;;
-> +esac
-> +
-> +echo Silence is golden
-> +
-> +_exit 0
-> diff --git a/tests/generic/908.out b/tests/generic/908.out
-> new file mode 100644
-> index 000000000000..e07ef7c28d50
-> --- /dev/null
-> +++ b/tests/generic/908.out
-> @@ -0,0 +1,2 @@
-> +QA output created by 908
-> +Silence is golden
-> 
-> -- 
-> 2.43.0
+Best regards,
+-- 
+Michal Wilczynski <m.wilczynski@samsung.com>
 
 
 _______________________________________________
