@@ -1,42 +1,42 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777AA606A31F
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon,  7 Dec 2026 02:16:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 583D7606A31F
+	for <linux-f2fs-devel@archiver.kernel.org>; Mon,  7 Dec 2026 02:58:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=j1XAv2Yx;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=QMJUOzEK;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=SfQIOrLY;
-	dkim=neutral header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=drtYSFQ0
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=HpOn/de1;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=c+DLdhQW;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=KElItJzI;
+	dkim=neutral header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ZpQnx3fO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:In-Reply-To:MIME-Version:References:Message-ID:To:From:Date:Sender:
 	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
 	:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=TWMEIIsTykz0oClFdzmmjPfvPu1eP2gfoswwmG0lFd4=; b=j1XAv2YxfuyUpAMeXJ4ckvPiqG
-	O4RgGCgcpxPCEnMp5L+vWEqiAFNwwHxDaROAbir+N6tVV13jhScwSTZQhI3V7ZpTW/rAe0t02n2+Q
-	DZVG5sopDL7FJISRf1eNRmV8DjMbjYrMda0UqhpkSzkE7MiagtIRiSPePf+cgc3IhPHQ=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=FMzCh8u3Vlb/pv+ECQs2G0zcBD7bUaz+P2BePJVVFOo=; b=HpOn/de1CDCW2y7cPdjgluIPl9
+	FcUzIuNdnp5uECVoq2v8k82LioIZ59ciNx8bNLnOcrokMFyD8zb/D+Uq6WLDIAinyRtPdPYXrd9Be
+	smSR6iuYKCn65N8biNLy7FW6+y3ZnWgKBtpdQ4u7Ip6ASYwmP1Xe2stmNAAaRW1ULUcc=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xaOGv-0000000055p-3zPo;
-	Mon, 07 Dec 2026 02:16:09 +0000
+	id 1xaOvt-000000005c8-0NjJ;
+	Mon, 07 Dec 2026 02:58:29 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <senozhatsky@chromium.org>) id 1xaOGt-0000000055h-3F29
+ (envelope-from <senozhatsky@chromium.org>) id 1xaOvi-000000005bw-2Ezk
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 07 Dec 2026 02:16:07 +0000
+ Mon, 07 Dec 2026 02:58:18 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=In-Reply-To:Content-Type:MIME-Version:References:
  Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=; b=QMJUOzEKdeqzZQ7zY/vsb/TD+k
- 9mmWBW4QVqnkRvPuvGiB5IpZxg4WBPEPbn4dxxry5buQp61Z2IclLkbJUn/uj9FkVf4mKU5txfotb
- XtjgRsENSqBQTh/fl2E/rhgLllVr5N+IR4/jhEme6ivHFLY2ybFsO07Ir7vCmVztj+E4=;
+ bh=9tNyrEgyfvaOEfS1Db7PU6E0LQtz/oa0I8Ok+0LS6C8=; b=c+DLdhQWy/4eVmL4i99GaJqnpU
+ 8bZI+ND0eShvzRr1EejnpArPUWMIIKX8Vvr+4ENzpO8OGFsNB+2bfTGPCYSwtf0R5/FBCPb6vC6XC
+ 31n714/DwHtvKg3DIb7Q7nE1VmpLV+HUceYmLC+tWchi4RjBBLQmGs8q26t1VSAdNZHM=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To
@@ -44,81 +44,78 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=; b=SfQIOrLYzKQP9X0ou52EFjP3EV
- QpwLFPBun+ribFO9+HNU+7iaPcKTSr/QkJ442Um5mn0RqQYrCXUSu1FHv1rwix4xvjxRDSgRFaQtn
- lliIncygyI/CPE264GRpa9JzRGsuujbjG5h1pQCWYYKilw6Pq2Zlcr8D7bbxuM79dmnU=;
-Received: from mail-vk1-f177.google.com ([209.85.221.177])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ bh=9tNyrEgyfvaOEfS1Db7PU6E0LQtz/oa0I8Ok+0LS6C8=; b=KElItJzINvncw3hMhWrzLR4RPZ
+ F+SS4KCDW6zLpSGTSHIEszGBU/zR8gBll5jKYEzQ2AJL6V2XvHcwRrmKahfSur+uujqbykfd4auhR
+ sideFcEJjNEsI8QifBbSPUhw2CcNqGniaBchsGDlhnoQnzzI9XnZbugAwJhHLa50kuZE=;
+Received: from mail-dl1-f51.google.com ([74.125.82.51])
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xaOGs-000000004Lx-0lMD
+ id 1xaOvg-000000002Sv-3ylU
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 07 Dec 2026 02:16:07 +0000
-Received: by mail-vk1-f177.google.com with SMTP id
- 71dfb90a1353d-5f0394b923aso275263e0c.3
+ Mon, 07 Dec 2026 02:58:18 +0000
+Received: by mail-dl1-f51.google.com with SMTP id
+ a92af1059eb24-1b546061d58so6536564c88.1
  for <linux-f2fs-devel@lists.sourceforge.net>;
- Sun, 06 Dec 2026 18:16:06 -0800 (PST)
+ Sun, 06 Dec 2026 18:58:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=chromium.org; s=google; t=1796609760; x=1797214560;
+ d=chromium.org; s=google; t=1796612291; x=1797217091;
  darn=lists.sourceforge.net; 
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=;
- b=drtYSFQ0s6sirKYq5duoA59yQgXTS/8gKFGea34a6i8bi/tX5IJiV663IwLtPAJ9ZL
- 4waLLwCtziBcf8eDpVZ2wBVchyiSTpR4Tzg3h6i2UGkXT9Ui1P1qq4GOLIYLbcoG7S2o
- AO4wne1KhMGeOaQmGtdFJ6Di/r6ozfoDEQQ1E=
+ bh=9tNyrEgyfvaOEfS1Db7PU6E0LQtz/oa0I8Ok+0LS6C8=;
+ b=ZpQnx3fObGpduhV3E1L2PXCLgTBmdJRkzFsqoUuDIoszi4Rwua2HFgV++aL/2KTGhZ
+ C+HVxsmCE4FOxpqfIgsj6lJan7berCfzD4wxosmuxCxKPwDDXRSJ1+kPeNjIKZ06e3rm
+ T2gspRVKFPv7+bRF31ZD2yoSasTsiQ+ItzZbI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796609760; x=1797214560;
+ d=1e100.net; s=20260707; t=1796612291; x=1797217091;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=;
- b=kBd/IlaGhB81Phopr/QDFLXXWHpry+jxiUf1u9ti+03HnSyo016sXIKiRx/eYKb/o9
- aFWSaKKEPg3tMqc46paRsJ7cLBv9G4GuJssMME8x5uRXnLS0VhbL3Jiq8P39XT01afRi
- q55uxcdGbhl4nwqSasZBh8h6Cls5KooNAg9N1GpCMlA1KcMseCFaIailtt76pIbhVx0R
- mn0jnZFaO70uLpNhiW4jyI2QRbcpLyhBT1Psbgxd/TNogZBAcxF9Fuak2utUsxNjNJze
- MlAmT5nVcJhcfpxknmS5tvqppFdpx1+23ETwHvD5MSpxdYFTLwrLJEj82M/uaNLnR/SC
- U6UA==
+ bh=9tNyrEgyfvaOEfS1Db7PU6E0LQtz/oa0I8Ok+0LS6C8=;
+ b=LSuCxCEBdvllXv8q5hSm6ub3M8kf+tzeCTDYq+Hklz0kGQkuLDwiVvmiHu7wlWcD3h
+ OmztUX1L4Eiw/QA/aZGuLaGcohAU8AV559itAJWHjbLNyrTmrbSI7FHSGuZ2A92jwAzH
+ dUA6IBnp2HD5dL3aLQWUauzQWuhGML8p8Cbe3B3xb8ih4GjzpaFsMV4231Z1CQfXJq7x
+ pHUeoKsYS6Dg8uV/fg17zLldC03AxshUDor5MTLh6ePjn4pcDRGacZmjfUFAp1i46lqU
+ y7xjvTQuAoKiAKqPkRu2T+mlQEFXvK2ZfQfvQ07P3X3f8qFbIrM/9+5DNf5POfFdOGJc
+ rghA==
 X-Forwarded-Encrypted: i=1;
- AL+hErE42bSAP5Z8DVHRVHHjQL1uFAZTqcIkAg1A4cxevm86vMConWEWrFHZUrimiz0Z151xV/K+8enunUtWkYX6Evmu@lists.sourceforge.net
-X-Gm-Message-State: AB4q+uFdWzPOIHubkyYPiyLHt3hV7/Xd9gdZjq2/QwLYCtRMNi+56J2r
- p661G7egw7+Z7J5l6t+BUL3gqnOSVP3RqN3ABxEeMKRcv/cIxb3CVYCnbsm2+zhK9Dogmv/Ubkx
- qCZA=
-X-Gm-Gg: AZFdTZfYISXP2iO0zT5Vwrvojucr/sLpvs/e0GBaYanHFZSg+3YJh5F+suYf0v5KIrk
- 04ojwQB+vk2b4svgfqfBUxfAOj0IwWwpe6wGe8eZj5kY6ZqpZsz0BBrIIZfuPfIYW0D/B7s5vdf
- 1+DjFf3OpgGPjqxSywIxhcAAB/m+9nFwBOYL4hdpbq3psKUGFqd1DpsiXWSjiimT2njmdNSt7on
- J4rD6/5biUJseKyD9J8Jpubx4zTakdZLBfOhoRc8h0JsRzeQiE+Bd79Kw4cH+oONzu0TPvzeXOD
- XsdeBXbgPZY6fkxY8dRePwY3/6maaZElBn7ZJfwWSzMRlun6ez0jlkA6BkXQk72GI4g5JlHNL1V
- 2M9hXRsOMCzletpGN9xu0VzjD9NMpXRC53uu6OG3WS5f96wpwDhcBH73FiTgMP9nbhujxL/Q5Tt
- Jx9ngVD8osK6aPdIR9cR4cVzgOr/EkFMerY7svqGvOD/jrW7S8nYxzmXovWHuEnYvg3lXLN3wek
- mfZWnnfWydcCWqv1j6AdqO1xqI/VqHCRJP9zZCONxASE0yFNpG/sJnrhauU87zEatX0NWJ3vgGv
- ULKFvoXAE1uV3yyoqyuU2e0aR8q9OqJDiyJ8Y2muCbmOZU5rbNPHnngN/P3+KoCF6vr0
-X-Received: by 2002:a05:7301:a05:b0:387:46bb:75f6 with SMTP id
- 5a478bee46e88-38752129223mr9035367eec.25.1796606066300; 
- Sun, 06 Dec 2026 17:14:26 -0800 (PST)
+ AL+hErHo+F+K0FnDZJJR24wtoBdmUbjdQyIj8BtVLsV2n84uyIcvLZM250waitBf5eCBwXC8HDRiuEP31EvxxXKwezEg@lists.sourceforge.net
+X-Gm-Message-State: APuU4Z/azfwxSNgRSn+9m+MUpt+/eL+cCkoGZQa++lCJaXYu/AfUFSKT
+ W3KiSPuEsMjA9RsWsy31NA53bSj32haLTVsNX0J73+0xcQj9x5U7TINnNvmRbmH0bA==
+X-Gm-Gg: AZFdTZdbwxakAxFH2r6/7RIDuyki6gaWoxVaED4kBZr1Zd0v3t2KM5lee4XWhab98Fx
+ dewRaVQRCNskGass1pDxn0RaIfs8Au76EYdstidMJvI+Dksu3LHvQJ/S2oVQcelwceguc5ODAld
+ xAvjfYB+g3bt115MSysVL2Xyvecny/uWKhAVAuCRGflZztOBH1PO2KF9dJ+x6dhcKXiInw0DEO1
+ Bd3CYLWsfvqwP4pZ+3KMHOOAFNX1KK50GPvC1uh2ggW7ZuDHzGNznPb/iSyX5aiqcMK2YxXY06H
+ TIAMCTPTP+Z07LZuF5XrH+f4XxmhBuKmGiZ0zwUHi8QmuRhLy8U8NTTYsjYgDZqfVWz5iVlb3gv
+ Q704/3+M4427Dy9RGnzm8meEMd/bgESOBmQVO9gVN41Ear/z93R1cZVSvE49J8ch/HUKqM/2Z7I
+ qyis8LFInFAX+l4SrztfPkdCNqvuqETwKTT51zbfdD0TUvTC91bVsY8Y1zvil2iEkh6fMqHque/
+ T0Sz2nKh53eZ/+GZRleqY+eUMkyO2q5GOf8n4xUxwHTTOiEE8ESpsyKZiT6dl/dQcKUW5RM+0Of
+ W74Lbt18P1RZsQjWYHSbnmjR3cyETS+pOjgse0CURnwu1LSJ3+bYE1NoXpDfQqIRZUBw
+X-Received: by 2002:a05:701b:270d:b0:1b5:32d7:7d73 with SMTP id
+ a92af1059eb24-1b5d710bb33mr9853377c88.30.1796612291287; 
+ Sun, 06 Dec 2026 18:58:11 -0800 (PST)
 Received: from google.com ([2a00:79e0:2031:6:c478:7b0d:d73b:e808])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-387521bb368sm55257609eec.10.2026.12.06.17.14.18
+ a92af1059eb24-1b5d6323d8esm34601597c88.0.2026.12.06.18.58.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 17:14:25 -0800 (PST)
-Date: Mon, 7 Dec 2026 10:14:16 +0900
+ Sun, 06 Dec 2026 18:58:10 -0800 (PST)
+Date: Mon, 7 Dec 2026 11:58:01 +0900
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
 To: Michal Wilczynski <m.wilczynski@samsung.com>
-Message-ID: <axYIOrW13VTnj8D3@google.com>
+Message-ID: <axYgcgKnVdGxkv2M@google.com>
 References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
- <CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
- <20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
- <axDTLreo7yRoRPrp@google.com>
- <2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
+ <CGME20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747@eucas1p2.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-16-a53bffa82fbb@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
+In-Reply-To: <20261202-lz4-vendor-upstream-v3-16-a53bffa82fbb@samsung.com>
 X-Spam-Score: 2.2 (++)
-X-Headers-End: 1xaOGs-000000004Lx-0lMD
-Subject: Re: [f2fs-dev] [PATCH v3 13/18] zram: lz4hc: compress levels above
- 9 as level 9
+X-Headers-End: 1xaOvg-000000002Sv-3ylU
+Subject: Re: [f2fs-dev] [PATCH v3 16/18] lib/lz4: take lz4 PR #2216's lz4hc
+ hash chain search speedup
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -142,36 +139,51 @@ Cc: linux-doc@vger.kernel.org, Dave Hansen <dave.hansen@linux.intel.com>,
  Christian Borntraeger <borntraeger@linux.ibm.com>,
  "S. Biplab Raut" <Biplab.Raut@amd.com>, Sven Schnelle <svens@linux.ibm.com>,
  llvm@lists.linux.dev, Vasily Gorbik <gor@linux.ibm.com>,
+ Sergey Senozhatsky <senozhatsky@chromium.org>,
  Heiko Carstens <hca@linux.ibm.com>, linux-alpha@vger.kernel.org,
- Richard Henderson <richard.henderson@linaro.org>,
- Jonathan Corbet <corbet@lwn.net>, linux-crypto@vger.kernel.org,
+ Richard Henderson <richard.henderson@linaro.org>, linux-crypto@vger.kernel.org,
  Nathan Chancellor <nathan@kernel.org>, Nick Terrell <terrelln@meta.com>,
  Borislav Petkov <bp@alien8.de>, Jaegeuk Kim <jaegeuk@kernel.org>,
  Gao Xiang <xiang@kernel.org>, linux-arm-kernel@lists.infradead.org,
  Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org,
  Thomas Bogendoerfer <tsbogend@alpha.franken.de>, linux-parisc@vger.kernel.org,
- Minchan Kim <minchan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>,
+ Jonathan Corbet <corbet@lwn.net>, Nick Desaulniers <ndesaulniers@google.com>,
  linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
- Sergey Senozhatsky <senozhatsky@chromium.org>,
- Thomas Gleixner <tglx@kernel.org>, Justin Stitt <justinstitt@google.com>,
+ Minchan Kim <minchan@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+ Justin Stitt <justinstitt@google.com>,
  Andrew Morton <akpm@linux-foundation.org>, linux-erofs@lists.ozlabs.org,
  David Laight <david.laight.linux@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-1.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FSL_HELO_FAKE,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Michal,
+On (26/12/02 18:33), Michal Wilczynski wrote:
+> lz4hc levels 3 to 9 spend most of their time in the hash chain loop of
+> LZ4HC_InsertAndGetWiderMatch(). In v1.11.1 that loop reads more values
+> than x86_64 has general-purpose registers, and tests for an external
+> dictionary on every candidate, even when none is loaded. On the 4K
+> pages zram compresses, v1.11.1's lz4hc is slower than the fork it
+> replaces.
+> 
+> Take the lz4hc.c change of upstream pull request #2216, "lz4hc: speed
+> up the hash chain search without a dictionary": input without a
+> dictionary gets its own copy of the search, without the external
+> dictionary branch, which checks the maximum match length on pointers
+> it already holds. Output is unchanged.
+> 
+> The pull request is not merged yet. If upstream changes it, this patch
+> follows; once a release has it, the next re-sync replaces this patch.
+> Note the change in lz4_deps.h's description of upstream/.
+> 
+> Link: https://github.com/lz4/lz4/pull/2216
 
-On (26/12/03 15:25), Michal Wilczynski wrote:
-[..]
-> Or I can drop the patch and pass the levels through unchanged.
-
-Let's do that?
+Worth noting that this and next PRs are not merged upstream yet,
+as far as I can tell.  Do we want to wait until they are merged?
 
 
 _______________________________________________
