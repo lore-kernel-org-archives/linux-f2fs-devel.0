@@ -1,108 +1,111 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D6D606A31D
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon,  7 Dec 2026 14:18:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA6B7606A31D
+	for <linux-f2fs-devel@archiver.kernel.org>; Mon,  7 Dec 2026 14:19:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=DeKSdJ8C;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=QXWE3e66;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=aERRXU4o;
-	dkim=neutral header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XMPWd/5k
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=FOvORV7Y;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=mcqATHpP;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=EU1EDXFM;
+	dkim=neutral header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QrpmQMWh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:To:Message-ID:Mime-Version:Date:Sender:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe:List-Id:Subject:To:Message-ID:References:Mime-Version:
+	In-Reply-To:Date:Sender:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=g2OI30xvPMzITF4ux9AuxVAKANNK9JhRk84lYnV56rw=; b=DeKSdJ8CYjX69lJ/6ZzXEAfuOD
-	2XNTqZP10ZNyGzCt0EsUiTi2iT5mpAgiLFQuks/vxy2y4AFHk1BgGp9D255lEIJL9xS1jtwKTV47d
-	lk7KeB0964/yITO2K/dWxQwuSdWhMP020Y1/kE+SkvmWlD5A8iku27eFTycRn4dNtnVU=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=znEC7UW9zohELi4L+O0hk8uY1HVXAvDtri5QBGKu9Kc=; b=FOvORV7YF6ycWYZ3JSzV5eZIAV
+	NtAB86PC5EANaip02t3p3P7FbYnVBL279kzFwS1r5As9FSw5dt62XNRy1bR2wccm5ZrMwQSUT5O7f
+	+f1BKEo7QwTPml1Cg+2Fty8a2nRAzaEGkx+X/4IlV/RekF2tZhdwzRytBXPDuiixPAUo=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xaZY9-0000000040i-3PxB;
-	Mon, 07 Dec 2026 14:18:41 +0000
+	id 1xaZZ0-000000007Kg-2Sle;
+	Mon, 07 Dec 2026 14:19:34 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1) (envelope-from
- <3-74WawwKADQZfhkiQaemiaYWeeWbU.Sec@flex--jprusakowski.bounces.google.com>)
- id 1xaZY6-0000000040a-19je
+ <3_r4WawwKADcciknlTdhpldbZhhZeX.Vhf@flex--jprusakowski.bounces.google.com>)
+ id 1xaZYy-000000007KZ-2UYr
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 07 Dec 2026 14:18:38 +0000
+ Mon, 07 Dec 2026 14:19:32 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Cc:To:From:Subject:Message-ID:
- Mime-Version:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
- List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=8E0wcJTUMiYPXZTv5YjWj6pldHuQPigQHvIUpgtQqNc=; b=QXWE3e66ZloNH58E5bNkQlv9XW
- IxB9nhym2JgmK7inu//SzL9GIZDyZ5qqNVV8+gqxIX/SIuYLShfGJgy1yEsSHPRjlG7GmY+bPGyd2
- nsX4FAOlkp0VxqnH0W1GFEECuCEjRb5Ijjil1ZSKCrw4+AgtR0bC1xeeQyHlgZkeveOo=;
+ References:Mime-Version:In-Reply-To:Date:Sender:Reply-To:
+ Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+ List-Help:List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:
+ List-Owner:List-Archive; bh=/FuvS2V7oc0914++UjPkFrzeqJSvgXf0BxErVIc+Des=; b=m
+ cqATHpPT/t/yRfvOUG0nmblVpJ3dtgNnGZrpnK2vvL0uK4TOdGCVSoMlpm5Il2ILMXAeQVf4Pah+d
+ OQsosY2AvryQasJzY6/TuYTi3RfkJ/ByVcsyA8BZgvtJFAqrmyQlL8Scx9iHgKTxxx3Wout9TOZD0
+ f5qNDgisNA+AoZTI=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Type:Cc:To:From:Subject:Message-ID:Mime-Version:Date:Sender:
- Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
- :Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
- References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Type:Cc:To:From:Subject:Message-ID:References:Mime-Version:
+ In-Reply-To:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=8E0wcJTUMiYPXZTv5YjWj6pldHuQPigQHvIUpgtQqNc=; b=aERRXU4oJeXKmpCXNsnWlPId2U
- Mia2ytPAs2od00LfhONqkkwG6BYcbCLZ37jWl/QX/LpibyieQMXye/DgkU3bu+Gtxk+LWTc5SWdiW
- yo5o+NIyJAOOl7hFnYSBclcg+uPb3YQFuZjAe3F69aRcelhdwlXrTHEQO/ixld1WfafA=;
-Received: from mail-ed1-f71.google.com ([209.85.208.71])
+ bh=/FuvS2V7oc0914++UjPkFrzeqJSvgXf0BxErVIc+Des=; b=EU1EDXFMvOgTDqYFmh3SYtV2su
+ eooVOpcEk9gfm3BdG/+2UJbP1IOxHs9A8HzMJ+X4ju7siPAywlWhHTeeqOSMz2ZmsD/E7ogHf2u17
+ kn2i5sgtaSa/MqJEViEusRvKw6OqNUiWmtZ4aUGKugVoxfSjgOlIjeQuGx8vz1VtxmT4=;
+Received: from mail-ej1-f72.google.com ([209.85.218.72])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xaZY5-00000000286-2yly
+ id 1xaZYw-00000000293-0EMd
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 07 Dec 2026 14:18:38 +0000
-Received: by mail-ed1-f71.google.com with SMTP id
- 4fb4d7f45d1cf-6bab3771146so517560a12.3
+ Mon, 07 Dec 2026 14:19:32 +0000
+Received: by mail-ej1-f72.google.com with SMTP id
+ a640c23a62f3a-c5272cf6821so217987366b.3
  for <linux-f2fs-devel@lists.sourceforge.net>;
- Mon, 07 Dec 2026 06:18:37 -0800 (PST)
+ Mon, 07 Dec 2026 06:19:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796653111; x=1797257911;
+ d=google.com; s=20260707; t=1796653163; x=1797257963;
  darn=lists.sourceforge.net; 
- h=content-type:cc:to:from:subject:message-id:mime-version:date:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=8E0wcJTUMiYPXZTv5YjWj6pldHuQPigQHvIUpgtQqNc=;
- b=XMPWd/5k2xzMbayDNqOTJohLt5ZrefGAL/iaTfB7oS8VHTSQqBZMTsHf6WE3420ufb
- 18HatYNdMg9Q8IerYMHK95jotDaVwGzRdjfy4sCm8FemB7ECyhwRyhySXkyzT13BchE3
- jISZJ3bX+hRa5QTwLEWbViyabHUpNON7LCG27R7IvXV+PJnrXEh0FwymVyBFLuBqg3RA
- VnWuDZO4ISya3oSe9UmJUh+y8DeyVeIORQVrNpVMMor9om3IuF7Gjpnj0qHIzyMFGM8+
- ZZJWiSnEPbyrhXBqdiahXyIbB+ShrGbnRIxqGVDSej008AMJivcB9aQeRl5jzvqS6ijN
- XMyg==
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=/FuvS2V7oc0914++UjPkFrzeqJSvgXf0BxErVIc+Des=;
+ b=QrpmQMWhFVMJKjwYTVm7uyLW9VkIfaGqH2zyImMkkClMy1OU40CVe2ibgJPcB1cp9q
+ TxUDNdccLF+GuXQQN9d95hF3AXWECnleLW8rUHRolctWQqR611LkXX9goSeJUBuYxMHO
+ 5GXliZd02byi+u/NMQ9lcvn4I25OmBWohWLa/SRb69OYPqk5b0cGQksGDcm4+UVgsSim
+ PFwNKxaIP/tKUAGXJvu/uONt6Z+aDpQ0G9LS83dpKGy53BkU24tgKq4UvYWX9vks7TYj
+ /IeNbCtLGyVQUHWttaJIq8avaPbwh+pPSStCiLbT1kuEwKECBEwlW0YmIfDmsA7W4ZS/
+ +uIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796653111; x=1797257911;
- h=content-type:cc:to:from:subject:message-id:mime-version:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=8E0wcJTUMiYPXZTv5YjWj6pldHuQPigQHvIUpgtQqNc=;
- b=TutrsXU50u24m8F/ZFMWe+OWTruj3DL+0rnXirJ7HQrtoa7NQgRvkVqRMzQnkAZLJt
- HRJD2rjbEdL6eMeWnmytzabduPQUIXa4nnhPiCZAk2iQ9fUAD5+/0YFmdIgvwzvrNBfc
- AM8pP6W2ZK6hyi4Iw29y2LZEcL6MbQzZhJnK6UgZtKxws6nzpPaz3sqFCfcaQkP0uNi6
- pw2h33zpLN9TOP+ciaqUtry02Qp3rnw/cOIz7oyLQHhrVDLkGq07xOrbGUeqo28CWccI
- vI8oza5ugzCp2i71zX+gy+1ijp3CGDCssQlN+tSayFbWZ+7BBoh4pz5a5jrzw1mWvksK
- FdoA==
+ d=1e100.net; s=20260707; t=1796653163; x=1797257963;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=/FuvS2V7oc0914++UjPkFrzeqJSvgXf0BxErVIc+Des=;
+ b=qXxUbQIHiNkDM+ZigNgdqxog9YzOHdbBEKg8sNoeGlguP0DR1CmmT03/vraQ4oAfFQ
+ k2SN1eSEoYYsH/RD1rQg1eJ84Fl97j7Tkkh15aE4H47mkNdYXbreA8mcTsntOJ1L4wad
+ s42qAivMD0qOh+kUrzHdGFn/RABqQ3HclFQKdqdzPEqT885yvedKaamB4f239d1/7Wtg
+ 8t53MoSji886leeszptoiObf6TN8ldPtyVKqNAXbe4MYyYdWpzfJ09YX1nF2RYx02Kaj
+ gtS60Q6bmAlUnkWeLbaEdD28sy8K4PYbzGaMkHkKSCslAnPEcOtBIMiwpytW8Zeb8Onp
+ O8XQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFazgnh/VVJ0XALjBa1M4+WkZi0QQMaP1qUCUO/j0kpE362SDj4u2h/khfOT7W37xz8syZVKGV+ktvcO9NM01Vn@lists.sourceforge.net
-X-Gm-Message-State: AB4q+uFjGO5dbZELGXEDybH+feuYe6FyqgaP58nXQxKlW4Vk7Wc9Sc/S
- gUT/Kcd2Bbot/oS6vohRzIpT3wY8MKExRa1aPYVWi8Nhg/0GMSsWJj5fYuoPEOgJJBsfv0My83Y
- ENJBJVnMgS8XQAEQlFVQrOjTn8D4LyA==
-X-Received: from wmpo40.prod.google.com ([2002:a05:600c:33a8:b0:4bb:5dac:6e16])
+ AL+hErEM1qBLDDfm3p4dZJw/31iYzGMX8mHsNlWHl5KqMZxQ+mWNcZkJnkDuRmsftkcXaUtP4PuM+2D0gUN2ydYnRcQW@lists.sourceforge.net
+X-Gm-Message-State: AB4q+uEcncMZz93u6e7W2t1r1Y4ptMGa1mxjT1kLp0u7zfXIEyTDnKlQ
+ 8PL3O4J5mSgUVEhWfp8Eerg3p7xJuDDQnyMmyT9D7Td2PABFcVEmnWTfL40KNfvizzpi7dkcsfw
+ 9ZmI/wzCzAKUKs4LeEtUbIAj1gfSjng==
+X-Received: from wmjl3.prod.google.com ([2002:a7b:c343:0:b0:4bb:76bb:3497])
  (user=jprusakowski job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:a4d:b0:4af:c210:5b3f with SMTP id
- 5b1f17b1804b1-4bbeb8c92b2mr209799055e9.24.1796652795345; 
- Mon, 07 Dec 2026 06:13:15 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:12:53 +0000
+ 2002:a05:600c:1988:b0:4bb:fb6e:bb1a with SMTP id
+ 5b1f17b1804b1-4bbfb6ebb72mr88757025e9.24.1796652798242; 
+ Mon, 07 Dec 2026 06:13:18 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:12:56 +0000
+In-Reply-To: <20261207141258.4085122-1-jprusakowski@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
+References: <20261207141258.4085122-1-jprusakowski@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207141258.4085122-1-jprusakowski@google.com>
+Message-ID: <20261207141258.4085122-4-jprusakowski@google.com>
 To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
 X-Spam-Score: -7.6 (-------)
-X-Headers-End: 1xaZY5-00000000286-2yly
-Subject: [f2fs-dev] [PATCH 0/5] f2fs: fix error handling in direct-write
- fallback and compression paths
+X-Headers-End: 1xaZYw-00000000293-0EMd
+Subject: [f2fs-dev] [PATCH 3/5] f2fs: keep old block address when
+ out-of-place write fails to allocate
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -119,66 +122,53 @@ Cc: Daeho Jeong <daehojeong@google.com>, Eric Biggers <ebiggers@google.com>,
  linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series collects five standalone bug fixes found while working on
-xfstests generic/250 and generic/252 (stale data exposure on failed
-writes under dm-error). They are split out from the v1 submission [1]
-so they can be reviewed and merged independently of the deferred
-block-address update work.
+If f2fs_allocate_data_block() fails, do_write_block() ends writeback of
+the folio without submitting it and f2fs_allocate_data_block() sets
+fio->new_blkaddr to NULL_ADDR. f2fs_outplace_write_data() then still
+calls f2fs_update_data_blkaddr() with that address, which replaces the
+old (or reserved NEW_ADDR) block address in the dnode with NULL_ADDR.
+The block stays accounted in i_blocks and valid_block_count, so the
+in-memory metadata becomes inconsistent and the old data becomes
+unreachable.
 
-[1] https://lore.kernel.org/lkml/20261112143355.2923939-1-jprusakowski@google.com/
+Only update the dnode when the write was actually submitted.
 
-Two follow-up series will build on top of this:
-- Series 2 (5 patches): in-flight block tracking and deferred block
-  address updates for direct writes (fixes generic/250 and generic/252
-  in default, encrypt, and LFS modes).
-- Series 3 (5 patches): deferred block address updates for buffered
-  out-of-place and compressed cluster writes (fixes generic/250 and
-  generic/252 in compress mode).
+Allocation only fails after the checkpoint has been stopped with
+CP_ERROR_FLAG, so this does not reach the disk, but it keeps the
+in-memory state consistent for later reads.
 
-Summary of fixes:
-1: Use GFP_NOWAIT instead of GFP_NOFS when reporting fserror metadata
-   errors from f2fs_decompress_cluster() outside task context.
-2: Return -EIO instead of retrying until checkpoint shutdown on read
-   errors in prepare_compress_overwrite(), and unlock folios before
-   dropping references.
-3: Keep the old block address in the dnode when an out-of-place write
-   fails to allocate a block.
-4: Propagate errors from the buffered fallback of O_DIRECT writes
-   (matching direct_write_fallback()), flush whole compressed clusters,
-   and return -EAGAIN rather than falling back on IOCB_NOWAIT.
-5: Defer decrementing i_compr_blocks until an out-of-place raw write
-   overwriting a compressed cluster is actually submitted.
+Fixes: 7d009e048d7c ("f2fs: fix to handle segment allocation failure correctly")
+Assisted-by: LLM
+Signed-off-by: Jan Prusakowski <jprusakowski@google.com>
+---
+ fs/f2fs/segment.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Testing:
-- Applies and builds cleanly, no regressions with xfstests (default, compress,
-  and encrypt configurations with lockdep and kmemleak).
-
-Based on linux-f2fs/dev (029b14ff22f2).
-
-Jan Prusakowski (5):
-  f2fs: compress: avoid sleeping in atomic context in
-    f2fs_decompress_cluster()
-  f2fs: compress: abort on read error in prepare_compress_overwrite()
-  f2fs: keep old block address when out-of-place write fails to allocate
-  f2fs: propagate errors from buffered fallback of O_DIRECT writes
-  f2fs: compress: don't update i_compr_blocks if the write wasn't
-    submitted
-
- fs/f2fs/compress.c | 27 +++++++++-------
- fs/f2fs/data.c     | 11 +++----
- fs/f2fs/file.c     | 77 ++++++++++++++++++++++++++++++++++++----------
- fs/f2fs/segment.c  |  7 ++++-
- 4 files changed, 88 insertions(+), 34 deletions(-)
-
-
-base-commit: 029b14ff22f28fddba992d58a216d30bda45586a
+diff --git a/fs/f2fs/segment.c b/fs/f2fs/segment.c
+index 84fa9b95de82..60b5316d40e2 100644
+--- a/fs/f2fs/segment.c
++++ b/fs/f2fs/segment.c
+@@ -4276,7 +4276,12 @@ void f2fs_outplace_write_data(struct dnode_of_data *dn,
+ 		f2fs_update_age_extent_cache(dn);
+ 	set_summary(&sum, dn->nid, dn->ofs_in_node, fio->version);
+ 	do_write_block(&sum, fio);
+-	f2fs_update_data_blkaddr(dn, fio->new_blkaddr);
++	/*
++	 * If block allocation failed, fio->new_blkaddr is NULL_ADDR and the
++	 * folio was not submitted, so keep the old block address in the dnode.
++	 */
++	if (likely(fio->submitted))
++		f2fs_update_data_blkaddr(dn, fio->new_blkaddr);
+ 
+ 	f2fs_update_iostat(sbi, dn->inode, fio->io_type,
+ 					F2FS_BLKSIZE(sbi));
 -- 
 2.56.1.915.g69d5ec7298-goog
 
