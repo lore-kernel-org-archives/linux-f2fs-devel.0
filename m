@@ -1,88 +1,87 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14C5606A31C
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon,  7 Dec 2026 20:58:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 692BF606A333
+	for <linux-f2fs-devel@archiver.kernel.org>; Mon,  7 Dec 2026 22:34:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=WEDsRTuf;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=VFLar/CQ;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=K0KCqsOl;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HiAF51fT
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=lN0+4fKL;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=V/TL0K0Y;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Iq7gjnnQ;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ich5k0N+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Cc:Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive
-	:List-Unsubscribe:List-Id:Subject:Date:References:In-Reply-To:To:Message-ID:
-	Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=ITGPEhLrbXyFuJLi1FUDRoazAf4e/sh/4E71RLGTizw=; b=WEDsRTufgup7JuIHMFcBpW8vmH
-	lWeXLl3Xj1ct9O4J495EGtcaiMlYV2beWMEdrcXCkp/YPMulMKEKxQ4GEaYV5aMPq0dxg20kFenGE
-	c+qExocKBzJVJ8pz9LT1GyZTqMxZif3eDjZ7zQUbzTgghSQzJr86O9wt9xG7L2gQdlXw=;
+	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
+	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:Subject:In-Reply-To:MIME-Version:References:
+	Message-ID:To:Date:Sender:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=sCGmB4RFqpRAsdKUQv1wUN0fTInoIxbAKFgeKLsETMM=; b=lN0+4fKLEpIliKsklDb+KD/jr/
+	bK1scmCj3UTLBAKGbDL7YGAbK+v1dQEMnVL6wYOoKz+/QlzwTRWrPQB3HCkgLD6a1mLrFK2lsdmdC
+	1675bpZfO0hR4VkSrgbMBFFxKSlDHgLWnYbsYnnREJlm8UIML9b4c02qHYAcaPPluM58=;
 Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
 	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xafma-000000005Fp-3Gd5;
-	Mon, 07 Dec 2026 20:58:00 +0000
+	id 1xahHf-000000002kY-0Zd6;
+	Mon, 07 Dec 2026 22:34:11 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <sashiko-bot@kernel.org>) id 1xafmZ-000000005Fg-0I4t
+ (envelope-from <jaegeuk@kernel.org>) id 1xahHH-000000002jp-0i2u
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 07 Dec 2026 20:57:59 +0000
+ Mon, 07 Dec 2026 22:33:47 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Date:Content-Transfer-Encoding:Content-Type:
- References:In-Reply-To:Cc:To:Reply-To:Subject:From:Message-ID:Sender:
- MIME-Version:Content-ID:Content-Description:Resent-Date:Resent-From:
- Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
- List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
- List-Archive; bh=ySTn9KoKs2TyaI5lEj2/A2Vp1NuyyfNtzLw4AjtaxCw=; b=VFLar/CQSCQI
- mTe+ijcEriM8lMSQYzZV1f8jZQd0hZzp7ljUGaAgGjx7rc6VepVlPKBZaxDGJcgOoqxyHd1O1uiMn
- SmMj7bIh6knc66pFpB+UrK2vHM7VbzoDUx5utc/PhsRMzEtpADmXW4ETSob9M90sXnPerkzah/CA4
- VqbUY=;
+ d=sourceforge.net; s=x; h=In-Reply-To:Content-Type:MIME-Version:References:
+ Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:
+ Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+ bh=AKvfCByLu371T4Y6wL1dNmkMCdHvmrzvOu4r47IU8rs=; b=V/TL0K0YQDv1F8uhc2TTZQZLfy
+ S1NjHlm9lX6OB2jwnO0WAWxXEL6PAUx+M7y01NmomGXc7KTqD4RmcpW3a24KDCpaAeGf0qsKqQ/D+
+ fS2m65VjlgURTDIUxBM/svIP+/u6UF/+in++kCjlYgRYOwpofcUjKHqITF/JEAXVvpSg=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Date:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:
- Reply-To:Subject:From:Message-ID:Sender:MIME-Version:Content-ID:
+ h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To
+ :From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=ySTn9KoKs2TyaI5lEj2/A2Vp1NuyyfNtzLw4AjtaxCw=; b=K0KCqsOlErrwicWFFKa9yrLG0w
- Ad3SJ/+IBXgbcjC3Mi37X9STNtChp9RaViZcpmJEQSpilOizsXAcsTIyVWSc+V521wGAa95h2i+98
- /75pS69VpT//EAYnKtu5ZJcOrE2j553uAMDXeYi3w8m5gdwNllx2yKw7rVWGIurPNG14=;
+ bh=AKvfCByLu371T4Y6wL1dNmkMCdHvmrzvOu4r47IU8rs=; b=Iq7gjnnQGSnBLaPTNVjIh5kJzT
+ hEZM46m7ISvRQ2mxEzKKSTsBF3HSV2xp0qr6KOydSMR5bypyz2bj4UUI302/MzTS8RDtpK3wbUfx6
+ HFUBNzdQXoxq00P5PS/6cLTfOUPZLbHnKdXtG5kzrrGadlEdwnY9xLVbcyQfX9MYWiMs=;
 Received: from tor.source.kernel.org ([172.105.4.254])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xafmX-000000005Qn-2OQP
+ id 1xahHF-000000002wX-3IKD
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 07 Dec 2026 20:57:59 +0000
+ Mon, 07 Dec 2026 22:33:47 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id DDCA160E49;
- Mon,  7 Dec 2026 20:57:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AD3F1F00936;
- Mon,  7 Dec 2026 20:57:51 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 1D2CA60D68;
+ Mon,  7 Dec 2026 22:33:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99D121F00936;
+ Mon,  7 Dec 2026 22:33:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796677071;
- bh=ySTn9KoKs2TyaI5lEj2/A2Vp1NuyyfNtzLw4AjtaxCw=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=HiAF51fTWOD1WckZrQEnY0IUZUHZQz32wJzWr9bT673Bqe6xAM07Dbw7KIzxvh1Rz
- vZIbCRAg05bWU1cIwCU9AxgVOKiwTUgbBzINLLa5kRy43XIsOraStXlSxCJIbqfE92
- nw6ZNkBj8m2u2ArL0ru9A49gT8OUDsR0brLa4ejIyzDypKvnmCtFXYSAAm6FqJ+yrD
- WZg3JRwIAamHRFEjZ7T5VvgaioxesCqwxtVL268e4hs0qKbeWsd8nTuL2YC9om5uIH
- GfSbAEh/cINi6PEvLTf2wJzemfbdVD4brwwJVlTYWCycg1O1mH7tafmd1ckx08IQOj
- 5zzZV1qFoPOuQ==
-Message-ID: <sashiko-outbox-255084@kernel.org>
-To: "Andrey Albershteyn via Linux-f2fs-devel"
- <linux-f2fs-devel@lists.sourceforge.net>,
- linux-ext4 <linux-ext4@vger.kernel.org>, "Eric
- Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>, "Carlos
- Maiolino" <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>
-In-Reply-To: <20261207171031.147822-13-aalbersh@kernel.org>
-References: <20261207171031.147822-1-aalbersh@kernel.org>
- <20261207171031.147822-13-aalbersh@kernel.org>
-Date: Mon, 07 Dec 2026 20:57:50 +0000
+ s=k20260515; t=1796682819;
+ bh=AKvfCByLu371T4Y6wL1dNmkMCdHvmrzvOu4r47IU8rs=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=Ich5k0N+hbeU+1wHS1Z5So5EV0nk0QOM1WQKGtci+H3+Vt6lljedvQKiYy6l5GiAx
+ X0vTavHeUJIRXz5zjEv8rNa2DdQgIFmZaH0pFuVzUB91ky0cgMn/ylsJ0XJ2jUhklp
+ Tv0+6lvZP4/nqSzeUqqB1tOETz02SpHUd1NQQ8LiTq/qt0ne2yNU026g5JmUffv7Rj
+ tBqic8/Kj6n7aWqNcxU5H38K0kKhh7rfWl+c8BfT+jkqzjAVyEmnYIhvWBtqMM4Y+U
+ pRQzBgENI0vt57v/73g/Sqer/WYhhWgenjFjIrHFKUu/U27SPIBGplEEo/GabIKdKf
+ XPuDsGLPzUNMw==
+Date: Mon, 7 Dec 2026 22:33:38 +0000
+To: Hungyu Lin <dennylin0707@gmail.com>
+Message-ID: <axc0QiaISmHobyh2@google.com>
+References: <20261112214303.16198-1-dennylin0707@gmail.com>
+ <20261112214303.16198-5-dennylin0707@gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <20261112214303.16198-5-dennylin0707@gmail.com>
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xafmX-000000005Qn-2OQP
-Subject: Re: [f2fs-dev] [PATCH v21 12/23] xfs: handle fsverity I/O in
- write/read path
+X-Headers-End: 1xahHF-000000002wX-3IKD
+Subject: Re: [f2fs-dev] [PATCH v2 4/4] f2fs: require write permission for
+ F2FS_IOC_IO_PRIO
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -92,149 +91,62 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: sashiko-bot--- via Linux-f2fs-devel
- <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: sashiko-bot@kernel.org, tytso@mit.edu,
- Andrey Albershteyn <aalbersh@kernel.org>,
- Christian Brauner <brauner@kernel.org>, david@fromorbit.com, dsterba@suse.cz
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+From: Jaegeuk Kim via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
+Reply-To: Jaegeuk Kim <jaegeuk@kernel.org>
+Cc: linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
+ daehojeong@google.com
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-NSBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSB4ZnM6IHhmc19kaWZsYWdz
-X3RvX2lmbGFncygpIHRyYW5zaWVudGx5IGNsZWFycyBTX1ZFUklUWQogIG5vbi1hdG9taWNhbGx5
-Ci0gW01lZGl1bV0gaW9tYXA6IGlvbWFwX3JlYWRfZm9saW9faXRlcigpIHNraXBzIHplcm9pbmcg
-SU9NQVBfRl9GU1ZFUklUWQogIGhvbGVzCi0gW01lZGl1bV0geGZzOiB4ZnNfaW9lbmRfaXNfYXBw
-ZW5kKCkgbWlzZmlyZXMgb24gZnN2ZXJpdHkgbWV0YWRhdGEKICBpb2VuZHMKLSBbTG93XSB4ZnM6
-IGtlcm5lbC1vbmx5IGhlYWRlcnMgYW5kIGlfc2l6ZV9yZWFkKCkgaW4KICBsaWJ4ZnMveGZzX3Zl
-cml0eS57YyxofQotIFtMb3ddIHhmczogbWlzc2luZyBzdHJ1Y3QgeGZzX2lub2RlIGZvcndhcmQg
-ZGVjbGFyYXRpb24gaW4KICBsaWJ4ZnMveGZzX3Zlcml0eS5oCi0tCgpjb21taXQgYjQ3ZTg5YmNm
-Nzg1YTM1OGIwM2M0OGEyYTI3MTIyZDg1ZDAyMGM3OApBdXRob3I6IEFuZHJleSBBbGJlcnNodGV5
-biB2aWEgTGludXgtZjJmcy1kZXZlbCA8bGludXgtZjJmcy1kZXZlbEBsaXN0cy5zb3VyY2Vmb3Jn
-ZS5uZXQ+Cgp4ZnM6IGhhbmRsZSBmc3Zlcml0eSBJL08gaW4gd3JpdGUvcmVhZCBwYXRoCgpUaGlz
-IGNvbW1pdCBhZGRzIHhmc19mc3Zlcml0eV9tZXRhZGF0YV9vZmZzZXQoKSBpbiBsaWJ4ZnMgYW5k
-IHVwZGF0ZXMKeGZzX2JtYnRfdG9faW9tYXAoKSB0byBzZXQgSU9NQVBfRl9GU1ZFUklUWSB3aGVu
-IG1hcHBpbmcgb2Zmc2V0cyBpbiB0aGUKZnMtdmVyaXR5IG1ldGFkYXRhIHJlZ2lvbiBvZiBhIHZl
-cml0eS1lbmFibGVkIG9yIHZlcml0eS1idWlsZGluZyBpbm9kZS4KClsgLi4uIF0KCj4gZGlmZiAt
-LWdpdCBhL2ZzL3hmcy9saWJ4ZnMveGZzX3Zlcml0eS5jIGIvZnMveGZzL2xpYnhmcy94ZnNfdmVy
-aXR5LmMKPiBuZXcgZmlsZSBtb2RlIDEwMDY0NAo+IGluZGV4IDAwMDAwMDAwMDAwMDAuLmMxNzMx
-Yjg5YTVhMTIKPiAtLS0gL2Rldi9udWxsCj4gKysrIGIvZnMveGZzL2xpYnhmcy94ZnNfdmVyaXR5
-LmMKPiBAQCAtMCwwICsxLDIwIEBAClsgLi4uIF0KPiArbG9mZl90Cj4gK3hmc19mc3Zlcml0eV9t
-ZXRhZGF0YV9vZmZzZXQoCj4gKwljb25zdCBzdHJ1Y3QgeGZzX2lub2RlCSppcCkKPiArewo+ICsJ
-cmV0dXJuIHJvdW5kX3VwKGlfc2l6ZV9yZWFkKFZGU19JQyhpcCkpLCBYRlNfRlNWRVJJVFlfU1RB
-UlRfQUxJR04pOwo+ICt9Cj4gZGlmZiAtLWdpdCBhL2ZzL3hmcy9saWJ4ZnMveGZzX3Zlcml0eS5o
-IGIvZnMveGZzL2xpYnhmcy94ZnNfdmVyaXR5LmgKPiBuZXcgZmlsZSBtb2RlIDEwMDY0NAo+IGlu
-ZGV4IDAwMDAwMDAwMDAwMDAuLmRhOTBmNzk4ZmFhOGQKPiAtLS0gL2Rldi9udWxsCj4gKysrIGIv
-ZnMveGZzL2xpYnhmcy94ZnNfdmVyaXR5LmgKPiBAQCAtMCwwICsxLDEzIEBAClsgLi4uIF0KPiAr
-I2luY2x1ZGUgInhmc19wbGF0Zm9ybS5oIgo+ICsjaW5jbHVkZSA8bGludXgvZnN2ZXJpdHkuaD4K
-CltTZXZlcml0eTogTG93XQpTaG91bGQgeGZzX2ZzdmVyaXR5X21ldGFkYXRhX29mZnNldCgpIGxp
-dmUgaW4ga2VybmVsLW9ubHkgZnMveGZzLyByYXRoZXIgdGhhbgpzaGFyZWQgZnMveGZzL2xpYnhm
-cy8/CgpGaWxlcyB1bmRlciBmcy94ZnMvbGlieGZzLyBhcmUgc3luY2VkIHdpdGggdXNlcnNwYWNl
-IHhmc3Byb2dzLCB3aGVyZQo8bGludXgvZnN2ZXJpdHkuaD4gYW5kIFZGUyBpX3NpemVfcmVhZChW
-RlNfSUMoaXApKSBhcmUga2VybmVsLW9ubHkgYW5kCmhlYWRlcnMgZG8gbm90IGluY2x1ZGUgeGZz
-X3BsYXRmb3JtLmguICBObyBsaWJ4ZnMgY29kZSBjYWxscyB0aGlzIGhlbHBlciwgYW5kCnhmc192
-ZXJpdHkuaCBkb2VzIG5vdCB1c2UgYW55dGhpbmcgZnJvbSA8bGludXgvZnN2ZXJpdHkuaD4gaXRz
-ZWxmIChsZWF2aW5nCmZzL3hmcy94ZnNfaW9tYXAuYyByZWx5aW5nIG9uIGl0IHRyYW5zaXRpdmVs
-eSkuCgo+ICsKPiArbG9mZl90IHhmc19mc3Zlcml0eV9tZXRhZGF0YV9vZmZzZXQoY29uc3Qgc3Ry
-dWN0IHhmc19pbm9kZSAqaXApOwoKW1NldmVyaXR5OiBMb3ddClNob3VsZCB4ZnNfdmVyaXR5Lmgg
-Zm9yd2FyZC1kZWNsYXJlICJzdHJ1Y3QgeGZzX2lub2RlOyIgYmVmb3JlIHRoaXMKcHJvdG90eXBl
-PyAgV2l0aG91dCBpdCwgYW55IHRyYW5zbGF0aW9uIHVuaXQgaW5jbHVkaW5nIHhmc192ZXJpdHku
-aCBiZWZvcmUKeGZzX2lub2RlLmggc2NvcGVzIHN0cnVjdCB4ZnNfaW5vZGUgdG8gdGhlIHBhcmFt
-ZXRlciBsaXN0LgoKWyAuLi4gXQoKPiBkaWZmIC0tZ2l0IGEvZnMveGZzL3hmc19pb21hcC5jIGIv
-ZnMveGZzL3hmc19pb21hcC5jCj4gaW5kZXggNTBlYWU3ZmY2MTQ1My4uNTQwZjcyNWU5YWI0YyAx
-MDA2NDQKPiAtLS0gYS9mcy94ZnMveGZzX2lvbWFwLmMKPiArKysgYi9mcy94ZnMveGZzX2lvbWFw
-LmMKWyAuLi4gXQo+IEBAIC01NCw2ICs1NSwyMiBAQCB4ZnNfYWxlcnRfZnNibG9ja196ZXJvKAo+
-ICAJcmV0dXJuIC1FRlNDT1JSVVBURUQ7Cj4gIH0KPiAgCj4gK3N0YXRpYyBib29sCj4gK3hmc19p
-b21hcF9pc19mc3Zlcml0eV9tZXRhZGF0YSgKPiArCXN0cnVjdCB4ZnNfaW5vZGUJKmlwLAo+ICsJ
-bG9mZl90CQkJb2Zmc2V0KQo+ICt7Cj4gKwlzdHJ1Y3QgaW5vZGUJCSppbm9kZSA9IFZGU19JKGlw
-KTsKPiArCj4gKwlpZiAoIShmc3Zlcml0eV9hY3RpdmUoaW5vZGUpIHx8IGZzdmVyaXR5X2lzX2J1
-aWxkaW5nKGlub2RlKSkpCj4gKwkJcmV0dXJuIGZhbHNlOwo+ICsKPiArCWlmIChvZmZzZXQgPCB4
-ZnNfZnN2ZXJpdHlfbWV0YWRhdGFfb2Zmc2V0KGlwKSkKPiArCQlyZXR1cm4gZmFsc2U7Cj4gKwo+
-ICsJcmV0dXJuIHRydWU7Cj4gK30KCltTZXZlcml0eTogSGlnaF0KQ2FuIGZzdmVyaXR5X2FjdGl2
-ZShpbm9kZSkgdHJhbnNpZW50bHkgb2JzZXJ2ZSBTX1ZFUklUWSA9PSAwIHdoaWxlCnhmc19kaWZs
-YWdzX3RvX2lmbGFncygpIHVwZGF0ZXMgaW5vZGUtPmlfZmxhZ3M/CgpJbiBmcy94ZnMveGZzX2lv
-cHMuYzp4ZnNfZGlmbGFnc190b19pZmxhZ3MoKSwgaW5vZGUtPmlfZmxhZ3MgaXMgdXBkYXRlZCB3
-aXRoCnR3byBub24tYXRvbWljIG9wZXJhdGlvbnMgdGhhdCBjbGVhciBTX1ZFUklUWSBiZWZvcmUg
-cmVzdG9yaW5nIGl0OgoKZnMveGZzL3hmc19pb3BzLmM6eGZzX2RpZmxhZ3NfdG9faWZsYWdzKCkg
-ewogICAgLi4uCglpbm9kZS0+aV9mbGFncyAmPQoJCX4oU19JTU1VVEFCTEUgfCBTX0FQUEVORCB8
-IFNfU1lOQyB8IFNfTk9BVElNRSB8IFNfVkVSSVRZKTsKCWlub2RlLT5pX2ZsYWdzIHw9IGZsYWdz
-Owp9CgpBbiB1bnByaXZpbGVnZWQgZmlsZSBvd25lciB0b2dnbGluZyBhIGZsYWcgc3VjaCBhcyBG
-U19OT0FUSU1FX0ZMIHZpYQpGU19JT0NfU0VURkxBR1MgdHJpZ2dlcnMgeGZzX2lvY3RsX3NldGF0
-dHJfeGZsYWdzKCkgLT4KeGZzX2RpZmxhZ3NfdG9faWZsYWdzKGlwLCBmYWxzZSkgb24gYSBsaXZl
-IGZzLXZlcml0eSBpbm9kZSwgcmFjaW5nIHdpdGgKbG9ja2xlc3MgcmVhZGVycyBvZiBTX1ZFUklU
-WToKCkNQVTAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIENQVTEKRlNfSU9DX1NFVEZMQUdT
-CiAgeGZzX2lvY3RsX3NldGF0dHJfeGZsYWdzKCkKICAgIHhmc19kaWZsYWdzX3RvX2lmbGFncygp
-CiAgICAgIGlfZmxhZ3MgJj0gfiguLi58U19WRVJJVFkpCiAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgIHhmc19yZWFkX2lvbWFwX2JlZ2luKCkKICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICB4ZnNfaXVubG9jayhpcCwgbG9ja21vZGUpCiAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgeGZzX2JtYnRfdG9faW9tYXAoKQogICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgZnN2ZXJpdHlfYWN0aXZlKCkgPT0gZmFsc2UgIDwtLSByYWNlCiAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgIGlvbWFwX3JlYWRfZm9saW9faXRlcigpCiAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgaW9tYXBfYmxvY2tfbmVlZHNfemVyb2luZygp
-ID09IHRydWUKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBmb2xpb196ZXJvX3Jh
-bmdlKCkKICAgICAgaV9mbGFncyB8PSBmbGFncwoKQmVjYXVzZSB4ZnNfcmVhZF9pb21hcF9iZWdp
-bigpIGRyb3BzIFhGU19JTE9DSyBiZWZvcmUgY2FsbGluZwp4ZnNfYm1idF90b19pb21hcCgpLCBv
-bWl0dGluZyBJT01BUF9GX0ZTVkVSSVRZIGNhdXNlcyBpb21hcF9yZWFkX2ZvbGlvX2l0ZXIoKQp0
-byB6ZXJvIHRoZSBwb3N0LUVPRiBNZXJrbGUgdHJlZSBmb2xpbyBpbiB0aGUgcGFnZSBjYWNoZSBh
-bmQgbWFyayBpdAp1cHRvZGF0ZSwgbGVhZGluZyB0byAtRUlPIHZlcmlmaWNhdGlvbiBmYWlsdXJl
-cy4gIER1cmluZyB0aGUgc2FtZSB3aW5kb3csCmZzdmVyaXR5X2ZpbGVfb3BlbigpIGNhbiBhbHNv
-IG1pc3MgU19WRVJJVFkgYW5kIGFsbG93IG9wZW4oT19SRFdSKSBvbiBhCnZlcml0eS1lbmFibGVk
-IGZpbGUsIG9yIGRhdGEgcmVhZHMgY2FuIHNraXAgdmVyaWZpY2F0aW9uLgoKVXBkYXRpbmcgaW5v
-ZGUtPmlfZmxhZ3MgYXRvbWljYWxseSB3aXRoIGlub2RlX3NldF9mbGFncygpIGFuZCBub3QgbWFz
-a2luZyBvZmYKU19WRVJJVFkgb24gbGl2ZSBpbm9kZXMgKGFzIGV4dDQsIGYyZnMsIGFuZCBidHJm
-cyBkbykgd291bGQgYXZvaWQgdGhpcyByYWNlLgoKWyAuLi4gXQoKPiBAQCAtMTUyLDYgKzE3MCwx
-NSBAQCB4ZnNfYm1idF90b19pb21hcCgKPiAgCQkJaW9tYXAtPmZsYWdzIHw9IElPTUFQX0ZfSU5U
-RUdSSVRZOwo+ICAJfQo+ICAKPiArCS8qCj4gKwkgKiBUZWxsIGlvbWFwIHdoZW4gdGhpcyBJL08g
-Y292ZXJzIGZzLXZlcml0eSBtZXRhZGF0YSBzbyBpdCBoYW5kbGVzIHNpemUKPiArCSAqIHVwZGF0
-ZXMgYW5kIHBvc3QtRU9GIGZvbGlvcyBjb3JyZWN0bHkuICBUaGUgYXR0ciBmb3JrIHVzZXMgYSBz
-ZXBhcmF0ZQo+ICsJICogb2Zmc2V0IHNwYWNlLCBzbyBleGNsdWRlIGl0Lgo+ICsJICovCj4gKwlp
-ZiAoIShpb21hcF9mbGFncyAmIElPTUFQX0ZfWEFUVFIpICYmCj4gKwkgICAgeGZzX2lvbWFwX2lz
-X2ZzdmVyaXR5X21ldGFkYXRhKGlwLCBvZmZzZXQpKQo+ICsJCWlvbWFwLT5mbGFncyB8PSBJT01B
-UF9GX0ZTVkVSSVRZOwo+ICsKCltTZXZlcml0eTogTWVkaXVtXQpOb3cgdGhhdCB4ZnNfYm1idF90
-b19pb21hcCgpIHNldHMgSU9NQVBfRl9GU1ZFUklUWSwgY2FuCmlvbWFwX3JlYWRfZm9saW9faXRl
-cigpIG1hcmsgdW5pbml0aWFsaXplZCBwYWdlLWNhY2hlIGZvbGlvcyB1cHRvZGF0ZSBvbiBhCmhv
-bGUgd2hlbiBjdHgtPnZpIGlzIE5VTEw/Cgpmcy9pb21hcC9idWZmZXJlZC1pby5jOmlvbWFwX3Jl
-YWRfZm9saW9faXRlcigpIHsKICAgIC4uLgoJCWlmICgoaW9tYXAtPmZsYWdzICYgSU9NQVBfRl9G
-U1ZFUklUWSkgJiYKCQkgICAgaW9tYXAtPnR5cGUgPT0gSU9NQVBfSE9MRSkgewoJCQlpZiAoY3R4
-LT52aSkKCQkJCWZzdmVyaXR5X2ZpbGxfemVyb2hhc2goZm9saW8sIHBvZmYsIHBsZW4sCgkJCQkJ
-CSAgICAgICBjdHgtPnZpKTsKCQkJaW9tYXBfc2V0X3JhbmdlX3VwdG9kYXRlKGZvbGlvLCBwb2Zm
-LCBwbGVuKTsKICAgIC4uLgp9CgpXaGVuIG9wZW5pbmcgYSBjb2xkIFNfVkVSSVRZIGlub2RlLCBm
-c3Zlcml0eV9maWxlX29wZW4oKSAtPgp4ZnNfZnN2ZXJpdHlfZ2V0X2Rlc2NyaXB0b3IoKSByZWFk
-cyB0aGUgZGVzY3JpcHRvciB2aWEKZnN2ZXJpdHlfcGFnZWNhY2hlX3JlYWQoKSB3aGlsZSBmc3Zl
-cml0eV9hY3RpdmUoaW5vZGUpIGlzIHRydWUgYW5kIGN0eC0+dmkgaXMKc3RpbGwgTlVMTC4gIE9u
-IGEgY3JhZnRlZCBYRlMgaW1hZ2Ugd2hvc2UgZGVzY3JpcHRvciByYW5nZSBzcGFucyBob2xlIGJs
-b2NrcwpvdmVybGFwcGluZyB0aGUgTWVya2xlIHRyZWUgb2Zmc2V0LCB0aG9zZSB1bnplcm9lZCBm
-b2xpb3MgYXJlIGNhY2hlZCBhcwp1cHRvZGF0ZSBhbmQgbGF0ZXIgY29waWVkIHRvIHVzZXJzcGFj
-ZSBieSBGU19JT0NfUkVBRF9WRVJJVFlfTUVUQURBVEEgaW4KZnN2ZXJpdHlfcmVhZF9tZXJrbGVf
-dHJlZSgpLgoKQWRkaW5nIGFuIGVsc2UgYnJhbmNoIGNhbGxpbmcgZm9saW9femVyb19yYW5nZShm
-b2xpbywgcG9mZiwgcGxlbikgd2hlbgpjdHgtPnZpIGlzIE5VTEwgYXZvaWRzIGNhY2hpbmcgdW5p
-bml0aWFsaXplZCBtZW1vcnkuCgpbU2V2ZXJpdHk6IE1lZGl1bV0KRG9lcyBrZWVwaW5nIGlfc2l6
-ZSB1bmNoYW5nZWQgZm9yIElPTUFQX0ZfRlNWRVJJVFkgd3JpdGVzIGNhdXNlCnhmc19pb2VuZF9p
-c19hcHBlbmQoKSB0byBtaXNmaXJlIG9uIGV2ZXJ5IGZzLXZlcml0eSBtZXRhZGF0YSBpb2VuZD8K
-CkJlY2F1c2UgZnMtdmVyaXR5IG1ldGFkYXRhIGxpdmVzIGF0IG9mZnNldHMgYXQgb3IgYWJvdmUK
-cm91bmRfdXAoaV9zaXplLCBYRlNfRlNWRVJJVFlfU1RBUlRfQUxJR04pIGFuZCBpX2Rpc2tfc2l6
-ZSBzdGF5cyBhdCBpX3NpemUsCnhmc19pb2VuZF9pc19hcHBlbmQoKSBhbHdheXMgZXZhbHVhdGVz
-IHRvIHRydWUgZm9yIG1ldGFkYXRhIGlvZW5kcyBkdXJpbmcKRlNfSU9DX0VOQUJMRV9WRVJJVFku
-ICBJbiB4ZnNfZW5kX2lvZW5kX3dyaXRlKCksIGV2ZXJ5IGNvbXBsZXRlZCBtZXRhZGF0YQppb2Vu
-ZCB0aGVuIGNhbGxzIHhmc19zZXRmaWxlc2l6ZSgpLCBhbGxvY2F0aW5nIGEgdHJfZnN5bmN0cyB0
-cmFuc2FjdGlvbiBhbmQKdGFraW5nIFhGU19JTE9DS19FWENMIG9ubHkgdG8gc2VlIHhmc19uZXdf
-ZW9mKCkgcmV0dXJuIDAgYW5kIGNhbmNlbCB0aGUKdHJhbnNhY3Rpb247IHhmc19pb2VuZF9uZWVk
-c193cV9jb21wbGV0aW9uKCkgYWxzbyBuZWVkbGVzc2x5IHJvdXRlcwpub24tdW53cml0dGVuIG1l
-dGFkYXRhIGlvZW5kcyB0byBtcC0+bV91bndyaXR0ZW5fd29ya3F1ZXVlLgoKQ2xhbXBpbmcgdGhl
-IGlvZW5kIGVuZCBvZmZzZXQgdG8gaV9zaXplX3JlYWQoaW9lbmQtPmlvX2lub2RlKSBvciBleGNs
-dWRpbmcKZnMtdmVyaXR5IG1ldGFkYXRhIG9mZnNldHMgaW4geGZzX2lvZW5kX2lzX2FwcGVuZCgp
-IHdvdWxkIGF2b2lkIHRoaXMgZXh0cmEKdHJhbnNhY3Rpb24gYW5kIGxvY2sgY2h1cm4uCgotLSAK
-U2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYx
-MjA3MTcxMDMxLjE0NzgyMi0xLWFhbGJlcnNoQGtlcm5lbC5vcmc/cGFydD0xMgoKCl9fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkxpbnV4LWYyZnMtZGV2ZWwg
-bWFpbGluZyBsaXN0CkxpbnV4LWYyZnMtZGV2ZWxAbGlzdHMuc291cmNlZm9yZ2UubmV0Cmh0dHBz
-Oi8vbGlzdHMuc291cmNlZm9yZ2UubmV0L2xpc3RzL2xpc3RpbmZvL2xpbnV4LWYyZnMtZGV2ZWwK
+On 11/12, Hungyu Lin wrote:
+> F2FS_IOC_IO_PRIO does not check who the caller is, so any user who can
+> open a file, even read-only, can set its write I/O priority hint.
+> 
+> Require write permission on the inode.
+
+This hinting doesn't require write permission?
+
+> 
+> Fixes: 5f95c1812a65 ("f2fs: add ioctl to get IO priority hint")
+> Suggested-by: Chao Yu <chao@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+> ---
+>  fs/f2fs/file.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+> index 9d09ce597f72..e25c7166c367 100644
+> --- a/fs/f2fs/file.c
+> +++ b/fs/f2fs/file.c
+> @@ -3985,6 +3985,9 @@ static int f2fs_ioc_io_prio(struct file *filp, unsigned long arg)
+>  	if (!S_ISREG(inode->i_mode) || level >= F2FS_IOPRIO_MAX)
+>  		return -EINVAL;
+>  
+> +	if (inode_permission(file_mnt_idmap(filp), inode, MAY_WRITE))
+> +		return -EACCES;
+> +
+>  	inode_lock(inode);
+>  	F2FS_I(inode)->ioprio_hint = level;
+>  	inode_unlock(inode);
+> -- 
+> 2.43.0
+> 
+> 
+> 
+> _______________________________________________
+> Linux-f2fs-devel mailing list
+> Linux-f2fs-devel@lists.sourceforge.net
+> https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
+
+
+_______________________________________________
+Linux-f2fs-devel mailing list
+Linux-f2fs-devel@lists.sourceforge.net
+https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
