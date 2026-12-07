@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60024606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A7EC606A33A
 	for <linux-f2fs-devel@archiver.kernel.org>; Mon,  7 Dec 2026 11:18:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=JHHUOhut;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=mr4M42Uz;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=UgPZJLi1;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YogPVC/r
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Dy1/NBV6;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=AsiQpc5S;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=eKie/2ta;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcOqvcvr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,18 +15,18 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=akFeFddBQeK6p+QrB/YsgwZbWTYaGCJhI3njtoNhQDw=; b=JHHUOhutMDNa356ubPnQkFEcx4
-	CSndfl9odrR6pjWlIm24acTAOA8G/UDvfzZJ6d8bu9/RIxADeLf/zzq0nbPI3dMleycHVSFhRKx3i
-	fHopTfPind56pDoe/zIm3JiRxk834JGBdHtCaT5iyAfLqmid7JapZoO17qHMTZeYSESM=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=QzTufPwVMlnGoN+3dBzvpSOgQ730n88yQXtIQ6lg3As=; b=Dy1/NBV6tbyWr5wNZZzADNhOIM
+	U9jcEVPjoqzknp5QAw6WLGiDA8LWNE7R7KS0Oo6AkYtzjIdjMzCruZviUa1H0U4qhYeLGUCU3pdZ+
+	nfKkgKESqueVxBne3ALs/+TXTjtd9xaaAPqzz4+XKqU7Rby5Ltv0N6jTkOp0sAI5MB/Q=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xaWja-000000000D2-0W8x;
+	id 1xaWja-000000004xp-12G6;
 	Mon, 07 Dec 2026 11:18:18 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xaWjZ-000000000Cu-0ky1
+ (envelope-from <chao@kernel.org>) id 1xaWjZ-000000004xi-1koS
  for linux-f2fs-devel@lists.sourceforge.net;
  Mon, 07 Dec 2026 11:18:17 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
@@ -35,9 +35,9 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=pacAxRYBqQseqJEI+kXclSbv4wn1gHnbA+88brVgcp8=; b=mr4M42Uzg3imzXWDf58NpNSyEP
- mMQSP8HD3WB/KmR182GTgaa2ZDaAz6EPJPIacDb1FOG5i0C4FLZOc4y8SIhpWzNLm5gASoYU3yMb+
- P73sz5jL+ua3Y1ZZBROB8/N3adizLk0mtyj5Le0phiQpg/eI5t3gtleqLG4cmST3zq3c=;
+ bh=Csj2DHbVBC5+mKQzMj5rXgbVuIix53FXLKq+sDjdHrU=; b=AsiQpc5SiNezlTpse/nhRs8KI/
+ Z4CJLJONq906WWsU4w+eLkc3VyhWPNXTztK7qbmhb1E4l881XfEzGynmGA2f/S89vjeBGhu5XelLO
+ cfNGWpn9OhIUAWoa+BgAOwR+EYsIz8vwzCkM1Js5JxiQbuUzBU2av/lp5kFu6iIcWyxM=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,43 +45,43 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=pacAxRYBqQseqJEI+kXclSbv4wn1gHnbA+88brVgcp8=; b=UgPZJLi1Y1suWKQyA9iqKSB4fr
- ymMqtZE4jVE0DFNOkZWvw+yKf0U4OXVnvJG7zje5b/klZSbUiJiElUKn9zvgDV7XrS89NMh+k/8ci
- MaloRbvOSn00kGz9O+LmZH74I3USnTUeHZyUDP5cWx4J+Bkn+eYjieMSjKkxjTupmlTM=;
-Received: from sea.source.kernel.org ([172.234.252.31])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ bh=Csj2DHbVBC5+mKQzMj5rXgbVuIix53FXLKq+sDjdHrU=; b=eKie/2tauiQ8G0esft4IKgsTwX
+ c0N0YJh4Qhwt7Sr5dLCNe3Rh9sKYPgIbB6cmFbC7zepVvI0Hrm6SDP6Qa+AGivrYdrk4TlTcNju9b
+ VJIEFWxxqqcaVz+shGYYYXyhSZZMXfrLX17uM9/+/yIXygW6aOu9OMq4fbC6BOTbIHuE=;
+Received: from tor.source.kernel.org ([172.105.4.254])
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xaWjY-000000000qX-2yHk
+ id 1xaWjX-0000000068P-485f
  for linux-f2fs-devel@lists.sourceforge.net;
  Mon, 07 Dec 2026 11:18:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6467B4117F
+ by tor.source.kernel.org (Postfix) with ESMTP id 57D1061F8E
  for <linux-f2fs-devel@lists.sourceforge.net>;
- Mon,  7 Dec 2026 11:18:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67D281F00A12;
  Mon,  7 Dec 2026 11:18:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 307501F00A07;
+ Mon,  7 Dec 2026 11:18:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796642291;
- bh=pacAxRYBqQseqJEI+kXclSbv4wn1gHnbA+88brVgcp8=;
+ s=k20260515; t=1796642290;
+ bh=Csj2DHbVBC5+mKQzMj5rXgbVuIix53FXLKq+sDjdHrU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=YogPVC/rotO2KGoLmYiNzscs1nDav5ROyXOoz+jqpFa4yfXEftyzx4meANPuWWiUJ
- mwvdkmucDqMbw/PHrY2LH4R7tnqUxKGuPJVrJaCW1qvvj4SwA8wLyoebuurVnwhXuI
- oTrZDfSAo1s+MUH884xCv2KabeduyD1jU7e1F6bo/C5HzPtezIZG7ZHZIwDN63YZYD
- iybfs7lF2kXWZr6ndb4SosBWwHUalpiwS1kDrwiVkQ/Ouflc9HDUmSDJlZvCDSn2xV
- ol4MYFROlutYmcl3k13YJYztwAdZ8fofJrpH3XGhgTmheHGiF8Q0sQTmt0MLvv5c8R
- ouD8V/qCXOwGw==
+ b=BcOqvcvro2wKqYmVhPUCcG8DighdtXrgG56zp7jAS4Ll53QIA1nQF1+4xNewFEfCJ
+ PcIZuT78PL2up8AE2CjgaEIGncKJTbpO6pBJoY5yZeDsF7IOCcGjV3ol/j+Ql6KsA6
+ xanUh5eouF+YtVZ8dTcfDwlmvn0BwoYE9mk89GBRtVPpWJQljLfdh8sTOJF6Jl4A2M
+ cd1VRM84faOTPAr8VYcTVUp2wccQwT1NjWmVnAzSJk/WGHRTJ8lK5KZ3HymIJzxFQY
+ K5CZuuF7dK8M7D7eiZRIxG9KvGCrUYhD3CqinhlBVLWLiuGR2wL1IFQxk5tG9H/i8B
+ 56AztX24jQxDg==
 To: jaegeuk@kernel.org
-Date: Mon,  7 Dec 2026 11:18:04 +0000
-Message-ID: <20261207111801.3397360-8-chao@kernel.org>
+Date: Mon,  7 Dec 2026 11:18:03 +0000
+Message-ID: <20261207111801.3397360-7-chao@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261207111801.3397360-6-chao@kernel.org>
 References: <20261207111801.3397360-6-chao@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xaWjY-000000000qX-2yHk
-Subject: [f2fs-dev] [PATCH 3/5] f2fs: fix to avoid zeroing post-EOF data of
- atomic file via original inode
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xaWjX-0000000068P-485f
+Subject: [f2fs-dev] [PATCH 2/5] f2fs: fix to zero post-EOF data on disk in
+ move_range
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -106,59 +106,53 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Yu <chao@kernel.org>
 
-ftruncate(), fallocate() w/ mode 0 and write past EOF can extend i_size
-of an atomic file, then f2fs_zero_post_eof_page() zeroes post-EOF data
-of the last block and writes it back via the original inode, however:
+f2fs_move_file_range() may extend dst's i_size, but it calls
+f2fs_zero_post_eof_page() w/ writeback=false, so post-EOF data in dst's
+last block is zeroed only in page cache. If the block isn't cached, e.g.
+after a power cut, stale data on disk is exposed:
 
-- once the last block was written back to cow_inode, it loses its atomic
-flag, so its uncommitted data is written to the original inode, which
-can't be rolled back by aborting the atomic write.
-- fill_zero() reserves block for the original inode outside the atomic
-write.
+1. write 4096 bytes of 0x5a to dst; fsync
+2. truncate dst to 4080        // [4080, 4096) zeroed only in page cache
+3. checkpoint; power cut before data writeback
+4. after recovery, F2FS_IOC_MOVE_RANGE from src to dst [4096, 8192)
+5. [4080, 4096) of dst reads 0x5a
 
-e.g.
-1. create a 4080-byte file w/ 0x41; fsync
-2. ioctl(F2FS_IOC_START_ATOMIC_WRITE)
-3. pwrite 16 bytes of 0x42 at offset 0
-4. sync_file_range() writes the block back to cow_inode
-5. ftruncate(fd, 8192), fallocate(fd, 0, 4096, 4096), or pwrite past EOF
-6. ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
-7. [0, 16) of the original file is 0x42
+The same happens when moving to dst [0, 8192) from a src w/ a hole in
+[0, 4096): the hole is skipped, so dst's last block is kept.
 
-SQLite may hit this w/ 16KB blocks: its file size is aligned to its 4KB
-page size, not to the block size, so appending a page in the atomic
-write zeroes the partial last block via the write path.
+Let's call f2fs_zero_post_eof_page() w/ writeback=true to zero it on
+disk. invalidate_lock is held, so neither page fault nor readahead can
+bring stale data back before blocks are exchanged.
 
-Atomic data will be committed from cow_inode, so let's skip zeroing
-post-EOF data via the original inode for atomic file in
-f2fs_zero_post_eof_page().
+Stale post-EOF data may also be left on disk by an old kernel, so it
+needs to be zeroed when extending i_size anyway.
 
 Cc: stable@vger.kernel.org
-Fixes: 5eced87b7d19 ("f2fs: fix to zero post-EOF data when extending file size")
-Fixes: fda0c0dcefc2 ("f2fs: do f2fs_zero_post_eof_page for all the time")
+Fixes: 4dd6f977fc77 ("f2fs: support an ioctl to move a range of data blocks")
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
- fs/f2fs/file.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ fs/f2fs/file.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index b15b556f4a40..376576c1d283 100644
+index cfd5ffbfc324..b15b556f4a40 100644
 --- a/fs/f2fs/file.c
 +++ b/fs/f2fs/file.c
-@@ -86,7 +86,12 @@ static int f2fs_zero_post_eof_page(struct inode *inode,
- 	if (lock)
- 		filemap_invalidate_unlock(inode->i_mapping);
+@@ -3618,10 +3618,11 @@ static int f2fs_move_file_range(struct file *file_in, loff_t pos_in,
+ 	filemap_invalidate_lock_two(src->i_mapping, dst->i_mapping);
  
--	if (!writeback)
-+	/*
-+	 * Don't zero post-EOF data of atomic file via the original inode, its
-+	 * last block may hold uncommitted data, and atomic data will be
-+	 * committed from cow_inode.
-+	 */
-+	if (!writeback || f2fs_is_atomic_file(inode))
- 		return 0;
+ 	/*
+-	 * Zero the cached data past the old EOF of dst, such as mmap stores
+-	 * past EOF, before the move extends dst over it.
++	 * Zero post-EOF data in dst's last block and write it back, so that
++	 * stale data on disk won't be exposed once dst is extended, even if
++	 * src has a hole there and dst's block is kept.
+ 	 */
+-	ret = f2fs_zero_post_eof_page(dst, dst_end, false, false);
++	ret = f2fs_zero_post_eof_page(dst, dst_end, false, true);
+ 	if (ret)
+ 		goto out_inval;
  
- 	return do_zero_post_eof_page(inode, new_size);
 -- 
 2.49.0
 
