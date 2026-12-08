@@ -1,41 +1,41 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 699DF606A31D
-	for <linux-f2fs-devel@archiver.kernel.org>; Tue,  8 Dec 2026 07:22:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B190C606A33B
+	for <linux-f2fs-devel@archiver.kernel.org>; Tue,  8 Dec 2026 07:25:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=UZtErX+T;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=iWbIB2Hs;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=hU+yFeVE
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=jJM16G9M;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=GWHaeSv+;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=cyMyTv4W
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:In-Reply-To:MIME-Version:References:Message-ID:To:From:Date:Sender:
 	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
 	:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=0STEiB90kXkrKFUtc5f/X8v/eqwdqos7PuHiuCF7KPs=; b=UZtErX+T19P+Y9ChFmwdqswV6z
-	NVbsOhA8J9fKHH/iqvR6ga0GBw8kv2XMMS3G9707DANh1n2/OsxiE2r9Mg2jAAst+YbFlFxgHhxw1
-	c/jm+sQL7sY03/0jt1pJy5FhC/Qen3nUv5ifOQQdHUjqYhzK9fEoerdOHBW7NrEmEoXw=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=erVW9JpLSbE8Pzlw+6jhzUKsimq9ehhOR2vu/Ab46x4=; b=jJM16G9MCptxqK2ICNTzn1zky4
+	1bBMjSMUphl+EvhSPilrvK6CUqMRwIeik43evyvu7ZVUApt+WjM4MJc+Cze4nwZGBVz/H3lT+8+3C
+	Un0MQ7hSjqpEEd45/5yJcEArJ9NmXdLgbrI52VtGswf3wgG4f9H5B7xFGfUcLEOOR6eE=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xapWx-000000005hU-0coZ;
-	Tue, 08 Dec 2026 07:22:31 +0000
+	id 1xapZh-000000008Ag-0286;
+	Tue, 08 Dec 2026 07:25:21 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <hch@lst.de>) id 1xapWu-000000005hG-2cre
+ (envelope-from <hch@lst.de>) id 1xapZg-000000008Aa-0PPI
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 08 Dec 2026 07:22:28 +0000
+ Tue, 08 Dec 2026 07:25:20 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=In-Reply-To:Content-Type:MIME-Version:References:
  Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=UT0rcoMBreydFvZZLKqF2/pO9s6CjUam4LjCTpIBYlA=; b=iWbIB2Hsp7t3GELNLgHgrz77F9
- JL/HxUmm3LthGBhKJstx9hL5f47M4ayjrQg4G+PEnVISHn5Bu6O9nAG1MGBOHKQ7K09JFsCVvDoVA
- ge66vKHUBpuP6/ZDnU0v3X2RcqCy8QVuUcnja2kgiPcru07YNdoh5QDP7tRqaLTKvR6s=;
+ bh=/hmCMWWQ3UJDJs2XB6aF6jOItFxPSlYqKN1C/KgDQFI=; b=GWHaeSv+oIsCnuPmidv9W8/I7+
+ kV9fIy2bOdw4tFhsj5eUZu3wa/OKz55hg29zaSpd9CSO0A29tZlbr+w9xK7jY05cKj0TSiUYI+KLS
+ 33vJyRHOSFIUHkWeiNEcRDkCGVemGaZWHR42dt9um8uBOkNhr+4BvRhhE//M7U2i8wro=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To
@@ -43,33 +43,33 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=UT0rcoMBreydFvZZLKqF2/pO9s6CjUam4LjCTpIBYlA=; b=hU+yFeVEkqANoondDI2CsvZFtZ
- 54L8TCWX1ERkbQBwaIx+sj6B8HjpJgshgf4MHszTor+xX8THBOt1W1cZZxCl+7Lh1hD2u+uUTglCT
- Ai1ue4/7aZ2tuRWcfP2mG/BNkDh3mTNSYvhqpm2J7ThJBBZb936kmmdS6vsSDy+XiroU=;
+ bh=/hmCMWWQ3UJDJs2XB6aF6jOItFxPSlYqKN1C/KgDQFI=; b=cyMyTv4WGrX0euqBIFTkOqyQe2
+ 6Fr3uhW7bN5O/jnfpXxpXfOG/91bCHVlYGE6l3ReFg5EscDjmdhs7NmqmnpAfOHvGqNXipey/6ItG
+ T/qDW0CJFkw3ye/GhmNUD+Z4mzbUdK7YA64tOUyN6MnaVj/gXeDw3J3UUG1THKRF5r4c=;
 Received: from verein.lst.de ([213.95.11.211])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xapWr-000000000fD-42FS
+ id 1xapZe-000000005FN-32ux
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 08 Dec 2026 07:22:28 +0000
+ Tue, 08 Dec 2026 07:25:20 +0000
 Received: by verein.lst.de (Postfix, from userid 2407)
- id 37E0568CFE; Tue,  8 Dec 2026 08:22:16 +0100 (CET)
-Date: Tue, 8 Dec 2026 08:22:15 +0100
+ id D0F4A68CFE; Tue,  8 Dec 2026 08:25:08 +0100 (CET)
+Date: Tue, 8 Dec 2026 08:25:08 +0100
 From: Christoph Hellwig <hch@lst.de>
 To: sashiko-reviews@lists.linux.dev
-Message-ID: <20261208072215.GC29145@lst.de>
+Message-ID: <20261208072508.GD29145@lst.de>
 References: <20261207171031.147822-1-aalbersh@kernel.org>
- <20261207171031.147822-9-aalbersh@kernel.org>
- <sashiko-outbox-254906@kernel.org>
+ <20261207171031.147822-11-aalbersh@kernel.org>
+ <sashiko-outbox-254991@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-254906@kernel.org>
+In-Reply-To: <sashiko-outbox-254991@kernel.org>
 User-Agent: Mutt/1.5.17 (2007-11-01)
 X-Spam-Score: 0.0 (/)
-X-Headers-End: 1xapWr-000000000fD-42FS
-Subject: Re: [f2fs-dev] [PATCH v21 08/23] xfs: introduce fsverity on-disk
- changes
+X-Headers-End: 1xapZe-000000005FN-32ux
+Subject: Re: [f2fs-dev] [PATCH v21 10/23] xfs: disable direct read path for
+ fs-verity files
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -80,7 +80,8 @@ List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
 Cc: fsverity <fsverity@lists.linux.dev>, Christian Brauner <brauner@kernel.org>,
- Andrey Albershteyn <aalbersh@kernel.org>, Carlos Maiolino <cem@kernel.org>,
+ Andrey Albershteyn <aalbersh@kernel.org>,
+ "Darrick J. Wong" <djwong@kernel.org>, Carlos Maiolino <cem@kernel.org>,
  david@fromorbit.com, dsterba@suse.cz,
  Andrey Albershteyn via Linux-f2fs-devel
  <linux-f2fs-devel@lists.sourceforge.net>, Eric Biggers <ebiggers@kernel.org>,
@@ -95,32 +96,23 @@ X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 07:38:16PM +0000, sashiko-bot@kernel.org wrote:
-> > -	inode->i_flags &= ~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME);
-> > +	inode->i_flags &=
-> > +		~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME | S_VERITY);
-> >  	inode->i_flags |= flags;
-> >  }
+On Mon, Dec 07, 2026 at 08:16:41PM +0000, sashiko-bot@kernel.org wrote:
 > 
-> [Severity: High]
-> Can clearing S_VERITY in inode->i_flags before re-setting it open a window
-> where concurrent readers observe IS_VERITY(inode) as false on a live verity
-> inode?
+> [Severity: Medium]
+> Should this check fsverity_is_building() as well as fsverity_active() (both
+> here and in xfs_file_read_iter())?
+
+I guess yes.
+
+> [Severity: Low]
+> Could this guard fsverity_active(inode) with (iocb->ki_flags & IOCB_DIRECT)?
 > 
-> An unprivileged file owner can invoke FS_IOC_SETFLAGS on a verity-enabled
-> file, reaching xfs_diflags_to_iflags(ip, false) while open() checks
-> IS_VERITY(inode) without holding the inode lock:
+> When CONFIG_FS_VERITY is enabled, fsverity_active() executes a full
+> smp_mb() whenever S_VERITY is set, so checking it unconditionally adds an
+> unnecessary memory barrier to every buffered read of an fs-verity file.
 
-Yeah.  This is a more of a pre-existing issue as I would not vouch for
-no unlocked checks for the other flags, but using a local variable
-instead of the read-modify on the live inode does sound like a sensible
-prep patch here.
-
-> Updating inode->i_flags via inode_set_flags() and leaving S_VERITY out of the
-> clear mask (like S_DAX) would prevent the transient clear and preserve the
-> required ordering.
-
-Or using the helpers, although I find the semantics a bit confusing.
+I don't really see the point in avoiding a memory barrier for reads
+of fsverity protected files..
 
 
 
