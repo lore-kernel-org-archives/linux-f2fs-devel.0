@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28AF606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8CB606A333
 	for <linux-f2fs-devel@archiver.kernel.org>; Tue,  8 Dec 2026 08:58:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=RBAxQRaG;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=CyLkHRZL;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Hy87v5Ig;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i1POLymo
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=esMN4FRa;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=XEAEnmgG;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=F57h4xQn;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZCgw644i
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/pL0UINdVGWx2+s+mkBvhlkj7Iqd+FbVMLMao4q9P3M=; b=RBAxQRaG9Xweno7lOyU45XnzED
-	nTYPN3wEsrisYI0oz6wYtJgSZq4emk/FnW8eDwZ1Zf+QsUXQE4fsL3+12WwWsqSm0/m+N4gRjADzt
-	tOf0F+taI8zmul/HF5ginl7bmC9BltCHLliePyApERG6SCkp3uRcgfLxntgtQVvLkJd4=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=+x0Qi33dodaGPctnLLQs9CdfnggzKY+AKfaN2ODdTY4=; b=esMN4FRaDWtBidAI9znlYj5U3Z
+	HcqGh8QlkUo+0eIOjUPB3pYMVO3RJvokN1RXkxjuZMDPyyseBXC3fyjXKWb43xowhhP/Bot5WaZDj
+	w0ig/2cmwMUwRP7V+HipPzL5jdUVQgAvAt+mNeBIrQx9M6t5IJcC3S1NvaztxpCeacjw=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xar1s-0000000033L-1nsL;
-	Tue, 08 Dec 2026 08:58:32 +0000
+	id 1xar1r-000000003oR-32Fb;
+	Tue, 08 Dec 2026 08:58:31 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xar1r-00000000334-1ACs
+ (envelope-from <chao@kernel.org>) id 1xar1q-000000003o6-27lr
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 08 Dec 2026 08:58:31 +0000
+ Tue, 08 Dec 2026 08:58:30 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=AivY+jH7IsmQH057Q/kmSdopR8B09bcy+akaQiDO/yA=; b=CyLkHRZLd5KjYQduDbOL1nGzW5
- irq1eqlhEDe1YmSsUwaa9z3GXJS5eJXoBLfWVPY3DUy0JvMI1BQI2U4hVQilbuU+4irOJAsE36GWe
- PkfjmVl2M9nzpyKg7Xte8AmvDB3gOxmHuR1YQjffZRIAosdgB7T9AiyxUnj3wsx29eD8=;
+ bh=V0VFDbBlXkcTMkEo+dcGxYOw8J/3lJFhw9Nlh+fRaHY=; b=XEAEnmgGLEOwMmW3vo2pffvmG9
+ TSZlQFPBDWkxiZqjz9I0OBzwR6rvpz2kpBuV3Pc4m5+fNauMg5Ks8Bd9eWiahChJ09QNcKdN+Z0at
+ Ol/qxDM22yOxMG55kZHJTH6naM/9X8IP+D7qMKfw3BcTKvwne8xTH9/0sFERbQMckQXE=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,42 +45,43 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=AivY+jH7IsmQH057Q/kmSdopR8B09bcy+akaQiDO/yA=; b=Hy87v5Ig/MIktw9QKAJ/yfnesV
- KhhArXCLi0vcNzFL4HTrtNZ/EuLOMAdCyrUjvcP92sRU/aiQRl0Za/u7AP3mGWjZCG2SbANwncj+3
- qc5RxWprFMzxHtbqSlDMvIXlW2DrwuEaezJXNE989jozw8316gOv7mYp9r2MR7LM84qA=;
-Received: from sea.source.kernel.org ([172.234.252.31])
+ bh=V0VFDbBlXkcTMkEo+dcGxYOw8J/3lJFhw9Nlh+fRaHY=; b=F57h4xQnlgNRJZ8GapC93maHoU
+ dSjw/iu5d5UNXMExj4JdK3aMSGElHYelrWIKg+RAkekmAJYkjMcDwWtUuxo+9Ym+9idO5gv/tuxIJ
+ PjhrGpOxoTDijxTsmfu39JOZD4o47tbVE9Vfww0MqKXSiuyA1yWMNoAua6fKQypQW0Pw=;
+Received: from tor.source.kernel.org ([172.105.4.254])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xar1q-000000000ul-3A2v
+ id 1xar1p-000000000ud-3Vtp
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 08 Dec 2026 08:58:31 +0000
+ Tue, 08 Dec 2026 08:58:30 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7723A41AD8;
- Tue,  8 Dec 2026 08:58:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 560F81F00A06;
+ by tor.source.kernel.org (Postfix) with ESMTP id 46A5B6239B
+ for <linux-f2fs-devel@lists.sourceforge.net>;
  Tue,  8 Dec 2026 08:58:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19E7A1F0092B;
+ Tue,  8 Dec 2026 08:58:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796720305;
- bh=AivY+jH7IsmQH057Q/kmSdopR8B09bcy+akaQiDO/yA=;
+ s=k20260515; t=1796720304;
+ bh=V0VFDbBlXkcTMkEo+dcGxYOw8J/3lJFhw9Nlh+fRaHY=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=i1POLymojyRF+EGbR/D+5htscnYKiu8EtPFGahOlYx8cjZbhfLzH+TSWwVrV5V48k
- SqQFF7uGYZJfPDGfCExsdDfHVMsj9Q6j4WYtVL4FbXZtDM1R+zbelxX2l7rqwJUgkb
- DwnDRW4thudg16CWO5pjZTrnqbgy3KShxqEQgLHNW5O1FbSvxhsQtGri1OU80JntC6
- BnjztAazxtWsE1Mc29Tizav8ILbDFAz8UB4lWZwZ5M32VIrQAbGEociCb3TgwfC94q
- e1+trmfAPHqgQBkPP58WPoNvWYT57G5G5N1snfjKOAXfNnGwjTRx13UYeZPDI6e78a
- 6sbqON1sSm6+Q==
+ b=ZCgw644i4vH6tXb0ppmLoRXEIIXShFm8pn6KcBHM+f/le1Ui4kT9zmi3+pYLcXTGa
+ AhNb+LAxVAz58C00KQIW7Bl1ffTF2foWBbSVHHVERlhYD/CZsdO3OyxdTs1ybhxU3+
+ UjnRZBP5cBdpoiZeZ7xf4UX2icYAaOT2O80sIuOleWlUoDnMK1NqT76R9EcyDCaLtd
+ 2hEUsAwzrOGjzZldb4z3rYh6NBMvw/xRSUCpm6cfGEcdvjpcnaxBWrmxKBkFkrHz/2
+ GAc3LD7x/PkncrW4bUHyeJzAYoDxHjQtg2UlxOxylQ65dH7l79m9wcuIUOcf/tObQA
+ o2SPxTPsksVaw==
 To: jaegeuk@kernel.org
-Date: Tue,  8 Dec 2026 08:58:18 +0000
-Message-ID: <20261208085814.1779213-10-chao@kernel.org>
+Date: Tue,  8 Dec 2026 08:58:17 +0000
+Message-ID: <20261208085814.1779213-9-chao@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261208085814.1779213-7-chao@kernel.org>
 References: <20261208085814.1779213-7-chao@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xar1q-000000000ul-3A2v
-Subject: [f2fs-dev] [PATCH v2 4/6] f2fs: atomic: fix to avoid preallocating
- blocks in original inode for atomic file
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xar1p-000000000ud-3Vtp
+Subject: [f2fs-dev] [PATCH v2 3/6] f2fs: cache: fix to submit cached DATA
+ bio when waiting writeback of meta cache
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -92,8 +93,8 @@ List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>,
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
 From: Chao Yu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
 Reply-To: Chao Yu <chao@kernel.org>
-Cc: Daeho Jeong <daehojeong@google.com>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -105,74 +106,79 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Yu <chao@kernel.org>
 
-f2fs_file_write_iter() preallocates blocks in the original inode via
-f2fs_preallocate_blocks(), and calls f2fs_truncate() to free blocks beyond
-i_size if the write fails or is short. However, blocks of an atomic write
-are reserved in the COW inode in ->write_begin(), so preallocating blocks
-in the original inode is useless, and causes two bugs:
+GC migrates data blocks of post-read and atomic files via meta cache
+entries, and writes them w/ DATA bios in move_data_block(), however,
+f2fs_cache_wait_writeback() only submits cached META bio for a meta
+cache entry, so it may wait forever for a DATA bio which GC has not
+submitted yet, e.g. an ABBA deadlock found by consistency test w/
+atomic write workers and gc_urgent:
 
-1. In atomic replace mode, i_size of the original inode is reset to zero,
-   so f2fs_truncate() after a failed write frees committed data, e.g. w/
-   4KB blocks:
+- lock A: writeback state (F2FS_BLOCK_WRITEBACK) of the meta cache
+  entry of new block B, it's cleared only after the DATA bio cached by
+  GC is submitted and completed
+- lock B: lock of node cache entry N
 
-   write 512KB, fsync                     committed blocks 0..127
-   f2fs_ioc_start_atomic_write(truncate=true)
-    original_i_size = 512KB, i_size = 0
-   pwrite(0, 100000)                      written to COW inode
-   pwrite(600000, 8192)
-    f2fs_file_write_iter
-     f2fs_preallocate_blocks              preallocated > 0
-     f2fs_buffered_write_iter
-      f2fs_write_begin                    -ENOMEM (FAULT_PAGE_GET)
-     f2fs_truncate(inode)
-      f2fs_truncate_blocks(inode, 100000) frees committed blocks 25..127
-   f2fs_ioc_abort_atomic_write
-    i_size = original_i_size (512KB)
+GC thread                          atomic commit
+- do_garbage_collect
+ - gc_data_segment (phase 4)
+  - move_data_block
+   - f2fs_start_cache_writeback(B) (set WRITEBACK of B: lock A)
+   - f2fs_submit_cache_write
+   : B's DATA bio is cached, not
+     submitted until the end of
+     do_garbage_collect
+                                   - f2fs_commit_atomic_write
+                                    - __replace_atomic_write_block
+                                     - f2fs_get_dnode_of_data
+                                                     (lock N: lock B)
+                                     - f2fs_truncate_data_blocks_range
+                                      - f2fs_invalidate_blocks(B)
+                                       - f2fs_truncate_meta_caches
+                                        - f2fs_cache_wait_writeback
+                                         - ..._wait_writeback_cond(META)
+                                         : submits META bio only
+                                          - wait_on_bit_io(WRITEBACK)
+                                          (wait for lock A, held by GC)
+  - is_alive (next block)
+   - f2fs_get_node_cache(N)
+   (wait for lock B, held by commit)
 
-   After the abort, 103 of 128 blocks of the original file are zeroes.
-   f2fs_write_failed() truncates the original inode as well, which will
-   be fixed separately.
+Then checkpoint, writeback and all syncs hang behind them.
 
-2. In non-replace mode, blocks preallocated by a write beyond EOF are left
-   in the original inode after the atomic write is aborted:
+Before commit 7a1cf2a76b71 ("f2fs: cache: use meta cache"), GC staged
+such blocks in META_MAPPING folios, and f2fs_truncate_meta_inode_pages()
+submitted cached DATA bio of meta inode before waiting on their
+writeback, the conversion to f2fs_truncate_meta_caches() lost it.
 
-   write 64KB, fsync
-   ioctl(F2FS_IOC_START_ATOMIC_WRITE)
-   pwrite(65536, 32768)
-   ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
+Let's submit cached DATA bio as well in f2fs_cache_wait_writeback_cond()
+when waiting writeback of a meta cache entry w/ META type.
 
-   st_blocks of the file grows from 128 to 192, w/ 4KB or 16KB blocks.
-
-Fix it by skipping f2fs_preallocate_blocks() for atomic files, then
-f2fs_truncate() is not called after the failed write in 1., and st_blocks
-stays 128 in 2.
-
-Fixes: 3db1de0e582c ("f2fs: change the current atomic write way")
-Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
 Cc: stable@vger.kernel.org
-Reviewed-by: Daeho Jeong <daehojeong@google.com>
+Fixes: 7a1cf2a76b71 ("f2fs: cache: use meta cache")
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
 v2:
-- add RVB tag of Daeho.
- fs/f2fs/file.c | 4 ++++
- 1 file changed, 4 insertions(+)
+- no changes.
+ fs/f2fs/cache.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index 10c198117f57..5ad772a41f9b 100644
---- a/fs/f2fs/file.c
-+++ b/fs/f2fs/file.c
-@@ -5747,6 +5747,10 @@ static int f2fs_preallocate_blocks(struct kiocb *iocb, struct iov_iter *iter,
- 	int flag;
- 	int ret;
+diff --git a/fs/f2fs/cache.c b/fs/f2fs/cache.c
+index 6cac7662fc1a..f22acf3e51ff 100644
+--- a/fs/f2fs/cache.c
++++ b/fs/f2fs/cache.c
+@@ -32,6 +32,12 @@ void f2fs_cache_wait_writeback_cond(struct f2fs_cached_block *entry,
  
-+	/* atomic write reserves blocks in COW inode in ->write_begin() */
-+	if (f2fs_is_atomic_file(inode))
-+		return 0;
-+
- 	/* If it will be an out-of-place direct write, don't bother. */
- 	if (dio && f2fs_lfs_mode(sbi))
- 		return 0;
+ 	/* submit cached bio */
+ 	f2fs_submit_merged_write_cache(entry->cache->sbi, entry, 0, type);
++	/*
++	 * GC writes meta cache entries w/ DATA bio in move_data_block(),
++	 * submit it as well, or we may wait for a bio cached by GC forever.
++	 */
++	if (type == META)
++		f2fs_submit_merged_write_cache(entry->cache->sbi, entry, 0, DATA);
+ 
+ 	wait_on_bit_io(&entry->state, F2FS_BLOCK_WRITEBACK,
+ 					TASK_UNINTERRUPTIBLE);
 -- 
 2.49.0
 
