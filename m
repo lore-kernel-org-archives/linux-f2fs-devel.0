@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB29606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28AF606A33C
 	for <linux-f2fs-devel@archiver.kernel.org>; Tue,  8 Dec 2026 08:58:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=lJdW/ieU;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=L8nSGweW;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=U0lJGaQ5;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUGaDFT3
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=RBAxQRaG;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=CyLkHRZL;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Hy87v5Ig;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i1POLymo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4ZITbuYNmlltP/xpQlnjxk5VUrniJHoO3I2wrVBH/Yo=; b=lJdW/ieUsi0joSuJCqCjBIOc1l
-	5y6ttz9qM+0bEKUl3cyERomBxBgNzlYZZOj3JdLs8QXqPyp4nxflgbNdIZPrxP6e2K/4zxKbZek5f
-	XCfSjLlD5JEIFp0BAjr+lhlIAnUjrIO4eE38fC89ZBFNlrP4GfXJf86hD6YaqedSh7fk=;
+	bh=/pL0UINdVGWx2+s+mkBvhlkj7Iqd+FbVMLMao4q9P3M=; b=RBAxQRaG9Xweno7lOyU45XnzED
+	nTYPN3wEsrisYI0oz6wYtJgSZq4emk/FnW8eDwZ1Zf+QsUXQE4fsL3+12WwWsqSm0/m+N4gRjADzt
+	tOf0F+taI8zmul/HF5ginl7bmC9BltCHLliePyApERG6SCkp3uRcgfLxntgtQVvLkJd4=;
 Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
 	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xar1q-0000000032u-1F83;
-	Tue, 08 Dec 2026 08:58:30 +0000
+	id 1xar1s-0000000033L-1nsL;
+	Tue, 08 Dec 2026 08:58:32 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xar1o-0000000032o-3kdI
+ (envelope-from <chao@kernel.org>) id 1xar1r-00000000334-1ACs
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 08 Dec 2026 08:58:28 +0000
+ Tue, 08 Dec 2026 08:58:31 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=BmSEKSuXEX559msv7Df0PF6fgwcBcaEZrvwx8vH1KLE=; b=L8nSGweWDSdP+ZS52S+gSvbaQI
- NjTBHucmyODFnokc+MEx4JKkjXOsVZZh8CLNLHxReEdtYr9PT8kanSdEMbMLFoYaNB0C5PgYeJq1C
- KCJagWL97iSilZuV4IGVTMnDP8Ke/uI6SetcY7zikrZfRDKcpcAhxulSmYi318tjCtvU=;
+ bh=AivY+jH7IsmQH057Q/kmSdopR8B09bcy+akaQiDO/yA=; b=CyLkHRZLd5KjYQduDbOL1nGzW5
+ irq1eqlhEDe1YmSsUwaa9z3GXJS5eJXoBLfWVPY3DUy0JvMI1BQI2U4hVQilbuU+4irOJAsE36GWe
+ PkfjmVl2M9nzpyKg7Xte8AmvDB3gOxmHuR1YQjffZRIAosdgB7T9AiyxUnj3wsx29eD8=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,43 +45,42 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=BmSEKSuXEX559msv7Df0PF6fgwcBcaEZrvwx8vH1KLE=; b=U0lJGaQ5kt0Id21ko0IlACYmR4
- DvCe8OCw2753EDvce37zYheOF7JAxBMVlY1pjbnKnsMN031KSxzeAiGtIXqP90/1npJw9WxVrxzc+
- 8xD5wA90Sx/WjHtRda1i2CN+dmuXfpdwE+QfiLA8zKHPPLnRBx3yHm5J94fGVEQhk+3I=;
+ bh=AivY+jH7IsmQH057Q/kmSdopR8B09bcy+akaQiDO/yA=; b=Hy87v5Ig/MIktw9QKAJ/yfnesV
+ KhhArXCLi0vcNzFL4HTrtNZ/EuLOMAdCyrUjvcP92sRU/aiQRl0Za/u7AP3mGWjZCG2SbANwncj+3
+ qc5RxWprFMzxHtbqSlDMvIXlW2DrwuEaezJXNE989jozw8316gOv7mYp9r2MR7LM84qA=;
 Received: from sea.source.kernel.org ([172.234.252.31])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xar1o-0000000051b-0tOA
+ id 1xar1q-000000000ul-3A2v
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 08 Dec 2026 08:58:28 +0000
+ Tue, 08 Dec 2026 08:58:31 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D254943BD8
- for <linux-f2fs-devel@lists.sourceforge.net>;
- Tue,  8 Dec 2026 08:58:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1B6D1F00A06;
- Tue,  8 Dec 2026 08:58:21 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 7723A41AD8;
+ Tue,  8 Dec 2026 08:58:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 560F81F00A06;
+ Tue,  8 Dec 2026 08:58:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796720302;
- bh=BmSEKSuXEX559msv7Df0PF6fgwcBcaEZrvwx8vH1KLE=;
+ s=k20260515; t=1796720305;
+ bh=AivY+jH7IsmQH057Q/kmSdopR8B09bcy+akaQiDO/yA=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=iUGaDFT3msYDXopSB/T8/Q8dKkKDJahYoLFUygwiye1F8inwV4r9T9U23cZgdgrI8
- YbCcis/w2qHDSCmf2BI0gtYHuuXnYXzIZv+WtNiHIoy8VE+IYXe9vkgJfMdicUZHMQ
- b+I6o5aIng5UVrHCZKbYnlFptaDhk4GlW/+nFu8hKgU9FWLvTwofHmCEiOvKDgMiUN
- MsDeu5VhgjRmBhBj5jItj+s7/TGf2f/NXs2UBZ1118VUCeUd7rEtdd/SV7LaejaXwn
- xChhBi1DRatTZ2a+0X63BQB+Qn4Q4Wi562flFMoXZ6QysbdQ4hLuBmrWRXmcLQ9aK3
- ndrfTB87OntQw==
+ b=i1POLymojyRF+EGbR/D+5htscnYKiu8EtPFGahOlYx8cjZbhfLzH+TSWwVrV5V48k
+ SqQFF7uGYZJfPDGfCExsdDfHVMsj9Q6j4WYtVL4FbXZtDM1R+zbelxX2l7rqwJUgkb
+ DwnDRW4thudg16CWO5pjZTrnqbgy3KShxqEQgLHNW5O1FbSvxhsQtGri1OU80JntC6
+ BnjztAazxtWsE1Mc29Tizav8ILbDFAz8UB4lWZwZ5M32VIrQAbGEociCb3TgwfC94q
+ e1+trmfAPHqgQBkPP58WPoNvWYT57G5G5N1snfjKOAXfNnGwjTRx13UYeZPDI6e78a
+ 6sbqON1sSm6+Q==
 To: jaegeuk@kernel.org
-Date: Tue,  8 Dec 2026 08:58:16 +0000
-Message-ID: <20261208085814.1779213-8-chao@kernel.org>
+Date: Tue,  8 Dec 2026 08:58:18 +0000
+Message-ID: <20261208085814.1779213-10-chao@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261208085814.1779213-7-chao@kernel.org>
 References: <20261208085814.1779213-7-chao@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xar1o-0000000051b-0tOA
-Subject: [f2fs-dev] [PATCH v2 2/6] f2fs: quota: fix to recheck quota flush
- after taking node_change in checkpoint
+X-Headers-End: 1xar1q-000000000ul-3A2v
+Subject: [f2fs-dev] [PATCH v2 4/6] f2fs: atomic: fix to avoid preallocating
+ blocks in original inode for atomic file
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -93,8 +92,8 @@ List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>,
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
 From: Chao Yu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
 Reply-To: Chao Yu <chao@kernel.org>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net
+Cc: Daeho Jeong <daehojeong@google.com>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -106,98 +105,74 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Yu <chao@kernel.org>
 
-block_operations() flushes quota until __need_flush_quota() returns
-false, then takes node_change and rechecks F2FS_DIRTY_IMETA. However,
-block allocation w/ F2FS_GET_BLOCK_PRE_AIO only holds node_change, so
-it can dirty quota in between, and the F2FS_DIRTY_IMETA recheck misses
-it once the inode is synced:
+f2fs_file_write_iter() preallocates blocks in the original inode via
+f2fs_preallocate_blocks(), and calls f2fs_truncate() to free blocks beyond
+i_size if the write fails or is short. However, blocks of an atomic write
+are reserved in the COW inode in ->write_begin(), so preallocating blocks
+in the original inode is useless, and causes two bugs:
 
-checkpoint                          write (F2FS_GET_BLOCK_PRE_AIO)
-block_operations
- f2fs_lock_all
- __need_flush_quota
- : return false
-                                    prepare_write_begin
-                                     f2fs_map_lock(node_change)
-                                     f2fs_reserve_block
-                                     : dirty dquot, update i_blocks
-                                     f2fs_map_unlock(node_change)
-                                    f2fs_write_inode
-                                    : clear F2FS_DIRTY_IMETA
- f2fs_down_write(node_change)
- F2FS_DIRTY_IMETA is 0, go on
-do_checkpoint
-: persist new i_blocks w/ stale quota,
-  CP_QUOTA_NEED_FSCK_FLAG is not set
+1. In atomic replace mode, i_size of the original inode is reset to zero,
+   so f2fs_truncate() after a failed write frees committed data, e.g. w/
+   4KB blocks:
 
-After a sudden power-off, fsck.f2fs reports "Quota file is missing or
-invalid quota file content found." w/o quota_need_fsck flag in the
-checkpoint. It was hit by f2fs consistency test (fault injection +
-fsstress/fio/atomic write + periodic shutdown).
+   write 512KB, fsync                     committed blocks 0..127
+   f2fs_ioc_start_atomic_write(truncate=true)
+    original_i_size = 512KB, i_size = 0
+   pwrite(0, 100000)                      written to COW inode
+   pwrite(600000, 8192)
+    f2fs_file_write_iter
+     f2fs_preallocate_blocks              preallocated > 0
+     f2fs_buffered_write_iter
+      f2fs_write_begin                    -ENOMEM (FAULT_PAGE_GET)
+     f2fs_truncate(inode)
+      f2fs_truncate_blocks(inode, 100000) frees committed blocks 25..127
+   f2fs_ioc_abort_atomic_write
+    i_size = original_i_size (512KB)
 
-Fix it by rechecking quota after taking node_change, and retrying the
-quota flush if quota is dirty, or quota_sem is held, e.g. quota file
-is written by f2fs_dquot_acquire(). The retry is still bounded by
-DEFAULT_RETRY_QUOTA_FLUSH_COUNT, and the recheck is skipped once
-SBI_QUOTA_SKIP_FLUSH is set.
+   After the abort, 103 of 128 blocks of the original file are zeroes.
+   f2fs_write_failed() truncates the original inode as well, which will
+   be fixed separately.
 
+2. In non-replace mode, blocks preallocated by a write beyond EOF are left
+   in the original inode after the atomic write is aborted:
+
+   write 64KB, fsync
+   ioctl(F2FS_IOC_START_ATOMIC_WRITE)
+   pwrite(65536, 32768)
+   ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
+
+   st_blocks of the file grows from 128 to 192, w/ 4KB or 16KB blocks.
+
+Fix it by skipping f2fs_preallocate_blocks() for atomic files, then
+f2fs_truncate() is not called after the failed write in 1., and st_blocks
+stays 128 in 2.
+
+Fixes: 3db1de0e582c ("f2fs: change the current atomic write way")
+Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
 Cc: stable@vger.kernel.org
-Fixes: db6ec53b7e03 ("f2fs: add a rw_sem to cover quota flag changes")
+Reviewed-by: Daeho Jeong <daehojeong@google.com>
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
 v2:
-- no changes.
- fs/f2fs/checkpoint.c | 30 +++++++++++++++++++++++++++++-
- 1 file changed, 29 insertions(+), 1 deletion(-)
+- add RVB tag of Daeho.
+ fs/f2fs/file.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/fs/f2fs/checkpoint.c b/fs/f2fs/checkpoint.c
-index a8c98a2acc53..a5efc2a82224 100644
---- a/fs/f2fs/checkpoint.c
-+++ b/fs/f2fs/checkpoint.c
-@@ -1522,6 +1522,29 @@ static bool __need_flush_quota(struct f2fs_sb_info *sbi)
- 	return ret;
- }
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index 10c198117f57..5ad772a41f9b 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -5747,6 +5747,10 @@ static int f2fs_preallocate_blocks(struct kiocb *iocb, struct iov_iter *iter,
+ 	int flag;
+ 	int ret;
  
-+/* Like __need_flush_quota(), but don't clear SBI_QUOTA_NEED_FLUSH. */
-+static bool __quota_flush_pending(struct f2fs_sb_info *sbi)
-+{
-+	bool ret = false;
++	/* atomic write reserves blocks in COW inode in ->write_begin() */
++	if (f2fs_is_atomic_file(inode))
++		return 0;
 +
-+	if (!is_journalled_quota(sbi))
-+		return false;
-+
-+	/* we gave up flushing quota, don't retry */
-+	if (is_sbi_flag_set(sbi, SBI_QUOTA_SKIP_FLUSH))
-+		return false;
-+
-+	/* quota is being updated, e.g. by f2fs_dquot_acquire() */
-+	if (!f2fs_down_write_trylock(&sbi->quota_sem))
-+		return true;
-+	if (!is_sbi_flag_set(sbi, SBI_QUOTA_NEED_REPAIR) &&
-+	    (is_sbi_flag_set(sbi, SBI_QUOTA_NEED_FLUSH) ||
-+	     get_nr_caches(sbi, F2FS_DIRTY_QDATA)))
-+		ret = true;
-+	f2fs_up_write(&sbi->quota_sem);
-+	return ret;
-+}
-+
- /*
-  * Freeze all the FS-operations for checkpoint.
-  */
-@@ -1574,7 +1597,12 @@ static int block_operations(struct f2fs_sb_info *sbi)
- 	 */
- 	f2fs_down_write(&sbi->node_change);
- 
--	if (get_nr_caches(sbi, F2FS_DIRTY_IMETA)) {
-+	/*
-+	 * F2FS_GET_BLOCK_PRE_AIO allocates blocks w/ node_change only, so it
-+	 * may have updated i_blocks and quota since the checks above.
-+	 */
-+	if (get_nr_caches(sbi, F2FS_DIRTY_IMETA) ||
-+	    __quota_flush_pending(sbi)) {
- 		f2fs_up_write(&sbi->node_change);
- 		f2fs_unlock_all(sbi);
- 		err = f2fs_sync_inode_meta(sbi);
+ 	/* If it will be an out-of-place direct write, don't bother. */
+ 	if (dio && f2fs_lfs_mode(sbi))
+ 		return 0;
 -- 
 2.49.0
 
