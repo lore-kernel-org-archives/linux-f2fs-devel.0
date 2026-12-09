@@ -1,43 +1,43 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CEDB606A68D
-	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  9 Dec 2026 12:23:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D7D606A31D
+	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  9 Dec 2026 12:25:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=KkEpyTjJ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=RsANUN2i;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=NP7Fllkr;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aI8I4dwh
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=dDG2Vwkn;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=L/Bo+hkt;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=dNI/HbVZ;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WfuPzQWX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
 	List-Unsubscribe:List-Id:Subject:In-Reply-To:References:To:MIME-Version:Date:
 	Message-ID:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=AMSJQa65ov/lcMTOsAxusvnQiIlroRKaDzj4bdAquM8=; b=KkEpyTjJiKTEJU
-	e77EDmge2IPIhiu8oL44lHcVxgx0HqzHMELhHSgXmG86W9Ay8B1JgUEqQgNfx2DsNBeiHAxh1+ceR
-	7GXPpCSkmHaFY0qVDawuSl6mS33s3Isa5PPg9tkBwvLjE0zh0OQ/5JD1c2dKgAJflCtMJeRCM4Mkt
-	AJk=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Owner; bh=u1VvbbPOXtdqtpH+tTgyf++QYnEWBIoIM11jSFyp620=; b=dDG2Vwkn9Jtqe5
+	HRXwjOBb8D1/jfJQyngv80QiQXw1P9FXVLE/sldJsH9xOBilhb24QpuYK8s7s77ya0N6pXFn6+h1e
+	Stc/Ob6cr4j6fqp1fssN8q+Xyu0UHWtEL3HzBf2/D6Vpiex3l7zeAZHDS0AxoKMEySmlkXjNkEBdH
+	oQU=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xbGhv-0000000046e-2D0x;
-	Wed, 09 Dec 2026 12:23:39 +0000
+	id 1xbGjI-0000000026Z-1tMI;
+	Wed, 09 Dec 2026 12:25:04 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xbGhr-00000000464-0myg
+ (envelope-from <chao@kernel.org>) id 1xbGj7-0000000025W-2WW8
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 09 Dec 2026 12:23:35 +0000
+ Wed, 09 Dec 2026 12:24:53 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:
  From:References:To:Subject:Cc:MIME-Version:Date:Message-ID:Sender:Reply-To:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=ZqIugym8inT+ySelZ/tfktg5rbn7YkeLcApb4FRthcs=; b=RsANUN2iYog+t6jioE9jbdsG/S
- C0cSmKjWJPIuEeLHOwJus66XU2zDOMYxi0GkZFuIO6E9ElhKpwBedNFjswF0NwY7YeYoLFkOCCTWT
- jNurz8uWwhjrzM8gzwChi7HK7P4wLtH09Ed+FN9jKRMtohP9Jnp1l5BL/jqP1Di4im5w=;
+ bh=pbt7fJP461lSDHccxGjJ1x5o3HXlEYMUqWuP5e8LELg=; b=L/Bo+hktFAAq0g9PgwDvB1bV2N
+ Xeem5rsZPsqtU2zJU1cojElXSL/7ppjkobVVqONSDGn7OGnwy6/IYrw351tusxF3SwkJad0VgoK8p
+ WZ6bmMXR4tFzAq+rD+jB2RhKHYZNhMyoB8j9J9SwB+465ofpnf/Lp7IvSvq+/SJIFVZs=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:To:
@@ -45,43 +45,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=ZqIugym8inT+ySelZ/tfktg5rbn7YkeLcApb4FRthcs=; b=NP7FllkrXTqW3x7nqI30NYRluO
- Yym6RMt3bPo4dOZ9796rXj9mhBBRIrXpCe0kbVpmGYX/Oj2esmJq/4JggZjxw3dWvV+FZ92h4hQBn
- 2P2h7SLolDFhdk77oLzC2YNfS+YlWwz0Cpaw2sLRFU2GvJCrQlO1/QXDKAjV9ur5+vR8=;
-Received: from sea.source.kernel.org ([172.234.252.31])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ bh=pbt7fJP461lSDHccxGjJ1x5o3HXlEYMUqWuP5e8LELg=; b=dNI/HbVZBcyY4xhsRxfd+DXYYL
+ 63+OO/EeCJLHFfUjir77c8KkKn6FO9SlKd0Ih2pF70HJLWskaBa1KemZMQ3mQwFJkPC8u4a6l7S4e
+ sGalH19FEVCKbbYOiqPSevaaQZ3yXDaIM8aWzKQ46gtZ3pw4x9eIg9x/rqPX5yBvEzYs=;
+Received: from tor.source.kernel.org ([172.105.4.254])
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xbGhq-000000000lk-2UEu
+ id 1xbGj4-000000002dT-3MBA
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 09 Dec 2026 12:23:35 +0000
+ Wed, 09 Dec 2026 12:24:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4E699419EA;
- Wed,  9 Dec 2026 12:23:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23ACC1F0092B;
- Wed,  9 Dec 2026 12:23:27 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 2B0076230C;
+ Wed,  9 Dec 2026 12:24:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADDB91F0092B;
+ Wed,  9 Dec 2026 12:24:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796819009;
- bh=ZqIugym8inT+ySelZ/tfktg5rbn7YkeLcApb4FRthcs=;
+ s=k20260515; t=1796819084;
+ bh=pbt7fJP461lSDHccxGjJ1x5o3HXlEYMUqWuP5e8LELg=;
  h=Date:Cc:Subject:To:References:From:In-Reply-To;
- b=aI8I4dwhU6OO+6DqKPoUxrfsaKeiepmwd0K//lym0I2SXbyw4s/iPzkgR6yOqqcCk
- m+x+jKr15H0vbFT2AN1tccxBFhevKGP7RpLb8hWbTqyAUreaQk2C2es1EWrAD0+RXZ
- vyDuF1uTzZy48WkBzD1UEN+9zX/NuX4EMr1oObOOYgnmBhqjKy0GBWWqjG7tv8evrK
- ymgR5Dd0RrQ5jQKH4VpKidH8dlon67HBPtak2KA7bj8+Xlz54k9pv88qUjKPNXCpC8
- 9kGHVBGu6jZZecVTjX0VS935+YV2sfaxTT1qg6mRCefjt/X5Mz1spismrrxqjS7k1s
- ss8E7fZQJ4gCQ==
-Message-ID: <d994b361-d7f1-4d3b-ad75-eb9754acd5ec@kernel.org>
-Date: Wed, 9 Dec 2026 20:23:26 +0800
+ b=WfuPzQWXIQaMWE1OmwoMltiQpEDftcxUJPGfDyH+XhRObho3UcgZoRccv/w9Hxgj9
+ njyxCSu96r7wt3015blszDlLYLkknSzdxcI06DToAMXqIBBFdSlzpGDJDTYogz17Tv
+ mkh47WiiBl0PHgTihydM1GZcOsDSTLcslxKUae6GNeWsbkjzuyJK016ppWKouIPFy4
+ hBx793JM4VgN194eNMDCwq596WCNPSsK3s1xA1EPMtCF5C6CtgkXOAZNVag9OTIiV4
+ ExUvex/R9HNyISukZDTF4xkXZDnHQxpVBYfzr/Vy7Z0bWC8BbSduEGZBxucLShOjuj
+ pwyeKMoXFQJlg==
+Message-ID: <2cb8ba69-431f-4751-94c5-f2f5b7f151bb@kernel.org>
+Date: Wed, 9 Dec 2026 20:24:41 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 To: Hungyu Lin <dennylin0707@gmail.com>, jaegeuk@kernel.org
-References: <20261120083857.40170-1-dennylin0707@gmail.com>
+References: <20261207235233.26615-1-dennylin0707@gmail.com>
+ <20261207235233.26615-2-dennylin0707@gmail.com>
 Content-Language: en-US
-In-Reply-To: <20261120083857.40170-1-dennylin0707@gmail.com>
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xbGhq-000000000lk-2UEu
-Subject: Re: [f2fs-dev] [PATCH] f2fs: reject immutable and append-only files
- in atomic replace
+In-Reply-To: <20261207235233.26615-2-dennylin0707@gmail.com>
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xbGj4-000000002dT-3MBA
+Subject: Re: [f2fs-dev] [PATCH v3 1/3] f2fs: require write permission for
+ F2FS_IOC_SET_PIN_FILE
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -104,25 +105,27 @@ X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/20/26 16:38, Hungyu Lin wrote:
-> F2FS_IOC_START_ATOMIC_REPLACE truncates the file when the atomic write
-> starts, and the commit drops the old blocks. It only checks that the
-> file is open for writing and that the caller owns it. It does not look
-> at the inode flags.
+On 12/8/26 07:52, Hungyu Lin wrote:
+> F2FS_IOC_SET_PIN_FILE does not check who the caller is. Any user who
+> can open a file, even read-only, can:
 > 
-> An append-only file can be opened for writing with O_APPEND, so the
-> owner of such a file can remove the data that is already there, which
-> ftruncate() and open() with O_TRUNC do not allow. For an immutable file
-> the same works through a file descriptor that was opened for writing
-> before the flag was set, although f2fs_write_checks() refuses writes
-> through it.
+>  - pin it while it has no data blocks, after which writes that extend
+>    the file fail with -EIO;
+>  - unpin it, so that garbage collection may move blocks that a user of
+>    F2FS_IOC_SET_PIN_FILE expects to stay in place.
 > 
-> Return -EPERM if the file is immutable or append-only.
-> F2FS_IOC_START_ATOMIC_WRITE does not truncate the file and is not
-> changed.
+> The ioctl checked inode_owner_or_capable() when it was added. Commit
+> aff7b628ac2d ("f2fs: set pin_file under CAP_SYS_ADMIN") replaced that
+> with a CAP_SYS_ADMIN check, and commit b13bdf03bb80 ("f2fs: allow all
+> the users to pin a file") then removed the CAP_SYS_ADMIN check, leaving
+> the ioctl without any permission check.
 > 
-> Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
-> Cc: stable@kernel.org
+> Require write permission on the inode. Users can still pin files that
+> they can write to.
+> 
+> Fixes: b13bdf03bb80 ("f2fs: allow all the users to pin a file")
+> Suggested-by: Chao Yu <chao@kernel.org>
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 Reviewed-by: Chao Yu <chao@kernel.org>
 
