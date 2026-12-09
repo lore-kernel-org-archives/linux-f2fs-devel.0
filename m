@@ -1,43 +1,43 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A4A606A330
-	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  9 Dec 2026 12:21:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B4E606A31D
+	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  9 Dec 2026 12:22:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=iHp3kPtg;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=fhrQ0Jb2;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=D6nWVQgP;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXYrlven
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=juLQnP3L;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=g/Jsya3m;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Tjj6Fqll;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2PWAdMw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
 	List-Unsubscribe:List-Id:Subject:In-Reply-To:References:To:MIME-Version:Date:
 	Message-ID:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QAtbZTvNrRDDIOzgnMdsqWu1KIYINrJInEQ6twdtmzE=; b=iHp3kPtgDzHhQ6
-	2ZzPaKXoeDvaWVrkY/Gg3bNyp9cwRrSznPB57NGMffSz5d3hFEQwKhvIXkisnv8rwOz8Vko1pi3jb
-	FHzZe4zbc4+02FFEIhMDLtJOU+2vS4wyIn32afha6OXdKEHgWdsKDkvIR/bd8Qk6kCW87W2PS4GyC
-	1dI=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Owner; bh=d+QBp52sMVT3Diu+Ipwyee5r5qYRh3wJmUD78SCau4U=; b=juLQnP3LSfAdxG
+	kYYrKjSIntoGw0xYyS1WXwP3jemZqFkEthnCvwBj5DRuCRq/2GC7ro6yAQlqcg0zme6/qTDziOSwr
+	I7V5FduAN1TX7IMgx8+AHxd3UkkkE47ay5df65F8wRtpdspmC1H9zIjJktn/sIAbjvYm6xnSmhTr9
+	JG0=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xbGfW-000000006at-2Lb8;
-	Wed, 09 Dec 2026 12:21:10 +0000
+	id 1xbGh2-0000000040y-1Nod;
+	Wed, 09 Dec 2026 12:22:44 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xbGfV-000000006am-24Bw
+ (envelope-from <chao@kernel.org>) id 1xbGh1-0000000040q-431A
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 09 Dec 2026 12:21:09 +0000
+ Wed, 09 Dec 2026 12:22:43 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:
  From:References:To:Subject:Cc:MIME-Version:Date:Message-ID:Sender:Reply-To:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=f+FrbydcKwj7h6WSp8kt6o8dyQkWcuUZTgS1GSbILw8=; b=fhrQ0Jb28Mla5+1he5CveRwWwM
- aUwJam2W66zlBdwjJvmdyqlQ+ELTloEb4VV5sym9zn0gIoU+1wWSBNWezJ/bELEA+DbWbatKj8Sw/
- eBkZv1owzc80i6s9oFlbd4KXCfLfjL37InVXg8wqiCxBd3S9iRhIDMubKnViP0Ncx5Z8=;
+ bh=l4yITPTBD+SLvCfbdYB2Gbx8tkBFBRM2vzjJXNVYJyM=; b=g/Jsya3mCi8EzMv813SC0h3jOJ
+ EpGk8L0R8Aw0txG9JWdjPogkD1NdwgW333yN+PoIvKFB2Zu9SI2HmeD305+rxMbM4EbXzyqNYP6bD
+ SpAZFUfI/bune5tHwXeGXPhuhM2e4yjNA+WiJ8wlQqCSULudYBoEzr7mCpFBzgMz1P1k=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:To:
@@ -45,43 +45,43 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=f+FrbydcKwj7h6WSp8kt6o8dyQkWcuUZTgS1GSbILw8=; b=D6nWVQgPgWZh3gE+RUjHL9QK/0
- 8Lvk3RmoqZLGhOwXgdTLBL+Xn+/YEEux/XYBOgCt445RqOlyIufrtjRsI1c3sD+aKpiq1jVvqxnrw
- XB4GNMJcbukRR/H+nsAClE5KXJNn2uDtDAA5CFnWjb3s8sk/nV5fiD5go55wOCQiimfA=;
+ bh=l4yITPTBD+SLvCfbdYB2Gbx8tkBFBRM2vzjJXNVYJyM=; b=Tjj6FqllhAewkY0GIe0zG3+BNd
+ UoPWVTDI8MMjRlXDKJ+wfr+q4u4NUO02GiSYdADlMVUQAM3SPGGzy2Z3TLce9ITs9gsPDEUCLealF
+ mNJ1fm+wWgDKH+tev6T4/gLvbn3naImwNB1k14SaK3qIpSFsdEQOEmjbweIxpY3HV0f0=;
 Received: from sea.source.kernel.org ([172.234.252.31])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xbGfT-000000000go-3csW
+ id 1xbGgz-000000002a4-0mb7
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 09 Dec 2026 12:21:09 +0000
+ Wed, 09 Dec 2026 12:22:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 81C96413A0;
- Wed,  9 Dec 2026 12:21:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A56D31F00936;
- Wed,  9 Dec 2026 12:21:01 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id DBE8E45134;
+ Wed,  9 Dec 2026 12:22:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 040871F00936;
+ Wed,  9 Dec 2026 12:22:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796818862;
- bh=f+FrbydcKwj7h6WSp8kt6o8dyQkWcuUZTgS1GSbILw8=;
+ s=k20260515; t=1796818955;
+ bh=l4yITPTBD+SLvCfbdYB2Gbx8tkBFBRM2vzjJXNVYJyM=;
  h=Date:Cc:Subject:To:References:From:In-Reply-To;
- b=lXYrlveniRw9QiJGHkGdXlCNe7ASft1t7qCn3enq5rrGA2sltN78mkOuvA5rLQM8P
- r1kgURsTIg+yZavHyJVzGIwe9fBZCw4igTaKJ8aYDXb+1YT5LGoA3wGzHDnd3iHwjO
- 4gdcGRWdg56Aw6aUrAjut48dsdl1RCEYQwHHwRitt0YTz7gR0BSr5xIPdYry152f06
- ylhEQDA++7Gfvip0v8egC6pBh4UhG1gfqB+hkdmPfjbP7IhPKZPSOVpqqxr8EiYF4a
- 2G+BvPDWXw1w8o1zUan7mG2WduS0qLd7XDjPvZblp2X1IGV7jaih90fUpVVpBqJsjg
- YWiua8GLPjqMw==
-Message-ID: <a64c52a2-5019-4b9c-bd55-2dd125492d90@kernel.org>
-Date: Wed, 9 Dec 2026 20:21:00 +0800
+ b=W2PWAdMwgryEzCjY16J4472XiQAht2Vd7twWpadf2YYYVWSprowxrE0ir83hhJJiL
+ /8OeZnmxkaXm49e2ipY3IphQe52TrYRomSUQ72DkMS3qF3sP/MtSDIZnQe8VsvQwXE
+ X0JEROzUsefbPesif+O99FRrwbjblPyMpz6CBi2aWbuib2/xBnI+B9uUANZY4mRjZn
+ xVrqf1J1HzJULJ1QkIJEyaX9paHs2zbvPKrcO/X1fbxR7baTOwG5kP8wCg06JJiyyT
+ KVg/58cwlO7JDBHMuYDT8g+DXydjYzKk6rD0IU3/FYDnc0hkZ4EVGR6uxLfoQfDQSE
+ 0tnrel+S5KDYQ==
+Message-ID: <286a9ab2-a2ce-448e-986a-2bc9058320d3@kernel.org>
+Date: Wed, 9 Dec 2026 20:22:33 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: Pengpeng Hou <hppiscas@163.com>, Jaegeuk Kim <jaegeuk@kernel.org>
-References: <179635048007.74470.5060779512776858670@163.com>
+To: Hungyu Lin <dennylin0707@gmail.com>, jaegeuk@kernel.org
+References: <20261117173757.15066-1-dennylin0707@gmail.com>
 Content-Language: en-US
-In-Reply-To: <179635048007.74470.5060779512776858670@163.com>
+In-Reply-To: <20261117173757.15066-1-dennylin0707@gmail.com>
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xbGfT-000000000go-3csW
-Subject: Re: [f2fs-dev] [PATCH] f2fs: sysfs: use IS_ENABLED(CONFIG_UNICODE)
- for linear_lookup
+X-Headers-End: 1xbGgz-000000002a4-0mb7
+Subject: Re: [f2fs-dev] [PATCH] f2fs: reject immutable and append-only files
+ in move range
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -93,7 +93,7 @@ List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>,
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
 From: Chao Yu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
 Reply-To: Chao Yu <chao@kernel.org>
-Cc: linux-f2fs-devel@lists.sourceforge.net
+Cc: linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -103,18 +103,24 @@ X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/4/26 10:14, Pengpeng Hou wrote:
-> F2FS provides the casefold linear lookup feature with modular Unicode
-> support, but the corresponding sysfs attribute and its table entry are
-> guarded by the built-in spelling of CONFIG_UNICODE.
+On 11/18/26 01:37, Hungyu Lin wrote:
+> F2FS_IOC_MOVE_RANGE only checks that both files are open for writing. It
+> does not look at the inode flags, so it replaces blocks of the
+> destination file and punches blocks out of the source file even if the
+> file is append-only or immutable.
 > 
-> Use IS_ENABLED at both sites so the advertised feature matches the
-> lookup capability.
+> An append-only file can be opened for writing with O_APPEND, so a user
+> with write permission on such a file can overwrite or remove the data
+> that is already there, which ftruncate() and fallocate() do not allow.
+> For an immutable file the same works through a file descriptor that was
+> opened for writing before the flag was set, although f2fs_write_checks()
+> refuses writes through it.
 > 
-> The issue was found by our static-analysis tool and manually reviewed.
+> Return -EPERM if either file is immutable or append-only.
 > 
-> Fixes: 617e0491abe4 ("f2fs: sysfs: export linear_lookup in features directory")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+> Fixes: 4dd6f977fc77 ("f2fs: support an ioctl to move a range of data blocks")
+> Cc: stable@kernel.org
+> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 Reviewed-by: Chao Yu <chao@kernel.org>
 
 Thanks,
