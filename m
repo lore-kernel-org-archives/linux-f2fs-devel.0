@@ -1,82 +1,84 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C4AD606A323
-	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  9 Dec 2026 19:45:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA2C8606A325
+	for <linux-f2fs-devel@archiver.kernel.org>; Wed,  9 Dec 2026 23:19:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=djHj6J11;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=V79+SlnC;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=euaYNAyT;
-	dkim=neutral header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Q9gggb9R
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=jp3Gz56u;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=c8voDWUh;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=JchI/jmF;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QW8X9SHf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:MIME-Version:Message-ID:To:Date:Sender:
+	List-Unsubscribe:List-Id:Subject:MIME-Version:Message-ID:Date:To:Sender:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RtUlN7RvWhrafl4XysPqnZ+k/qUeZnbU2GyWNK5mT7M=; b=djHj6J11GP0K7SHBYlU3RDB4EV
-	uBbcMOF0UlT7QSVNVa9ksMtsLVMPdTG6T8tC9OncNa7pwGgIWmGidxyeqLadZAwgGvk3j4+C03XRm
-	vNXFfx1qL+KfzypRBNA39BD1UC9GRkDIfXSjPc0kHcxK7l0KOflGqEL2cItd/gVVcIdo=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=FeWrkdOvk/hAYZ89/mejqe/HcKMNAgMXrB9t6T3aEsg=; b=jp3Gz56u/QyHlB8Bx8vEwk4TNS
+	JYnujt3ClddnOq13ufjB2nOuC2T4p0oew7VO54bLjCLjr7+ehxgq7dzUrBmldJTNTh9YU4GQskddu
+	JXqs1BZyC3TN4ALQspn2n2Uyg/YVxXTJBQb9qN2d1F94h+WNWh6Uzy8J/h5uZHKInrz4=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xbNbK-000000006tf-1r2W;
-	Wed, 09 Dec 2026 19:45:18 +0000
+	id 1xbQwU-000000004NG-3qmm;
+	Wed, 09 Dec 2026 23:19:22 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <contectforbusiness@proton.me>)
- id 1xbNbH-000000006tX-0uxb
+ (envelope-from <ebiggers@kernel.org>) id 1xbQwT-000000004NA-3QaO
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 09 Dec 2026 19:45:16 +0000
+ Wed, 09 Dec 2026 23:19:21 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:MIME-Version
- :Message-ID:Subject:Cc:From:To:Date:Sender:Reply-To:Content-ID:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-ID:
+ Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=PiH2+0/RX2q4cL+9sTVLHkogGGHJZB97FNEgLihds0Y=; b=V79+SlnC+1Ur5tCDMmVcPCfQrv
- UwK1H3MFhSYIqiC59aDl7/6I6ks3mVulIQ9uJSOU0bQH47iAtYxCZbgsYhde11akDIfYszeV4/a8q
- BvCiBAwr4O5qM9R8dYjdZV6GOhQce7mX+3I5ZEwgJgOtkxeehegMTyzTqTultLX2csFg=;
+ bh=5U3u7IyShNSCXo0WJxg4iVq9jj9gE64Wt0M5t5ORdyM=; b=c8voDWUhBfWQhO1WYibRZmAIzm
+ dPGQtOEqDxzf/u1cu2fAvS8ttaKd4uFQYfrAXvTon5mS2WIh8DhsCKCf7D1OiTuyCI0OqxVvnLQCw
+ AEBdr6z6RW54pu9yKZM3T0t9BA5z5HC0lP2aHveCGXhtTYObPRlyBcMt/V8yHDDNVxEM=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Subject:Cc
- :From:To:Date:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:
+ h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From
+ :Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
  Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
  References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=PiH2+0/RX2q4cL+9sTVLHkogGGHJZB97FNEgLihds0Y=; b=euaYNAyTF9UUiKEiSGc5bKW1j4
- Rurf62YrFrvA+13LiwrTb5UkovTGfXQFWmr/KQXnACAuc3ZuCLx0Hs1Xzcva/6OBQ0FdMG6U6/Ge2
- z6w6Id+g/wsf3nQkDvuQj85BNlsrkANYUtjGE4ZDA0HUE/iWbQzm6tsrjWyHoWPQ+ooM=;
-Received: from mail-24426.protonmail.ch ([109.224.244.26])
+ bh=5U3u7IyShNSCXo0WJxg4iVq9jj9gE64Wt0M5t5ORdyM=; b=JchI/jmFBWq2+6P4p9uPwriBeF
+ yH7N7UH2yrLMwqifejVgdI4hW5EwKvArJ1FP1WGfg8UQxzrPpMmHmn1itxlmPjK6kNGOmvPOCa+7v
+ GRYEsxWguvITFG4abR3Q8FUy+GuNDRCPVGrZk1M+PDGtEdqEw213FbfUo/Gbk9UdJglo=;
+Received: from tor.source.kernel.org ([172.105.4.254])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xbNbG-000000005Nk-0GVt
+ id 1xbQwS-0000000022A-33tW
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 09 Dec 2026 19:45:15 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
- s=protonmail2; t=1796845505; x=1797104705;
- bh=PiH2+0/RX2q4cL+9sTVLHkogGGHJZB97FNEgLihds0Y=;
- h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
- Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
- b=Q9gggb9RO0YwNxMHKwRPOO5oSurcHrrpgAYXl9+YIkxeLz6cUXslAvPeLfx1uZxZy
- gR/ZAfMKaaLzpPKt6A+Povj5DQ/zOuPElNJU/JDhegsBFugoS9dH88FHzSQlJ66WmP
- F6Z4spv6j0ZF3gxVNN7QMymgkxMdOu8sdPlHfanTG8f1ES84oPSaMWGs9rgzoVQ8mX
- 0UBNVVmuS4qFOfkfhlDFYb9nyHenRI+/LrBlSBbF6QA7nHh3orbm5Bgo2tnALGEnpP
- HlmLOA7FRj9Pk8jvyuqKurAwWE/8BMZQ9ypqkXy8PRP7ShQEMeKQklCbCFvjdzGeZW
- A5zsjDWEhROyw==
-Date: Wed, 09 Dec 2026 19:45:01 +0000
-To: "jaegeuk@kernel.org" <jaegeuk@kernel.org>
-Message-ID: <Z7_HtD9O-0A4QEzke0nlG-yJv_wWjU1d-GGMTgyPnC7VacVAh7QhcHQWyvNZB60LhKYoGaVnEV6aMNd3AP3ABmA2p_uAf2WNhfE1GdQ42rU=@proton.me>
-Feedback-ID: 147676893:user:proton
-X-Pm-Message-ID: d2dcb03883b348bfd009b004cbb789b2a3dd0153
+ Wed, 09 Dec 2026 23:19:21 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 048626116F;
+ Wed,  9 Dec 2026 23:19:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 667081F00936;
+ Wed,  9 Dec 2026 23:19:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796858354;
+ bh=5U3u7IyShNSCXo0WJxg4iVq9jj9gE64Wt0M5t5ORdyM=;
+ h=From:To:Cc:Subject:Date;
+ b=QW8X9SHfR+aMHAhJH2VKzla3+qVJ49b0ZPDZatDaRHYr7L91N189kHH3Q9wo1/GAf
+ zelPO1aG5z1n4ZnsNSzaOZaVtllwRGnRGURDd867NYPWJO5eVkFQd8wzIz/+j+heOq
+ TsFZ6s+hHM+2OnLPdgcPWbbuv6ZOdom3WNgVd1k+dw+ftwkqS09r5Xd6fEXNv4dM0+
+ Np+bzESx0QAAhlVVOBXr07XIacAyQvsKBjv8JppI1IVVM9pLAxAEs66D6EMzLO5eDU
+ YsAWeF5qgJIwaDTcY9IbnxIGP8EN5/cAoi/FcLaACumw8r7LRMszjMBPLD6ZexehTa
+ xazmKUS09gPsA==
+To: fsverity@lists.linux.dev
+Date: Wed,  9 Dec 2026 15:17:45 -0800
+Message-ID: <20261209231745.53819-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc0.2.g460126620f
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xbNbG-000000005Nk-0GVt
-Subject: [f2fs-dev] [PATCH] f2fs: don't BUG on dirty inode in
- f2fs_post_evict_inode()
+X-Headers-End: 1xbQwS-0000000022A-33tW
+Subject: [f2fs-dev] [PATCH] fsverity: Hold inode lock while building the
+ Merkle tree
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -86,98 +88,305 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: contectforbusiness--- via Linux-f2fs-devel
+From: Eric Biggers via Linux-f2fs-devel
  <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: contectforbusiness@proton.me
-Cc: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "linux-f2fs-devel@lists.sourceforge.net"
- <linux-f2fs-devel@lists.sourceforge.net>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
-X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Reply-To: Eric Biggers <ebiggers@kernel.org>
+Cc: Eric Biggers <ebiggers@kernel.org>,
+ Andrey Albershteyn <aalbersh@kernel.org>, stable@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, linux-xfs@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org,
+ Christoph Hellwig <hch@lst.de>, linux-btrfs@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ZjJmc19wb3N0X2V2aWN0X2lub2RlKCkgY2FsbHMgZjJmc19idWdfb24oKSBvbiBGSV9ESVJUWV9J
-Tk9ERSBhdGV2aWN0aW9uIHRpbWUuIFdpdGggQ09ORklHX0YyRlNfQ0hFQ0tfRlM9eSB0aGF0IEJV
-R3MgdGhlIGtlcm5lbAooZnMvZjJmcy9mMmZzLmg6MzMtMzQpLCB1bmRlciB0aGUgZXhpc3Rpbmcg
-IWYyZnNfY3BfZXJyb3IoKSAvCiFTQklfQ1BfRElTQUJMRUQgZ3VhcmQuIFdpdGggQ0hFQ0tfRlM9
-biB0aGUgc2FtZSBtYWNybyBpcyBvbmx5CldBUk5fT04oKSBwbHVzIFNCSV9ORUVEX0ZTQ0sgKGZz
-L2YyZnMvZjJmcy5oOjM2LTQwKSwgaS5lLiBhCnRvbGVyYXRlZCB3YXJuIGFuZCBmc2NrIGZsYWcs
-IGFuZCBubyBTQklfSVNfRElSVFkuCgpPbmUgaW5mZXJyZWQgcm91dGUgdG8gdGhpcyBzdGF0ZTog
-ZjJmc191cGRhdGVfaW5vZGVfY2FjaGUoKSBpcwp2b2lkIGFuZCBzaWxlbnRseSByZXR1cm5zIHdo
-ZW4gaXRzIGludGVybmFsIG5vZGUgbG9va3VwIGZhaWxzCndpdGggLUVOT0VOVCAoZnMvZjJmcy9p
-bm9kZS5jOjc2Ni03Njc7IGZzL2YyZnMvbm9kZS5jOjE1MDQtMTUwOApyZXR1cm5zIC1FTk9FTlQg
-Zm9yIE5VTExfQUREUi9ORVdfQUREUikuIGYyZnNfd3JpdGVfaW5vZGUoKSB0aGVuCnJldHVybnMg
-MCAoZnMvZjJmcy9pbm9kZS5jOjgxMC04MTMpLCByZXBvcnRpbmcgc3VjY2VzcyBldmVuCnRob3Vn
-aCBGSV9ESVJUWV9JTk9ERSByZW1haW5zIHNldCwgYW5kIHRoZSBmMmZzX2lub2RlX2RpcnRpZWQo
-KQpzaG9ydC1jaXJjdWl0IHN1cHByZXNzZXMgVkZTIHJlLWRpcnR5aW5nIGZyb20gdGhlcmUgb24u
-IFN5emJvdApzaG93cyB0aGlzIGNyYXNoIHZpYSB1bW91bnQgKGdlbmVyaWNfc2h1dGRvd25fc3Vw
-ZXIpIG9uIHRoZSBidWcKcGFnZSwgYW5kIHRoZSBsYXRlc3QgY3Jhc2ggb24gMjAyNi0xMi0wOSBv
-biBtYXN0ZXIgYTg4MWYwYTggdmlhCmtzd2FwZCBwcnVuZTsgdGhlIGNhbGxlcnMgYXJlIHByb3Zl
-biwgdGhlIGV4YWN0IG1lY2hhbmlzbSBmb3IgYQpnaXZlbiBjcmFzaCBpcyBpbmZlcnJlZC4KCktl
-ZXAgdGhlIGd1YXJkOiBkaXJ0eS1hdC1ldmljdCBpcyBleHBlY3RlZCB3aGVuIGNoZWNrcG9pbnRp
-bmcKaGFzIHN0b3BwZWQuIFVuZGVyIGNwX2Vycm9yLCBmMmZzX3dyaXRlX2lub2RlKCkgcmV0dXJu
-cyAtRUlPCndpdGhvdXQgY2xlYXJpbmcgRklfRElSVFlfSU5PREUgKGZzL2YyZnMvaW5vZGUuYzo3
-OTgtNzk5KTsgd2l0aApTQklfQ1BfRElTQUJMRUQgYW5kIG5vIHNwYWNlIGl0IHJldHVybnMgLUVO
-T1NQQyBhZnRlcgpyZS1kaXJ0eWluZyAoZnMvZjJmcy9pbm9kZS5jOjgwMS04MDQpLiBXYXJuIGFu
-ZCBzZXQgdGhlIGZzY2sKZmxhZ3Mgb25seSB1bmRlciB0aGUgc2FtZSBjb25kaXRpb24gdGhhdCBw
-cmV2aW91c2x5IEJVR2dlZCwKbWF0Y2hpbmcgdGhlIENIRUNLX0ZTPW4gdG9sZXJhbmNlIHVuZGVy
-IHRoZSBndWFyZCAod2FybiArClNCSV9ORUVEX0ZTQ0spLCBub3cgYWxzbyBzZXR0aW5nIFNCSV9J
-U19ESVJUWSBmb3IgcGVyc2lzdGVuY2UsCmFuZCBzdGF5IHNpbGVudCBpbiB0aGUgZXhjbHVkZWQg
-c3RhdGVzIGFzIHRvZGF5LgoKU2V0IFNCSV9JU19ESVJUWSB0b2dldGhlciB3aXRoIFNCSV9ORUVE
-X0ZTQ0sgKHByZWNlZGVudHM6CmZzL2YyZnMvZmlsZS5jOjI1NzktMjU4MSBzZXRzIGJvdGg7IGZz
-L2YyZnMvY2hlY2twb2ludC5jOjE5MTkKcmUtZGlydGllcyB0aGUgc3VwZXJibG9jayB0aGUgc2Ft
-ZSB3YXkpLiBTQklfTkVFRF9GU0NLIGFsb25lIGlzCmluLW1lbW9yeSBvbmx5OyBTQklfSVNfRElS
-VFksIHRoZSBzdXBlcmJsb2NrLWRpcnR5IHN0YXRlLCBtYWtlcwpmMmZzX3B1dF9zdXBlcigpIHJ1
-biBhIGNoZWNrcG9pbnQsIHNvIHVwZGF0ZV9ja3B0X2ZsYWdzKCkgY29waWVzCkNQX0ZTQ0tfRkxB
-RyB0byBkaXNrLiBPbiByZWFkLW9ubHkgbW91bnRzIHRoZSB3YXJuIHN0aWxsIGZpcmVzLApidXQg
-bm8gY2hlY2twb2ludCBjYW4gcGVyc2lzdCBORUVEX0ZTQ0sgKC1FUk9GUyksIHNvIHRoZXJlIGl0
-CnJlbWFpbnMgaW4tbWVtb3J5IG9ubHkuCgpVc2UgcGxhaW4gZjJmc193YXJuKCksIGFzIGJvdGgg
-ZGVsZXRlLXBhdGggcHJlY2VkZW50cyBkbzogdGhlCnJlc3RvcmVkIGd1YXJkIGJvdW5kcyB0aGlz
-IHRvIGFub21hbG91cyBjcC1vayBldmljdGlvbnMsIGFuZApwbGFpbiB3YXJuIGF2b2lkcyB0aGUg
-c2luZ2xlIGdsb2JhbCBmMmZzIHJhdGVsaW1pdCBidWNrZXQgc2hhcmVkCndpdGggZm9vdGVyIHdh
-cm5zLCB3aGljaCBjb3VsZCBzdXBwcmVzcyB0aGUgb25seSBzaWduYWwuIExlYXZlCmYyZnNfaW5v
-ZGVfc3luY2VkKCkgYmVsb3cgdW5jaGFuZ2VkOiBpdCB1bmxpbmtzIHRoZSBpbm9kZSBmcm9tCkRJ
-UlRZX01FVEEgYW5kIGNsZWFycyBGSV9ESVJUWV9JTk9ERTsgaXQgZG9lcyBub3Qgc3luYyBhbnl0
-aGluZy4KRG8gbm90IGNoYW5nZSB0aGUgcHJvZHVjZXJzOiB0aGUgc2lsZW50IC1FTk9FTlQgYWJv
-dmUgcmVtYWlucyBhCmZvbGxvdy11cCwgYW5kIGEgY3Jhc2ggYmVmb3JlIGV2aWN0IGFscmVhZHkg
-bG9zdCB0aGlzIHNpZ25hbAp0b2RheSwgc28gdGhlcmUgaXMgbm8gcmVncmVzc2lvbi4gTGVhdmUg
-dGhlIGFkamFjZW50CmdldF9kaXJ0eV9wYWdlcygpIEJVRyBpbiBmMmZzX3ByZV9ldmljdF9pbm9k
-ZSgpCihmcy9mMmZzL2lub2RlLmM6ODc3KSB1bnRvdWNoZWQ6IGl0IGlzIGEgZGlmZmVyZW50IGlu
-dmFyaWFudCwKY2hlY2tlZCBhZnRlciB0cnVuY2F0ZV9pbm9kZV9wYWdlc19maW5hbCgpLiBUaGlz
-IHBhdGNoIGNhcnJpZXMKbm8gRml4ZXMgdGFnOiBzeXpib3QncyBjYXVzZS1iaXNlY3QgcG9pbnRz
-IGF0IGFjZmY5NDA5ZGQ0MAoobGF6eXRpbWUgcmV2ZXJ0KSwgYnV0IHRoYXQgcmFjeSBBSSBiaXNl
-Y3QgaXMgdW5wcm92ZW4KYXR0cmlidXRpb24gYW5kIHJlLWV4cG9zZWQgcmF0aGVyIHRoYW4gaW50
-cm9kdWNlZCB0aGUgc3RhdGUsIHNvCml0IGlzIG5vdCBjaXRlZCBhcyBlc3RhYmxpc2hlZC4KClRl
-c3Rpbmc6IHN5emJvdCBzdGlsbCBjcmFzaGVzIHRoaXMgb24gY3VycmVudCBtYXN0ZXIgKGxhdGVz
-dAoyMDI2LTEyLTA5LCBhODgxZjBhOCkuIExvY2FsbHk6IGdpdCBhcHBseSAtLWNoZWNrIGNsZWFu
-IGFnYWluc3QKMzY3MjdlMzNkYzZhOyBjaGVja3BhdGNoIC0tc3RyaWN0IDAgZXJyb3JzICgxIGp1
-c3RpZmllZCBGaXhlcwpoZXVyaXN0aWMgd2FybmluZyk7IFFFTVUgaGFybmVzcyBpbgpodHRwczov
-L2dpdGh1Yi5jb20vdGhpc2lzZm9ybGVhcm4va3Byb29mIGJ1aWxkcyB0aGUgcGlubmVkCmtlcm5l
-bCB3aXRoIEYyRlNfQ0hFQ0tfRlMgKyBmYXVsdCBpbmplY3Rpb24gYW5kIGJvb3RzIHRoZQpzeXpi
-b3QgaW1hZ2Ugd2l0aCBpbmplY3Rpb24gYXJtZWQuCgpSZXBvcnRlZC1ieTogc3l6Ym90KzVjODFl
-YjhjMGEzODBmYTU3OGI1QHN5emthbGxlci5hcHBzcG90bWFpbC5jb20KQ2xvc2VzOiBodHRwczov
-L3N5emthbGxlci5hcHBzcG90LmNvbS9idWc/ZXh0aWQ9NWM4MWViOGMwYTM4MGZhNTc4YjUKU2ln
-bmVkLW9mZi1ieTogVmFpYmhhdiBBZ2Fyd2FsIDxjb250ZWN0Zm9yYnVzaW5lc3NAcHJvdG9uLm1l
-PgotLS0KwqBmcy9mMmZzL2lub2RlLmMgfCAxMCArKysrKysrKy0tCsKgMSBmaWxlIGNoYW5nZWQs
-IDggaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9mcy9mMmZzL2lu
-b2RlLmMgYi9mcy9mMmZzL2lub2RlLmMKaW5kZXggOTE2NGEyYi4uMDBiMGUxNSAxMDA2NDQKLS0t
-IGEvZnMvZjJmcy9pbm9kZS5jCisrKyBiL2ZzL2YyZnMvaW5vZGUuYwpAQCAtOTg0LDggKzk4NCwx
-NCBAQCBzdGF0aWMgdm9pZCBmMmZzX3Bvc3RfZXZpY3RfaW5vZGUoc3RydWN0IGlub2RlICppbm9k
-ZSkKwqAgYXRvbWljX3JlYWQoJmZpLT5pX2NvbXByX2Jsb2NrcykpOwoKwqAgaWYgKGxpa2VseSgh
-ZjJmc19jcF9lcnJvcihzYmkpICYmCi0gIWlzX3NiaV9mbGFnX3NldChzYmksIFNCSV9DUF9ESVNB
-QkxFRCkpKQotIGYyZnNfYnVnX29uKHNiaSwgaXNfaW5vZGVfZmxhZ19zZXQoaW5vZGUsIEZJX0RJ
-UlRZX0lOT0RFKSk7CisgIWlzX3NiaV9mbGFnX3NldChzYmksIFNCSV9DUF9ESVNBQkxFRCkpICYm
-CisgaXNfaW5vZGVfZmxhZ19zZXQoaW5vZGUsIEZJX0RJUlRZX0lOT0RFKSkgeworIGYyZnNfd2Fy
-bihzYmksCisgwqAiJXM6IGlub2RlIGlzIGRpcnR5LCBpbm86JWxsdSIsIF9fZnVuY19fLAorIMKg
-aW5vZGUtPmlfaW5vKTsKKyBzZXRfc2JpX2ZsYWcoc2JpLCBTQklfTkVFRF9GU0NLKTsKKyBzZXRf
-c2JpX2ZsYWcoc2JpLCBTQklfSVNfRElSVFkpOworIH0KCsKgIC8qCsKgICogYW55d2F5LCBpdCBu
-ZWVkcyB0byByZW1vdmUgdGhlIGlub2RlIGZyb20gc2JpLT5pbm9kZV9saXN0W0RJUlRZX01FVEFd
-CgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXgt
-ZjJmcy1kZXZlbCBtYWlsaW5nIGxpc3QKTGludXgtZjJmcy1kZXZlbEBsaXN0cy5zb3VyY2Vmb3Jn
-ZS5uZXQKaHR0cHM6Ly9saXN0cy5zb3VyY2Vmb3JnZS5uZXQvbGlzdHMvbGlzdGluZm8vbGludXgt
-ZjJmcy1kZXZlbAo=
+FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
+relying on deny_write_access() to keep the file from changing.
+
+However, that doesn't exclude operations that take i_rwsem without
+needing a writable fd.  Some of these are available to the file owner
+(or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
+file) and interfere with enabling verity:
+
+- On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
+  indirect block mapping.  Yet, enabling verity still completes.  The
+  next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
+  remount the filesystem read-only or panic.
+
+- On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
+  that has no blocks allocated yet.  That flips its compression or
+  pinning state while the Merkle tree is being written.
+
+Also, ext4 and f2fs write the Merkle tree using buffered writes to the
+pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
+EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
+
+Fix this by holding i_rwsem from ->begin_enable_verity() through
+->end_enable_verity().
+
+Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
+btrfs, read the file data using filemap_read() instead of
+__kernel_read().  Note: a side effect is that these internal reads no
+longer generate fsnotify access events or count towards I/O stats.
+
+This reverses the original decision not to hold i_rwsem during the
+build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
+wait -- possibly long enough to trigger hung task warnings on very large
+files.  That risk is accepted: correctness requires the lock, and
+enabling verity is rare and normally done on files not otherwise in use.
+
+A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
+EBUSY, but rather waits on the lock (killably) then fails with EEXIST
+(or continues on, if the first call failed).  This breaks xfstest
+generic/572, which tests the EBUSY case and will need to be updated; it
+isn't known to break any real users.  The now-unreachable EBUSY checks
+in the filesystems will be removed by later commits.
+
+Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
+Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
+
+This applies to v7.4-rc6.  It is targeting fsverity#for-current
+
+ Documentation/filesystems/fsverity.rst |  8 ++-
+ fs/verity/enable.c                     | 83 ++++++++++++++++----------
+ include/linux/fsverity.h               |  9 ++-
+ 3 files changed, 61 insertions(+), 39 deletions(-)
+
+diff --git a/Documentation/filesystems/fsverity.rst b/Documentation/filesystems/fsverity.rst
+index e5d38439bf585..0c6b58f66f38b 100644
+--- a/Documentation/filesystems/fsverity.rst
++++ b/Documentation/filesystems/fsverity.rst
+@@ -153,7 +153,12 @@ FS_IOC_ENABLE_VERITY causes the filesystem to build a Merkle tree for
+ the file and persist it to a filesystem-specific location associated
+ with the file, then mark the file as a verity file.  This ioctl may
+ take a long time to execute on large files, and it is interruptible by
+-fatal signals.
++fatal signals.  The inode lock is held for the duration, so other
++operations on the file that need it (e.g. chmod, chown, unlink, and
++direct I/O reads) will wait until the ioctl finishes.  This includes a
++concurrent FS_IOC_ENABLE_VERITY on the same file, which waits and then
++fails with EEXIST if the first one succeeded.  (Older kernels instead
++fail immediately with EBUSY in this case.)
+ 
+ FS_IOC_ENABLE_VERITY checks for write access to the inode.  However,
+ it must be executed on an O_RDONLY file descriptor and no processes
+@@ -172,7 +177,6 @@ FS_IOC_ENABLE_VERITY can fail with the following errors:
+ - ``EACCES``: the process does not have write access to the file
+ - ``EBADF``: the file descriptor is not open for reading
+ - ``EBADMSG``: the builtin signature is malformed
+-- ``EBUSY``: this ioctl is already running on the file
+ - ``EEXIST``: the file already has verity enabled
+ - ``EFAULT``: the caller provided inaccessible memory
+ - ``EFBIG``: the file is too large to enable verity on
+diff --git a/fs/verity/enable.c b/fs/verity/enable.c
+index fe8493280b77a..364a1d61bc7af 100644
+--- a/fs/verity/enable.c
++++ b/fs/verity/enable.c
+@@ -11,6 +11,7 @@
+ #include <linux/mount.h>
+ #include <linux/sched/signal.h>
+ #include <linux/uaccess.h>
++#include <linux/uio.h>
+ 
+ struct block_buffer {
+ 	u32 filled;
+@@ -26,8 +27,8 @@ static int hash_one_block(const struct merkle_tree_params *params,
+ 
+ 	/*
+ 	 * Safety check to prevent a buffer overflow in case of a filesystem bug
+-	 * that allows the file size to change despite deny_write_access(), or a
+-	 * bug in the Merkle tree logic itself
++	 * that allows the file size to change despite deny_write_access() and
++	 * i_rwsem being held, or a bug in the Merkle tree logic itself
+ 	 */
+ 	if (WARN_ON_ONCE(next->is_root_hash && next->filled != 0))
+ 		return -EINVAL;
+@@ -59,6 +60,30 @@ static int write_merkle_tree_block(struct file *file, const u8 *buf,
+ 	return err;
+ }
+ 
++/*
++ * Read file data directly from the pagecache.  ->read_iter() can't be used,
++ * since i_rwsem is already held for write and some ->read_iter()
++ * implementations (e.g. O_DIRECT on ext4 and btrfs) take it for read.  Clear
++ * ki_flags so that IOCB_DIRECT etc. aren't inherited from @filp; this is always
++ * a pagecache read.
++ */
++static ssize_t read_data_block(struct file *filp, void *buf, size_t count,
++			       loff_t pos)
++{
++	struct kvec iov = {
++		.iov_base = buf,
++		.iov_len = count,
++	};
++	struct kiocb kiocb;
++	struct iov_iter iter;
++
++	init_sync_kiocb(&kiocb, filp);
++	kiocb.ki_flags = 0;
++	kiocb.ki_pos = pos;
++	iov_iter_kvec(&iter, ITER_DEST, &iov, 1, count);
++	return filemap_read(&kiocb, &iter, 0);
++}
++
+ /*
+  * Build the Merkle tree for the given file using the given parameters, and
+  * return the root hash in @root_hash.
+@@ -108,12 +133,11 @@ static int build_merkle_tree(struct file *filp,
+ 	/* Hash each data block, also hashing the tree blocks as they fill up */
+ 	for (offset = 0; offset < data_size; offset += params->block_size) {
+ 		ssize_t bytes_read;
+-		loff_t pos = offset;
+ 
+ 		buffers[-1].filled = min_t(u64, params->block_size,
+ 					   data_size - offset);
+-		bytes_read = __kernel_read(filp, buffers[-1].data,
+-					   buffers[-1].filled, &pos);
++		bytes_read = read_data_block(filp, buffers[-1].data,
++					     buffers[-1].filled, offset);
+ 		if (bytes_read < 0) {
+ 			err = bytes_read;
+ 			fsverity_err(inode, "Error %d reading file data", err);
+@@ -228,27 +252,25 @@ static int enable_verity(struct file *filp,
+ 	trace_fsverity_enable(inode, &params);
+ 
+ 	/*
+-	 * Start enabling verity on this file, serialized by the inode lock.
+-	 * Fail if verity is already enabled or is already being enabled.
++	 * Hold the inode lock continuously from ->begin_enable_verity() through
++	 * ->end_enable_verity().  This serializes concurrent enables, and it
++	 * excludes operations that deny_write_access() doesn't, i.e. ones that
++	 * take i_rwsem but don't need a writable fd, such as FS_IOC_SETFLAGS.
++	 * It's also required because ->write_merkle_tree_block() may do
++	 * buffered writes to the pagecache.
+ 	 */
+-	inode_lock(inode);
+-	if (IS_VERITY(inode))
+-		err = -EEXIST;
+-	else
+-		err = vops->begin_enable_verity(filp);
+-	inode_unlock(inode);
++	err = inode_lock_killable(inode);
+ 	if (err)
+ 		goto out;
++	if (IS_VERITY(inode)) {
++		err = -EEXIST;
++		goto out_unlock;
++	}
++	err = vops->begin_enable_verity(filp);
++	if (err)
++		goto out_unlock;
+ 
+-	/*
+-	 * Build the Merkle tree.  Don't hold the inode lock during this, since
+-	 * on huge files this may take a very long time and we don't want to
+-	 * force unrelated syscalls like chown() to block forever.  We don't
+-	 * need the inode lock here because deny_write_access() already prevents
+-	 * the file from being written to or truncated, and we still serialize
+-	 * ->begin_enable_verity() and ->end_enable_verity() using the inode
+-	 * lock and only allow one process to be here at a time on a given file.
+-	 */
++	/* Build the Merkle tree. */
+ 	BUILD_BUG_ON(sizeof(desc->root_hash) < FS_VERITY_MAX_DIGEST_SIZE);
+ 	err = build_merkle_tree(filp, &params, desc->root_hash);
+ 	if (err) {
+@@ -285,13 +307,8 @@ static int enable_verity(struct file *filp,
+ 		goto rollback;
+ 	}
+ 
+-	/*
+-	 * Tell the filesystem to finish enabling verity on the file.
+-	 * Serialized with ->begin_enable_verity() by the inode lock.
+-	 */
+-	inode_lock(inode);
++	/* Tell the filesystem to finish enabling verity on the file. */
+ 	err = vops->end_enable_verity(filp, desc, desc_size, params.tree_size);
+-	inode_unlock(inode);
+ 	if (err) {
+ 		fsverity_err(inode, "%ps() failed with err %d",
+ 			     vops->end_enable_verity, err);
+@@ -300,7 +317,9 @@ static int enable_verity(struct file *filp,
+ 	} else if (WARN_ON_ONCE(!IS_VERITY(inode))) {
+ 		fsverity_remove_info(vi);
+ 		err = -EINVAL;
+-	} else {
++	}
++	inode_unlock(inode);
++	if (!err) {
+ 		/*
+ 		 * Now that verity is enabled, report the signature (if any) to
+ 		 * LSMs.  We tolerate that a process racing with this ioctl can
+@@ -315,8 +334,8 @@ static int enable_verity(struct file *filp,
+ 	return err;
+ 
+ rollback:
+-	inode_lock(inode);
+ 	(void)vops->end_enable_verity(filp, NULL, 0, params.tree_size);
++out_unlock:
+ 	inode_unlock(inode);
+ 	goto out;
+ }
+@@ -367,8 +386,8 @@ int fsverity_ioctl_enable(struct file *filp, const void __user *uarg)
+ 	if (err)
+ 		return err;
+ 	/*
+-	 * __kernel_read() is used while building the Merkle tree.  So, we can't
+-	 * allow file descriptors that were opened for ioctl access only, using
++	 * We need to read the file data while building the Merkle tree, so
++	 * reject file descriptors that were opened for ioctl access only using
+ 	 * the special nonstandard access mode 3.  O_RDONLY only, please!
+ 	 */
+ 	if (!(filp->f_mode & FMODE_READ))
+diff --git a/include/linux/fsverity.h b/include/linux/fsverity.h
+index 61fe96ccdff6a..087a9855a64a1 100644
+--- a/include/linux/fsverity.h
++++ b/include/linux/fsverity.h
+@@ -36,8 +36,7 @@ struct fsverity_operations {
+ 	 * @filp: a readonly file descriptor for the file
+ 	 *
+ 	 * The filesystem must do any needed filesystem-specific preparations
+-	 * for enabling verity, e.g. evicting inline data.  It also must return
+-	 * -EBUSY if verity is already being enabled on the given file.
++	 * for enabling verity, e.g. evicting inline data.
+ 	 *
+ 	 * i_rwsem is held for write.
+ 	 *
+@@ -62,8 +61,8 @@ struct fsverity_operations {
+ 	 * the on-disk inode.  Finally, on success (only when rollback is no
+ 	 * longer possible!) it must set S_VERITY in the VFS inode.
+ 	 *
+-	 * i_rwsem is held for write, but it may have been dropped between
+-	 * ->begin_enable_verity() and ->end_enable_verity().
++	 * i_rwsem is held for write continuously from ->begin_enable_verity()
++	 * through ->end_enable_verity().
+ 	 *
+ 	 * Return: 0 on success, -errno on failure
+ 	 */
+@@ -130,7 +129,7 @@ struct fsverity_operations {
+ 	 * @digest_size: size of zero_digest, in bytes
+ 	 *
+ 	 * This is only called between ->begin_enable_verity() and
+-	 * ->end_enable_verity().
++	 * ->end_enable_verity(), with i_rwsem held for write.
+ 	 *
+ 	 * Return: 0 on success, -errno on failure
+ 	 */
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.98.0.rc0.2.g460126620f
+
+
+
+_______________________________________________
+Linux-f2fs-devel mailing list
+Linux-f2fs-devel@lists.sourceforge.net
+https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
