@@ -1,86 +1,86 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90AED606A31D
-	for <linux-f2fs-devel@archiver.kernel.org>; Thu, 10 Dec 2026 08:32:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA09606A327
+	for <linux-f2fs-devel@archiver.kernel.org>; Thu, 10 Dec 2026 08:48:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=OmquFJGE;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=mA+Cr+Ny;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=WscqQdgA;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdJU4y5+
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=WWCW4x3u;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=ksTyoT6z;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=XnXa/ZrE;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxXXA/4C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
+	List-Unsubscribe:List-Id:Subject:In-Reply-To:MIME-Version:References:
+	Message-ID:To:Date:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hSflvGotLR0Bgc7r6CnQhQz4RvIFRmq5ZV/fWcawQfk=; b=OmquFJGEZiYR+wAfSztZLdVN/s
-	8oXQwzli2e2DG1vI1GrRDr7jJme9yXAJtdR1bgpNVuBmvOSg4BSfM9YG33JijQZA9+aW94vjEXK48
-	VyALy2RDYVcEIsF7sFkDj+BA5YYE+8Ed4f5kJhpxT8eELVmqXNXDMiDWQXWwbezqOcEk=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=690Df29XAWAhwZ6Or5XeqsNoQs+TdW2vLSo0usTkJAY=; b=WWCW4x3uZvMU0XR2I66QPh0kc0
+	J4X/vUnzBuCnAPO1ZkvfUDGs1NU42dYms48HIxDcFqhI7dbQihwJ8p58HqNCCLd3LFtb5Copp5A+K
+	1X6oB3TNYzpX5djRXAFwAtzEUqIkuQfqWlXSDtW9FVByDIJc7+oQTadQbcWY6B7ihZlg=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xbZZQ-000000002N9-0MC3;
-	Thu, 10 Dec 2026 08:32:08 +0000
+	id 1xbZpS-000000000n9-0PU7;
+	Thu, 10 Dec 2026 08:48:42 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xbZZ8-000000002LX-2b9g
+ (envelope-from <aalbersh@kernel.org>) id 1xbZpM-000000000le-1Gud
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 10 Dec 2026 08:31:50 +0000
+ Thu, 10 Dec 2026 08:48:36 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
- In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
+ d=sourceforge.net; s=x; h=In-Reply-To:Content-Type:MIME-Version:References:
+ Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=ykCI9R6b+aURcFD5//PHomMvPtd54WCqzR1AjCbxcIA=; b=mA+Cr+Ny8FZb4L9SGKWe8KrJ+y
- 4wVcD6bPr9ZSPBQra5Agf/f145fpwQxeCg6PAHxw8W5ia42NwlAUfzSX6dAbFFaWqKeIBehZDwUiJ
- CzRKZulU7acXbiKvFefPx/1isLQ5uuHpS5t6ZMw7qmfPD+qm62B8eerR0DuNFHFUu7H4=;
+ bh=Zi4L8EdL+P96PS2X/vbzz0au6JR6GmrnYr1HnaJVGJE=; b=ksTyoT6zEjP2BglFK73l+aZ6u4
+ meBr8RoxJcVeLztI1lOKXEB68wki5TwWb/zu6oKq5tdyXFM5yZbO6EOR3AGp65rTK8pCXhkWwL9mT
+ 4LQnOhOuuvmLiG9SaKzjeYM+HilIsrVUm93FDfuAGgCHi7Yabg8+1XToeTflSscLct14=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
- Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+ h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To
+ :From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=ykCI9R6b+aURcFD5//PHomMvPtd54WCqzR1AjCbxcIA=; b=WscqQdgAWy5cQrAx+QkutgQh7g
- 8/sojufs043x/yh3gkqpO8MrGwaWnwiQWblUJImSBPK9kn3jmlNOBEfsbUfARq9ZGYMwZorUbHgly
- PtjCp5ioAhA2oLnae1iB0jKAwsEiuMx/JtJ/uO4QsyfW0sppj0AarajFEIjRfWB1zC3E=;
-Received: from tor.source.kernel.org ([172.105.4.254])
+ bh=Zi4L8EdL+P96PS2X/vbzz0au6JR6GmrnYr1HnaJVGJE=; b=XnXa/ZrEKdb+Mlb7etVT74vyHF
+ V0NDdxdSsCsNHnVzeD4mYBw4Ye0LcIjBvHnfhCr1Ar2Q0MmiqXZPvBm8HinwOUSvPs6y+D6SeS41f
+ /TlwnKzW0TN+SA9qVt+GMaLW594yyiyOA9hublYSGK7DrkuVcZOpsymXTvDiMXS3TTn4=;
+Received: from sea.source.kernel.org ([172.234.252.31])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xbZZ4-000000006IP-06nr
+ id 1xbZpK-0000000071o-3oW2
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 10 Dec 2026 08:31:47 +0000
+ Thu, 10 Dec 2026 08:48:36 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7673260E12;
- Thu, 10 Dec 2026 08:31:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0858E1F0092B;
- Thu, 10 Dec 2026 08:31:38 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 8B3E0403CA;
+ Thu, 10 Dec 2026 08:48:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54C2D1F00A04;
+ Thu, 10 Dec 2026 08:48:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796891500;
- bh=ykCI9R6b+aURcFD5//PHomMvPtd54WCqzR1AjCbxcIA=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=bdJU4y5+t++LdFTw8Y3gOgP/fhBq5p2lRVv/15J0rzQsQ/oWhGkN3S29g3jA0DMBv
- kvxt8d7hbVpetw6+tfjyA6stnQyUspxm75sHahEa39LyQQmVtQrWLVNYKAr1eaa51P
- +K4tPp0agF5nsqNlZIA20rrM6jmLqXne6HFuTepxY9zjQm8WAOhXzULyRm/kVj1zDQ
- qozqCTVOluoOH2in8tPwxBSQ5aUyQ04LN+QaQJco9+91+RgO+motW/gsfDUr+Kqrx9
- ftxQgUx1r/KUw7JHkISrSUxFMK2ejTFwcdLUp+f5oHlkfZ4d875aOPRa1AC+ZdQevm
- GtbiKpKf99KcA==
-To: jaegeuk@kernel.org
-Date: Thu, 10 Dec 2026 16:31:30 +0800
-Message-ID: <20261210083130.3147508-2-chao@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210083130.3147508-1-chao@kernel.org>
-References: <20261210083130.3147508-1-chao@kernel.org>
+ s=k20260515; t=1796892509;
+ bh=Zi4L8EdL+P96PS2X/vbzz0au6JR6GmrnYr1HnaJVGJE=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=cxXXA/4Cva31O+Sv6Buusm8xB1ayiSpzHpk8MfT/PhiMthajWrnGebqyTEYgrshj1
+ 2mVJMR5UF4IZPM1AYQNK1+JzUP7jorOB9JI7Ws6yVt2KWRdRaWRvHeKzKMA970N+YS
+ mmR9EfjrKkk+2SP9HkWDAx+UQ3iSF9wCz0IDKFGrn4p7CPl8xCQseIYxyDkevPOdbS
+ 5E5hOv2qIlCUTgHkuA1eY1t6/p7W7RQsk7rbK7eJ4PQa391EDPeSwsCYctPa4Oq/C3
+ nF5yZkm0KcphPqpvGoNf+C+bkoMxOslpTONbY7sajhwkI7xPWm+OdNdvHEfQpYU1ZU
+ ev4MxctRijZAg==
+Date: Thu, 10 Dec 2026 09:48:24 +0100
+To: Eric Biggers <ebiggers@kernel.org>
+Message-ID: <axpkaHudiurPq2SM@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+References: <20261209231745.53819-1-ebiggers@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xbZZ4-000000006IP-06nr
-Subject: [f2fs-dev] [PATCH v2 2/2] f2fs: make num_compress_pages independent
- of PAGE_SIZE
+Content-Disposition: inline
+In-Reply-To: <20261209231745.53819-1-ebiggers@kernel.org>
+X-Spam-Score: 0.8 (/)
+X-Headers-End: 1xbZpK-0000000071o-3oW2
+Subject: Re: [f2fs-dev] [PATCH] fsverity: Hold inode lock while building the
+ Merkle tree
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -90,78 +90,84 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: Chao Yu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: Chao Yu <chao@kernel.org>
-Cc: Joshua Liu <josliu@google.com>, linux-kernel@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net
+From: Andrey Albershteyn via Linux-f2fs-devel
+ <linux-f2fs-devel@lists.sourceforge.net>
+Reply-To: Andrey Albershteyn <aalbersh@kernel.org>
+Cc: fsverity@lists.linux.dev, stable@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, linux-xfs@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org,
+ Christoph Hellwig <hch@lst.de>, linux-btrfs@vger.kernel.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chao Yu <chao@kernel.org>
+On 2026-12-09 15:17:45, Eric Biggers wrote:
+> FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
+> relying on deny_write_access() to keep the file from changing.
+> 
+> However, that doesn't exclude operations that take i_rwsem without
+> needing a writable fd.  Some of these are available to the file owner
+> (or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
+> file) and interfere with enabling verity:
+> 
+> - On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
+>   indirect block mapping.  Yet, enabling verity still completes.  The
+>   next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
+>   remount the filesystem read-only or panic.
+> 
+> - On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
+>   that has no blocks allocated yet.  That flips its compression or
+>   pinning state while the Merkle tree is being written.
+> 
+> Also, ext4 and f2fs write the Merkle tree using buffered writes to the
+> pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
+> EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
+> 
+> Fix this by holding i_rwsem from ->begin_enable_verity() through
+> ->end_enable_verity().
+> 
+> Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
+> btrfs, read the file data using filemap_read() instead of
+> __kernel_read().  Note: a side effect is that these internal reads no
+> longer generate fsnotify access events or count towards I/O stats.
 
-num_compress_pages counts pages, so the same value preallocates 4x more
-memory on a 16KB page kernel than on a 4KB one. Android devices can
-switch between both kernels at runtime with the same kernel cmdline,
-so the value tuned for 4KB pages wastes memory on 16KB pages.
+I solved this by using fsverity_is_building() (from my series) guard
+in direct IO read path (fall back to buffered IO in
+ext4_dio_read_iter(), similar for other fs).
 
-Let's make num_compress_pages count 4KB units instead. Nothing changes
-on 4KB page kernels.
+> This reverses the original decision not to hold i_rwsem during the
+> build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
+> wait -- possibly long enough to trigger hung task warnings on very large
+> files.  That risk is accepted: correctness requires the lock, and
+> enabling verity is rare and normally done on files not otherwise in use.
+> 
+> A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
+> EBUSY, but rather waits on the lock (killably) then fails with EEXIST
+> (or continues on, if the first call failed).  This breaks xfstest
+> generic/572, which tests the EBUSY case and will need to be updated; it
+> isn't known to break any real users.  The now-unreachable EBUSY checks
+> in the filesystems will be removed by later commits.
 
-Reported-by: Joshua Liu <josliu@google.com>
-Signed-off-by: Chao Yu <chao@kernel.org>
----
- Documentation/filesystems/f2fs.rst |  2 +-
- fs/f2fs/compress.c                 | 10 +++++++---
- 2 files changed, 8 insertions(+), 4 deletions(-)
+The EBUSY could be done by fsverity_is_building() before taking the
+lock. This way only very unlucky concurrent enable will block and
+after obtaining the lock returns with EEXISTS.
 
-diff --git a/Documentation/filesystems/f2fs.rst b/Documentation/filesystems/f2fs.rst
-index 08cafd6d558a..9e296f187369 100644
---- a/Documentation/filesystems/f2fs.rst
-+++ b/Documentation/filesystems/f2fs.rst
-@@ -469,7 +469,7 @@ max_write_bio_folio_cnt	 Maximum number of pagecache folios in a write bio whose
- max_write_bio_entry_cnt	 Same as max_write_bio_folio_cnt, but for write bios of
- 			 cached metadata blocks.
- 			 Default: UINT_MAX, i.e. disabled.
--num_compress_pages	 Number of pages preallocated in the mempool for the
-+num_compress_pages	 Number of 4KB pages preallocated in the mempool for the
- 			 intermediate pages of compression and decompression, i.e.
- 			 the compressed pages of a cluster being written back, and
- 			 the temporary pages of a cluster being read. Only available
-diff --git a/fs/f2fs/compress.c b/fs/f2fs/compress.c
-index b8001953be15..84cd5c686d5c 100644
---- a/fs/f2fs/compress.c
-+++ b/fs/f2fs/compress.c
-@@ -577,14 +577,18 @@ bool f2fs_is_compress_level_valid(int alg, int lvl)
- }
- 
- static mempool_t *compress_page_pool;
--static int num_compress_pages = 512;
-+/* in units of 4KB, so the mempool size doesn't depend on PAGE_SIZE */
-+static unsigned int num_compress_pages = 512;
- module_param(num_compress_pages, uint, 0444);
- MODULE_PARM_DESC(num_compress_pages,
--		"Number of intermediate compress pages to preallocate");
-+		"Number of 4KB intermediate compress pages to preallocate");
- 
- int __init f2fs_init_compress_mempool(void)
- {
--	compress_page_pool = mempool_create_page_pool(num_compress_pages, 0);
-+	unsigned int nr_pages = DIV_ROUND_UP(num_compress_pages,
-+					     PAGE_SIZE / SZ_4K);
-+
-+	compress_page_pool = mempool_create_page_pool(nr_pages, 0);
- 	return compress_page_pool ? 0 : -ENOMEM;
- }
- 
+> 
+> Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
+> Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+
+Looks good to me
+Reviewed-by: Andrey Albershteyn <aalbersh@kernel.org>
+
 -- 
-2.49.0
-
+- Andrey
 
 
 _______________________________________________
