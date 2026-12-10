@@ -1,88 +1,115 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 479CC606A323
-	for <linux-f2fs-devel@archiver.kernel.org>; Thu, 10 Dec 2026 08:08:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E6E606A33E
+	for <linux-f2fs-devel@archiver.kernel.org>; Thu, 10 Dec 2026 08:08:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=m8WRMIwY;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=OPsuVaP7;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=ZWBbCFlq;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RM/WzjgI
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=IZh0qEYv;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=LTrUYPh1;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=R8Ga8MTm;
+	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vYUEKa/t
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
-	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:In-Reply-To:References:To:MIME-Version:Date:
-	Message-ID:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dfER9/WwB8k6krxLhQqH7+tKZug+UTx+Ai1FpUDttaQ=; b=m8WRMIwYqXC/Qu
-	rq+DGsF+i34fVg4WfLIvxOU+MJJWYhQB64T/BYDiiZX/LoxA3J21L4FKTopUPJtYVZaYRcHOmvCdB
-	q0nEtwaWTmGBjq+J/2BWTLoeWCFS/QrReugOsgIib2ZL4nNSxuD30GbqxbX7dZZCHPE7BCe/ZKWFE
-	TTg=;
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Subject:MIME-Version:Message-Id:Date:To:From:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Unsubscribe-Post:List-Owner;
+	bh=iP+oafPrv8ME8GRSgeOvFgBADeWEid4Pyrc5I+LIJGg=; b=IZh0qEYvV+SkzYrJ+Fij2ghLfb
+	fxkk2aN+liY796UL3r53qfvrB9oyL645rS9QUpXwSM/ta6pXa6dzYZrU5OFYfliT2hnng94ZsLF4j
+	dngq+HaTFr+NCKeBNtMm+++NZwFkEY5xsw1GVnluMfcLz9CQcFWmybM2t2l6/SqGKdQo=;
 Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
 	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xbZCQ-000000005q0-2hQY;
-	Thu, 10 Dec 2026 08:08:22 +0000
+	id 1xbZCZ-000000005u9-3FBJ;
+	Thu, 10 Dec 2026 08:08:31 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xbZCP-000000005pK-0eeu
+ (envelope-from <yifeichu24@gmail.com>) id 1xbZCY-000000005tm-376L
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 10 Dec 2026 08:08:21 +0000
+ Thu, 10 Dec 2026 08:08:30 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:
- From:References:To:Subject:Cc:MIME-Version:Date:Message-ID:Sender:Reply-To:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-Id:
+ Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=+Gg/k0k1YEWLpt25tGqgR0TYqsjmTjWDkkbVj2MpSwE=; b=OPsuVaP7u9+2KMH2zmdFgFT3Jw
- pRASdpKulqTRSYU5QJIQ75H0PbLxiiL4AjjUgenaa/DdkdIUjOrqxfqcQpq1nLljz1mwhh2ThLqrd
- g+DN8AHnmASjgPFf8my+7VhbwSduCIshEEOw0U8VxpJQ6CdHN2BS20uOUFhsxTZnEwoA=;
+ bh=JKjxNwc4JA32Mbb3SEtl9aagusvyWh696rW9onQmpnQ=; b=LTrUYPh1k2aXt8rkG94wyHOuzf
+ f7ulAFIfmDgTc8stYeFNJxjIiXDCb+hnTUvs4RGWd3RgpOiW+IOPsWnJ7Z2UhryfO0uP2IVB4ou+L
+ qcRyx0y9nePzWC0D0nv5FMQNz9GAcXk09cy6BcQZcViHizqphl37wHeSAJR2KpvPTK64=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:To:
- Subject:Cc:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:Cc:To:From
+ :Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+ References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=+Gg/k0k1YEWLpt25tGqgR0TYqsjmTjWDkkbVj2MpSwE=; b=ZWBbCFlqT50Pp9aLigQ2sjS3m7
- c6Le6steNHvBfX956xikvK8cK5bOcUyu46Ovublh50i2Awg0xEmP3vCO59gLBqU3fO+GjLbLYvlcm
- 9zwDymmCiEnEfWTJ5cyN/1xiaDX0rF7Eq/na6HIGM6thVNh/XNLPLk0NvA9KQOrwFXiM=;
-Received: from tor.source.kernel.org ([172.105.4.254])
+ bh=JKjxNwc4JA32Mbb3SEtl9aagusvyWh696rW9onQmpnQ=; b=R8Ga8MTmkM0UPujbXy304WgfA+
+ Lq90Lc87kdrM+1cZX8r7a/5pP+rgJtQIDJU4OYi2pltcF4NrSnwdFsPUVDTbQstRDoV+wyX2mxmSD
+ tsWLXIf+fIVtos1NE0aCoXRD2s+GZMUSwxvzikCPHAId3RTG8uYpFTUNqQC7/u95ZoH8=;
+Received: from mail-pi2-f11.google.com ([74.125.227.203])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
- (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xbZCO-000000004K3-0kKb
+ (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
+ id 1xbZCX-000000004Kz-1k6l
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 10 Dec 2026 08:08:21 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8CB056211B;
- Thu, 10 Dec 2026 08:08:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 796701F00A10;
- Thu, 10 Dec 2026 08:08:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796890094;
- bh=+Gg/k0k1YEWLpt25tGqgR0TYqsjmTjWDkkbVj2MpSwE=;
- h=Date:Cc:Subject:To:References:From:In-Reply-To;
- b=RM/WzjgI4ryaccc4zhz0JgXHYrvo+SlzVokUSstOhQ8dQ/eAQsyW9eTJOnqErE4xU
- 9l8IF3Zdb/+Pbc9R21zlgSShPFRJYZIdEcwDw3RAZkeiX4cIpT7aeuKuBmomGNzxqV
- XDE7ik3PRKdk2VE1T7oot5agHEZMQjxr4JWFx4p/IdmzIZfPfdOzLxeKW2UbZ0oaV5
- y1GASGv7x9UNZBBgav6Wp+P9UiDv3EAhyu1puyk7/ZyDg1x4DTuuTPwcJod5M1W8vJ
- aOoe9Bg7sUBJTHA7rXwg9mQ3KYZa6/Z0QtVylLKYZGqzVqgwMAQDkYOiItAG/lqgka
- 5oDcFVaZIs2aQ==
-Message-ID: <06e0d2ca-0c0e-4f06-afa0-cc2c93c26507@kernel.org>
-Date: Thu, 10 Dec 2026 16:08:11 +0800
+ Thu, 10 Dec 2026 08:08:30 +0000
+Received: by mail-pi2-f11.google.com with SMTP id
+ 41be03b00d2f7-ce17b134a03so366995a12.0
+ for <linux-f2fs-devel@lists.sourceforge.net>;
+ Thu, 10 Dec 2026 00:08:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796890104; x=1797494904; darn=lists.sourceforge.net;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=JKjxNwc4JA32Mbb3SEtl9aagusvyWh696rW9onQmpnQ=;
+ b=vYUEKa/tMc02TSNppShn0IpgJw7ebZaWJ7CycaJ4UI8bQOr/axwf4xQ2PLT9aJNgBY
+ OadA1HPCwSKb/Ovh3qBeaazxgd18FzGIf13aZvinuT/DmPsVcDvY4zXXXBE5n34NzSzR
+ 1ARJNOwN/0MNzTLxKHP1vB44YA14b2B7GI60DQV/WINVk6+NY8SDem5uJTBJTKd9LhRf
+ m8EPtPuyIhD9/3py4vvB45k1IzlXiEq2yhPJhiecYwNbJD2uZgqe0jO3I60ZZo/kF4/V
+ FjdHVLX0+lrcfHsW4cfZEcWHmzt0G5uH1lEW7+JD6PThi3rhPYxl6BseLcdaBUmGeBLl
+ 0cNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796890104; x=1797494904;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=JKjxNwc4JA32Mbb3SEtl9aagusvyWh696rW9onQmpnQ=;
+ b=DgJJK9eBzvBlsBNXdN+byjUzz8k7sCxXmpPyJ28PQgI2JedDNGUPU6aPvvNOiW0ipn
+ TlBEfeKaEbin6kgkWmYca7xRjZtsMWgudxKAhupUCYfSwsnF52inQpxVw/r/4h9qW1vS
+ if6ZzYQrGmXYDeNR261VxqQYbqe/MSFdhaMkfKEfL65DAUsYYTcJ4PMNxtl8Q5yUaxCd
+ dod5mZxd3oZXlfSWBrQMiUmV2fsjqwL3q+8LeE9qE275r6Nkrytp/KDWFYfsyr6PX3Mt
+ Iqy3mDfsS//yRWhK+LXgDC9VtWsHhl4RIzSflChX0ljqkhPXfQkQpxqGXJfPI4WkO+3Q
+ c4rQ==
+X-Gm-Message-State: AB4q+uFHHD04FhUcthM5sSN/Rq+982uKMcPChnEnWFZtVOvU7px675Qw
+ 3CPGH9a1Rc06+xhnFm0nF/ze0ZwkWBImearwMRCMg4wCd7zAuaO4VgJLfTfBa8SscV5Nfw==
+X-Gm-Gg: AZFdTZcjA7W5j3wJK4c1UxhXNza5a7NEHbGjMMKDgtoaIMX3JkcrUNeX4/ZKTBVmVM1
+ bUvhtwR/+22JeL/jp/nxb2lYffQCrh72Drx6NW+PpRri99RSjQCgX0ivxADLmJFbX9A6w32SUCc
+ dglyZZYCi2NUf2yWNbQnWwfuKgf1CiKgt+oIl97bky5RrbqAcoZByZeqo2CzcBketw3CWspaE1Z
+ 2+TKzmSCpz8qOq5VrIRYFYvYAgcXzLKZvn+KEZbuBm4L8+AQ6sBHYVCgt4crUTDIUD711FjusMP
+ LsC3iUo4hKu4+1nwI10ZJWc0pKn911Gae7H2vsoG2nNYNOX7ZWXVjRdelMblDsmBCQ1DzyTAO+8
+ jx0Ni7l2pI1wWMDanLmYFSq7FpZ1XR0iF//IwLBfKD/oFcFiFvQX1tSy7vUv0OkTpFJtyzFB0PP
+ z7C+4CoHoNqho8pSPmlwhoXKpc9v0YTw1v2yzibp/pCkekAUTWFh2ABlgQwbVjdVMp13x2151E7
+ a0ydcg7zKi7JRjfd+0tZa47CmPHaCUYLs1Ayo73FRJpioYb8PSu4BGIx2roqVK0kd5/74NBNjc1
+ fr6UGURk+7D5cL6oLfAbsv4uOm2uy4aQO99swq3mzw==
+X-Received: by 2002:a05:6a00:2906:b0:8e1:77d0:a674 with SMTP id
+ d2e1a72fcca58-8e4ff9d018bmr6184303b3a.32.1796890103631; 
+ Thu, 10 Dec 2026 00:08:23 -0800 (PST)
+Received: from localhost.localdomain ([61.149.15.167])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8e65a03b286sm1382704b3a.6.2026.12.10.00.08.21
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 10 Dec 2026 00:08:23 -0800 (PST)
+From: Yifei Chu <yifeichu24@gmail.com>
+To: linux-f2fs-devel@lists.sourceforge.net
+Date: Thu, 10 Dec 2026 08:08:17 +0000
+Message-Id: <20261210080820.538533-1-yifeichu24@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: keosung.park@samsung.com, "jaegeuk@kernel.org" <jaegeuk@kernel.org>
-References: <CGME20261026043535epcms2p875f882afc533a2d9a450cdd567f197c6@epcms2p8>
- <20261026043535epcms2p875f882afc533a2d9a450cdd567f197c6@epcms2p8>
-Content-Language: en-US
-In-Reply-To: <20261026043535epcms2p875f882afc533a2d9a450cdd567f197c6@epcms2p8>
-X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xbZCO-000000004K3-0kKb
-Subject: Re: [f2fs-dev] [PATCH] f2fs: fix to keep m_last_pblk across direct
- write mappings
+X-Spam-Score: 0.1 (/)
+X-Headers-End: 1xbZCX-000000004Kz-1k6l
+Subject: [f2fs-dev] [PATCH 0/3] f2fs: don't drop errors on the namei error
+ paths
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -92,172 +119,59 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: Chao Yu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: Chao Yu <chao@kernel.org>
-Cc: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "linux-f2fs-devel@lists.sourceforge.net"
- <linux-f2fs-devel@lists.sourceforge.net>
+Cc: Jaegeuk Kim <jaegeuk@kernel.org>, linux-kernel@vger.kernel.org,
+ Yifei Chu <yifeichu24@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 10/26/26 12:35, Keoseong Park wrote:
-> Since commit f0a7adfedcc8 ("f2fs: don't break allocation when crossing
-> contiguous sections"), a direct write in LFS mode that allocates a
-> block which is not contiguous with the current mapping ends the mapping
-> and remembers the block in m_last_pblk, so that the next mapping starts
-> with it instead of allocating again.
-> 
-> The value is carried over in iomap->private, but iomap clears the iomap
-> between two mappings, so the next call never sees it. It allocates a
-> second block and the first one is left unwritten in the log.
-> 
-> Keep the value in the private data of the iterator instead, which
-> lives as long as the write.
-> 
-> alloc_mode=reuse below is only used to get a non-contiguous section
-> with a single writer on a fresh filesystem. Concurrent direct writers
-> lose blocks the same way with any alloc_mode.
-> 
-> Testcase:
-> - mkfs.f2fs -f /dev/vda
-> - mount -o mode=lfs,alloc_mode=reuse /dev/vda /mnt/f2fs
-> - for i in 0 1 2 3 4 5 6 7 8 9; do
->       dd if=/dev/zero of=/mnt/f2fs/k$i bs=2M count=1 conv=fsync; done
-> - rm /mnt/f2fs/k1 /mnt/f2fs/k3 /mnt/f2fs/k5 /mnt/f2fs/k7; sync
-> - echo 1 > /sys/kernel/tracing/events/f2fs/f2fs_map_blocks/enable
-> - dd if=/dev/zero of=/mnt/f2fs/dio bs=8M count=1 oflag=direct; sync
-> - cat /sys/kernel/tracing/trace
-> - cat /sys/fs/f2fs/vda/dirty_segments
-> 
-> Before, the f2fs_map_blocks trace events of the direct write show that
-> the first block of each section it moves on to is lost, and
-> dirty_segments reads 3:
->   file offset = 512,  start blkaddr = 0x1c01, len = 0x1ff
->   file offset = 1023, start blkaddr = 0x2001, len = 0x1ff
->   file offset = 1534, start blkaddr = 0x2401, len = 0x1ff
-> 
-> After, no block is lost and dirty_segments reads 0:
->   file offset = 512,  start blkaddr = 0x1c00, len = 0x200
->   file offset = 1024, start blkaddr = 0x2000, len = 0x200
->   file offset = 1536, start blkaddr = 0x2400, len = 0x200
-> 
-> Fixes: f0a7adfedcc8 ("f2fs: don't break allocation when crossing contiguous sections")
-> Signed-off-by: Keoseong Park <keosung.park@samsung.com>
-> ---
->  fs/f2fs/data.c | 14 +++++++++-----
->  fs/f2fs/f2fs.h |  5 +++++
->  fs/f2fs/file.c |  6 ++++--
->  3 files changed, 18 insertions(+), 7 deletions(-)
-> 
-> diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-> index 6d4ba5e7790..5c32a77f2d0 100644
-> --- a/fs/f2fs/data.c
-> +++ b/fs/f2fs/data.c
-> @@ -4756,18 +4756,22 @@ static int f2fs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
->  {
->  	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
->  	struct f2fs_map_blocks map = { NULL, };
-> +	struct f2fs_dio_write *dio_write = NULL;
->  	pgoff_t next_pgofs = 0;
->  	int err;
+Three error paths in fs/f2fs/namei.c lose the failure of the operation they
+depend on, all of them while a name is being created or removed:
 
-	unsigned int dio_write = (IOMAP_WRITE | IOMAP_DIRECT);
+  1/3 f2fs_unlink() returns 0 when f2fs_find_entry() finds nothing,
+      because @err is still the result of f2fs_dquot_initialize().  That 0
+      cannot be told apart from a successful removal, so return -ENOENT and
+      let the rollback path below distinguish the two cases.
 
->  
-> +	if (flags & IOMAP_WRITE)
+  2/3 f2fs_symlink() discards the return value of that rollback.  When the
+      rollback fails (cp_error, quota, orphan slots), the entry may stay
+      behind pointing at an inode with no symlink body; the caller is not
+      told about the leftover.
 
-	if ((flags & dio_write) == dio_write)
+  3/3 f2fs_unlink() drops the result of the sync it issues on a dirsync
+      mount.  The error cannot be returned from ->unlink() at that point
+      (the entry is gone and vfs_unlink() would skip the dcache and mount
+      cleanup), so the patch reports it instead of dropping it.
 
-It's minor now, since f2fs_iomap_ops is only used by dio path, let's just use it
-as a potential guard for later widely use of f2fs_iomap_ops.
+What was actually observed on 7.2.4:
 
+  - 2/3, with FAULT_PAGE_GET and FAULT_ORPHAN set so that page_symlink()
+    fails with -ENOMEM and f2fs_acquire_orphan_inode() fails with
+    -ENOSPC: symlink(2) failed, the entry was still present after a
+    remount, and readlink(2) on it failed.
 
-> +		dio_write = container_of(iomap, struct iomap_iter, iomap)->private;
-> +
->  	map.m_lblk = F2FS_BYTES_TO_BLK(sbi, offset);
->  	map.m_len = F2FS_BYTES_TO_BLK(sbi, offset + length - 1) -
->  							map.m_lblk + 1;
->  	map.m_next_pgofs = &next_pgofs;
->  	map.m_seg_type = f2fs_rw_hint_to_seg_type(F2FS_I_SB(inode),
->  						inode->i_write_hint);
-> -	if (flags & IOMAP_WRITE && iomap->private) {
-> -		map.m_last_pblk = (unsigned long)iomap->private;
-> -		iomap->private = NULL;
-> +	if (dio_write) {
-> +		map.m_last_pblk = dio_write->last_pblk;
-> +		dio_write->last_pblk = NULL_ADDR;
->  	}
->  
->  	/*
-> @@ -4808,8 +4812,8 @@ static int f2fs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
->  		iomap->bdev = map.m_bdev;
->  		iomap->addr = F2FS_BLK_TO_BYTES(sbi, map.m_pblk);
->  
-> -		if (flags & IOMAP_WRITE && map.m_last_pblk)
-> -			iomap->private = (void *)map.m_last_pblk;
-> +		if (dio_write)
-> +			dio_write->last_pblk = map.m_last_pblk;
+  - 3/3, with fail_make_request failing the writes: the sync call returned
+    -EIO and unlink(2) returned 0.
 
-It needs to update type of map.m_last_pblk from unsigned long to block_t?
+Whether a power cut after such a failure brings the entry back, and
+whether the leftover in 2/3 survives other sequences, was not tested and
+is not claimed here.
 
-Thanks,
+base-commit: 6779b50faa562e6cca1aa6a4649a4d764c6c7e28
 
->  	} else {
->  		if (flags & IOMAP_WRITE)
->  			return -ENOTBLK;
-> diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
-> index 089a62c054e..2a11b14f473 100644
-> --- a/fs/f2fs/f2fs.h
-> +++ b/fs/f2fs/f2fs.h
-> @@ -829,6 +829,11 @@ struct extent_tree_info {
->  #define F2FS_MAP_FLAGS		(F2FS_MAP_NEW | F2FS_MAP_MAPPED |\
->  				F2FS_MAP_DELALLOC)
->  
-> +struct f2fs_dio_write {
-> +	struct kiocb *iocb;
-> +	block_t last_pblk;	/* block allocated ahead for the next mapping */
-> +};
-> +
->  struct f2fs_map_blocks {
->  	struct block_device *m_bdev;	/* for multi-device dio */
->  	block_t m_pblk;
-> diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-> index ef4d218e694..86bd1692011 100644
-> --- a/fs/f2fs/file.c
-> +++ b/fs/f2fs/file.c
-> @@ -5488,7 +5488,8 @@ static void f2fs_dio_write_submit_io(const struct iomap_iter *iter,
->  {
->  	struct inode *inode = iter->inode;
->  	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
-> -	struct kiocb *iocb = iter->private;
-> +	struct f2fs_dio_write *dio_write = iter->private;
-> +	struct kiocb *iocb = dio_write->iocb;
->  	enum log_type type = f2fs_rw_hint_to_seg_type(sbi, inode->i_write_hint);
->  	enum temp_type temp = f2fs_get_segment_temp(sbi, type);
->  
-> @@ -5526,6 +5527,7 @@ static ssize_t f2fs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
->  	struct f2fs_inode_info *fi = F2FS_I(inode);
->  	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
->  	const bool do_opu = f2fs_lfs_mode(sbi);
-> +	struct f2fs_dio_write dio_write = { .iocb = iocb };
->  	const loff_t pos = iocb->ki_pos;
->  	const ssize_t count = iov_iter_count(from);
->  	unsigned int dio_flags;
-> @@ -5576,7 +5578,7 @@ static ssize_t f2fs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
->  	if (pos + count > inode->i_size)
->  		dio_flags |= IOMAP_DIO_FORCE_WAIT;
->  	dio = __iomap_dio_rw(iocb, from, &f2fs_iomap_ops,
-> -			     &f2fs_iomap_dio_write_ops, dio_flags, iocb, 0);
-> +			     &f2fs_iomap_dio_write_ops, dio_flags, &dio_write, 0);
->  	if (IS_ERR_OR_NULL(dio)) {
->  		ret = PTR_ERR_OR_ZERO(dio);
->  		if (ret == -ENOTBLK)
+Yifei Chu (3):
+  f2fs: return an error when the entry to unlink is not found
+  f2fs: don't hide a failed symlink rollback
+  f2fs: report a failed sync in f2fs_unlink()
+
+ fs/f2fs/namei.c | 38 +++++++++++++++++++++++++++++++++-----
+ 1 file changed, 33 insertions(+), 5 deletions(-)
 
 
 
