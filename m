@@ -1,83 +1,83 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E347606A31A
-	for <linux-f2fs-devel@archiver.kernel.org>; Thu, 10 Dec 2026 21:04:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C8960A260A
+	for <linux-f2fs-devel@archiver.kernel.org>; Thu, 10 Dec 2026 21:04:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=QhCscvhg;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=h6w2bzI5;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=C/hVKs55;
-	dkim=neutral header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=qjNa30dy
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=U3XOZdJq;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=KEvHcqfo;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=EtLyvxlS;
+	dkim=neutral header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ZlQhwz7F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:References:To:In-Reply-To:Message-Id:MIME-Version:Date:From:Sender:
 	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
 	:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=f8sqro4Inr3XJTJKKSdQfYmKSn2fsvDFPfRGrYDpDg0=; b=QhCscvhgLPqzBGRzPQMnjwKQSz
-	XeNXDsN99iBRbBH3ybafORkBOtp3stWM8KYLZF6gjohjCWumQCFszLgQqyRXO/Jru1Pz6TMM+eLzq
-	c8MIlwY4aRAhI+qiKF26yZ4ZLrrx4+CW5UhbD8tT5ubwt5WUVJ+/GdW5SK5gh7JBYmHw=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=OFCZv8onkGIcDEcEzxREh/7y3i783tvAJ87wzf0mdEw=; b=U3XOZdJq2E0BV8xQdHUl/wzMYD
+	OMvJBcv3bC/khDN0H57EjByNkE6pd6KwQ4u8TJpq3XpoXvqUzQq3M10a83hmSAmpHPruNIDp2kKhO
+	hRjuYLnODmYNbkEkpkR+Q5GfZ/fCHPrIFZPGqzRRxQqAH2bi/MEm4nG0sMeeYxZaWRPY=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xblJp-000000003On-1EXu;
-	Thu, 10 Dec 2026 21:04:49 +0000
+	id 1xblJu-000000003fF-19Gn;
+	Thu, 10 Dec 2026 21:04:54 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <m.wilczynski@samsung.com>) id 1xblJn-000000003Og-3X5q
+ (envelope-from <m.wilczynski@samsung.com>) id 1xblJq-000000003ey-32h8
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 10 Dec 2026 21:04:47 +0000
+ Thu, 10 Dec 2026 21:04:50 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=References:Content-Type:Cc:To:In-Reply-To:
  Message-Id:Content-Transfer-Encoding:MIME-Version:Subject:Date:From:Sender:
  Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
  :Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=zU7su/Gira4nXVpGLg7gv0LtQlNy4dNikMLeaZMKvHI=; b=h6w2bzI5cXytOtcHZxzGux14Of
- ue0qKGATqj5tSK5g7fpsilSVZkbGjxTp7yRfnen2MSSZZt/bP3mlevLb6MzFUuUzbgGPIjY7zY6SO
- ZladrILNjKZfkyTCM/E1jxAXmJQGRFQcJ6WGLEcPuFaw4+7aMTWVSz45T5yp/gFuUNFU=;
+ bh=GFN/MfD7ugEUvaVKJkAurn+gkfkmSbn5HgAfdDor2Fg=; b=KEvHcqfoD4FmjX4j/pJwMbOczE
+ Y1DCjIwmRJ/pXva6uPPjHmIVJ7RRZeCI7pzX1HDFOKuZi9gk/c4699rOAtsGNkOKXgsJrOuumMTvr
+ XbZPCLbFBTGAQPzJsUqVDYuQZmcHscSIAyhL4HIg8fJXmtsozWri8N4Q71iyo9A5YkXs=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ; h=References:Content-Type:Cc:To:In-Reply-To:Message-Id:
  Content-Transfer-Encoding:MIME-Version:Subject:Date:From:Sender:Reply-To:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=zU7su/Gira4nXVpGLg7gv0LtQlNy4dNikMLeaZMKvHI=; b=C/hVKs55N1dGRkE/ZLBUvIXf2Y
- kA6QoaaFHDpEC7Pmzq4X3OLbRBNPjWhRyuJP05cU7N18V90IfJCapwKVDFAkjdVh0ABa43bkfebJ/
- VbegaHYrGOz58HjniM0SVfSknmFpt4xfvkuZ5O3Tm/SZCYugdE+5AJsQp2UOaloTVVOQ=;
-Received: from mailout1.w1.samsung.com ([210.118.77.11])
+ bh=GFN/MfD7ugEUvaVKJkAurn+gkfkmSbn5HgAfdDor2Fg=; b=EtLyvxlSe66YigtAZsghqTuJHS
+ fSrN23m1zlILsfIQTpqdeHIEOTAoBCRRdV3NvovzQlH9T4w6Coi0WuVmGZ3VA5Azt4a9uyo9MhMpJ
+ pXlbuAJyeDoqPcaMO7FHAnvhUVIEbszzfdi2QhBsoVpfLCwAMNfuDa+2mJ667PTWMKAc=;
+Received: from mailout2.w1.samsung.com ([210.118.77.12])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xblJl-000000005hs-3phj
+ id 1xblJp-000000005iA-3oeO
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 10 Dec 2026 21:04:47 +0000
+ Thu, 10 Dec 2026 21:04:50 +0000
 Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
- by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id
- 20261210210437euoutp018496978e9f3dcd2d869494004489a527~wAGNGTZar0418804188euoutp01K;
- Thu, 10 Dec 2026 21:04:37 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com
- 20261210210437euoutp018496978e9f3dcd2d869494004489a527~wAGNGTZar0418804188euoutp01K
+ by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id
+ 20261210210443euoutp0207910105094b11a06a56682abbc9f944~wAGSa6FR42426224262euoutp02T;
+ Thu, 10 Dec 2026 21:04:43 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com
+ 20261210210443euoutp0207910105094b11a06a56682abbc9f944~wAGSa6FR42426224262euoutp02T
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
- s=mail20170921; t=1796936677;
- bh=zU7su/Gira4nXVpGLg7gv0LtQlNy4dNikMLeaZMKvHI=;
+ s=mail20170921; t=1796936683;
+ bh=GFN/MfD7ugEUvaVKJkAurn+gkfkmSbn5HgAfdDor2Fg=;
  h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
- b=qjNa30dy8OQUnt9Y2nB/cJt9FQshUhoqifE8n+XLS26oo9cav3+/eMgYjphOvcaMi
- ohqNUIDvljHdyFdv62JsdJYmc1NnXdY4rGxuJeNdOmJLlu2EjczuNvNaSrX3IpZumi
- gwJkYqM/ADYV4QCSIkkwA04e8nbSZxiwE4NWbuEc=
+ b=ZlQhwz7F3xe5z9his010vkrmXe9L1OGqouV/UED0ZPcmHCzNo+oHu1GOJQhW4n9cq
+ 4STMbAP5nE2wPLSrfSX17jGTd+8dWXrG6BZJ0jwlu3O6YsCIiQ3Yo/hi+dR/ksptvd
+ UBV0ozilfjF2/UAz8qUHsjpKFxpaewGtpEmFxbiI=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
- eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
- 20261210210436eucas1p1ef810af3d2b253d4d7e87220b9dd6943~wAGMBUU2O3131531315eucas1p1v;
- Thu, 10 Dec 2026 21:04:36 +0000 (GMT)
+ eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+ 20261210210442eucas1p200c32273b6c2bf24876a45f1b7179a89~wAGR5J-8i1766417664eucas1p2Y;
+ Thu, 10 Dec 2026 21:04:42 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
  [106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
- 20261210210434eusmtip2f2d91440a3a8591cc8da63b6ac670bcb~wAGKIa-Wf2245122451eusmtip2i;
- Thu, 10 Dec 2026 21:04:34 +0000 (GMT)
+ 20261210210440eusmtip2575370593014714fedd70178afe5bd19~wAGQAV3Yl2762327623eusmtip2T;
+ Thu, 10 Dec 2026 21:04:40 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Thu, 10 Dec 2026 22:04:25 +0100
+Date: Thu, 10 Dec 2026 22:04:28 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261210-lz4-vendor-upstream-v4-1-3e06db958eee@samsung.com>
+Message-Id: <20261210-lz4-vendor-upstream-v4-4-3e06db958eee@samsung.com>
 In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
  <nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
@@ -95,26 +95,26 @@ To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
  Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, 
  Andrew Morton <akpm@linux-foundation.org>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1908;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3921;
  i=m.wilczynski@samsung.com; h=from:subject:message-id;
- bh=S2UWHcSgaAX71pb2+4hjD0+sLmUM/o2lpjf0h09YJPM=;
- b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC9+XCt2+ZgNzudwWM/lPj97e/x4xdy+f14z1RaUr+
- yUnVryt7ihlYRDjYJAVU2Q5uzHaSPIfw9Py449/wcxhZQIZwsDFKQAT8Q5mZHgsfvV5W/SO7cs/
- dAvds/jlfoLD5Mh34d0t3Db35rjVuxkwMiy9I2Gorsz4VCfz1NIth3gyOvc95pt2y2nN2SCHhR+
- 7pfkA
+ bh=W/H0dgmEXAYFKMrH3017zJg9FzanPKM+5aB/7D4MKSk=;
+ b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC9//9UtEOd3nkfmG00VWhp06ol7l3Xfj7h94ts1v0
+ 9LaHQGNHaUsDGIcDLJiiixnN0YbSf5jeFp+/PEvmDmsTCBDGLg4BWAikqUMf8UvTwsu/WfVcch5
+ lQG/9Oll+50u3tmt8782aMM/6X1NUw4w/LO8mvBB97HfBMa3Anql4W+iG8uCNY2/OqwR6I+2fSq
+ 7hRcA
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
  fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261210210436eucas1p1ef810af3d2b253d4d7e87220b9dd6943
+X-CMS-MailID: 20261210210442eucas1p200c32273b6c2bf24876a45f1b7179a89
 X-Msg-Generator: CA
-X-RootMTR: 20261210210436eucas1p1ef810af3d2b253d4d7e87220b9dd6943
+X-RootMTR: 20261210210442eucas1p200c32273b6c2bf24876a45f1b7179a89
 X-EPHeader: CA
-X-CMS-RootMailID: 20261210210436eucas1p1ef810af3d2b253d4d7e87220b9dd6943
+X-CMS-RootMailID: 20261210210442eucas1p200c32273b6c2bf24876a45f1b7179a89
 References: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
- <CGME20261210210436eucas1p1ef810af3d2b253d4d7e87220b9dd6943@eucas1p1.samsung.com>
+ <CGME20261210210442eucas1p200c32273b6c2bf24876a45f1b7179a89@eucas1p2.samsung.com>
 X-Spam-Score: -1.0 (-)
-X-Headers-End: 1xblJl-000000005hs-3phj
-Subject: [f2fs-dev] [PATCH v4 01/18] lib/decompress_unlz4: use
- LZ4_decompress_safe() before boot
+X-Headers-End: 1xblJp-000000005iA-3oeO
+Subject: [f2fs-dev] [PATCH v4 04/18] zram: lz4/lz4hc: size the streams by
+ the library's constants
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -146,62 +146,98 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The pre-boot decompressor is the only in-tree user of
-LZ4_decompress_fast(), which upstream has deprecated since v1.9. It
-never checks the input against the chunk length in the header.
+<linux/lz4.h> gives the size of a compression stream as
+LZ4_MEM_COMPRESS and LZ4HC_MEM_COMPRESS, and lz4_create() and
+lz4hc_create() allocate by them. The dictionary streams and the per-page
+memcpy() use sizeof() instead, and BUILD_BUG_ON()s tie the two together.
 
-Decode with LZ4_decompress_safe() instead, bounded by the chunk length
-and by the output expected of the chunk. Count every chunk against the
-size the image ends with: fail a chunk that decodes to any other size
-or comes after that size is reached, and an image that ends before it.
+Use the constants throughout. The vendored library that replaces the
+fork later in this series declares LZ4_stream_t and LZ4_streamHC_t as
+incomplete types, as upstream does, so sizeof() stops compiling; the
+library asserts the constants against upstream's layout at build time
+instead.
 
-x86 decompresses in place; the margin arch/x86/boot/header.S reserves,
-(output >> 8) + 128K, is well above the safe decoder's overshoot.
+lz4hc allocates its streams by lz4hc_mem_compress(params->level): with
+the vendored library, levels 10 and up need a workspace after the state.
+The per-page memcpy() keeps copying LZ4HC_MEM_COMPRESS bytes, the state
+alone, since the workspace holds nothing between calls.
 
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+Reviewed-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 ---
- lib/decompress_unlz4.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ drivers/block/zram/backend_lz4.c   |  6 ++----
+ drivers/block/zram/backend_lz4hc.c | 13 +++++++------
+ 2 files changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/lib/decompress_unlz4.c b/lib/decompress_unlz4.c
-index 86e9aaec04f6d3b7c49e5ad113a172779884149a..fa8d0615dd290b1a93ceb1f4325f38400e5c9adc 100644
---- a/lib/decompress_unlz4.c
-+++ b/lib/decompress_unlz4.c
-@@ -155,14 +155,16 @@ STATIC inline int INIT unlz4(u8 *input, long in_len,
- 			}
- 		}
- #ifdef PREBOOT
--		if (out_len >= uncomp_chunksize) {
-+		if (out_len >= uncomp_chunksize)
- 			dest_len = uncomp_chunksize;
--			out_len -= dest_len;
--		} else
-+		else
- 			dest_len = out_len;
-+		out_len -= dest_len;
+diff --git a/drivers/block/zram/backend_lz4.c b/drivers/block/zram/backend_lz4.c
+index bad648c158da5011c1fb1af450139d3ed599294b..11c8a9c3b6f66c80241b1b99c5c1056bf97b8a51 100644
+--- a/drivers/block/zram/backend_lz4.c
++++ b/drivers/block/zram/backend_lz4.c
+@@ -35,7 +35,7 @@ static int lz4_setup_params(struct zcomp_params *params)
+ 	if (!params->dict || !params->dict_sz)
+ 		return 0;
  
--		ret = LZ4_decompress_fast(inp, outp, dest_len);
--		chunksize = ret;
-+		ret = LZ4_decompress_safe(inp, outp, chunksize, dest_len);
-+		/* A chunk once the image's stated size is reached is corrupt. */
-+		if (!dest_len || ret != (int)dest_len)
-+			ret = -1;
- #else
- 		dest_len = uncomp_chunksize;
+-	dict_stream = vzalloc(sizeof(*dict_stream));
++	dict_stream = vzalloc(LZ4_MEM_COMPRESS);
+ 	if (!dict_stream)
+ 		return -ENOMEM;
  
-@@ -197,6 +199,12 @@ STATIC inline int INIT unlz4(u8 *input, long in_len,
+@@ -57,8 +57,6 @@ static void lz4_destroy(struct zcomp_ctx *ctx)
  
- exit_3:
- 	ret = 0;
-+#ifdef PREBOOT
-+	if (out_len) {
-+		error("data shorter than its stated size");
-+		ret = -1;
-+	}
-+#endif
- exit_2:
- 	if (!input)
- 		large_free(inp_start);
+ static int lz4_create(struct zcomp_params *params, struct zcomp_ctx *ctx)
+ {
+-	BUILD_BUG_ON(sizeof(LZ4_stream_t) != LZ4_MEM_COMPRESS);
+-
+ 	ctx->context = vmalloc(LZ4_MEM_COMPRESS);
+ 	if (!ctx->context)
+ 		return -ENOMEM;
+@@ -76,7 +74,7 @@ static int lz4_compress(struct zcomp_params *params, struct zcomp_ctx *ctx,
+ 					ctx->context);
+ 	} else {
+ 		/* Cstrm needs to be reset */
+-		memcpy(ctx->context, params->drv_data, sizeof(LZ4_stream_t));
++		memcpy(ctx->context, params->drv_data, LZ4_MEM_COMPRESS);
+ 		ret = LZ4_compress_fast_continue(ctx->context, req->src,
+ 						 req->dst, req->src_len,
+ 						 req->dst_len, params->level);
+diff --git a/drivers/block/zram/backend_lz4hc.c b/drivers/block/zram/backend_lz4hc.c
+index 5825c8ba78dac0faa42a8adfa5dabe6362d7240e..0d86bc4091c1fa167168d14f61fec253165d009c 100644
+--- a/drivers/block/zram/backend_lz4hc.c
++++ b/drivers/block/zram/backend_lz4hc.c
+@@ -41,7 +41,7 @@ static int lz4hc_setup_params(struct zcomp_params *params)
+ 	if (!params->dict || !params->dict_sz)
+ 		return 0;
+ 
+-	dict_stream = vzalloc(sizeof(*dict_stream));
++	dict_stream = vzalloc(lz4hc_mem_compress(params->level));
+ 	if (!dict_stream)
+ 		return -ENOMEM;
+ 
+@@ -64,9 +64,7 @@ static void lz4hc_destroy(struct zcomp_ctx *ctx)
+ 
+ static int lz4hc_create(struct zcomp_params *params, struct zcomp_ctx *ctx)
+ {
+-	BUILD_BUG_ON(sizeof(LZ4_streamHC_t) != LZ4HC_MEM_COMPRESS);
+-
+-	ctx->context = vmalloc(LZ4HC_MEM_COMPRESS);
++	ctx->context = vmalloc(lz4hc_mem_compress(params->level));
+ 	if (!ctx->context)
+ 		return -ENOMEM;
+ 	return 0;
+@@ -82,8 +80,11 @@ static int lz4hc_compress(struct zcomp_params *params, struct zcomp_ctx *ctx,
+ 				      req->dst_len, params->level,
+ 				      ctx->context);
+ 	} else {
+-		/* Cstrm needs to be reset */
+-		memcpy(ctx->context, params->drv_data, sizeof(LZ4_streamHC_t));
++		/*
++		 * Cstrm needs to be reset.  Copy the state only: a
++		 * workspace after it holds nothing between calls.
++		 */
++		memcpy(ctx->context, params->drv_data, LZ4HC_MEM_COMPRESS);
+ 		ret = LZ4_compress_HC_continue(ctx->context, req->src, req->dst,
+ 					       req->src_len, req->dst_len);
+ 	}
 
 -- 
 2.34.1
