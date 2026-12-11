@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A8E3606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50AFF606A691
 	for <linux-f2fs-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:38:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=lh3+cizp;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=JjM4y8KC;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=gN6i/Fjp;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aF3CbX9t
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=M1BAGzlM;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=JRmiQ2bm;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=c8FtUxEc;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ed0toVMZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yj2IlcOiAH+Bp7ZLVmjcXmBGocgOiqupgwRMQ+KW3t8=; b=lh3+cizpbCIl9kWHBfU/79yM3x
-	fgXo5udqs5lbB28w1nzNisYmvO8bxWQ+/L54R+Bpe+ia+erliPRIxhZdBmqay5GSOXigHKtyCMAK4
-	u2iuoV92h6uUYE4SgiDEuzVdPbMzX2lGdpBzcXNLcLjKr/8t+WiC1aISIzMLX4SR3bAI=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=Fzo/MS5soRJ8gmF85f/Jk2qLeJcoVedHyYarl9ZKbcI=; b=M1BAGzlMttWnKufEt6P2SzNpw0
+	3eKLkwZH4jmGbxziPbzQxyWxm0K4WUk7cx+PmWcwpXV3KfpevVEU8G2qyRiIDQLy7DB7VodEwlPOP
+	f+FJ1VmU+ndMGqlssg/wQ8i+1uHTlY3ALA2aEbftG5dpZoFcIOO2HQGxEvm6Iin9vEJs=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xcABx-000000001Lv-06vG;
+	id 1xcABx-000000003q8-08xf;
 	Fri, 11 Dec 2026 23:38:21 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <aalbersh@kernel.org>) id 1xcABt-000000001Kj-3aGm
+ (envelope-from <aalbersh@kernel.org>) id 1xcABb-000000003oR-3hsb
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 23:38:17 +0000
+ Fri, 11 Dec 2026 23:37:59 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=BEnDNVMpGkWqKFUcOvEjwn5kMfVphSmGysv52yrwjDg=; b=JjM4y8KCsbuSk/c5Ce1Lkk5ZRl
- 6X2bg6VQ5dFaEZdfI0niFPxInKcbunFYjWdV8sK95a4ULU5NU3B1hpbCgwEbjZ2l4oUEu7q22wvOB
- CmBLC5cOjmJykQMX9sy6Y9b7dz6bB4l9xVLKQuptRIKSDQ0jIR22K7rdKoyi/SoPIA5Y=;
+ bh=PJJKaE6iYB0R6EQ3+Ik+wHtXNFEGdfngbGbUlF1hQXk=; b=JRmiQ2bmtRUItzPnmQcRT00ADz
+ IGWEeDlvgI+1QNpElk9cd1zwEm1yN9HpY703jhJSzbfxEejplxao3mJw6LlUodLHvs2uDof/T27Vw
+ 1HylcxW5phxOhdM8n2rx+3+D2l5BCKLnqFjngSFGhT4KkIq5gC/0nVPPV+HiAmB+TxSQ=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,30 +45,30 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=BEnDNVMpGkWqKFUcOvEjwn5kMfVphSmGysv52yrwjDg=; b=gN6i/Fjpstq49U71LhRSlW7G5O
- s571FMCH/g4pzYUsQZ+RewnrKYcm7asZLuT9W7GgKpVL3PSYmVI5e3K4TlZDmJEukA338Gs2OCsfP
- g+gcCnCqhcLRsZlIY7Vnb9X+n79UXbBG9LoeXkbS6w4WmdnnfXOjrHVOaFom8/F+uTpI=;
-Received: from tor.source.kernel.org ([172.105.4.254])
+ bh=PJJKaE6iYB0R6EQ3+Ik+wHtXNFEGdfngbGbUlF1hQXk=; b=c8FtUxEcKVaLq7CulzIhU7tcxy
+ WrW41phaeFNVW0AnxAYFfZEgMY93JRqDQoz9r0lSTG6wLUOJWZiIA80syqqQIe6c1/Ph++InDbmHL
+ dkhH13JyoGKi09KknJ3aLNu+skevH2G/wH+xKrPZ9zbPHLzmEa+zdgjon/ArRpmPEwKw=;
+Received: from sea.source.kernel.org ([172.234.252.31])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xcABc-000000005WC-3IKJ
+ id 1xcABZ-000000005Vu-0eRi
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 23:38:01 +0000
+ Fri, 11 Dec 2026 23:37:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3599B620AB;
- Fri, 11 Dec 2026 23:37:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40D6A1F01563;
- Fri, 11 Dec 2026 23:37:52 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id D7A0442B1C;
+ Fri, 11 Dec 2026 23:37:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00DE31F01569;
+ Fri, 11 Dec 2026 23:37:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797032274;
- bh=BEnDNVMpGkWqKFUcOvEjwn5kMfVphSmGysv52yrwjDg=;
+ s=k20260515; t=1797032271;
+ bh=PJJKaE6iYB0R6EQ3+Ik+wHtXNFEGdfngbGbUlF1hQXk=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=aF3CbX9t5wCGdms83lCQ7fFl2OgTX4NuVdl8Udi3QPnaOPEyPrB2Hb/ZrgN6U7ijj
- i/Cr8nmo6UCu9wjYuOXEL2bpChSM4V7XRHzZwRA7QYcn5444iFuc4h+V5oMQzI8Crr
- ryWn1W/wEP41gQG5RZBU6ZmyTLV2JTahnIrNJ3dYxy0tYmme/yXIDorkWNLfBShCM+
- xID5NAei0URBVEj3667xriK9FarvTniOlFpFdaTsl4K2O93NPR/MkAsk5/YmBaEQKE
- q16d47phJOmg9z6qcjI7xb8QK+2zxQYA3nmKnUW/krym5NFT946OPmK7DQ6N3dkqnA
- ZavEBUg24QB0Q==
+ b=Ed0toVMZRsotRNcg3DmTNEqAkj+MCMFSafJHh7HsraLll1Tfm5HRHILvK6pcik+ur
+ 5/R1YogoXgqzVzxZJo5N/Ztrfzgr0Dx39usi1r3ZEZJU6GRfUsfGlFsEiBGwyW9LKK
+ X4SYzhMxVnE4jbCbzC74n59zjdFbqEbEFyCORgKvwpaX3rpPgVMBG7r05fop3KanM+
+ r/MMlzTJj576au1aZNlV7q67uxdNCGXFVW5PmAmKMuaKXiTgWU9ZK/TKcI3NL7DkF2
+ 2fjVK0rfAKWlzX/RpZn2j4qY/GdVSRbu+JzR0FLgUXKNlMMf58bBtZaixQN1MUjUCk
+ BhE95WL3XOCNw==
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "linux-ext4" <linux-ext4@vger.kernel.org>,
  "linux-btrfs" <linux-btrfs@vger.kernel.org>,
@@ -76,16 +76,17 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "Eric Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>,
  "Carlos Maiolino" <cem@kernel.org>, "fsverity" <fsverity@lists.linux.dev>,
  "linux-xfs" <linux-xfs@vger.kernel.org>
-Date: Sat, 12 Dec 2026 00:32:17 +0100
-Message-ID: <20261211233232.76047-12-aalbersh@kernel.org>
+Date: Sat, 12 Dec 2026 00:32:16 +0100
+Message-ID: <20261211233232.76047-11-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261211233232.76047-1-aalbersh@kernel.org>
 References: <20261211233232.76047-1-aalbersh@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xcABc-000000005WC-3IKJ
-Subject: [f2fs-dev] [PATCH v22 11/26] xfs: don't read-modify inode flags
+X-Spam-Score: 0.8 (/)
+X-Headers-End: 1xcABZ-000000005Vu-0eRi
+Subject: [f2fs-dev] [PATCH v22 10/26] fsverity: hold shared invalidate_lock
+ over metadata reading
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -109,49 +110,73 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The read-modify without lock and inode_set_flags() is racy. Other
-threads can modify flags in between.
+The reading of fsverity metadata, such as fsverity descriptor and
+ioctls, should be done under invalidate lock held. The
+read_cache_folio() expects mapping->invalidate_lock to be held. Even
+though, fsverity inodes are read-only and should not be changed, future
+integration with XFS will have repair features which could strip
+fsverity metadata. This will require truncating the page cache under
+invalidate lock.
+
+Let's hold the lock to serialize it with other inode users.
 
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 ---
- fs/xfs/xfs_iops.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ fs/verity/pagecache.c     | 16 +++++++++++-----
+ fs/verity/read_metadata.c |  2 ++
+ 2 files changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
-index e04b7d9d212d..8e387b748fdb 100644
---- a/fs/xfs/xfs_iops.c
-+++ b/fs/xfs/xfs_iops.c
-@@ -1406,6 +1406,8 @@ xfs_diflags_to_iflags(
- 	struct inode            *inode = VFS_I(ip);
- 	unsigned int            xflags = xfs_ip2xflags(ip);
- 	unsigned int            flags = 0;
-+	unsigned int            mask =
-+		S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME;
+diff --git a/fs/verity/pagecache.c b/fs/verity/pagecache.c
+index 85dac3840194..ed42562f984a 100644
+--- a/fs/verity/pagecache.c
++++ b/fs/verity/pagecache.c
+@@ -92,14 +92,19 @@ EXPORT_SYMBOL_GPL(fsverity_fill_zerohash);
+ int fsverity_pagecache_read(struct inode *inode, void *buf, size_t count,
+ 			  loff_t pos)
+ {
++	struct address_space *mapping = inode->i_mapping;
++	int err = 0;
++
++	filemap_invalidate_lock_shared(mapping);
+ 	while (count) {
+ 		struct folio *folio;
+ 		size_t n;
  
- 	ASSERT(!(IS_DAX(inode) && init));
+-		folio = read_mapping_folio(inode->i_mapping, pos >> PAGE_SHIFT,
+-					 NULL);
+-		if (IS_ERR(folio))
+-			return PTR_ERR(folio);
++		folio = read_mapping_folio(mapping, pos >> PAGE_SHIFT, NULL);
++		if (IS_ERR(folio)) {
++			err = PTR_ERR(folio);
++			break;
++		}
  
-@@ -1417,15 +1419,17 @@ xfs_diflags_to_iflags(
- 		flags |= S_SYNC;
- 	if (xflags & FS_XFLAG_NOATIME)
- 		flags |= S_NOATIME;
--	if (init && xfs_inode_should_enable_dax(ip))
--		flags |= S_DAX;
-+	if (init) {
-+		mask |= S_DAX;
-+		if (xfs_inode_should_enable_dax(ip))
-+			flags |= S_DAX;
-+	}
- 
- 	/*
- 	 * S_DAX can only be set during inode initialization and is never set by
- 	 * the VFS, so we cannot mask off S_DAX in i_flags.
- 	 */
--	inode->i_flags &= ~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME);
--	inode->i_flags |= flags;
-+	inode_set_flags(inode, flags, mask);
+ 		n = memcpy_from_file_folio(buf, folio, pos, count);
+ 		folio_put(folio);
+@@ -108,6 +113,7 @@ int fsverity_pagecache_read(struct inode *inode, void *buf, size_t count,
+ 		pos += n;
+ 		count -= n;
+ 	}
+-	return 0;
++	filemap_invalidate_unlock_shared(mapping);
++	return err;
  }
+ EXPORT_SYMBOL_GPL(fsverity_pagecache_read);
+diff --git a/fs/verity/read_metadata.c b/fs/verity/read_metadata.c
+index 6694149f7b46..dbae8bf88854 100644
+--- a/fs/verity/read_metadata.c
++++ b/fs/verity/read_metadata.c
+@@ -54,7 +54,9 @@ static int fsverity_read_merkle_tree(struct inode *inode,
+ 		struct page *page;
+ 		const void *virt;
  
- /*
++		filemap_invalidate_lock_shared(inode->i_mapping);
+ 		page = vops->read_merkle_tree_page(inode, index);
++		filemap_invalidate_unlock_shared(inode->i_mapping);
+ 		if (IS_ERR(page)) {
+ 			err = PTR_ERR(page);
+ 			fsverity_err(inode,
 -- 
 2.54.0
 
