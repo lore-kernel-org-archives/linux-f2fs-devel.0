@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50AFF606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C91D606A692
 	for <linux-f2fs-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:38:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=M1BAGzlM;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=JRmiQ2bm;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=c8FtUxEc;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ed0toVMZ
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ZC7YeTRN;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=aAprfx2m;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Tl7FEyZI;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gi48v4fD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Fzo/MS5soRJ8gmF85f/Jk2qLeJcoVedHyYarl9ZKbcI=; b=M1BAGzlMttWnKufEt6P2SzNpw0
-	3eKLkwZH4jmGbxziPbzQxyWxm0K4WUk7cx+PmWcwpXV3KfpevVEU8G2qyRiIDQLy7DB7VodEwlPOP
-	f+FJ1VmU+ndMGqlssg/wQ8i+1uHTlY3ALA2aEbftG5dpZoFcIOO2HQGxEvm6Iin9vEJs=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=4cW6xHHgQZFRKxTL5w9WJ0i0IAdanckjFfk9G9h0Uso=; b=ZC7YeTRN8XfcQuJBuT9sUQlYKo
+	//hCUPBH1Nf7AHlNUW0uhUnBXLyUC3VtGRG7OIYoTOiWyGwOunceFNZ48LECLNLg+BzhahLudwhZ6
+	iUm8PvOAS6eVghxv7+HiXljTQ6J3fGl0pULdWnntlpiMikTEZea8rFVAwEsKGM4O7lD8=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xcABx-000000003q8-08xf;
+	id 1xcABx-000000005HY-0BkU;
 	Fri, 11 Dec 2026 23:38:21 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <aalbersh@kernel.org>) id 1xcABb-000000003oR-3hsb
+ (envelope-from <aalbersh@kernel.org>) id 1xcABt-000000005DM-3ZN6
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 23:37:59 +0000
+ Fri, 11 Dec 2026 23:38:17 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=PJJKaE6iYB0R6EQ3+Ik+wHtXNFEGdfngbGbUlF1hQXk=; b=JRmiQ2bmtRUItzPnmQcRT00ADz
- IGWEeDlvgI+1QNpElk9cd1zwEm1yN9HpY703jhJSzbfxEejplxao3mJw6LlUodLHvs2uDof/T27Vw
- 1HylcxW5phxOhdM8n2rx+3+D2l5BCKLnqFjngSFGhT4KkIq5gC/0nVPPV+HiAmB+TxSQ=;
+ bh=OLgQdXFZ8OBS+f1me9Gc1FsSvuGnC6jwp1m43Tmc7vg=; b=aAprfx2my718YZKXcS54lfLfyH
+ t1cMOuMROhtxEpjWxn3EdYRNuUXqo58FixJGnipmJB7ePUCi5a6xv+7c40sFZFSi313YQTO/HbxgE
+ nImPp4sKBT0+WkdGzfcryBOwm3JPvaDneQGq4Il1gQgdUXXCEz8Z82ujhDSc9Op16TPw=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,30 +45,30 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=PJJKaE6iYB0R6EQ3+Ik+wHtXNFEGdfngbGbUlF1hQXk=; b=c8FtUxEcKVaLq7CulzIhU7tcxy
- WrW41phaeFNVW0AnxAYFfZEgMY93JRqDQoz9r0lSTG6wLUOJWZiIA80syqqQIe6c1/Ph++InDbmHL
- dkhH13JyoGKi09KknJ3aLNu+skevH2G/wH+xKrPZ9zbPHLzmEa+zdgjon/ArRpmPEwKw=;
+ bh=OLgQdXFZ8OBS+f1me9Gc1FsSvuGnC6jwp1m43Tmc7vg=; b=Tl7FEyZIMkkW0tHtxtST6VhQQa
+ ARAoVi98LtT3J9zCjlW4mzakxX954cprU6vLYG2lBOEEqLy/2FHgFtpCAfiMolHzGJm2JsaqAjMf7
+ VNRRc77Hz12PVU3/fBx+HqXOOWJWRjBEmUEVkL4Q1G3X06n1N147KWl2H5eZ2Alr4GaY=;
 Received: from sea.source.kernel.org ([172.234.252.31])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xcABZ-000000005Vu-0eRi
+ id 1xcABS-000000007Zl-37t5
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 23:37:58 +0000
+ Fri, 11 Dec 2026 23:37:51 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D7A0442B1C;
- Fri, 11 Dec 2026 23:37:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00DE31F01569;
- Fri, 11 Dec 2026 23:37:48 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 7187B43DE2;
+ Fri, 11 Dec 2026 23:37:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D8511F01562;
+ Fri, 11 Dec 2026 23:37:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797032271;
- bh=PJJKaE6iYB0R6EQ3+Ik+wHtXNFEGdfngbGbUlF1hQXk=;
+ s=k20260515; t=1797032265;
+ bh=OLgQdXFZ8OBS+f1me9Gc1FsSvuGnC6jwp1m43Tmc7vg=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Ed0toVMZRsotRNcg3DmTNEqAkj+MCMFSafJHh7HsraLll1Tfm5HRHILvK6pcik+ur
- 5/R1YogoXgqzVzxZJo5N/Ztrfzgr0Dx39usi1r3ZEZJU6GRfUsfGlFsEiBGwyW9LKK
- X4SYzhMxVnE4jbCbzC74n59zjdFbqEbEFyCORgKvwpaX3rpPgVMBG7r05fop3KanM+
- r/MMlzTJj576au1aZNlV7q67uxdNCGXFVW5PmAmKMuaKXiTgWU9ZK/TKcI3NL7DkF2
- 2fjVK0rfAKWlzX/RpZn2j4qY/GdVSRbu+JzR0FLgUXKNlMMf58bBtZaixQN1MUjUCk
- BhE95WL3XOCNw==
+ b=Gi48v4fDsdEvg7kOMZ9r6+krY0g7hFBxDDUT30/yPt3/X79RLPpZkWXiC36KAX2Ss
+ XkMotHhesdjzB42klATCePcMNuZyj4+xbnYoNOP1WND5KPCJV5RXpoyL5RRb3i8NCx
+ O5NeBoh3i44M+8seWX2FSZ/Zn1XqwJFlaHEewxEXOy5ySCyKK8XcCVVEqXw0KLL5HT
+ VYoYsinrbXY9u1q45bqi+8zqNsDUbYgjQE8fLgITRvnLnpnAqljEOIJNBQDGLZFG4A
+ X3mu3s5iIWL92dzxmTwEuAoeZlHrgvIJlqGNfWZGEobgOjpX63x0mNm/N/QXbBpEGh
+ ZXBsppTziSGLw==
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "linux-ext4" <linux-ext4@vger.kernel.org>,
  "linux-btrfs" <linux-btrfs@vger.kernel.org>,
@@ -76,17 +76,17 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "Eric Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>,
  "Carlos Maiolino" <cem@kernel.org>, "fsverity" <fsverity@lists.linux.dev>,
  "linux-xfs" <linux-xfs@vger.kernel.org>
-Date: Sat, 12 Dec 2026 00:32:16 +0100
-Message-ID: <20261211233232.76047-11-aalbersh@kernel.org>
+Date: Sat, 12 Dec 2026 00:32:14 +0100
+Message-ID: <20261211233232.76047-9-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261211233232.76047-1-aalbersh@kernel.org>
 References: <20261211233232.76047-1-aalbersh@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xcABZ-000000005Vu-0eRi
-Subject: [f2fs-dev] [PATCH v22 10/26] fsverity: hold shared invalidate_lock
- over metadata reading
+X-Headers-End: 1xcABS-000000007Zl-37t5
+Subject: [f2fs-dev] [PATCH v22 08/26] f2fs: use I_VERITY_BUILDING instead of
+ private flags
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -110,73 +110,155 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The reading of fsverity metadata, such as fsverity descriptor and
-ioctls, should be done under invalidate lock held. The
-read_cache_folio() expects mapping->invalidate_lock to be held. Even
-though, fsverity inodes are read-only and should not be changed, future
-integration with XFS will have repair features which could strip
-fsverity metadata. This will require truncating the page cache under
-invalidate lock.
+Now that the VFS tracks an inode whose Merkle tree is under construction
+via I_VERITY_BUILDING and handles the concurrent-enable guard in the
+generic fs-verity enable path, drop the inode runtime flags that
+duplicated this state.
 
-Let's hold the lock to serialize it with other inode users.
+Replace f2fs own helper f2fs_verity_in_progress() with
+fsverity_is_building(), and remove the FI_VERITY_IN_PROGRESS flag.
+It's fine to remove IS_ENABLED() guard as fsverity_is_building() has
+stub.
 
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/verity/pagecache.c     | 16 +++++++++++-----
- fs/verity/read_metadata.c |  2 ++
- 2 files changed, 13 insertions(+), 5 deletions(-)
+ fs/f2fs/data.c   | 10 +++++-----
+ fs/f2fs/f2fs.h   |  7 -------
+ fs/f2fs/verity.c | 12 +++---------
+ 3 files changed, 8 insertions(+), 21 deletions(-)
 
-diff --git a/fs/verity/pagecache.c b/fs/verity/pagecache.c
-index 85dac3840194..ed42562f984a 100644
---- a/fs/verity/pagecache.c
-+++ b/fs/verity/pagecache.c
-@@ -92,14 +92,19 @@ EXPORT_SYMBOL_GPL(fsverity_fill_zerohash);
- int fsverity_pagecache_read(struct inode *inode, void *buf, size_t count,
- 			  loff_t pos)
- {
-+	struct address_space *mapping = inode->i_mapping;
-+	int err = 0;
-+
-+	filemap_invalidate_lock_shared(mapping);
- 	while (count) {
- 		struct folio *folio;
- 		size_t n;
+diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+index 7c5aa95b7da8..c75e61af21f7 100644
+--- a/fs/f2fs/data.c
++++ b/fs/f2fs/data.c
+@@ -3356,7 +3356,7 @@ int f2fs_write_single_data_page(struct folio *folio, int *submitted,
+ 		goto redirty_out;
  
--		folio = read_mapping_folio(inode->i_mapping, pos >> PAGE_SHIFT,
--					 NULL);
--		if (IS_ERR(folio))
--			return PTR_ERR(folio);
-+		folio = read_mapping_folio(mapping, pos >> PAGE_SHIFT, NULL);
-+		if (IS_ERR(folio)) {
-+			err = PTR_ERR(folio);
-+			break;
-+		}
+ 	if (folio->index < end_index ||
+-			f2fs_verity_in_progress(inode) ||
++			fsverity_is_building(inode) ||
+ 			compr_blocks)
+ 		goto write;
  
- 		n = memcpy_from_file_folio(buf, folio, pos, count);
- 		folio_put(folio);
-@@ -108,6 +113,7 @@ int fsverity_pagecache_read(struct inode *inode, void *buf, size_t count,
- 		pos += n;
- 		count -= n;
+@@ -3889,7 +3889,7 @@ void f2fs_write_failed(struct inode *inode, loff_t to)
+ 		return;
+ 
+ 	/* In the fs-verity case, f2fs_end_enable_verity() does the truncate */
+-	if (to > i_size && !f2fs_verity_in_progress(inode)) {
++	if (to > i_size && !fsverity_is_building(inode)) {
+ 		f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
+ 		filemap_invalidate_lock(inode->i_mapping);
+ 
+@@ -4205,7 +4205,7 @@ static int f2fs_write_begin(const struct kiocb *iocb,
+ 		return 0;
+ 
+ 	if (!(pos & (PAGE_SIZE - 1)) && (pos + len) >= i_size_read(inode) &&
+-	    !f2fs_verity_in_progress(inode)) {
++	    !fsverity_is_building(inode)) {
+ 		folio_zero_segment(folio, len, folio_size(folio));
+ 		return 0;
  	}
--	return 0;
-+	filemap_invalidate_unlock_shared(mapping);
-+	return err;
- }
- EXPORT_SYMBOL_GPL(fsverity_pagecache_read);
-diff --git a/fs/verity/read_metadata.c b/fs/verity/read_metadata.c
-index 6694149f7b46..dbae8bf88854 100644
---- a/fs/verity/read_metadata.c
-+++ b/fs/verity/read_metadata.c
-@@ -54,7 +54,9 @@ static int fsverity_read_merkle_tree(struct inode *inode,
- 		struct page *page;
- 		const void *virt;
+@@ -4279,7 +4279,7 @@ static int f2fs_write_end(const struct kiocb *iocb,
+ 		f2fs_update_time(F2FS_I_SB(inode), REQ_TIME);
  
-+		filemap_invalidate_lock_shared(inode->i_mapping);
- 		page = vops->read_merkle_tree_page(inode, index);
-+		filemap_invalidate_unlock_shared(inode->i_mapping);
- 		if (IS_ERR(page)) {
- 			err = PTR_ERR(page);
- 			fsverity_err(inode,
+ 		if (pos + copied > i_size_read(inode) &&
+-				!f2fs_verity_in_progress(inode))
++				!fsverity_is_building(inode))
+ 			f2fs_i_size_write(inode, pos + copied);
+ 		return copied;
+ 	}
+@@ -4294,7 +4294,7 @@ static int f2fs_write_end(const struct kiocb *iocb,
+ 		folio_set_f2fs_atomic(folio);
+ 
+ 	if (pos + copied > i_size_read(inode) &&
+-	    !f2fs_verity_in_progress(inode)) {
++	    !fsverity_is_building(inode)) {
+ 		f2fs_i_size_write(inode, pos + copied);
+ 		if (f2fs_is_atomic_file(inode))
+ 			f2fs_i_size_write(F2FS_I(inode)->cow_inode,
+diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
+index 6941891d7cae..c0fca6229170 100644
+--- a/fs/f2fs/f2fs.h
++++ b/fs/f2fs/f2fs.h
+@@ -926,7 +926,6 @@ enum {
+ 	FI_EXTRA_ATTR,		/* indicate file has extra attribute */
+ 	FI_PROJ_INHERIT,	/* indicate file inherits projectid */
+ 	FI_PIN_FILE,		/* indicate file should not be gced */
+-	FI_VERITY_IN_PROGRESS,	/* building fs-verity Merkle tree */
+ 	FI_COMPRESSED_FILE,	/* indicate file's data can be compressed */
+ 	FI_COMPRESS_CORRUPT,	/* indicate compressed cluster is corrupted */
+ 	FI_MMAP_FILE,		/* indicate file was mmapped */
+@@ -3536,12 +3535,6 @@ static inline void clear_inode_flag(struct inode *inode, int flag)
+ 	__mark_inode_dirty_flag(inode, flag, false);
+ }
+ 
+-static inline bool f2fs_verity_in_progress(struct inode *inode)
+-{
+-	return IS_ENABLED(CONFIG_FS_VERITY) &&
+-	       is_inode_flag_set(inode, FI_VERITY_IN_PROGRESS);
+-}
+-
+ static inline void set_acl_inode(struct inode *inode, umode_t mode)
+ {
+ 	F2FS_I(inode)->i_acl_mode = mode;
+diff --git a/fs/f2fs/verity.c b/fs/f2fs/verity.c
+index 4a2cea4288f9..f31a71295e47 100644
+--- a/fs/f2fs/verity.c
++++ b/fs/f2fs/verity.c
+@@ -94,9 +94,6 @@ static int f2fs_begin_enable_verity(struct file *filp)
+ 	struct inode *inode = file_inode(filp);
+ 	int err;
+ 
+-	if (f2fs_verity_in_progress(inode))
+-		return -EBUSY;
+-
+ 	if (f2fs_is_atomic_file(inode))
+ 		return -EOPNOTSUPP;
+ 
+@@ -113,7 +110,6 @@ static int f2fs_begin_enable_verity(struct file *filp)
+ 	if (err)
+ 		return err;
+ 
+-	set_inode_flag(inode, FI_VERITY_IN_PROGRESS);
+ 	return 0;
+ }
+ 
+@@ -143,8 +139,8 @@ static int f2fs_end_enable_verity(struct file *filp, const void *desc,
+ 		goto cleanup;
+ 
+ 	/*
+-	 * Write all pages (both data and verity metadata).  Note that this must
+-	 * happen before clearing FI_VERITY_IN_PROGRESS; otherwise pages beyond
++	 * Write all pages (both data and verity metadata). Note that this must
++	 * happen before I_VERITY_BUILDING is cleared; otherwise pages beyond
+ 	 * i_size won't be written properly.  For crash consistency, this also
+ 	 * must happen before the verity inode flag gets persisted.
+ 	 */
+@@ -164,14 +160,13 @@ static int f2fs_end_enable_verity(struct file *filp, const void *desc,
+ 	f2fs_set_inode_flags(inode);
+ 	f2fs_mark_inode_dirty_sync(inode, true);
+ 
+-	clear_inode_flag(inode, FI_VERITY_IN_PROGRESS);
+ 	return 0;
+ 
+ cleanup:
+ 	/*
+ 	 * Verity failed to be enabled, so clean up by truncating any verity
+ 	 * metadata that was written beyond i_size (both from cache and from
+-	 * disk) and clearing FI_VERITY_IN_PROGRESS.
++	 * disk).
+ 	 *
+ 	 * Taking i_gc_rwsem[WRITE] is needed to stop f2fs garbage collection
+ 	 * from re-instantiating cached pages we are truncating (since unlike
+@@ -186,7 +181,6 @@ static int f2fs_end_enable_verity(struct file *filp, const void *desc,
+ 		set_sbi_flag(sbi, SBI_NEED_FSCK);
+ 	}
+ 	f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
+-	clear_inode_flag(inode, FI_VERITY_IN_PROGRESS);
+ 	return err ?: err2;
+ }
+ 
 -- 
 2.54.0
 
