@@ -1,117 +1,113 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20BCA606A31A
-	for <linux-f2fs-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:48:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841D0606A331
+	for <linux-f2fs-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=MG9Cp2VF;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=HvdPfIHM;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=BHGWbrnB;
-	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BxS2KOyK
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=R8eCuPxD;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Y+Z2DUtQ;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=jRiPkLAY;
+	dkim=neutral header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=IywFrhOY;
+	dkim=neutral header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=IywFrhOY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:References:In-Reply-To:Message-Id:Date:To:From:Sender:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=AH+c4yBLSwChgOGULmyEMW13hPdNwBytaq+XIqhN14k=; b=MG9Cp2VFMRtAsWUGMXntlhT/8a
-	cT2aq7LaDIedJR5qMODJxfruVRoQzORhoDI15fNq4I+CCKZy8V8vBT1vo7x5FXYDsHXi6OKuc7aYl
-	NXK85oiTx9f4U6i3UODK6DNupMBXSA68UCqeg0h40Iwovn7N95UhPtB5n3p5mdcIonhY=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:Subject:MIME-Version:Message-ID:Date:To:Sender:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=oOMRyVRbD608BgLaVR76nRlo/vt13RpTIc/Rn88yk1E=; b=R8eCuPxDIHCKrAHbQfh24RGKCr
+	x3dmQarSZoiYmyMwUXOWbzr76P48Dcc/51OgXm47p/fx+gGHdGCYdK/szz4XhMtyMTDiNwIjv4U7L
+	5E54+33wUms7sY4ReY15KcJuEWQYchUpFF2bEqTyNismzu4ioGfavk3xhRarNuAkCl38=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xc038-0000000083I-3XPv;
-	Fri, 11 Dec 2026 12:48:34 +0000
+	id 1xc0Ch-0000000035Q-0jdX;
+	Fri, 11 Dec 2026 12:58:27 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <yifeichu24@gmail.com>) id 1xc033-00000000839-22YR
+ (envelope-from <neelx@suse.com>) id 1xc0CW-0000000035C-0jzD
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 12:48:29 +0000
+ Fri, 11 Dec 2026 12:58:16 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
- In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
- List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=AeBUba3Ry8aTshJlwsc5SKTOodLR3E+RLfegvziNOGg=; b=HvdPfIHMIVz3/aBoiDdi8BiUEp
- 7awrXjaXINknP3/qgAZNM8k+39IuZQOwnVG1xbD7k3Qtbuvc3pwPJxuOg5DTpBFJ0s+c8pn1i+qZx
- 7QiKC1sTBJOmJ7j1dExe6l4CNIgUhlHMo7WS1613D/lnbZXXJ153U86za15q3GYQg1Us=;
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
- ;
- h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-Id:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-ID:
  Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+ bh=PViX7Kw8Sxb3gThAMmX+pSzsVyN28EIgWt7086hjhXU=; b=Y+Z2DUtQDFz8BUSbT417d2jDwa
+ TEjSQIEXPAG1Hu/GAagfailqzfS23RGYxv2vXyEa9HKncO2sbmIls9Vv+975Zuzln9Q/m6zk2PQ4g
+ ibnOmisKUQCtvKiwY/+JrPsSO/Q/12E9EKW9mLN17wsv0qS3ZEi/hs0OC5WUVg0CLGcI=;
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
+ ;
+ h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From
+ :Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+ References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=AeBUba3Ry8aTshJlwsc5SKTOodLR3E+RLfegvziNOGg=; b=BHGWbrnBnNiR814BbmcNufRfWB
- GFXaR/B8WSQXamN8hJMIoBmlPbwn1OMK5VZHn2F+zGPKgD6dr31AxCKKLGGKvcp+7IjaH9+TtKfbd
- xE7CxQu7ZbM3tgrNrg8SZiL+ykVFMAsSkU56jsdxUh/sANDfWKscEfhK+UvllZjCRHYA=;
-Received: from mail-pi2-f9.google.com ([74.125.227.201])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=PViX7Kw8Sxb3gThAMmX+pSzsVyN28EIgWt7086hjhXU=; b=jRiPkLAYi55fistsvNZRrzTBA7
+ 7TFm0DMM6Jv4XSS3rpR1WgFTEO/nVm6K8qIPYN2L4RbBs0vgCwSf7mLyaaUEuv7hu3uzQfT4eVVh3
+ 8O2u9bysK2z+eel0aT/5LqhVJKR7MXWKYA3szY8pINiXBHbYTfQZKm0T0PC2mPtLQeuc=;
+Received: from smtp-out2.suse.de ([195.135.223.131])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xc033-0000000072q-0LQS
+ id 1xc0CU-000000000PB-1B0T
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 12:48:29 +0000
-Received: by mail-pi2-f9.google.com with SMTP id
- 41be03b00d2f7-cdd9779aac8so209068a12.0
- for <linux-f2fs-devel@lists.sourceforge.net>;
- Fri, 11 Dec 2026 04:48:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796993303; x=1797598103; darn=lists.sourceforge.net;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=AeBUba3Ry8aTshJlwsc5SKTOodLR3E+RLfegvziNOGg=;
- b=BxS2KOyKdCOzfC2h0JxMmKCNyzH7zlMW2xxDWHCclDAEAY8g5GG1gGJQHtmb1/c8w/
- 186t3/bm9Kkn2nKHBY8ZBYQxL4V8gV4eXF3YXDCLHTp3TP6OWXzBMSXVBlE0Mtq7vJ4D
- oWQ8p+Ia8asxp43bD6+8EjDBLfGCCpro6ee9LTTg/LpqP7+BFy0r+evVFAdkxu9Xaeom
- DTpzop4aeN84i+s21J6EvrNKPTLnuuBwaCEnEhaxSisfr04ZqDIJXOxgS6thVlXcQqPs
- 2ex7pb+PvrX47h6y1U4UiIwCO57Gmbocf+2cXqgUJB+blx1/U0y3wHuwGxhtq6KWqJEu
- ctQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796993303; x=1797598103;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=AeBUba3Ry8aTshJlwsc5SKTOodLR3E+RLfegvziNOGg=;
- b=fcd8MR7ThauZfj0+wLVnQ/9v5q71K2iquOerTaY0YiZMh3E1dduuKM/RIe4yjGLRfS
- cdtcsWD1PaZYshRFvwPFpvQcPuSE9OCIekDW9oYoLHhT9maV88UrCK5ty/rw0puk5AGD
- +LMaI0Ia8Rbe1imWBB0J5Mp3FDfou7jRJGATNcdyCgoSNV/wlORnmq+F0b2K+EB1Kk3C
- p+1F+5/z5tSIXMo3wYRs9L3tb7d3kogyoVgb6IebDw6MM/tMikkdS8pnIXhiHRbrSVRf
- kKzr6pWsQFP9nnBtXQmp6CY/sK1d4/o+ScYcajiDVLOSS1gZFoSXXIMxJznunVTX6ozT
- BlRg==
-X-Gm-Message-State: APuU4Z+1PabGerQt2YUI0D2sjNhn/iMjLB2YcQy7/Setsp9xTrQ6mmsv
- tVlyPAeepi7VP0FA27WWkE/XJHLCbnkBwOngn8knTe88Wiz2qPQI2bgTgO9V9rovMGk=
-X-Gm-Gg: AZFdTZeGTQC5ygui0Q4w5X5qo669d2gSaPpLlNaTOwcOFsqRlc14Ve8CpLY/i9IJPkZ
- 5sl+oVNobye+YhmsUax1WU+11o9nxNjOfWWi03pb6KBueoHvhQIbF+1HNzO22/vilx6diehhqge
- TpLUZDQVo7OA64cBuTd6AsirWiepXTkxjI+eCxoz9vsVL97lYRYQJ5wdaPlsEOygMs//p36EdTL
- ze4y5Y1WyPF1/aSemNkz6U7SSYyk86UCtTTnIOugNGibopLnipK7fFnr8cUAjUfSzH05USPjnC4
- 6whf5XutSHla8g/Gcm90yDVfl3Y+VlKFGII51t5jBxSddY8LWxYF1HMzsS2qUhkZwdNvI+xrhKe
- do3qPQid1xZUlk0ffCLrTNALE6j3FSxrHUTX4dKqYwlP/QDWYRetmp8hDunBp2BOXRtT9kF+RlS
- 0YNtftSSkP4DIn6nzhT9u97YjOZlUc2xCFhixoSWQ+HjcP5zcxRnxS3VmfzIO77L5qq/kFOWmb4
- vt8/4A4fxhBwBBchhNBq22s04mAbKAnlIXfqMGz+0HftS2wDy4AWVYycQVMyCNmjq1L7L823RYq
- /F3tsTtB9IXGU1+O6DwZ9RBHBJlUO7IgSlSpqe+yTg==
-X-Received: by 2002:a05:6a00:14d3:b0:8e4:342b:5f12 with SMTP id
- d2e1a72fcca58-8e7c3fb2dcdmr2562328b3a.1.1796993303270; 
- Fri, 11 Dec 2026 04:48:23 -0800 (PST)
-Received: from localhost.localdomain ([61.149.15.167])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8e8be0859casm551981b3a.27.2026.12.11.04.48.20
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 04:48:22 -0800 (PST)
-From: Yifei Chu <yifeichu24@gmail.com>
-To: linux-f2fs-devel@lists.sourceforge.net
-Date: Fri, 11 Dec 2026 12:48:13 +0000
-Message-Id: <20261211124813.719943-3-yifeichu24@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261211124813.719943-1-yifeichu24@gmail.com>
-References: <20261211124813.719943-1-yifeichu24@gmail.com>
+ Fri, 11 Dec 2026 12:58:16 +0000
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-out2.suse.de (Postfix) with ESMTPS id 921D61FD30;
+ Fri, 11 Dec 2026 12:41:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+ t=1796992914; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
+ bh=PViX7Kw8Sxb3gThAMmX+pSzsVyN28EIgWt7086hjhXU=;
+ b=IywFrhOYoGt4BwFzTYbFEcL2KqXNfIa4ExaTeGpKmOUURXEa4ncn4DQcqBsIFQ0CHStDxr
+ pxM7KfKebsWBaJsac2UWLQRqH6f7neOtpGj5E31nJkwcRWGYOcC9V9+Vx8O8U2NRQnfvXX
+ vAV7WV5hR25+zQx1UeFBjyJASApi3eA=
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+ t=1796992914; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
+ bh=PViX7Kw8Sxb3gThAMmX+pSzsVyN28EIgWt7086hjhXU=;
+ b=IywFrhOYoGt4BwFzTYbFEcL2KqXNfIa4ExaTeGpKmOUURXEa4ncn4DQcqBsIFQ0CHStDxr
+ pxM7KfKebsWBaJsac2UWLQRqH6f7neOtpGj5E31nJkwcRWGYOcC9V9+Vx8O8U2NRQnfvXX
+ vAV7WV5hR25+zQx1UeFBjyJASApi3eA=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5BA5F134B2;
+ Fri, 11 Dec 2026 12:41:54 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+ by imap1.dmz-prg2.suse.org with ESMTPSA id pF7rDJLvG2uEFgAAD6G6ig
+ (envelope-from <neelx@suse.com>); Fri, 11 Dec 2026 12:41:54 +0000
+To: Eric Biggers <ebiggers@kernel.org>,
+	linux-fscrypt@vger.kernel.org
+Date: Fri, 11 Dec 2026 13:41:33 +0100
+Message-ID: <20261211124133.758578-1-neelx@suse.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Score: 0.1 (/)
-X-Headers-End: 1xc033-0000000072q-0LQS
-Subject: [f2fs-dev] [PATCH v2 2/2] f2fs: don't hide a failed symlink rollback
+X-Spam-Score: -11.80
+X-Spamd-Result: default: False [-11.80 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
+ BAYES_HAM(-3.00)[100.00%]; MID_CONTAINS_FROM(1.00)[];
+ NEURAL_HAM_LONG(-1.00)[-1.000]; R_MISSING_CHARSET(0.50)[];
+ NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
+ DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email];
+ FROM_HAS_DN(0.00)[]; ARC_NA(0.00)[]; MIME_TRACE(0.00)[0:+];
+ TO_DN_SOME(0.00)[]; TO_MATCH_ENVRCPT_ALL(0.00)[];
+ RCVD_VIA_SMTP_AUTH(0.00)[]; RCVD_COUNT_TWO(0.00)[2];
+ FROM_EQ_ENVFROM(0.00)[]; DKIM_SIGNED(0.00)[suse.com:s=susede1];
+ RCPT_COUNT_FIVE(0.00)[6]; RCVD_TLS_ALL(0.00)[]
+X-Spam-Level: 
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xc0CU-000000000PB-1B0T
+Subject: [f2fs-dev] [PATCH] fscrypt: Don't limit filesystem to 8 devices
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -121,73 +117,254 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-Cc: Jaegeuk Kim <jaegeuk@kernel.org>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Yifei Chu <yifeichu24@gmail.com>
+From: Daniel Vacek via Linux-f2fs-devel
+ <linux-f2fs-devel@lists.sourceforge.net>
+Reply-To: Daniel Vacek <neelx@suse.com>
+Cc: linux-fsdevel@vger.kernel.org, Daniel Vacek <neelx@suse.com>,
+ linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When page_symlink() or fscrypt_encrypt_symlink() fails, the inode is
-already linked and the dentry instantiated, so f2fs_symlink() calls
-f2fs_unlink() to take the name back.  The return value is discarded.
+When a blk_crypto_key starts being used or is evicted, fs/crypto/ calls
+fscrypt_get_devices() to get the filesystem's list of block devices,
+then iterates over them and calls blk_crypto_start_using_key() or
+blk_crypto_evict_key() on each one.
 
-f2fs_unlink() can fail on that path: f2fs_cp_error() (-EIO),
-f2fs_dquot_initialize(), a failing f2fs_find_entry(), or
-f2fs_acquire_orphan_inode() running out of orphan inode slots (-ENOSPC).
-When it does, the directory entry may stay behind, pointing at an inode
-whose symlink body was never written, and nothing tells the caller that a
-name was left over.
+Currently, the block device pointers are placed in a fixed stack array
+of 8.  This will be a limitation for btrfs implementation which may
+use more than 8 devices.
 
-Observed on 7.2.4 with the f2fs fault injection points FAULT_PAGE_GET and
-FAULT_ORPHAN set so that page_symlink() fails with -ENOMEM and
-f2fs_acquire_orphan_inode() fails with -ENOSPC: symlink(2) failed with
--ENOMEM, the entry was still present after a remount, and readlink(2) on
-it failed.
+Instead, let the filesystems iterate over their block devices and call
+the given functions themselves.
 
-Keep the error of the operation that failed -- that is what the caller
-asked about -- and log the failed rollback.  d_drop() runs for both
-outcomes on purpose: d_instantiate_new() binds the inode to the dentry
-before the rollback, which makes it a positive dentry, so even a
-successful rollback leaves a dentry that no longer matches the directory.
-d_drop() makes the next lookup look the entry up again.
-
-Fixes: a6be014e1d28 ("f2fs: fix error path of ->symlink")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
+Signed-off-by: Daniel Vacek <neelx@suse.com>
 ---
- fs/f2fs/namei.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+To: Eric Biggers <ebiggers@kernel.org>
+To: linux-fscrypt@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net
+---
+ fs/crypto/block.c       | 59 +++++++++++++++++++++++------------------
+ fs/f2fs/super.c         | 31 +++++++++-------------
+ include/linux/fscrypt.h | 21 ++++++++-------
+ 3 files changed, 57 insertions(+), 54 deletions(-)
 
-diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
-index 4f93e1e..451a0ed 100644
---- a/fs/f2fs/namei.c
-+++ b/fs/f2fs/namei.c
-@@ -717,7 +717,18 @@ err_out:
- 		if (IS_DIRSYNC(dir))
- 			f2fs_sync_fs(sbi->sb, 1);
- 	} else {
--		f2fs_unlink(dir, dentry);
-+		int unlink_err = f2fs_unlink(dir, dentry);
+diff --git a/fs/crypto/block.c b/fs/crypto/block.c
+index 67df7cdbacaa..c181b05bb6a2 100644
+--- a/fs/crypto/block.c
++++ b/fs/crypto/block.c
+@@ -22,16 +22,6 @@
+ 
+ #include "fscrypt_private.h"
+ 
+-static unsigned int
+-fscrypt_get_devices(struct super_block *sb,
+-		    struct block_device *devs[FSCRYPT_MAX_DEVICES])
+-{
+-	if (sb->s_cop->get_devices)
+-		return sb->s_cop->get_devices(sb, devs);
+-	devs[0] = sb->s_bdev;
+-	return 1;
+-}
+-
+ static unsigned int fscrypt_get_dun_bytes(const struct fscrypt_inode_info *ci)
+ {
+ 	const struct super_block *sb = ci->ci_inode->i_sb;
+@@ -75,6 +65,37 @@ static void fscrypt_log_blk_crypto_impl(struct fscrypt_mode *mode,
+ 	}
+ }
+ 
++static int fscrypt_for_devices(struct super_block *sb,
++			       const struct blk_crypto_key *blk_key,
++			       struct fscrypt_mode *mode,
++			       fscrypt_device_key_func device_key_func)
++{
++	if (sb->s_cop->for_devices)
++		return sb->s_cop->for_devices(sb, blk_key, mode, device_key_func);
++	return device_key_func(sb->s_bdev, blk_key, mode);
++}
 +
-+		/*
-+		 * The dentry is positive after d_instantiate_new().  Drop it so
-+		 * the next lookup rechecks the directory entry after the
-+		 * rollback attempt.
-+		 */
-+		if (unlink_err)
-+			f2fs_warn(sbi,
-+				  "%s: failed to roll back symlink (ino=%llx, err=%d)",
-+				  __func__, inode->i_ino, unlink_err);
-+		d_drop(dentry);
++static int fscrypt_start_using_key(struct block_device *dev,
++				   const struct blk_crypto_key *blk_key,
++				   void *mode)
++{
++	int err = blk_crypto_start_using_key(dev, blk_key);
++
++	if (err)
++		return err;
++
++	fscrypt_log_blk_crypto_impl(mode, dev, blk_key);
++	return 0;
++}
++
++static int fscrypt_evict_key(struct block_device *dev,
++			     const struct blk_crypto_key *blk_key,
++			     void *mode)
++{
++	blk_crypto_evict_key(dev, blk_key);
++	return 0;
++}
++
+ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
+ 				     const u8 *key_bytes, size_t key_size,
+ 				     bool is_hw_wrapped,
+@@ -87,9 +108,6 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
+ 	enum blk_crypto_key_type key_type = is_hw_wrapped ?
+ 		BLK_CRYPTO_KEY_TYPE_HW_WRAPPED : BLK_CRYPTO_KEY_TYPE_RAW;
+ 	struct blk_crypto_key *blk_key;
+-	struct block_device *devs[FSCRYPT_MAX_DEVICES];
+-	unsigned int num_devs;
+-	unsigned int i;
+ 	int err;
+ 
+ 	if (is_hw_wrapped && !inlinecrypt) {
+@@ -118,13 +136,7 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
  	}
  
- 	f2fs_balance_fs(sbi, true);
+ 	/* Start using blk-crypto on all the filesystem's block devices. */
+-	num_devs = fscrypt_get_devices(sb, devs);
+-	for (i = 0; i < num_devs; i++) {
+-		err = blk_crypto_start_using_key(devs[i], blk_key);
+-		if (err)
+-			break;
+-		fscrypt_log_blk_crypto_impl(mode, devs[i], blk_key);
+-	}
++	err = fscrypt_for_devices(sb, blk_key, mode, fscrypt_start_using_key);
+ 	if (err) {
+ 		if (err == -EOPNOTSUPP && is_hw_wrapped)
+ 			fscrypt_err(
+@@ -148,9 +160,6 @@ void fscrypt_destroy_inline_crypt_key(struct super_block *sb,
+ 				      struct fscrypt_prepared_key *prep_key)
+ {
+ 	struct blk_crypto_key *blk_key = prep_key->blk_key;
+-	struct block_device *devs[FSCRYPT_MAX_DEVICES];
+-	unsigned int num_devs;
+-	unsigned int i;
+ 
+ 	if (!blk_key)
+ 		return;
+@@ -159,9 +168,7 @@ void fscrypt_destroy_inline_crypt_key(struct super_block *sb,
+ 	 * Evict the key from all the filesystem's block devices.
+ 	 * This *must* be done before the key is freed.
+ 	 */
+-	num_devs = fscrypt_get_devices(sb, devs);
+-	for (i = 0; i < num_devs; i++)
+-		blk_crypto_evict_key(devs[i], blk_key);
++	fscrypt_for_devices(sb, blk_key, NULL, fscrypt_evict_key);
+ 
+ 	kfree_sensitive(blk_key);
+ }
+diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+index 1071059f2cc2..078f9a006069 100644
+--- a/fs/f2fs/super.c
++++ b/fs/f2fs/super.c
+@@ -3853,27 +3853,22 @@ static bool f2fs_has_stable_inodes(struct super_block *sb)
+ 	return true;
+ }
+ 
+-static unsigned int
+-f2fs_get_devices(struct super_block *sb,
+-		 struct block_device *devs[FSCRYPT_MAX_DEVICES])
++static int
++f2fs_for_devices(struct super_block *sb,
++		 const struct blk_crypto_key *blk_key,
++		 void *mode,
++		 fscrypt_device_key_func device_key_func)
+ {
+ 	struct f2fs_sb_info *sbi = F2FS_SB(sb);
+-	int ndevs;
+-	int i;
+-
+-	static_assert(MAX_DEVICES <= FSCRYPT_MAX_DEVICES);
++	int i, err;
+ 
+-	if (!f2fs_is_multi_device(sbi)) {
+-		devs[0] = sb->s_bdev;
+-		return 1;
+-	}
+-	ndevs = sbi->s_ndevs;
+-	if (WARN_ON_ONCE(ndevs > FSCRYPT_MAX_DEVICES))
+-		ndevs = FSCRYPT_MAX_DEVICES;
++	if (!f2fs_is_multi_device(sbi))
++		return device_key_func(sb->s_bdev, blk_key, mode);
+ 
+-	for (i = 0; i < ndevs; i++)
+-		devs[i] = FDEV(i).bdev;
+-	return ndevs;
++	for (i = 0; i < sbi->s_ndevs; i++)
++		if ((err = device_key_func(FDEV(i).bdev, blk_key, mode)))
++			return err;
++	return 0;
+ }
+ 
+ static const struct fscrypt_operations f2fs_cryptops = {
+@@ -3888,7 +3883,7 @@ static const struct fscrypt_operations f2fs_cryptops = {
+ 	.get_dummy_policy	= f2fs_get_dummy_policy,
+ 	.empty_dir		= f2fs_empty_dir,
+ 	.has_stable_inodes	= f2fs_has_stable_inodes,
+-	.get_devices		= f2fs_get_devices,
++	.for_devices		= f2fs_for_devices,
+ };
+ #endif /* CONFIG_FS_ENCRYPTION */
+ 
+diff --git a/include/linux/fscrypt.h b/include/linux/fscrypt.h
+index ecf825cafa6a..815fcef50914 100644
+--- a/include/linux/fscrypt.h
++++ b/include/linux/fscrypt.h
+@@ -52,11 +52,12 @@ struct fscrypt_name {
+ /* Maximum value for the third parameter of fscrypt_operations.set_context(). */
+ #define FSCRYPT_SET_CONTEXT_MAX_SIZE	40
+ 
+-/* Maximum supported number of block devices per filesystem */
+-#define FSCRYPT_MAX_DEVICES	8
+-
+ #ifdef CONFIG_FS_ENCRYPTION
+ 
++typedef int (*fscrypt_device_key_func)(struct block_device *dev,
++				       const struct blk_crypto_key *blk_key,
++				       void *mode);
++
+ /* Crypto operations for filesystems */
+ struct fscrypt_operations {
+ 	/*
+@@ -181,20 +182,20 @@ struct fscrypt_operations {
+ 	bool (*has_stable_inodes)(struct super_block *sb);
+ 
+ 	/*
+-	 * Retrieve the list of block devices to which the filesystem may write
+-	 * encrypted file contents.
+-	 *
+-	 * This writes the block_device pointers to @devs and returns the count
+-	 * (between 1 and FSCRYPT_MAX_DEVICES inclusively).
++	 * Walk the list of block devices to which the filesystem may write
++	 * encrypted file contents and call the given function on each such
++	 * a device.
+ 	 *
+ 	 * If the filesystem is block-based and can use multiple block devices
+ 	 * (other than block devices that aren't used for encrypted file
+ 	 * contents, such as external journal devices), then it must implement
+ 	 * this function.  Otherwise it's not needed.
+ 	 */
+-	unsigned int (*get_devices)(
++	int (*for_devices)(
+ 		struct super_block *sb,
+-		struct block_device *devs[FSCRYPT_MAX_DEVICES]);
++		const struct blk_crypto_key *blk_key,
++		void *mode,
++		fscrypt_device_key_func device_key_func);
+ };
+ 
+ int fscrypt_d_revalidate(struct inode *dir, const struct qstr *name,
+-- 
+2.53.0
+
 
 
 _______________________________________________
