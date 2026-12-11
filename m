@@ -1,85 +1,132 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED715606A31A
-	for <linux-f2fs-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:55:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F4E9606A32F
+	for <linux-f2fs-devel@archiver.kernel.org>; Fri, 11 Dec 2026 16:13:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=FuCNMxmO;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=lZDk5qcq;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=SauUkr4C;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQlj5hjK
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ljaP6bpb;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=klQ6XUiq;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=iXaoTXRW;
+	dkim=neutral header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GvLf9xpm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:Date:MIME-Version:References:In-Reply-To:To:
-	Message-ID:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
+	List-Unsubscribe:List-Id:Subject:To:Message-ID:Date:In-Reply-To:References:
+	MIME-Version:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=HFOi3hVkfTeFxGg59PETPXIzJG0B3KCzAX3ACPUq2dY=; b=FuCNMxmO+h207C
-	pGoa5/44PjEXsI2m5FMINTjxEaronc3Ctg6WkxOszbUpoXDrCVqc1/EBLTYHuFQf/kPvdW6bCA62O
-	OKTFVmQ/y2hVOeLbK4udSney058ENsmoIQ+cIwnPN35KA2godUVPy0M/0iLn5LLiH0a1xHIdtCE+D
-	d/I=;
+	List-Owner; bh=xTL5B1aNFtsFhOxHnJ3Pjfb1EM3Ff4oaAHWiPJllEqI=; b=ljaP6bpbpG/pUG
+	fnzbh2w8lNPjKovSrBNMdST+PrvVI/c0D+1RXIuKusQIveFrRi9JLM99kraTTuCspEbaeqld9x52w
+	IX+i/77akczou4R+1jH1vPYAycMRYKy9yRWRiN62gpnYZcMmjq2o86atbxFPfbS/XI3ffN+BrgX4+
+	3e0=;
 Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
 	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xc2yE-000000007aU-2dpx;
-	Fri, 11 Dec 2026 15:55:42 +0000
+	id 1xc3F3-000000008EB-3K9T;
+	Fri, 11 Dec 2026 16:13:05 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <sashiko-bot@kernel.org>) id 1xc2yC-000000007aM-3OhD
+ (envelope-from <daniel.vacek@suse.com>) id 1xc3F2-000000008E5-2DzI
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 15:55:40 +0000
+ Fri, 11 Dec 2026 16:13:04 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Date:MIME-Version:Content-Transfer-Encoding:
- Content-Type:References:In-Reply-To:Cc:To:Reply-To:Subject:From:Message-ID:
- Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ d=sourceforge.net; s=x; h=Content-Type:Cc:To:Subject:Message-ID:Date:From:
+ In-Reply-To:References:MIME-Version:Sender:Reply-To:Content-Transfer-Encoding
+ :Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=KV+g/+U6ACn7560RAQGD3YggwtV7rLUyq2LNnfmQtss=; b=lZDk5qcqU4GL19rklQSVPCqNjG
- 3AhseR2w+cEgr8DI6+SPykNWjMym1zMvEnyyQfgpdg/Kt99fLg8/gML+iqVImPhWDybYI7rsfoQ4d
- WsCV4pkfkDrCsJOPXFJCVaFNrFagQenOWAKpCZgz45fuKhDpMkx5mTOVp2uY8no8sbHU=;
+ bh=W7XmqOAz2agjwp1iLv5m/PZQ59NevfIQdmzVaMpJeoU=; b=klQ6XUiqMi0QEPSfjq3r94IHuz
+ nnLNZ+NqdVD0BY5Ep7XxRjWNEKP2cIiVGhvwVrGrAjwXlBH0Tk8coIMQbhWcgA8kwkBz20bRgwx9O
+ hw8UHtKAQxZWEkyLYa9NxDg+3XfLP8r+CGohR85kur8qs6LjT9P4Not7zEUic+4N6JVs=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Date:MIME-Version:Content-Transfer-Encoding:Content-Type:References:
- In-Reply-To:Cc:To:Reply-To:Subject:From:Message-ID:Sender:Content-ID:
+ h=Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+ MIME-Version:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=KV+g/+U6ACn7560RAQGD3YggwtV7rLUyq2LNnfmQtss=; b=SauUkr4CtfVSsJkWTnsZBkA2Qz
- SIXo7SS4/oBomne7P0Mhsa2QgDXIfV6ln+jbe4JUrDZYTrqxIfUe8/xFk38GOYFROVaC/hdBAaDZT
- C4+BNJXwQE6d/ZqzHE9mcg9I0BfdLjuI6LnBRaBjd8dfRbMmuR8Zy0sXUZDjUX9dcb2I=;
-Received: from sea.source.kernel.org ([172.234.252.31])
+ bh=W7XmqOAz2agjwp1iLv5m/PZQ59NevfIQdmzVaMpJeoU=; b=iXaoTXRWCa3UvFW0btZqFX/vsO
+ S0dvYmfAPBQV4lKChJPjqJ0j7G5vsxlpHbreQ0m1OQp6Xc9cioLR83UjoEXqAuq17NAaPXKle5LiP
+ sPZhgKrVyzwne7j5YCeuyhZit9qefL6SY0jMNehajifcIPY779KgQ8hNAwGyhXIueORQ=;
+Received: from mail-lf1-f52.google.com ([209.85.167.52])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
- (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xc2yA-000000005bR-0dk1
+ (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
+ id 1xc3F0-00000000686-3rrK
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 15:55:40 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id CC5C1411B8;
- Fri, 11 Dec 2026 15:55:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC821F01563;
- Fri, 11 Dec 2026 15:55:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797004532;
- bh=KV+g/+U6ACn7560RAQGD3YggwtV7rLUyq2LNnfmQtss=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=fQlj5hjKykATBmAxWIig4UpJ5Rasj3N8MQm8jzAYmRD3aJJ3U8Wh/NkVu8s82qj/M
- 3Q2bkWZ7Cb/gLjhgQLK+xNNIeTSYW+T91G84XG0k2UWR6nP93Tqi/GismOgApw+B7Q
- 79PKxz0jq4uVVPW8xvxuwwRp2UFGo4Cww4qr3nGe1FLvyHdDwAGIH1kLQedF0/4V2n
- Mb4D3wtFRmyYEuoZ23jgfvq8vmSSc9AQQLciHwhcNZYRk3IN8VNOmh7dIAmuiBgsHX
- VIWguiS6W7kcc3L5J5OC5EhPALRQx4zW5l/xM6rjD2uEmyHutIpTkcdcannHh7gbJr
- lQSbqE1y7F0OA==
-Message-ID: <sashiko-outbox-263882@kernel.org>
-To: "Daniel Vacek via Linux-f2fs-devel"
- <linux-f2fs-devel@lists.sourceforge.net>, "Eric
- Biggers" <ebiggers@kernel.org>, linux-fscrypt@vger.kernel.org
-In-Reply-To: <20261211154059.778777-1-neelx@suse.com>
-References: <20261211154059.778777-1-neelx@suse.com>
+ Fri, 11 Dec 2026 16:13:04 +0000
+Received: by mail-lf1-f52.google.com with SMTP id
+ 2adb3069b0e04-5c39dfe8f97so745893e87.0
+ for <linux-f2fs-devel@lists.sourceforge.net>;
+ Fri, 11 Dec 2026 08:13:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797005575; cv=none;
+ d=google.com; s=arc-20260327;
+ b=iUpw+9475XrC1QgbkcdtO4uMHkNAPNeLKG8Zlb8sewBec0tdmHJR2DmAQjEmYZYF7l
+ si3h9j7aUbGhzAGQ0A83RNHroU4XXFNRo4G5rSnl5YyOOi78I6haUAjxHPIywB6WJymP
+ RS9bRFD+3XyeO25GlGaTqKmvF5WjtBPFH6NVPBmfWXtk5ZA+QA5/mCU9UmrBRlK5GceQ
+ FprHa9ue+Q//p6m3Gc8Tu7r5EztTaY8/vl3o8cQ00r75VjN0Ug+msZVqs3Q8ri9gL8fi
+ p1uA17T0OIwp3iTcHakS1eOhcP/VdYFC/oBRV1cGVwtTb1auNKEZuj0hNCbaUInAHV64
+ rf9A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=W7XmqOAz2agjwp1iLv5m/PZQ59NevfIQdmzVaMpJeoU=;
+ fh=+FCCVBpfTUUybmSwXDBFCHOJhrguncmHGJj7lHzenNc=;
+ b=dC9jfDsct7YY81DZGpmpxKBgXiRsy5XhMu+6SBp5NY+dMOavHxfw4xPNR5XZnjHz2i
+ 6nd9DIH6LvTTZloGZQ0eXhWH0lxRU2R7Gj2E5KhheSrtXff+alFsuG6nl3lUyagzlhkE
+ D0IS47XKQx/wEQJV+Eu1/Z4kqQw0xZuc6VUct4guM13mjdOx3rE3zK4A7iiV2SCJgPfQ
+ 7hGKSFHycgkft3zQuiOmM63wITavs3oOaf9IcewXE9J4dVpLyu9eObsNkJD0mJeYLuVJ
+ UAbPXGGLsYKS0X1sv+k0nQhX0d7IONHObP3ia/uptg6IkeGxtlTYeuvrjhjZNk1dHzMv
+ 8OYA==; darn=lists.sourceforge.net
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=suse.com; s=google; t=1797005575; x=1797610375; darn=lists.sourceforge.net; 
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=W7XmqOAz2agjwp1iLv5m/PZQ59NevfIQdmzVaMpJeoU=;
+ b=GvLf9xpm9JmHODa83iZFYkwwF4HfCgaaJ1gcnJCgE35YKRoWEOHdAmMCjjYF8szpTe
+ kxUWXIqgSfw7K8fZzjK0oXIWpvbELeuFGQW1euHS4wUM73r6khq1NhYFWA6NWsYgiNDQ
+ I4FnR2oeubIppPtEsXJhO6p+pBMn5qEPB//+xWcvxsA1d81WVGsevdwx5hOrOW5d21Uf
+ oY/1MfMMzVuBYKys8PDUFQ0NjsT/vDejPIW00mVEVp7c6BLUiiJSteH1kMC4tShxaEDf
+ u9396A5pAW1py91rCFyL3WHowDtR9/7GL3VrykF3y3taN/dPr1eBFVN3xwukKZ3b2SCK
+ Rreg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797005575; x=1797610375;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=W7XmqOAz2agjwp1iLv5m/PZQ59NevfIQdmzVaMpJeoU=;
+ b=UvGweURSVjApcJKZ6VtPP8gTCXPPgGOjTIWZaIip5/cntcsSdtj/bkyXIDs4h5QaXP
+ h7x13gACEKBL+fcWkg5MZaN19i/63uLWC/C9QCIbDKPBbxWY+goWnClOxW8/0smw4Mix
+ qxpv/HRimcRrZ+i8jq6dGz8BKXKjSbAoYUyBKuaiKJ1/f52noLssLCqqv9knUDxR9ii4
+ rQlkVyxbq35oayq7y2go1wKaUpUendMLVn1KifF/hSILjpTCbJmAw5TexrHr1VQhO5f3
+ r5muzi/l8z3ItO8gJvxc8CEchytjxf+gHx2iVrM89a+fuUHvHsRzp01LTg7zVMjWD5rK
+ InXQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErELPN3I1eCXyU3cWw8HJ/PQis2IaaZ1uf/8mvQPhVUGkZUV1tozxRpKq+iY6kAwGCCCk5Q4X4UOD+BrmIRnEagP@lists.sourceforge.net
+X-Gm-Message-State: AB4q+uFY1RX4K4lvnbCn7vrU0OgYpxqIZWPpg3v4jk8WjnhhhX+qK6Zb
+ 3UohgJJCPo5I4ffBx7qEG4peCKrfyksXM5HMU3Q+adQqMctz0ctEOTK2GaMCNmUkqF9rwZMJ2QH
+ yMp5GrRbVuGNHBb4d1iCAcHpYpy6wkFuEZaR53jb9v7rOIPYVl630WYI=
+X-Gm-Gg: AZFdTZda2ok3IwXIc8TtFzvY6MHKPnawJPn0DbRq9haObx045oIZPsLRbYBQMWbcDfX
+ nTkk7WBTUlPWbZJIEcj70vv/bG6u8PG+gqeXlQkFxdDtjSJn/VvT9xydF3tdXHgVET5zB8hI52J
+ 091HGrpbwKle3Nh8V5nntnMNeN1B+oRS+HI9/BerrzBmZVITOhwN34Umj85n5lk4r7shpcUz5BC
+ Q/uNzpjI/9iGZJSN5S3fQP5cTtFfeV2na7SkLN7ySx2ymeOFDBEKs1+fjbiG1YP39oHXfLPjYJn
+ db8M7uRiKVx8xdMKN26MfPUXZNp7sFE39A/VBB7HhxuM4P6PKdWEjzP6sCwkGnt0GZantNXQ4lm
+ Aklq3sRmE22vo/fMuQsQ8GaWBn1mxfWymJRUT3j2qIar/lyKsFVMT75o0KMO7kUWgaCqsx7bGqC
+ WV1VFLHwlrqsmnQeKtaLPOjZmXRQf7QhtHGQyfTovRwK4u1RXEn5IQsrc=
+X-Received: by 2002:adf:e007:0:20b0:4be:385b:afde with SMTP id
+ ffacd0b85a97d-4e33f316b4emr4149068f8f.46.1797003867304; Fri, 11 Dec 2026
+ 07:44:27 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 15:55:32 +0000
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xc2yA-000000005bR-0dk1
+References: <20261211154059.778777-1-neelx@suse.com>
+In-Reply-To: <20261211154059.778777-1-neelx@suse.com>
+Date: Fri, 11 Dec 2026 16:44:15 +0100
+X-Gm-Features: Aa3M54rblrsnODLdPFHQMT99RM7RGm3goW7HTtUvKhpZubcg7Wht3t2odEW_-Xc
+Message-ID: <CAPjX3FcAxmh5SNHxijBKBxcPWOozqVJ+_FBMqbV4O_=MjfWOpg@mail.gmail.com>
+To: Eric Biggers <ebiggers@kernel.org>, linux-fscrypt@vger.kernel.org
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xc3F0-00000000686-3rrK
 Subject: Re: [f2fs-dev] [PATCH v2] fscrypt: Don't limit filesystem to 8
  devices
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
@@ -91,121 +138,266 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: sashiko-bot--- via Linux-f2fs-devel
+From: Daniel Vacek via Linux-f2fs-devel
  <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: sashiko-bot@kernel.org, Daniel Vacek <neelx@suse.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+Reply-To: Daniel Vacek <neelx@suse.com>
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIGZzY3J5cHQ6IGZvcl9k
-ZXZpY2VzKCkgbWl4ZXMgZnNfcmVjbGFpbSBldmljdGlvbiB3aXRoCiAgR0ZQX0tFUk5FTCBrZXkg
-c2V0dXAKLSBbTG93XSBmc2NyeXB0OiB1bmRvY3VtZW50ZWQgaW5mYWxsaWJpbGl0eSBhbmQgcmVj
-bGFpbSBjb25zdHJhaW50cyBvbgogIGZvcl9kZXZpY2VzKCkKLS0KCmNvbW1pdCAxYmE3NzZjODdk
-ODY2MGQwN2JiNmY5YjkzMWM4NDE5NDAyZDk5MDZlCkF1dGhvcjogRGFuaWVsIFZhY2VrIHZpYSBM
-aW51eC1mMmZzLWRldmVsIDxsaW51eC1mMmZzLWRldmVsQGxpc3RzLnNvdXJjZWZvcmdlLm5ldD4K
-CmZzY3J5cHQ6IERvbid0IGxpbWl0IGZpbGVzeXN0ZW0gdG8gOCBkZXZpY2VzCgpUaGlzIGNvbW1p
-dCByZXBsYWNlcyB0aGUgZnNjcnlwdF9vcGVyYXRpb25zLmdldF9kZXZpY2VzKCkgY2FsbGJhY2sg
-YW5kIGl0cwpmaXhlZCA4LWRldmljZSBzdGFjayBhcnJheSB3aXRoIGEgZm9yX2RldmljZXMoKSBp
-dGVyYXRvciBjYWxsYmFjayBpbXBsZW1lbnRlZApieSBtdWx0aS1kZXZpY2UgZmlsZXN5c3RlbXMu
-Cgo+IGRpZmYgLS1naXQgYS9mcy9jcnlwdG8vYmxvY2suYyBiL2ZzL2NyeXB0by9ibG9jay5jCj4g
-aW5kZXggNjdkZjdjZGJhY2FhZS4uZjk1M2Q4NTllM2NmZiAxMDA2NDQKPiAtLS0gYS9mcy9jcnlw
-dG8vYmxvY2suYwo+ICsrKyBiL2ZzL2NyeXB0by9ibG9jay5jCgpbIC4uLiBdCgo+IEBAIC0xMTgs
-MTMgKzE0MCw5IEBAIGludCBmc2NyeXB0X3ByZXBhcmVfaW5saW5lX2NyeXB0X2tleShzdHJ1Y3Qg
-ZnNjcnlwdF9wcmVwYXJlZF9rZXkgKnByZXBfa2V5LAo+ICAJfQo+ICAKPiAgCS8qIFN0YXJ0IHVz
-aW5nIGJsay1jcnlwdG8gb24gYWxsIHRoZSBmaWxlc3lzdGVtJ3MgYmxvY2sgZGV2aWNlcy4gKi8K
-PiAtCW51bV9kZXZzID0gZnNjcnlwdF9nZXRfZGV2aWNlcyhzYiwgZGV2cyk7Cj4gLQlmb3IgKGkg
-PSAwOyBpIDwgbnVtX2RldnM7IGkrKykgewo+IC0JCWVyciA9IGJsa19jcnlwdG9fc3RhcnRfdXNp
-bmdfa2V5KGRldnNbaV0sIGJsa19rZXkpOwo+IC0JCWlmIChlcnIpCj4gLQkJCWJyZWFrOwo+IC0J
-CWZzY3J5cHRfbG9nX2Jsa19jcnlwdG9faW1wbChtb2RlLCBkZXZzW2ldLCBibGtfa2V5KTsKPiAt
-CX0KPiArCWFyZ3MuYmxrX2tleQk9IGJsa19rZXk7Cj4gKwlhcmdzLm1vZGUJPSBtb2RlOwo+ICsJ
-ZXJyID0gZnNjcnlwdF9mb3JfZGV2aWNlcyhzYiwgZnNjcnlwdF9zdGFydF91c2luZ19rZXksICZh
-cmdzKTsKPiAgCWlmIChlcnIpIHsKPiAgCQlpZiAoZXJyID09IC1FT1BOT1RTVVBQICYmIGlzX2h3
-X3dyYXBwZWQpCj4gIAkJCWZzY3J5cHRfZXJyKAoKWyAuLi4gXQoKPiBAQCAtMTU5LDkgKzE3NCw3
-IEBAIHZvaWQgZnNjcnlwdF9kZXN0cm95X2lubGluZV9jcnlwdF9rZXkoc3RydWN0IHN1cGVyX2Js
-b2NrICpzYiwKPiAgCSAqIEV2aWN0IHRoZSBrZXkgZnJvbSBhbGwgdGhlIGZpbGVzeXN0ZW0ncyBi
-bG9jayBkZXZpY2VzLgo+ICAJICogVGhpcyAqbXVzdCogYmUgZG9uZSBiZWZvcmUgdGhlIGtleSBp
-cyBmcmVlZC4KPiAgCSAqLwo+IC0JbnVtX2RldnMgPSBmc2NyeXB0X2dldF9kZXZpY2VzKHNiLCBk
-ZXZzKTsKPiAtCWZvciAoaSA9IDA7IGkgPCBudW1fZGV2czsgaSsrKQo+IC0JCWJsa19jcnlwdG9f
-ZXZpY3Rfa2V5KGRldnNbaV0sIGJsa19rZXkpOwo+ICsJZnNjcnlwdF9mb3JfZGV2aWNlcyhzYiwg
-ZnNjcnlwdF9ldmljdF9rZXksIGJsa19rZXkpOwo+ICAKPiAgCWtmcmVlX3NlbnNpdGl2ZShibGtf
-a2V5KTsKPiAgfQoKW1NldmVyaXR5OiBNZWRpdW1dCkNhbiBhIGR5bmFtaWMgbXVsdGktZGV2aWNl
-IGZpbGVzeXN0ZW0gbGlrZSBidHJmcyBpbXBsZW1lbnQgZm9yX2RldmljZXMoKQp3aXRob3V0IGFu
-IGZzX3JlY2xhaW0gZGVhZGxvY2s/Cgpmc2NyeXB0X2Zvcl9kZXZpY2VzKCkgY2FsbHMgZGV2aWNl
-X2tleV9mdW5jKCkgZnJvbSBib3RoIGtleSBzZXR1cCBhbmQga2V5CmV2aWN0aW9uLiAgRHVyaW5n
-IGV2aWN0aW9uLCBibGtfY3J5cHRvX2V2aWN0X2tleSgpIHNsZWVwcyBpbgpibGtfY3J5cHRvX2h3
-X2VudGVyKCksIHNvIGZvcl9kZXZpY2VzKCkgY2Fubm90IGhvbGQgcmN1X3JlYWRfbG9jaygpIG9y
-IGEKc3BpbmxvY2ssIG5vciBjYW4gaXQgYWxsb2NhdGUgYSBkZXZpY2Ugc25hcHNob3QgdW5kZXIg
-ZGlyZWN0IHJlY2xhaW0uCgpJZiBmb3JfZGV2aWNlcygpIGhvbGRzIGEgc2xlZXBpbmcgbG9jayBz
-dWNoIGFzIGJ0cmZzJ3MgZGV2aWNlX2xpc3RfbXV0ZXgsCmtleSBzZXR1cCBlc3RhYmxpc2hlcyBk
-ZXZpY2VfbGlzdF9tdXRleCAtPiB0Zm1zX2luaXRfbG9jayAtPiBmc19yZWNsYWltIHZpYQpHRlBf
-S0VSTkVMIGFsbG9jYXRpb25zIGluIGJsa19jcnlwdG9fZmFsbGJhY2tfc3RhcnRfdXNpbmdfbW9k
-ZSgpLCBpbnZlcnRpbmcKdGhlIGxvY2sgb3JkZXIgd2l0aCBpbm9kZSBldmljdGlvbjoKCkNQVTAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgQ1BVMQotLS0tICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgIC0tLS0KbG9jaygmZGV2aWNlX2xpc3RfbXV0ZXgpCiAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgZnNfcmVjbGFpbV9hY3F1aXJlKCkKICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICBsb2NrKCZkZXZpY2VfbGlzdF9tdXRleCkKbG9jaygmdGZtc19pbml0X2xvY2spCmZz
-X3JlY2xhaW1fYWNxdWlyZSgpCgogKioqIERFQURMT0NLICoqKgoKQ1BVMDogZnNjcnlwdF9wcmVw
-YXJlX2lubGluZV9jcnlwdF9rZXkoKSAtPiBmb3JfZGV2aWNlcygpCiAgICAgIC0+IGJsa19jcnlw
-dG9fZmFsbGJhY2tfc3RhcnRfdXNpbmdfbW9kZSgpCkNQVTE6IGV2aWN0X2lub2RlKCkgLT4gZnNj
-cnlwdF9kZXN0cm95X2lubGluZV9jcnlwdF9rZXkoKQogICAgICAtPiBmb3JfZGV2aWNlcygpCgpX
-cmFwcGluZyBmb3JfZGV2aWNlcygpIGluIG1lbWFsbG9jX25vZnNfc2F2ZSgpIGRvZXMgbm90IGJy
-ZWFrIHRoaXMgY3ljbGUKYmVjYXVzZSBvdGhlciBmaWxlc3lzdGVtcyBhY3F1aXJlIGdsb2JhbCB0
-Zm1zX2luaXRfbG9jayB3aXRob3V0IGl0LgoKSW4gYWRkaXRpb24sIGl0ZXJhdGluZyBkZXZpY2Vz
-IG9ubHkgYXQga2V5IHNldHVwIGFuZCBkZXN0cnVjdGlvbiBkb2VzIG5vdApoYW5kbGUgb25saW5l
-IGRldmljZSBhZGQgb3IgcmVtb3ZlLCBzbyBhIG5ld2x5IGFkZGVkIGRldmljZSBtaXNzZXMKYmxr
-X2NyeXB0b19zdGFydF91c2luZ19rZXkoKSBhbmQgYSByZW1vdmVkIGRldmljZSBtaXNzZXMKYmxr
-X2NyeXB0b19ldmljdF9rZXkoKSBiZWZvcmUgYmxrX2tleSBpcyBmcmVlZC4KClsgLi4uIF0KCj4g
-ZGlmZiAtLWdpdCBhL2luY2x1ZGUvbGludXgvZnNjcnlwdC5oIGIvaW5jbHVkZS9saW51eC9mc2Ny
-eXB0LmgKPiBpbmRleCBlY2Y4MjVjYWZhNmE3Li4wMDRkOTI0ZjhlNWRmIDEwMDY0NAo+IC0tLSBh
-L2luY2x1ZGUvbGludXgvZnNjcnlwdC5oCj4gKysrIGIvaW5jbHVkZS9saW51eC9mc2NyeXB0LmgK
-ClsgLi4uIF0KCj4gQEAgLTE4MSwyMCArMTgxLDIyIEBAIHN0cnVjdCBmc2NyeXB0X29wZXJhdGlv
-bnMgewo+ICAJYm9vbCAoKmhhc19zdGFibGVfaW5vZGVzKShzdHJ1Y3Qgc3VwZXJfYmxvY2sgKnNi
-KTsKPiAgCj4gIAkvKgo+IC0JICogUmV0cmlldmUgdGhlIGxpc3Qgb2YgYmxvY2sgZGV2aWNlcyB0
-byB3aGljaCB0aGUgZmlsZXN5c3RlbSBtYXkgd3JpdGUKPiAtCSAqIGVuY3J5cHRlZCBmaWxlIGNv
-bnRlbnRzLgo+IC0JICoKPiAtCSAqIFRoaXMgd3JpdGVzIHRoZSBibG9ja19kZXZpY2UgcG9pbnRl
-cnMgdG8gQGRldnMgYW5kIHJldHVybnMgdGhlIGNvdW50Cj4gLQkgKiAoYmV0d2VlbiAxIGFuZCBG
-U0NSWVBUX01BWF9ERVZJQ0VTIGluY2x1c2l2ZWx5KS4KPiArCSAqIFdhbGsgdGhlIGxpc3Qgb2Yg
-YmxvY2sgZGV2aWNlcyB0byB3aGljaCB0aGUgZmlsZXN5c3RlbSBtYXkgd3JpdGUKPiArCSAqIGVu
-Y3J5cHRlZCBmaWxlIGNvbnRlbnRzIGFuZCBjYWxsIHRoZSBnaXZlbiBmdW5jdGlvbiBvbiBlYWNo
-IHN1Y2gKPiArCSAqIGEgZGV2aWNlLiAgVGhlIGdpdmVuIGRldmljZV9rZXlfZnVuYygpIG1heSBw
-b3NzaWJseSBzbGVlcCBzbyBhbnkKPiArCSAqIGZvcl9kZXZpY2VzKCkgaW1wbGVtZW50YXRpb24g
-c2hvdWxkIGNhbGwgaXQgZnJvbSBwcmVlbXB0aWJsZSBjb250ZXh0Lgo+ICsJICogZm9yX2Rldmlj
-ZXMoKSBzaG91bGQgYWxzbyByZXR1cm4gYW5kIHBhc3Mgd2l0aCB0aGUgZmlyc3QgZXJyb3IKPiAr
-CSAqIGZyb20gdGhlIGRldmljZV9rZXlfZnVuYygpLgo+ICAJICoKPiAgCSAqIElmIHRoZSBmaWxl
-c3lzdGVtIGlzIGJsb2NrLWJhc2VkIGFuZCBjYW4gdXNlIG11bHRpcGxlIGJsb2NrIGRldmljZXMK
-PiAgCSAqIChvdGhlciB0aGFuIGJsb2NrIGRldmljZXMgdGhhdCBhcmVuJ3QgdXNlZCBmb3IgZW5j
-cnlwdGVkIGZpbGUKPiAgCSAqIGNvbnRlbnRzLCBzdWNoIGFzIGV4dGVybmFsIGpvdXJuYWwgZGV2
-aWNlcyksIHRoZW4gaXQgbXVzdCBpbXBsZW1lbnQKPiAgCSAqIHRoaXMgZnVuY3Rpb24uICBPdGhl
-cndpc2UgaXQncyBub3QgbmVlZGVkLgo+ICAJICovCj4gLQl1bnNpZ25lZCBpbnQgKCpnZXRfZGV2
-aWNlcykoCj4gKwlpbnQgKCpmb3JfZGV2aWNlcykoCj4gIAkJc3RydWN0IHN1cGVyX2Jsb2NrICpz
-YiwKPiAtCQlzdHJ1Y3QgYmxvY2tfZGV2aWNlICpkZXZzW0ZTQ1JZUFRfTUFYX0RFVklDRVNdKTsK
-PiArCQlmc2NyeXB0X2RldmljZV9rZXlfZnVuYyBkZXZpY2Vfa2V5X2Z1bmMsCj4gKwkJY29uc3Qg
-dm9pZCAqYXJncyk7Cj4gIH07CgpbU2V2ZXJpdHk6IExvd10KU2hvdWxkIHRoZSBmb3JfZGV2aWNl
-cygpIGNvbW1lbnQgc3RhdGUgdGhhdCBpdCBtdXN0IGJlIGluZmFsbGlibGUgYW5kCnJlY2xhaW0t
-c2FmZT8KCkNvbW1pdCA2ZmU0ZTRiODI1OWUgKCJmc2NyeXB0OiBBdm9pZCBkeW5hbWljIGFsbG9j
-YXRpb24gaW4KZnNjcnlwdF9nZXRfZGV2aWNlcygpIikgbWFkZSBkZXZpY2UgZW51bWVyYXRpb24g
-aW5mYWxsaWJsZSB0byBwcmV2ZW50CnVzZS1hZnRlci1mcmVlIGJ1Z3Mgb24ga2V5IGV2aWN0aW9u
-LiAgUmV0dXJuaW5nIGludCBtYWtlcyBmb3JfZGV2aWNlcygpIGxvb2sKZmFsbGlibGUsIHdoaWxl
-IGZzY3J5cHRfZGVzdHJveV9pbmxpbmVfY3J5cHRfa2V5KCkgaWdub3JlcyBpdHMgcmV0dXJuIHZh
-bHVlLgoKSWYgYSBmdXR1cmUgZm9yX2RldmljZXMoKSBpbXBsZW1lbnRhdGlvbiBmYWlscyBvbiBp
-dHMgb3duIChmb3IgZXhhbXBsZSBvbiBhbgphbGxvY2F0aW9uKSwgYmxrX2NyeXB0b19ldmljdF9r
-ZXkoKSB3aWxsIGJlIHNraXBwZWQgb24gcmVtYWluaW5nIGRldmljZXMKYmVmb3JlIGtmcmVlX3Nl
-bnNpdGl2ZShibGtfa2V5KSwgY2F1c2luZyBhIHVzZS1hZnRlci1mcmVlIGluIGJsay1jcnlwdG8u
-CgpEb2N1bWVudGluZyB0aGF0IGZvcl9kZXZpY2VzKCkgbXVzdCBuZXZlciBmYWlsIGl0c2VsZiwg
-cnVucyB1bmRlciBkaXJlY3QKcmVjbGFpbSBkdXJpbmcgZXZpY3Rpb24sIGFuZCBpbnZva2VzIEdG
-UF9LRVJORUwgYWxsb2NhdGlvbnMgZHVyaW5nIHNldHVwCihwbHVzIGNoZWNraW5nIHRoZSByZXR1
-cm4gdmFsdWUgd2l0aCBXQVJOX09OX09OQ0UoKSBpbgpmc2NyeXB0X2Rlc3Ryb3lfaW5saW5lX2Ny
-eXB0X2tleSgpKSB3b3VsZCBtYWtlIHRoZSBjb250cmFjdCBleHBsaWNpdC4KCi0tIApTYXNoaWtv
-IEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMTExNTQw
-NTkuNzc4Nzc3LTEtbmVlbHhAc3VzZS5jb20/cGFydD0xCgoKX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXgtZjJmcy1kZXZlbCBtYWlsaW5nIGxpc3QK
-TGludXgtZjJmcy1kZXZlbEBsaXN0cy5zb3VyY2Vmb3JnZS5uZXQKaHR0cHM6Ly9saXN0cy5zb3Vy
-Y2Vmb3JnZS5uZXQvbGlzdHMvbGlzdGluZm8vbGludXgtZjJmcy1kZXZlbAo=
+On Fri, 11 Dec 2026 at 16:41, Daniel Vacek <neelx@suse.com> wrote:
+> When a blk_crypto_key starts being used or is evicted, fs/crypto/ calls
+> fscrypt_get_devices() to get the filesystem's list of block devices,
+> then iterates over them and calls blk_crypto_start_using_key() or
+> blk_crypto_evict_key() on each one.
+>
+> Currently, the block device pointers are placed in a fixed stack array
+> of 8.  This will be a limitation for btrfs implementation which may
+> use more than 8 devices.
+>
+> Instead, let the filesystems iterate over their block devices and call
+> the given functions themselves.
+
+v2: addressed a build issue and documentation fixes suggested by Sashiko
+
+> Signed-off-by: Daniel Vacek <neelx@suse.com>
+> ---
+> To: Eric Biggers <ebiggers@kernel.org>
+> To: linux-fscrypt@vger.kernel.org
+> Cc: linux-fsdevel@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: linux-f2fs-devel@lists.sourceforge.net
+> ---
+>  fs/crypto/block.c       | 65 ++++++++++++++++++++++++-----------------
+>  fs/f2fs/super.c         | 30 ++++++++-----------
+>  include/linux/fscrypt.h | 22 +++++++-------
+>  3 files changed, 63 insertions(+), 54 deletions(-)
+>
+> diff --git a/fs/crypto/block.c b/fs/crypto/block.c
+> index 67df7cdbacaa..f953d859e3cf 100644
+> --- a/fs/crypto/block.c
+> +++ b/fs/crypto/block.c
+> @@ -22,16 +22,6 @@
+>
+>  #include "fscrypt_private.h"
+>
+> -static unsigned int
+> -fscrypt_get_devices(struct super_block *sb,
+> -                   struct block_device *devs[FSCRYPT_MAX_DEVICES])
+> -{
+> -       if (sb->s_cop->get_devices)
+> -               return sb->s_cop->get_devices(sb, devs);
+> -       devs[0] = sb->s_bdev;
+> -       return 1;
+> -}
+> -
+>  static unsigned int fscrypt_get_dun_bytes(const struct fscrypt_inode_info *ci)
+>  {
+>         const struct super_block *sb = ci->ci_inode->i_sb;
+> @@ -75,6 +65,40 @@ static void fscrypt_log_blk_crypto_impl(struct fscrypt_mode *mode,
+>         }
+>  }
+>
+> +static int fscrypt_for_devices(struct super_block *sb,
+> +                              fscrypt_device_key_func device_key_func,
+> +                              const void *args)
+> +{
+> +       if (sb->s_cop->for_devices)
+> +               return sb->s_cop->for_devices(sb, device_key_func, args);
+> +       return device_key_func(sb->s_bdev, args);
+> +}
+> +
+> +struct fscrypt_start_using_key_args {
+> +       const struct blk_crypto_key *blk_key;
+> +       struct fscrypt_mode *mode;
+> +};
+> +
+> +static int fscrypt_start_using_key(struct block_device *dev,
+> +                                  const void *args)
+> +{
+> +       const struct fscrypt_start_using_key_args *my = args;
+> +       int err = blk_crypto_start_using_key(dev, my->blk_key);
+> +
+> +       if (err)
+> +               return err;
+> +
+> +       fscrypt_log_blk_crypto_impl(my->mode, dev, my->blk_key);
+> +       return 0;
+> +}
+> +
+> +static int fscrypt_evict_key(struct block_device *dev,
+> +                            const void *blk_key)
+> +{
+> +       blk_crypto_evict_key(dev, blk_key);
+> +       return 0;
+> +}
+> +
+>  int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
+>                                      const u8 *key_bytes, size_t key_size,
+>                                      bool is_hw_wrapped,
+> @@ -87,9 +111,7 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
+>         enum blk_crypto_key_type key_type = is_hw_wrapped ?
+>                 BLK_CRYPTO_KEY_TYPE_HW_WRAPPED : BLK_CRYPTO_KEY_TYPE_RAW;
+>         struct blk_crypto_key *blk_key;
+> -       struct block_device *devs[FSCRYPT_MAX_DEVICES];
+> -       unsigned int num_devs;
+> -       unsigned int i;
+> +       struct fscrypt_start_using_key_args args;
+>         int err;
+>
+>         if (is_hw_wrapped && !inlinecrypt) {
+> @@ -118,13 +140,9 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
+>         }
+>
+>         /* Start using blk-crypto on all the filesystem's block devices. */
+> -       num_devs = fscrypt_get_devices(sb, devs);
+> -       for (i = 0; i < num_devs; i++) {
+> -               err = blk_crypto_start_using_key(devs[i], blk_key);
+> -               if (err)
+> -                       break;
+> -               fscrypt_log_blk_crypto_impl(mode, devs[i], blk_key);
+> -       }
+> +       args.blk_key    = blk_key;
+> +       args.mode       = mode;
+> +       err = fscrypt_for_devices(sb, fscrypt_start_using_key, &args);
+>         if (err) {
+>                 if (err == -EOPNOTSUPP && is_hw_wrapped)
+>                         fscrypt_err(
+> @@ -148,9 +166,6 @@ void fscrypt_destroy_inline_crypt_key(struct super_block *sb,
+>                                       struct fscrypt_prepared_key *prep_key)
+>  {
+>         struct blk_crypto_key *blk_key = prep_key->blk_key;
+> -       struct block_device *devs[FSCRYPT_MAX_DEVICES];
+> -       unsigned int num_devs;
+> -       unsigned int i;
+>
+>         if (!blk_key)
+>                 return;
+> @@ -159,9 +174,7 @@ void fscrypt_destroy_inline_crypt_key(struct super_block *sb,
+>          * Evict the key from all the filesystem's block devices.
+>          * This *must* be done before the key is freed.
+>          */
+> -       num_devs = fscrypt_get_devices(sb, devs);
+> -       for (i = 0; i < num_devs; i++)
+> -               blk_crypto_evict_key(devs[i], blk_key);
+> +       fscrypt_for_devices(sb, fscrypt_evict_key, blk_key);
+>
+>         kfree_sensitive(blk_key);
+>  }
+> diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+> index 1071059f2cc2..c1a1ca83a7ca 100644
+> --- a/fs/f2fs/super.c
+> +++ b/fs/f2fs/super.c
+> @@ -3853,27 +3853,21 @@ static bool f2fs_has_stable_inodes(struct super_block *sb)
+>         return true;
+>  }
+>
+> -static unsigned int
+> -f2fs_get_devices(struct super_block *sb,
+> -                struct block_device *devs[FSCRYPT_MAX_DEVICES])
+> +static int
+> +f2fs_for_devices(struct super_block *sb,
+> +                fscrypt_device_key_func device_key_func,
+> +                const void *args)
+>  {
+>         struct f2fs_sb_info *sbi = F2FS_SB(sb);
+> -       int ndevs;
+> -       int i;
+> -
+> -       static_assert(MAX_DEVICES <= FSCRYPT_MAX_DEVICES);
+> +       int i, err;
+>
+> -       if (!f2fs_is_multi_device(sbi)) {
+> -               devs[0] = sb->s_bdev;
+> -               return 1;
+> -       }
+> -       ndevs = sbi->s_ndevs;
+> -       if (WARN_ON_ONCE(ndevs > FSCRYPT_MAX_DEVICES))
+> -               ndevs = FSCRYPT_MAX_DEVICES;
+> +       if (!f2fs_is_multi_device(sbi))
+> +               return device_key_func(sb->s_bdev, args);
+>
+> -       for (i = 0; i < ndevs; i++)
+> -               devs[i] = FDEV(i).bdev;
+> -       return ndevs;
+> +       for (i = 0; i < sbi->s_ndevs; i++)
+> +               if ((err = device_key_func(FDEV(i).bdev, args)))
+> +                       return err;
+> +       return 0;
+>  }
+>
+>  static const struct fscrypt_operations f2fs_cryptops = {
+> @@ -3888,7 +3882,7 @@ static const struct fscrypt_operations f2fs_cryptops = {
+>         .get_dummy_policy       = f2fs_get_dummy_policy,
+>         .empty_dir              = f2fs_empty_dir,
+>         .has_stable_inodes      = f2fs_has_stable_inodes,
+> -       .get_devices            = f2fs_get_devices,
+> +       .for_devices            = f2fs_for_devices,
+>  };
+>  #endif /* CONFIG_FS_ENCRYPTION */
+>
+> diff --git a/include/linux/fscrypt.h b/include/linux/fscrypt.h
+> index ecf825cafa6a..004d924f8e5d 100644
+> --- a/include/linux/fscrypt.h
+> +++ b/include/linux/fscrypt.h
+> @@ -52,11 +52,11 @@ struct fscrypt_name {
+>  /* Maximum value for the third parameter of fscrypt_operations.set_context(). */
+>  #define FSCRYPT_SET_CONTEXT_MAX_SIZE   40
+>
+> -/* Maximum supported number of block devices per filesystem */
+> -#define FSCRYPT_MAX_DEVICES    8
+> -
+>  #ifdef CONFIG_FS_ENCRYPTION
+>
+> +typedef int (*fscrypt_device_key_func)(struct block_device *dev,
+> +                                      const void *args);
+> +
+>  /* Crypto operations for filesystems */
+>  struct fscrypt_operations {
+>         /*
+> @@ -181,20 +181,22 @@ struct fscrypt_operations {
+>         bool (*has_stable_inodes)(struct super_block *sb);
+>
+>         /*
+> -        * Retrieve the list of block devices to which the filesystem may write
+> -        * encrypted file contents.
+> -        *
+> -        * This writes the block_device pointers to @devs and returns the count
+> -        * (between 1 and FSCRYPT_MAX_DEVICES inclusively).
+> +        * Walk the list of block devices to which the filesystem may write
+> +        * encrypted file contents and call the given function on each such
+> +        * a device.  The given device_key_func() may possibly sleep so any
+> +        * for_devices() implementation should call it from preemptible context.
+> +        * for_devices() should also return and pass with the first error
+> +        * from the device_key_func().
+>          *
+>          * If the filesystem is block-based and can use multiple block devices
+>          * (other than block devices that aren't used for encrypted file
+>          * contents, such as external journal devices), then it must implement
+>          * this function.  Otherwise it's not needed.
+>          */
+> -       unsigned int (*get_devices)(
+> +       int (*for_devices)(
+>                 struct super_block *sb,
+> -               struct block_device *devs[FSCRYPT_MAX_DEVICES]);
+> +               fscrypt_device_key_func device_key_func,
+> +               const void *args);
+>  };
+>
+>  int fscrypt_d_revalidate(struct inode *dir, const struct qstr *name,
+> --
+> 2.53.0
+>
+
+
+_______________________________________________
+Linux-f2fs-devel mailing list
+Linux-f2fs-devel@lists.sourceforge.net
+https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
