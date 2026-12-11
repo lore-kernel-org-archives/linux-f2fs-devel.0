@@ -1,114 +1,117 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34DF606A325
-	for <linux-f2fs-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:48:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20BCA606A31A
+	for <linux-f2fs-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:48:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=HeEkdIrI;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=TTvRHbTf;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=HNaOb9cW;
-	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IbJKL4BL
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=MG9Cp2VF;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=HvdPfIHM;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=BHGWbrnB;
+	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BxS2KOyK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-Id:Date:To:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References:List-Unsubscribe-Post:List-Owner;
-	bh=KG9MJRssX91jHtzqmjX5c3fUBOFqUFh+D1BvOdZ88EM=; b=HeEkdIrI0kS2//jVKsN6lCZYkY
-	F0RqOz+qlbC+ES6uM+Rntr98uXW7ZJQL1redb8cnJl25E26PsytxfZHV/sR0avABCuu/2jtvv+9pp
-	nqYdh01lGOn+284bEbTOZB+OIeKIijLlqJbvr2ZuqurFgz/Kvdk2+T2A3fqLHKaqhdjQ=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	Subject:MIME-Version:References:In-Reply-To:Message-Id:Date:To:From:Sender:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
+	bh=AH+c4yBLSwChgOGULmyEMW13hPdNwBytaq+XIqhN14k=; b=MG9Cp2VFMRtAsWUGMXntlhT/8a
+	cT2aq7LaDIedJR5qMODJxfruVRoQzORhoDI15fNq4I+CCKZy8V8vBT1vo7x5FXYDsHXi6OKuc7aYl
+	NXK85oiTx9f4U6i3UODK6DNupMBXSA68UCqeg0h40Iwovn7N95UhPtB5n3p5mdcIonhY=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xc034-000000002kj-0GCv;
-	Fri, 11 Dec 2026 12:48:30 +0000
+	id 1xc038-0000000083I-3XPv;
+	Fri, 11 Dec 2026 12:48:34 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <yifeichu24@gmail.com>) id 1xc031-000000002kb-3yqQ
+ (envelope-from <yifeichu24@gmail.com>) id 1xc033-00000000839-22YR
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 12:48:27 +0000
+ Fri, 11 Dec 2026 12:48:29 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-Id:
- Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
+ In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
+ Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=bRx8U4NQvYwEOXsWTrjuz2lchMHU7OGY8D0Sbh/D0LE=; b=TTvRHbTfVICzFEyfWf+SIh8/1/
- y4vqCHTRKnEyvqK6PmsxyQJOSefGAKnLGsrXI/NZ+WaBNBQmXoAGiODJWoAV/9wyx3azcRM8aa41n
- Ov/DPsHYvo6wTEf50UEJ7KqDatpVxeEZIK3mLlLu9I5tp9H1QuG4QbjLK4u8MilJyak4=;
+ bh=AeBUba3Ry8aTshJlwsc5SKTOodLR3E+RLfegvziNOGg=; b=HvdPfIHMIVz3/aBoiDdi8BiUEp
+ 7awrXjaXINknP3/qgAZNM8k+39IuZQOwnVG1xbD7k3Qtbuvc3pwPJxuOg5DTpBFJ0s+c8pn1i+qZx
+ 7QiKC1sTBJOmJ7j1dExe6l4CNIgUhlHMo7WS1613D/lnbZXXJ153U86za15q3GYQg1Us=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:Cc:To:From
- :Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
- Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
- References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-Id:
+ Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=bRx8U4NQvYwEOXsWTrjuz2lchMHU7OGY8D0Sbh/D0LE=; b=HNaOb9cW0QfBeZBgfA2N/aFmNz
- CAeYesrP9fNzPC4z6M8+uWtyD0t7YUxtWwaZjfk12PB1YC2b6089XCLxginr/RFanu6zPnS8yvKrw
- oQQISJ2X08SMiqaKyb03ktVUWEkVO5Q8ZfiNPVMyjp9IzuY4ymsYs6xPMbK0pDPHje2I=;
-Received: from mail-pg1-f176.google.com ([209.85.215.176])
+ bh=AeBUba3Ry8aTshJlwsc5SKTOodLR3E+RLfegvziNOGg=; b=BHGWbrnBnNiR814BbmcNufRfWB
+ GFXaR/B8WSQXamN8hJMIoBmlPbwn1OMK5VZHn2F+zGPKgD6dr31AxCKKLGGKvcp+7IjaH9+TtKfbd
+ xE7CxQu7ZbM3tgrNrg8SZiL+ykVFMAsSkU56jsdxUh/sANDfWKscEfhK+UvllZjCRHYA=;
+Received: from mail-pi2-f9.google.com ([74.125.227.201])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xc02x-0000000072m-3E8C
+ id 1xc033-0000000072q-0LQS
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 12:48:27 +0000
-Received: by mail-pg1-f176.google.com with SMTP id
- 41be03b00d2f7-ce14e1622d4so476461a12.1
+ Fri, 11 Dec 2026 12:48:29 +0000
+Received: by mail-pi2-f9.google.com with SMTP id
+ 41be03b00d2f7-cdd9779aac8so209068a12.0
  for <linux-f2fs-devel@lists.sourceforge.net>;
- Fri, 11 Dec 2026 04:48:23 -0800 (PST)
+ Fri, 11 Dec 2026 04:48:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796993298; x=1797598098; darn=lists.sourceforge.net;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=bRx8U4NQvYwEOXsWTrjuz2lchMHU7OGY8D0Sbh/D0LE=;
- b=IbJKL4BLLALH8uyAG3Mgzp8J4xzMZNcJNAxIQFTjMBlA8Xq65OpIsXUr6Wf9mXRinu
- SKPT+73hpHx5EndsGetD0xDsXUQEAKaOvmqogHt6DVsHs2Cd0hLSuln6nm9BaGmgfFdY
- BQKOYwcUhE/iZkD7a8hqIeuAwh+t9i/iPs41YJ4b1R51476H6JckAWUFzthV1xkRDxQt
- ktOKnwnw6xb5rMdjB8c142yM4kZm9tAyXfJ00qA89NO7lQMUCs8Oxe3IVlphePvbSRuf
- E/E+mdBB8JMFKM1W7I6oE2UELFKuu4iITKxCPiubEknLpxekLcONRzgk4oxkR1Q+/y1n
- 4Eyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796993298; x=1797598098;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1796993303; x=1797598103; darn=lists.sourceforge.net;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=bRx8U4NQvYwEOXsWTrjuz2lchMHU7OGY8D0Sbh/D0LE=;
- b=tnQq2itX3trjRVrR6vCwROwJFjXedm8lM0A+hy2hKMiQpe01i3Zo3US08zKgI3P4LO
- KerivAqm6Y24Z7xPMCukPhdFxPqUczhmg+E8/mAgaH9Es2Lg3FQi2xcxgKhc34FQT7fx
- 4jkFl3sfQClz1xik16lfSP8WkAlks95irBrBO27+mFaF2bEAmloydNAWu23c7TC6o1qu
- YVJhCaBpFrkSVln1J5+km0/QFk6IZXVZOFVtMbqIH8fPRIrcJAjCCboffWkGg7Nfl141
- UNL8hnZNjnzoLjChQ2AQONvF8AwyZyPP7+lioo3pImX2SS0OumRMwBA5aqPDL83wrFVk
- BdTg==
-X-Gm-Message-State: AB4q+uETqYXrVPxxs5C1WBDM9nYG8zcdF6EGNJ5MRAnCUbQoyZr6TO2J
- 21BqeGtwfWqz4VYmEsmNxe7i9Esm+Zm8OluXWChodRlsohfHuqsSZgDZNbceut4u
-X-Gm-Gg: AZFdTZca2oaA5FE9Edd5TFTeSH+N4D3JBbh9vR/F9ewFBsUU0AjOj1wN4ovRmcx/hsm
- uqluGNueOAlfkAX4jbHhO9BSYxB9QwJlZ8LfAl6NcYf0TWWe+rMuDGhVXAhywAYC3TRnsOTVv41
- F2NC5aOcpSiotRy/ZgF8pqcDksyHlnXAzQJD4ib8uUVozbxK278r2mJ6aga8daIf7qEjKEmVIlC
- L64RwSYHKvxIfPJvJjzR5gMIfwrbWhWaMT6ZhmWo/AHqvUGEPrdBQCQ3FPjwUebazIk7RMPh9mX
- PFBdz3Z5vaihY2L3dZHczAaThR03oxCTsCfIR1JiSLe28Aeh5XiTVos/i5ABwTjJWDnfUjlwxWz
- FFIbqCekdhzI0jNE8QBhhWA879Tb9/w8168hfZZBZmaLXf/yPTz819hYO6V7UWjo55M/SpfiPs9
- KJAzEZhtD7vRomCpqveeXGzOeMoq+gtj/IRMVs/Dz8GK7x6CAp9i2GxHyo7e/XOyC0nlGfKRnHE
- mYJEK5946LLwEFNsazsWzXtiIf1yGYc27qwHedPfN8pujyFBWLI1NhfFzVIPwL0LOALmirRjKk+
- RJzrTu5dOvt4j4UL5nNHOrbULo1NXSvri/2+sKgtTYM=
-X-Received: by 2002:a17:90b:5291:b0:3b5:348b:9322 with SMTP id
- 98e67ed59e1d1-3b8ba836af3mr2346714a91.30.1796993297872; 
- Fri, 11 Dec 2026 04:48:17 -0800 (PST)
+ bh=AeBUba3Ry8aTshJlwsc5SKTOodLR3E+RLfegvziNOGg=;
+ b=BxS2KOyKdCOzfC2h0JxMmKCNyzH7zlMW2xxDWHCclDAEAY8g5GG1gGJQHtmb1/c8w/
+ 186t3/bm9Kkn2nKHBY8ZBYQxL4V8gV4eXF3YXDCLHTp3TP6OWXzBMSXVBlE0Mtq7vJ4D
+ oWQ8p+Ia8asxp43bD6+8EjDBLfGCCpro6ee9LTTg/LpqP7+BFy0r+evVFAdkxu9Xaeom
+ DTpzop4aeN84i+s21J6EvrNKPTLnuuBwaCEnEhaxSisfr04ZqDIJXOxgS6thVlXcQqPs
+ 2ex7pb+PvrX47h6y1U4UiIwCO57Gmbocf+2cXqgUJB+blx1/U0y3wHuwGxhtq6KWqJEu
+ ctQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796993303; x=1797598103;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=AeBUba3Ry8aTshJlwsc5SKTOodLR3E+RLfegvziNOGg=;
+ b=fcd8MR7ThauZfj0+wLVnQ/9v5q71K2iquOerTaY0YiZMh3E1dduuKM/RIe4yjGLRfS
+ cdtcsWD1PaZYshRFvwPFpvQcPuSE9OCIekDW9oYoLHhT9maV88UrCK5ty/rw0puk5AGD
+ +LMaI0Ia8Rbe1imWBB0J5Mp3FDfou7jRJGATNcdyCgoSNV/wlORnmq+F0b2K+EB1Kk3C
+ p+1F+5/z5tSIXMo3wYRs9L3tb7d3kogyoVgb6IebDw6MM/tMikkdS8pnIXhiHRbrSVRf
+ kKzr6pWsQFP9nnBtXQmp6CY/sK1d4/o+ScYcajiDVLOSS1gZFoSXXIMxJznunVTX6ozT
+ BlRg==
+X-Gm-Message-State: APuU4Z+1PabGerQt2YUI0D2sjNhn/iMjLB2YcQy7/Setsp9xTrQ6mmsv
+ tVlyPAeepi7VP0FA27WWkE/XJHLCbnkBwOngn8knTe88Wiz2qPQI2bgTgO9V9rovMGk=
+X-Gm-Gg: AZFdTZeGTQC5ygui0Q4w5X5qo669d2gSaPpLlNaTOwcOFsqRlc14Ve8CpLY/i9IJPkZ
+ 5sl+oVNobye+YhmsUax1WU+11o9nxNjOfWWi03pb6KBueoHvhQIbF+1HNzO22/vilx6diehhqge
+ TpLUZDQVo7OA64cBuTd6AsirWiepXTkxjI+eCxoz9vsVL97lYRYQJ5wdaPlsEOygMs//p36EdTL
+ ze4y5Y1WyPF1/aSemNkz6U7SSYyk86UCtTTnIOugNGibopLnipK7fFnr8cUAjUfSzH05USPjnC4
+ 6whf5XutSHla8g/Gcm90yDVfl3Y+VlKFGII51t5jBxSddY8LWxYF1HMzsS2qUhkZwdNvI+xrhKe
+ do3qPQid1xZUlk0ffCLrTNALE6j3FSxrHUTX4dKqYwlP/QDWYRetmp8hDunBp2BOXRtT9kF+RlS
+ 0YNtftSSkP4DIn6nzhT9u97YjOZlUc2xCFhixoSWQ+HjcP5zcxRnxS3VmfzIO77L5qq/kFOWmb4
+ vt8/4A4fxhBwBBchhNBq22s04mAbKAnlIXfqMGz+0HftS2wDy4AWVYycQVMyCNmjq1L7L823RYq
+ /F3tsTtB9IXGU1+O6DwZ9RBHBJlUO7IgSlSpqe+yTg==
+X-Received: by 2002:a05:6a00:14d3:b0:8e4:342b:5f12 with SMTP id
+ d2e1a72fcca58-8e7c3fb2dcdmr2562328b3a.1.1796993303270; 
+ Fri, 11 Dec 2026 04:48:23 -0800 (PST)
 Received: from localhost.localdomain ([61.149.15.167])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8e8be0859casm551981b3a.27.2026.12.11.04.48.15
+ d2e1a72fcca58-8e8be0859casm551981b3a.27.2026.12.11.04.48.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 04:48:17 -0800 (PST)
+ Fri, 11 Dec 2026 04:48:22 -0800 (PST)
 From: Yifei Chu <yifeichu24@gmail.com>
 To: linux-f2fs-devel@lists.sourceforge.net
-Date: Fri, 11 Dec 2026 12:48:11 +0000
-Message-Id: <20261211124813.719943-1-yifeichu24@gmail.com>
+Date: Fri, 11 Dec 2026 12:48:13 +0000
+Message-Id: <20261211124813.719943-3-yifeichu24@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211124813.719943-1-yifeichu24@gmail.com>
+References: <20261211124813.719943-1-yifeichu24@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: 0.1 (/)
-X-Headers-End: 1xc02x-0000000072m-3E8C
-Subject: [f2fs-dev] [PATCH v2 0/2] f2fs: don't drop a failed symlink rollback
+X-Headers-End: 1xc033-0000000072q-0LQS
+Subject: [f2fs-dev] [PATCH v2 2/2] f2fs: don't hide a failed symlink rollback
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -119,51 +122,72 @@ List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
 Cc: Jaegeuk Kim <jaegeuk@kernel.org>, linux-kernel@vger.kernel.org,
- Yifei Chu <yifeichu24@gmail.com>
+ stable@vger.kernel.org, Yifei Chu <yifeichu24@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Two error paths in fs/f2fs/namei.c lose the result of the operation they
-depend on, both while a symlink is being created and its name has to be
-taken back:
+When page_symlink() or fscrypt_encrypt_symlink() fails, the inode is
+already linked and the dentry instantiated, so f2fs_symlink() calls
+f2fs_unlink() to take the name back.  The return value is discarded.
 
- 1/2 f2fs_unlink() returns 0 when f2fs_find_entry() finds nothing, because
-      @err still holds the result of f2fs_dquot_initialize().  A 0 there
-      cannot be told apart from a successful removal, and the rollback in
-      f2fs_symlink() needs exactly that distinction.
+f2fs_unlink() can fail on that path: f2fs_cp_error() (-EIO),
+f2fs_dquot_initialize(), a failing f2fs_find_entry(), or
+f2fs_acquire_orphan_inode() running out of orphan inode slots (-ENOSPC).
+When it does, the directory entry may stay behind, pointing at an inode
+whose symlink body was never written, and nothing tells the caller that a
+name was left over.
 
- 2/2 f2fs_symlink() discards the return value of that rollback.  When the
-      rollback fails (cp_error, quota, orphan slots), the entry may stay
-      behind pointing at an inode with no symlink body, and the caller is
-      told nothing about it.
+Observed on 7.2.4 with the f2fs fault injection points FAULT_PAGE_GET and
+FAULT_ORPHAN set so that page_symlink() fails with -ENOMEM and
+f2fs_acquire_orphan_inode() fails with -ENOSPC: symlink(2) failed with
+-ENOMEM, the entry was still present after a remount, and readlink(2) on
+it failed.
 
-Observed on 7.2.4 with the in-tree fault injection points FAULT_PAGE_GET
-and FAULT_ORPHAN: symlink(2) failed with -ENOMEM, the entry was still
-present after a remount, and readlink(2) on it failed.
+Keep the error of the operation that failed -- that is what the caller
+asked about -- and log the failed rollback.  d_drop() runs for both
+outcomes on purpose: d_instantiate_new() binds the inode to the dentry
+before the rollback, which makes it a positive dentry, so even a
+successful rollback leaves a dentry that no longer matches the directory.
+d_drop() makes the next lookup look the entry up again.
 
-v2: the third patch of v1 (report a failed sync in f2fs_unlink()) is
-dropped.  It changes no behaviour -- the entry is gone by then, and
-->unlink() must not fail or vfs_unlink() skips the dcache and mount
-cleanup -- and whether the other IS_DIRSYNC call sites should report the
-same way needs a separate decision.  The two remaining patches are
-unchanged.
+Fixes: a6be014e1d28 ("f2fs: fix error path of ->symlink")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
+---
+ fs/f2fs/namei.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-base-commit: 6779b50faa562e6cca1aa6a4649a4d764c6c7e28
-
-Yifei Chu (2):
-  f2fs: return an error when the entry to unlink is not found
-  f2fs: don't hide a failed symlink rollback
-
- fs/f2fs/namei.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
-
+diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
+index 4f93e1e..451a0ed 100644
+--- a/fs/f2fs/namei.c
++++ b/fs/f2fs/namei.c
+@@ -717,7 +717,18 @@ err_out:
+ 		if (IS_DIRSYNC(dir))
+ 			f2fs_sync_fs(sbi->sb, 1);
+ 	} else {
+-		f2fs_unlink(dir, dentry);
++		int unlink_err = f2fs_unlink(dir, dentry);
++
++		/*
++		 * The dentry is positive after d_instantiate_new().  Drop it so
++		 * the next lookup rechecks the directory entry after the
++		 * rollback attempt.
++		 */
++		if (unlink_err)
++			f2fs_warn(sbi,
++				  "%s: failed to roll back symlink (ino=%llx, err=%d)",
++				  __func__, inode->i_ino, unlink_err);
++		d_drop(dentry);
+ 	}
+ 
+ 	f2fs_balance_fs(sbi, true);
 
 
 _______________________________________________
