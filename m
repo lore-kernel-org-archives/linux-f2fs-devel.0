@@ -1,94 +1,128 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C956606A325
-	for <linux-f2fs-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:52:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2D9606A31A
+	for <linux-f2fs-devel@archiver.kernel.org>; Fri, 11 Dec 2026 04:57:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=gQJJugSE;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=NxblwY20;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=FKFSU4H9;
-	dkim=neutral header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=gdo9Kbhf
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=iA43kNSp;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=BVuoWECE;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=SwiflyFB;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDNmyZcX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe:List-Id:Subject:To:Message-Id:MIME-Version:Date:Sender:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=T7nfYt/+qYxvyfuOU0DiKt5A6cFfI7rvIIcz4DBKO8Y=; b=gQJJugSEUAKD7TzV0Zj2sifmCZ
-	K0zQq0uhke9OuGyEvu2EMccASAOSlos9QVbgPB3goLwGYTxdR3r6IOIQvE5AznmGocqUkyqSb4I2g
-	BaNs8sfB1nmqeySDZXUYXtfHMsMOrr84u3hyStku3RfpqFzH5gsUq0M27UPkyPRnvL/Q=;
+	bh=PCAX5rwodGbnJoWFNuFPD6yoLFMM15yJueNF4ayGBUk=; b=iA43kNSpJqOLuHJcbz1N5hBkEy
+	k8ifkddOL6/Ri+kEnaa19m/uZtpWUfKOaqaPJ22TTPTHF5I8OIKqo89qRXhdDrq7qEqeQzzKD9wX3
+	7NGrIf8pKvnbeELrD3g/GDQxU6pblcO541shaHw//6nW4B14SH7REVSvGxsrNYgmhHOE=;
 Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
 	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xbqkg-000000005kO-3WsD;
-	Fri, 11 Dec 2026 02:52:54 +0000
+	id 1xbshL-000000008Qd-0Ncb;
+	Fri, 11 Dec 2026 04:57:35 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <Zhiguo.Niu@unisoc.com>) id 1xbqke-000000005kG-2qDB
+ (envelope-from <devnull+dickson.wu.certik.com@kernel.org>)
+ id 1xbshK-000000008QW-2zQY
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 02:52:52 +0000
+ Fri, 11 Dec 2026 04:57:34 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
- :References:In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Reply-To:Cc:To:Message-Id:Content-Transfer-Encoding
+ :Content-Type:MIME-Version:Subject:Date:From:Sender:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=e5KkBbNkjqehypfNCoZnb2fqPmuKEbdiJk3uJUbtgng=; b=NxblwY20mlVJmwTVBdMhsTLvgH
- 94vgSgXtl7ihUHC13cTkPoOqt6qkbo3RqYc/whtucfoAA1v0vCeJinZr2qwsxE+k/jMemVfsWCO8b
- UH1ABDDQ+gZqZBAniV8ycD8e+w5lItQSwfYK2AwAiHLYiFYGc2IuVP6Cn/az3GxHNLjI=;
+ bh=E3qCJKb1LISkKm/g/MZjvEiK5HUM9MqhEkn4caPjAgs=; b=BVuoWECEJY1jys1ULsQjhSmxao
+ iBmhY641+3pMGxbBh0Zyrvn6xbRrQXUGyNuLf8NHpooHbaQ2yA237PfsYTs/0GzjS7B/mdLMMiGLN
+ FiHt3Aka/a6hOJEHVa2uCJI8is+zRc0Nqv36QvHft4oljDQQTazyw3dARNLknMfdgRz4=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
- In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
- List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=e5KkBbNkjqehypfNCoZnb2fqPmuKEbdiJk3uJUbtgng=; b=FKFSU4H973aljRN7I5asJJERgd
- 1EcNhbelY7X8W/moGtWhzfMxyB/3KlEUe+W0gLpzZAFvmvZ3zjpawf25FMQP2iDUECbDcL4jSK2Dp
- B+sF2mWICjgaEIGiLYtLeVZN4mGLio0yFQ0NjHFofHht49I23i6c3BUkv4fzQo6r0VLs=;
-Received: from mx1.unisoc.com ([222.66.158.135] helo=SHSQR01.spreadtrum.com)
+ h=Reply-To:Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
+ MIME-Version:Subject:Date:From:Sender:Content-ID:Content-Description:
+ Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+ In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+ bh=E3qCJKb1LISkKm/g/MZjvEiK5HUM9MqhEkn4caPjAgs=; b=SwiflyFB0a1+8fT0IVhmJ5pGvG
+ AtDLiCp7zxdE8WgGfEepZoF9kYSkzEztgjD6iIFnPLGm8SIZqdNFUEPPeCMehYkovYS41Girajk35
+ tj8GZ8KDoebn7lEDkvMFSh6qxzhPqPE1aWlHOzBP1+S2pjesrKomdzEBKSQR8tmGdW1k=;
+Received: from tor.source.kernel.org ([172.105.4.254])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xbqkd-000000006Fr-410O
+ id 1xbshJ-000000000YG-3s26
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 02:52:52 +0000
-Received: from dlp.unisoc.com ([10.29.3.83])
- by SHSQR01.spreadtrum.com with ESMTPS id 6BB2qJUj034242
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
- Fri, 11 Dec 2026 10:52:19 +0800 (+08)
- (envelope-from Zhiguo.Niu@unisoc.com)
-Received: from SHDLP.spreadtrum.com (BJMBX02.spreadtrum.com [10.0.64.8])
- by dlp.unisoc.com (SkyGuard) with ESMTPS id 4jlvHC69mKz1VVX;
- Fri, 11 Dec 2026 10:51:51 +0800 (CST)
-Received: from bj08434pcu10.spreadtrum.com (10.0.70.50) by
- BJMBX02.spreadtrum.com (10.0.64.8) with Microsoft SMTP Server (TLS) id
- 15.0.1497.48; Fri, 11 Dec 2026 10:52:18 +0800
-To: <jaegeuk@kernel.org>, <chao@kernel.org>
-Date: Fri, 11 Dec 2026 10:51:57 +0800
-Message-ID: <20261211025157.2630393-3-zhiguo.niu@unisoc.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211025157.2630393-1-zhiguo.niu@unisoc.com>
-References: <20261211025157.2630393-1-zhiguo.niu@unisoc.com>
+ Fri, 11 Dec 2026 04:57:34 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 41871600BF;
+ Fri, 11 Dec 2026 04:57:28 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796965048;
+ b=1Wpw/c4aUDbeZEDeOPujpvU51r5gGNB9Jl7pZHFvuOLvddoUt3YCfrlxF9jRxjqqJlXV
+ fG5v970wWmIPPie+3lkE9KXjopWNiC+ra/3jxXYYXkWA7eS7i5Bp4uS5BFaeT1ZLvIXx+
+ bB4DO2gx4nMnCvX9SKkqmF4I9YfXf0iYLg4oRVqvhNzAUJQpK9R+kjoUYYrKLkCCU+yac
+ cy/yL9FD5hqYE1RapxhugJHRHGQD7F62Rx4anl7Ak0CSbZRWUrSz65F3Yc6VuDNtOLNqy
+ rmCB9pvjt4zNwi+2bQ6vBA5MWSnn1F3ks5w8lAwsWDkYkJHLXNZGNs/HRAdIYiULINQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796965048;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+ X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=E3qCJKb1LISkKm/g/MZjvEiK5HUM9MqhEkn4caPjAgs=;
+ b=Dqoez7K/Jd+aFw3p/gBiI53oYkCNUkXuZPTRRPQjhs3kncp+YjgY2RaU5IwIBrun5OdT
+ ocs44kHLH6qxZ1O91U/mDXl6mmBS+ayrjTkVXDu14ad9CntGf+IZOt46bAdPGbkGf9+/9
+ 0ZcQ1ZWR00AkgIddpWdtAMKutM/g+TRzarDOydrU93u5NTw7P1WIO0FOkRvS3ihhR4uoi
+ tKMABVZF+SKRdx8eic/Uica9LY3dtbkFwligtdwNpPY50U/46h7BcB8/iQNxaBgEfevdX
+ 8+dcQ1ARAhXfy2IUTszWA7rDyqPdsUf6LRRy6qBu+LK1zOPnfGc2mEfw++Tj1tvqQig==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 774AD1F0093B;
+ Fri, 11 Dec 2026 04:57:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796965047;
+ bh=E3qCJKb1LISkKm/g/MZjvEiK5HUM9MqhEkn4caPjAgs=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=DDNmyZcXgaQ/gqc6wLVsxgfC/v6TJY2nUXRNWHaepTNhrAtxAEvZqOXd0Vdd8HOFp
+ anvOxEIBxdZziKVJ5xmku/Zrcf1AQlAM7d8ux0yWlgHlp7Z7r8RQjtMANHSd0nq8zn
+ v/4InsjctneC/v+vfF8R2iD37Z5mdGkbs+Jme5ISlMsKvLQcPY2zfItcZIboB8QrCf
+ 6CGZBxi0pcpwYUGJrojqe84ukp/y8w3OvpL2tDGHSnQbKhZggNzx5U2Jv50UOV0BR6
+ EqcAnH2Oxf0LxN7OOsC+BwhWkr9Pzg/YbnOEjCU0rYwm780Q3RrzdCbpfPWvXlLVos
+ RAQe3vrysvcUQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 07E0D524D8;
+ Fri, 11 Dec 2026 04:57:27 +0000 (UTC)
+Date: Fri, 11 Dec 2026 04:53:19 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ClientProxiedBy: SHCAS03.spreadtrum.com (10.0.1.207) To
- BJMBX02.spreadtrum.com (10.0.64.8)
-X-MAIL: SHSQR01.spreadtrum.com 6BB2qJUj034242
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unisoc.com;
- s=default; t=1796957556;
- bh=e5KkBbNkjqehypfNCoZnb2fqPmuKEbdiJk3uJUbtgng=;
- h=From:To:CC:Subject:Date:In-Reply-To:References;
- b=gdo9KbhfNolCNaOPDBdoA/aLzDpnfF1cS9W8KNByKAq50BCtWnCJd/p9Q0yd0MsBr
- ESNcooSz9cRTyPMagZ7g4zBxaiyUgCSe/63PujusHY7kWkSzb5lLYjyQGlYrjTABD1
- Tx3jRwEcUJPqNr/E+xtZS97AAyRkCpojWeZ0RNOxvS97XpxkZQycOF9T7bOceI3ucK
- 269N2KbDyRrzpElYfu/rDzELacNDK+dLa/9izLSomnIz9PQulV77MYhr/WeptH6DUx
- e3sA0KZgfFIrODPAPYli4ZJV3czHSsLt71oxwU7od4k8u6qo6W5utfXl2bNBc6gwx3
- 0y3NUjR4qWbJw==
+Message-Id: <20261211-f2fs-61-v1-1-116ebd509feb@certik.com>
+X-B4-Tracking: v=1; b=H4sIAL6BG2sC/y2MQQrCMBAAv1L27FY3QhS/Ij0k242NSCLZKkrp3
+ 03U4wzDLKBSoiicugWKPKPGnCrQpgOeXLoIxrEymJ2xZIgwmKBoCVmOEvbhwGQFan0vEuLrezq
+ D7al/w/DT+vBX4bldWuidCvriEk9NqaRxzvmGzW//d1jXD276LO+aAAAA
+X-Change-ID: 20261211-f2fs-61-ce8ef3f7c16e
+To: stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796964798; l=3631;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=BvfIJ8ba1kS4DyBotL5IoSvxaNXwongyiZec5d5CWvk=;
+ b=dJvFMnadfOrxR+kYxoMUFReXaD4dADbIow/p/vKeqgbfUf0b3gZmQ6I6ZyL1JNtfiFqdGC0EX
+ nuB2xXpaGXGC1AZLX7WZn69UHym6a1U/EMaOL1F3HtmxI/+fHaUrw3z
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xbqkd-000000006Fr-410O
-Subject: [f2fs-dev] [PATCH v2 3/3] f2fs: simplify f2fs_invalidate_folio()
+X-Headers-End: 1xbshJ-000000000YG-3s26
+Subject: [f2fs-dev] [PATCH 6.1.y] f2fs: fix incorrect FI_NO_EXTENT handling
+ in __destroy_extent_node()
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -98,9 +132,11 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: Zhiguo Niu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: Zhiguo Niu <zhiguo.niu@unisoc.com>
-Cc: ke.wang@unisoc.com, zhiguo.niu@unisoc.com, linux-kernel@vger.kernel.org,
+From: Dickson Wu via B4 Relay via Linux-f2fs-devel
+ <linux-f2fs-devel@lists.sourceforge.net>
+Reply-To: dickson.wu@certik.com
+Cc: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
+ Jaegeuk Kim <jaegeuk@kernel.org>, Yongpeng Yang <yangyongpeng@xiaomi.com>,
  linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
@@ -111,57 +147,112 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-f2fs_invalidate_folio() used to be shared by the data, meta, node and
-compress-cache address spaces. The inode number check at the entry
-distinguished data inodes from meta/node inodes, and the
-partial-invalidation guard before folio_cancel_dirty()/ffs_detach_free()
-kept those address spaces from dropping their folio state when only
-parts of a folio were invalidated.
+From: Yongpeng Yang <yangyongpeng@xiaomi.com>
 
-The meta and node page caches have since been replaced by internal
-block caches, and the compress cache stopped using this callback when
-it switched to the cache implementation. f2fs_dblock_aops is now the
-only caller of the callback. Its folios always belong to regular data
-inodes, so the inode number check is always true, and a partial
-invalidation always returns from the subpage-state branch before
-reaching the tail of the function.
+commit 1f70ddb28a3c71df124da5fa4040c808116d6bb9 upstream.
 
-Drop both stale checks. No behavior changes for the current callers.
+When __destroy_extent_node() sets the inode flag FI_NO_EXTENT, it does
+not reset the length of the largest extent to 0 and update the inode
+folio. Since modifications to the extent tree are disallowed afterward,
+the cached largest extent may become stale. This can trigger the
+following error in xfstests generic/388:
 
-Signed-off-by: Zhiguo Niu <zhiguo.niu@unisoc.com>
+F2FS-fs (dm-0): sanity_check_extent_cache: inode (ino=1761) extent info [220057, 57, 6] is incorrect, run fsck to fix
 
+In the f2fs_drop_inode path, __destroy_extent_node() does not need to
+guarantee that et->node_cnt is 0, because concurrency with writeback
+is expected in this path, and writeback may update the extent cache.
+
+This patch reverts commit ed78aeebef05 ("f2fs: fix node_cnt race between
+extent node destroy and writeback"), and remove the unnecessary zero
+check of et->node_cnt.
+
+Fixes: ed78aeebef05 ("f2fs: fix node_cnt race between extent node destroy and writeback")
+Cc: stable@vger.kernel.org
+Reported-by: Chao Yu <chao@kernel.org>
+Suggested-by: Chao Yu <chao@kernel.org>
+Signed-off-by: Yongpeng Yang <yangyongpeng@xiaomi.com>
+Reviewed-by: Chao Yu <chao@kernel.org>
+Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
-v2: no change
----
- fs/f2fs/data.c | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+Clean cherry-pick. 6.1.y has no EX_BLOCK_AGE extent tree, so one hunk
+has slightly different context; the changed lines match upstream.
+6.6.y, 6.12.y and 6.18.y already have this fix.
 
-diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index d52702efc0eb..bc42e9e1015d 100644
---- a/fs/f2fs/data.c
-+++ b/fs/f2fs/data.c
-@@ -5903,8 +5903,7 @@ void f2fs_invalidate_folio(struct folio *folio, size_t offset, size_t length)
- 	struct inode *inode = folio->mapping->host;
- 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+Tested on v6.1.194:
+- x86_64 W=1 build of fs/f2fs/extent_cache.o, base vs patched, no
+  warnings; bzImage builds for both
+- boot-tested base and patched kernels under QEMU/KVM with f2fs
+  built in. No f2fs image was mounted, so the extent cache paths were
+  not exercised at runtime.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ fs/f2fs/extent_cache.c | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
+
+diff --git a/fs/f2fs/extent_cache.c b/fs/f2fs/extent_cache.c
+index b4c14efc83cd..c55d7d3305fc 100644
+--- a/fs/f2fs/extent_cache.c
++++ b/fs/f2fs/extent_cache.c
+@@ -76,10 +76,9 @@ static bool __may_extent_tree(struct inode *inode, enum extent_type type)
+ 	if (!__init_may_extent_tree(inode, type))
+ 		return false;
  
--	if (inode->i_ino >= F2FS_ROOT_INO(sbi) &&
--				(offset || length != folio_size(folio))) {
-+	if (offset || length != folio_size(folio)) {
- 		size_t clear_start = round_up(offset, F2FS_BLKSIZE(sbi));
- 		size_t clear_end = round_down(offset + length, F2FS_BLKSIZE(sbi));
- 		size_t clear_length;
-@@ -5947,9 +5946,6 @@ void f2fs_invalidate_folio(struct folio *folio, size_t offset, size_t length)
- 		f2fs_remove_dirty_inode(inode);
+-	if (is_inode_flag_set(inode, FI_NO_EXTENT))
+-		return false;
+-
+ 	if (type == EX_READ) {
++		if (is_inode_flag_set(inode, FI_NO_EXTENT))
++			return false;
+ 		if (is_inode_flag_set(inode, FI_COMPRESSED_FILE) &&
+ 				 !f2fs_sb_has_readonly(F2FS_I_SB(inode)))
+ 			return false;
+@@ -624,14 +623,10 @@ static unsigned int __destroy_extent_node(struct inode *inode,
+ 
+ 	while (atomic_read(&et->node_cnt)) {
+ 		write_lock(&et->lock);
+-		if (!is_inode_flag_set(inode, FI_NO_EXTENT))
+-			set_inode_flag(inode, FI_NO_EXTENT);
+ 		node_cnt += __free_extent_tree(sbi, et, nr_shrink);
+ 		write_unlock(&et->lock);
  	}
  
--	if (offset || length != folio_size(folio))
--		return;
+-	f2fs_bug_on(sbi, atomic_read(&et->node_cnt));
 -
- 	folio_cancel_dirty(folio);
- 	ffs_detach_free(folio);
+ 	return node_cnt;
  }
--- 
-2.43.0
+ 
+@@ -657,12 +652,12 @@ static void __update_extent_tree_range(struct inode *inode,
+ 						tei->blk, 0);
+ 	write_lock(&et->lock);
+ 
+-	if (is_inode_flag_set(inode, FI_NO_EXTENT)) {
+-		write_unlock(&et->lock);
+-		return;
+-	}
+-
+ 	if (type == EX_READ) {
++		if (is_inode_flag_set(inode, FI_NO_EXTENT)) {
++			write_unlock(&et->lock);
++			return;
++		}
++
+ 		prev = et->largest;
+ 		dei.len = 0;
+ 
+
+---
+base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
+change-id: 20261211-f2fs-61-ce8ef3f7c16e
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
 
 
 
