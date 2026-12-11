@@ -1,108 +1,93 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD03E606A31A
-	for <linux-f2fs-devel@archiver.kernel.org>; Thu, 10 Dec 2026 22:32:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42FC3606A68D
+	for <linux-f2fs-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:52:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=PI9bHFeg;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=atnIb4G4;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=SjdtAk8U;
-	dkim=neutral header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GGPeMXio
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=XD05TvVf;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=ItIfDH3n;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=ESga3bpi;
+	dkim=neutral header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=HQQM4VWV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:To:Message-ID:Mime-Version:Date:Sender:
+	List-Unsubscribe:List-Id:Subject:MIME-Version:Message-ID:Date:To:Sender:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xiu7myIz4b6aM4UzWIBTTvby5/fWZoLoyaOgCsAaRAM=; b=PI9bHFeg/EsenL9jBVsts1OHu5
-	RWkc91HcYHHnF9mgyMm4uyPcfqiHjlkjv/ppGl4tCTR0TjEBehDUIrfS0VN+iZCkYjzu6xG20OT2i
-	xaPZsE9JLcDC4TiXB8ZtbtLTw6FY/Dw9pjsR1OmjLtXRK0+NYSv5j3P/tIm3HN5If8LQ=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=INvv8e0QGhuHCfQxkMsWleh+HqRTkuccOtiLU2Wn11w=; b=XD05TvVfYzcusp0xsHonrjCaNk
+	7EZN4CbOqxWW4aAY2ojw/dRAJb3JGuQH9yJhtpvCWuvkan5yyAiAFyU4AkZO6rqpXSMOHVTki0p5L
+	iBf3f2tQyXsYvqlpgFI2H3nNe4r3flzj5hUFc14GIgNdNnbIvXUCxIDblZvDoeTtcdtI=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xbmgC-0000000061E-2jfH;
-	Thu, 10 Dec 2026 22:32:00 +0000
+	id 1xbqkd-000000006iO-3kM5;
+	Fri, 11 Dec 2026 02:52:51 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
- TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1) (envelope-from
- <3ZRobawsKAGYdLERKOIPZMRKSSKPI.GSQ@flex--zhangkelvin.bounces.google.com>)
- id 1xbmgA-00000000617-3MXx
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
+ (envelope-from <Zhiguo.Niu@unisoc.com>) id 1xbqkc-000000006iH-2PXL
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 10 Dec 2026 22:31:58 +0000
+ Fri, 11 Dec 2026 02:52:50 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Type:Cc:To:From:Subject:Message-ID:
- Mime-Version:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+ d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
+ :Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=gkK1+W+Z5nhjVAAYadynAOy9e4NR71SkSILUDIYxpG0=; b=atnIb4G4xkemwuu07q2dbj53BS
- VvCtCRO2goRfCJDMiuOYr+nEyg9VtuYcK0Bv17rLMB2lrHa2Rm6C3MdUrdqgkuzXHYR3bFvOHG6Fo
- dDXnFI7l/Fu9BGkrgczJbftV2304lz4xFtEK395ookITgcazMFOWf2e67VUzFVW9HImQ=;
+ bh=Tg1RhaVQcZD4DQHDDpITJ9atBHMV+lAS+IoJAFGpauk=; b=ItIfDH3nzmFqiG/xjas594EKDB
+ n5FbgS5Vjmp61SbCom29z6y2y/t8PVgDvpWU9tAzT6mkAhgCMYwQdphv1INQoXaRWWJGVsMpJPB3I
+ zVyELyISsjYnwCjJIjxOwMN0xJZRWUof85jlbCxY403uoKxSORTM2B2n9QNqHWkSKAYQ=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Type:Cc:To:From:Subject:Message-ID:Mime-Version:Date:Sender:
- Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+ h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
+ Subject:CC:To:From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date
  :Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
  References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=gkK1+W+Z5nhjVAAYadynAOy9e4NR71SkSILUDIYxpG0=; b=SjdtAk8UybG92gCqdxoTxep/jh
- Xyh8h1wp3cHJnEqdDBCmY1DfpNmd8Sbdz6vpyyDK+FisMwrbZlc4JWabqJrz0UAMg2SZPeEsCQ7WT
- JRQrA2luOWB+ho/tG1lY9iVCnufB6U+rYNGGfcgsEZgh0neiRSK/L79feEPGmkWbuRmo=;
-Received: from mail-ua1-f71.google.com ([209.85.222.71])
+ bh=Tg1RhaVQcZD4DQHDDpITJ9atBHMV+lAS+IoJAFGpauk=; b=ESga3bpikvMrTE0Ohtl4M34+Cb
+ A+nj5emAMKK+WFg5WYh7G1YlyDELELNqwen/SB46U89VvHg+j9EOD/jS5d1FvfCXWTnJCs/kvBS0b
+ g77jCRbT4SkNbOu990WCX/dR405gwUUkTbXQ3mOGSs8ne3nNmGs27ORFCfvMMA38Pwcg=;
+Received: from mx1.unisoc.com ([222.66.158.135] helo=SHSQR01.spreadtrum.com)
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
- (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xbmgA-0000000008O-1j1R
+ (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
+ id 1xbqkb-000000007NV-0wQM
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 10 Dec 2026 22:31:58 +0000
-Received: by mail-ua1-f71.google.com with SMTP id
- a1e0cc1a2514c-9806756ea40so173112241.1
- for <linux-f2fs-devel@lists.sourceforge.net>;
- Thu, 10 Dec 2026 14:31:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796941912; x=1797546712;
- darn=lists.sourceforge.net; 
- h=content-type:cc:to:from:subject:message-id:mime-version:date:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=gkK1+W+Z5nhjVAAYadynAOy9e4NR71SkSILUDIYxpG0=;
- b=GGPeMXioOYWZlSB5camVXcTuyx4Lpeh28ksiK9aZI8tNn0Xoi5bffjfWUWmIPawX7s
- X5T92ASIzKqy53unc7aFW9EKIgWvKqnu1429ACB4KLQzHgJWSyBs55AT5dvo13feXsYL
- mmDqWZegl84tCsDh70W5wr0OmZNU+SAqW/q8Acg+HtgFQGL5jVZ5tcx8yBOSNISkGjtS
- AROD3+8OJMF8IsEGeSAFF1tHi5xg7VWzEJYuGEkJyu9YdeqDu7ghKa05KHX1qRY8yQSB
- C0HjyzKkrO0kbnE7krTuBscExWzZrb9qfuFsT6+R+ses1d4CuLGmABkPHdeGd35NCVFu
- Q1Yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796941912; x=1797546712;
- h=content-type:cc:to:from:subject:message-id:mime-version:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=gkK1+W+Z5nhjVAAYadynAOy9e4NR71SkSILUDIYxpG0=;
- b=HZ4DICvgrFNSqYPrsuCJHKSfH0QzKlVmaYHsDSOunlK14HqaLXEHU12zm/2hbA6WWn
- YtOvd2F7N4ZZx1mBxvKUh4VWQ6hYOfW61NheYjqpyzsYAEXp6q9YXnP36d7sXgkE8baq
- K+8CEwfnJTDXtqGjHH4bneKBmqAegnBM8BdjNBrcuEYAggg73zohfXYv72puoQyDqzFA
- JlNKpxDu2E1wtVnseitTjpN2wX0EadddsBVuahuaJhDCICuhI92cs+i2aRBVGznLCO2P
- kVxoVXLBR3v4fcSav3Etpgx/0tVD3w4uV1QHd4aJQkLyyHalb9up5qpbE76h10l7ij2D
- BfHw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHaZN3ubQc10kwE3QQzSlM67iHAr8NBnr2aNNLJPqDLIA6g6cOD1D3TqOdvrrQ7twP4Q7eQP4HZ/9Y+IE8aB8VX@lists.sourceforge.net
-X-Gm-Message-State: AB4q+uHp5J7lZFyjp781Pv+c3ItkufpoOra50ziAF0mcIN3+SeF6BS6g
- N9jWOcsu+VV1ZrT63QAf2lAf2vHDFgIToyZGuJ9mMoyHnbPYKbYPMX2pvmU2ElNLj4MhxIJo1wg
- NnptqQ9IMIHAfLczco4wjt64PCw==
-X-Received: from dycmo5.prod.google.com ([2002:a05:693c:26c5:b0:36a:1f25:64f4])
- (user=zhangkelvin job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:4312:b0:389:cb97:4b9b with SMTP id
- 5a478bee46e88-389e34ca821mr471148eec.5.1796938341753; 
- Thu, 10 Dec 2026 13:32:21 -0800 (PST)
-Date: Thu, 10 Dec 2026 13:32:19 -0800
+ Fri, 11 Dec 2026 02:52:50 +0000
+Received: from dlp.unisoc.com ([10.29.3.83])
+ by SHSQR01.spreadtrum.com with ESMTPS id 6BB2qBp0032689
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+ Fri, 11 Dec 2026 10:52:11 +0800 (+08)
+ (envelope-from Zhiguo.Niu@unisoc.com)
+Received: from SHDLP.spreadtrum.com (BJMBX02.spreadtrum.com [10.0.64.8])
+ by dlp.unisoc.com (SkyGuard) with ESMTPS id 4jlvH33Pgbz1VVX;
+ Fri, 11 Dec 2026 10:51:43 +0800 (CST)
+Received: from bj08434pcu10.spreadtrum.com (10.0.70.50) by
+ BJMBX02.spreadtrum.com (10.0.64.8) with Microsoft SMTP Server (TLS) id
+ 15.0.1497.48; Fri, 11 Dec 2026 10:52:09 +0800
+To: <jaegeuk@kernel.org>, <chao@kernel.org>
+Date: Fri, 11 Dec 2026 10:51:55 +0800
+Message-ID: <20261211025157.2630393-1-zhiguo.niu@unisoc.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210213219.489972-1-zhangkelvin@google.com>
-To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
-X-Spam-Score: -7.6 (-------)
-X-Headers-End: 1xbmgA-0000000008O-1j1R
-Subject: [f2fs-dev] [PATCH] f2fs: cache: mark cached block allocations as
- __GFP_RECLAIMABLE
+MIME-Version: 1.0
+X-ClientProxiedBy: SHCAS03.spreadtrum.com (10.0.1.207) To
+ BJMBX02.spreadtrum.com (10.0.64.8)
+X-MAIL: SHSQR01.spreadtrum.com 6BB2qBp0032689
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unisoc.com;
+ s=default; t=1796957544;
+ bh=Tg1RhaVQcZD4DQHDDpITJ9atBHMV+lAS+IoJAFGpauk=;
+ h=From:To:CC:Subject:Date;
+ b=HQQM4VWVDgM4hNbVHkCf9YEmRI8NtfjyALuEADG9ROEvzgLQTd3YcRaO3eyY8Rwbq
+ ugzWKU5X73GSPYCd5hf4WgZNX538BdYiqyT0pcsw830xC1oLa9AQ83nc0rGQ3CPWLM
+ m7/JIVlnkG/7rxJ7megv1AkpU1BwEUpye7EwgWDo0sh7Sd8nb4lyiRBaOhR4eaK0wP
+ 1DcL+M+I4K5v9KGbNN1UgbMUX8LB/phW4M9IH6b1jegeqcSGBnDYiNPydsUZXgHhqO
+ /iOnuuJMEHvAtkQWSC/iWsZc6/IxQ5uua4Ygx4iNGBIPebolmooem2Ix/7vgFt1Zss
+ cpXLIwRk5F86w==
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xbqkb-000000007NV-0wQM
+Subject: [f2fs-dev] [PATCH v2 1/3] f2fs: remove unused codes left by cache
+ conversion
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -112,10 +97,9 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: Kelvin Zhang via Linux-f2fs-devel
- <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: Kelvin Zhang <zhangkelvin@google.com>
-Cc: Kelvin Zhang <zhangkelvin@google.com>, Daeho Jeong <daehojeong@google.com>,
+From: Zhiguo Niu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
+Reply-To: Zhiguo Niu <zhiguo.niu@unisoc.com>
+Cc: ke.wang@unisoc.com, zhiguo.niu@unisoc.com, linux-kernel@vger.kernel.org,
  linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
@@ -126,48 +110,106 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-f2fs_create_cache() allocates struct f2fs_cached_block and its block
-data buffer with GFP_NOFS, placing them in unreclaimable kmalloc slabs
-(such as kmalloc-16k on 16KB-block filesystems). Because cached blocks
-are already reclaimed on demand by f2fs_shrink_cache() via
-f2fs_shrink_scan(), omitting __GFP_RECLAIMABLE mixes reclaimable cache
-objects into unmovable slabs and pageblocks, inflates SUnreclaim, and
-undercounts MemAvailable.
+The cache conversion left three pieces of unused codes:
 
-Pass __GFP_RECLAIMABLE in f2fs_create_cache() (and use gfp_t for flags)
-so both allocations are served from kmalloc-rcl-* caches and accounted
-under SReclaimable, matching the SLAB_RECLAIM_ACCOUNT slabs used by
-f2fs_kmem_cache_create().
+- The extern declaration of f2fs_compress_aops was added for the
+  compress cache, but its only user was removed when the compressed
+  inode switched to the cache implementation. No definition exists
+  in the tree and nothing references the declaration.
 
-On an arm64 Android device with 16KB pages and 16KB F2FS blocks, this
-moves >98% of 16KB kmalloc allocations (~423 MiB, ~27k objects) from
-kmalloc-16k to kmalloc-rcl-16k, shifting them from SUnreclaim to
-SReclaimable.
+- folio_get_f2fs_data() and folio_set_f2fs_data() are leftovers from
+  the old page-private mechanism and are not referenced anywhere.
 
-Fixes: 4e80250bcfbc ("f2fs: cache: implement metadata cache")
-Assisted-by: Gemini
-Signed-off-by: Kelvin Zhang <zhangkelvin@google.com>
+- iostat_set_post_read_ctx() is never called because the post-read
+  context is assigned directly at both call sites.
+
+Signed-off-by: Zhiguo Niu <zhiguo.niu@unisoc.com>
+
 ---
- fs/f2fs/cache.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+v2: no change
+---
+ fs/f2fs/f2fs.h   | 20 --------------------
+ fs/f2fs/inode.c  |  4 ----
+ fs/f2fs/iostat.h | 11 -----------
+ 3 files changed, 35 deletions(-)
 
-diff --git a/fs/f2fs/cache.c b/fs/f2fs/cache.c
-index 6cac7662fc1a..e53cd95979f5 100644
---- a/fs/f2fs/cache.c
-+++ b/fs/f2fs/cache.c
-@@ -197,7 +197,7 @@ static struct f2fs_cached_block *f2fs_create_cache(
- {
- 	struct f2fs_sb_info *sbi = cache->sbi;
- 	struct f2fs_cached_block *entry;
--	unsigned int flags = GFP_NOFS;
-+	gfp_t flags = GFP_NOFS | __GFP_RECLAIMABLE;
+diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
+index e9ef37be869e..e15c2e8b04ef 100644
+--- a/fs/f2fs/f2fs.h
++++ b/fs/f2fs/f2fs.h
+@@ -2910,26 +2910,6 @@ F2FS_FOLIO_PRIVATE_CLEAR_FUNC(reference, REF_RESOURCE);
+ F2FS_FOLIO_PRIVATE_CLEAR_FUNC(gcing, ONGOING_MIGRATION);
+ F2FS_FOLIO_PRIVATE_CLEAR_FUNC(atomic, ATOMIC_WRITE);
  
- 	if (index == ULONG_MAX)
- 		return ERR_PTR(-ERANGE);
-
-base-commit: 029b14ff22f28fddba992d58a216d30bda45586a
+-static inline unsigned long folio_get_f2fs_data(struct folio *folio)
+-{
+-	unsigned long data = f2fs_folio_get_private_flags(folio);
+-
+-	if (!test_bit(F2FS_FOLIO_PRIVATE_NOT_POINTER, &data))
+-		return 0;
+-	return data >> F2FS_FOLIO_PRIVATE_MAX;
+-}
+-
+-static inline void folio_set_f2fs_data(struct folio *folio, unsigned long data)
+-{
+-	data = (1UL << F2FS_FOLIO_PRIVATE_NOT_POINTER) |
+-	       (data << F2FS_FOLIO_PRIVATE_MAX);
+-
+-	if (!folio_test_private(folio))
+-		folio_attach_private(folio, (void *)data);
+-	else
+-		folio->private = (void *)((unsigned long)folio->private | data);
+-}
+-
+ static inline void dec_valid_block_count(struct f2fs_sb_info *sbi,
+ 						struct inode *inode,
+ 						block_t count)
+diff --git a/fs/f2fs/inode.c b/fs/f2fs/inode.c
+index 2bc15fa192be..234a29b378e7 100644
+--- a/fs/f2fs/inode.c
++++ b/fs/f2fs/inode.c
+@@ -21,10 +21,6 @@
+ 
+ #include <trace/events/f2fs.h>
+ 
+-#ifdef CONFIG_F2FS_FS_COMPRESSION
+-extern const struct address_space_operations f2fs_compress_aops;
+-#endif
+-
+ #define NUM_PREALLOC_EVICT_INODE_WORK 8
+ 
+ static struct kmem_cache *evict_inode_work_cache;
+diff --git a/fs/f2fs/iostat.h b/fs/f2fs/iostat.h
+index 61c6bc8e3119..2025225b5bed 100644
+--- a/fs/f2fs/iostat.h
++++ b/fs/f2fs/iostat.h
+@@ -60,13 +60,6 @@ static inline struct bio_post_read_ctx *get_post_read_ctx(struct bio *bio)
+ 	return iostat_ctx->post_read_ctx;
+ }
+ 
+-static inline void iostat_set_post_read_ctx(struct bio *bio, void *ctx)
+-{
+-	struct bio_iostat_ctx *iostat_ctx = bio->bi_private;
+-
+-	iostat_ctx->post_read_ctx = ctx;
+-}
+-
+ extern void iostat_update_and_unbind_ctx(struct bio *bio);
+ extern void iostat_alloc_and_bind_ctx(struct f2fs_sb_info *sbi,
+ 		struct bio *bio, struct bio_post_read_ctx *ctx);
+@@ -88,10 +81,6 @@ static inline struct bio_post_read_ctx *get_post_read_ctx(struct bio *bio)
+ {
+ 	return bio->bi_private;
+ }
+-static inline void iostat_set_post_read_ctx(struct bio *bio, void *ctx)
+-{
+-	bio->bi_private = ctx;
+-}
+ static inline int f2fs_init_iostat_processing(void) { return 0; }
+ static inline void f2fs_destroy_iostat_processing(void) {}
+ static inline int f2fs_init_iostat(struct f2fs_sb_info *sbi) { return 0; }
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.43.0
 
 
 
