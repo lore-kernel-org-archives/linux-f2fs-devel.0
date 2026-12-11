@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D64606A31A
-	for <linux-f2fs-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:39:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBEA8606A329
+	for <linux-f2fs-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:40:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=dllv1Md0;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=BSuqROd1;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=AxvRNYn5;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ha3zLVgl
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=mJXwbJYH;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=JoTugqMe;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=fk/4juZS;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Viv41Zam
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=00PjIuNa7YGcV4lnGEzXSFTU8KAS0EbMNuX/Gcev3R0=; b=dllv1Md0VgUPBUi3HecGo8tnwS
-	iLSFyZ7IOxfM7ZX4hEZPP7H5kbF09APLddbzSPwYUgUtvfZt1LgJyy9DLBFzyr04uJ3jyTR1vEGOw
-	Rc4FwNqjXv9wk0YXN3I/yDMW4PRC8Lx9WztBXAYvXqPrtJK7oGr+xYEJuGosw4Vt8fx4=;
+	bh=vd4giqqgaTOdbhTsHxqQmBxynwuHS5QAaF89L0HXL6g=; b=mJXwbJYHRbmcPyWseA/wBs08nr
+	vtw2jl5q9gnEKgRA3YZsACXuCRlmwA3lV9jgvEjtcd4cx5Va4F/AJu9Sifsd9AGyXcfvx3iTweuwL
+	O8649AJcOPtDKYYMeysvG5ekAbD8EvvhQD/LLzvTw2M6GxVnJjEd7DiLGpcfcYLRZ+9E=;
 Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
 	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xcAD1-000000001Uv-3MyB;
-	Fri, 11 Dec 2026 23:39:27 +0000
+	id 1xcADY-000000001XH-1zyH;
+	Fri, 11 Dec 2026 23:40:00 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <aalbersh@kernel.org>) id 1xcAD0-000000001Um-2Uur
+ (envelope-from <aalbersh@kernel.org>) id 1xcAD2-000000001VW-3S5W
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 23:39:26 +0000
+ Fri, 11 Dec 2026 23:39:28 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=bWrTV7Q7W7J/iKzECu/g8YIYLTawqcssF3o35/eCuSs=; b=BSuqROd1LXAtzaeQ8xQzwGJjcp
- sZv9kGjbcwC0VDSU+/nS80F8YpFhl2i90BeDFzedcpkM0c0rknAZQtLs/N67N2F3ct04aYpPWW6Hl
- YIQaq1MkUr8eNOvWFR+EwtwiPLHlvI4KVQqIYlWJJEs5RYj05rWhHClFjnhh6BQ0+K7U=;
+ bh=/gKOMRKlI53f8nVZahQPFk0nyOcac5qygvsP09wxTiU=; b=JoTugqMe+EsTSoIHizriWdRFgi
+ e8KLjgJSeRJEiiUFNQZOPeJhHS3mT8zUeBMUzoabe2slM0SMG6dOgEKdW40nB6Oy7Kh8pGIZgDzNR
+ TyFEIWhn0cpasZMsDBeESvyA9WOphh7NW8Z7ZoFfP1ALq0NjKzQq+4pWCHILKE6bxHUc=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,30 +45,30 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=bWrTV7Q7W7J/iKzECu/g8YIYLTawqcssF3o35/eCuSs=; b=AxvRNYn53TcWMUQkS6cOpaOXnp
- A3mD2wKHShhZfRzx7bXMBQpKyJeyWg5rUs0OUOvY3oOi9LWkGR24pLhqUyXYqkN6qL/ppzDIanaYk
- UaTolOG3X3MNDg37NCc1RCbCPdx3iNwDzPCoR1wB70klsTFVSQkUmheezaZdEw8IzgCc=;
+ bh=/gKOMRKlI53f8nVZahQPFk0nyOcac5qygvsP09wxTiU=; b=fk/4juZSmEcEighRUvd1yyQ0Dj
+ ciyMwFKeQnMQjjphJMty3XojvzwFGILPA9Vi6qTs2ds72YlZOdiEwBgnyMPqJ6/KkipTPAVjEbrfn
+ 5VWyL1lqA5CCyK6dT6fZq39C4bs6XClLYT97v4IDiq+6BTeVDcMJyvF8vnzPwKsELLPw=;
 Received: from sea.source.kernel.org ([172.234.252.31])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xcACI-000000005bc-3D77
+ id 1xcACM-000000005c3-0Kgv
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 23:39:26 +0000
+ Fri, 11 Dec 2026 23:39:28 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 73D3043BCA;
+ by sea.source.kernel.org (Postfix) with ESMTP id C66C542245;
+ Fri, 11 Dec 2026 23:38:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD12F1F01564;
  Fri, 11 Dec 2026 23:38:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75A461F01562;
- Fri, 11 Dec 2026 23:38:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797032317;
- bh=bWrTV7Q7W7J/iKzECu/g8YIYLTawqcssF3o35/eCuSs=;
+ s=k20260515; t=1797032320;
+ bh=/gKOMRKlI53f8nVZahQPFk0nyOcac5qygvsP09wxTiU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Ha3zLVglXDzK9cm4ggnYRXrxbOmRKUvg8f+R45KYIIiLz3qg1+5Bfp7gKNUxSO+qq
- P+rx7FJpyom0PzwtMxhi6H2c78RwsT0LDWm/EGzn0F/23T9qCYHCrf9kpAPsCUcNxc
- G0uFrtG3U2Q56km7tGBC9Jom5X4xHbGgkIX6MB6WCB5Yi+aKhPtOhTezsPSY70hhu8
- kzsgPVtDBZB0f79qw3L2upzM6dQnlZWOee7sebmahbww6x0CkpyOQQt3lxoi0FZ5gP
- z12YZxOs1QJ75rbnaLg0uw8ZhQRoY60t/7Si3neuTv1RfpouitwmvcU4I5fc5xxuQw
- RiKNS18tpkkrQ==
+ b=Viv41Zam32jvtkEySXwPgM5LkxeDXPZfVW4+hLUroy+1Lo+jUW0MGab9iMgSHdk63
+ 9zFoTUUerTwqYhDuWuAy//VoA48VLbTJb5oYZKn6giMfChxSWKrPgS7H7DaZtgh5j2
+ AXD7LM1hykblXdOXx98pvFd4QaUo/J3RKa2X9CqF8JwCc+dPmmpntzkGfGQ8enm2B7
+ A4vQ/I0rHEGq5upIBQoSKYJZCMFo62DQnAB/ju+ImJICbDyvy4AFQBAFi33+0GWtVD
+ GveRSK7TQb5e2x+T5YxjoZ4JDGPum5Rz9guuEPasg1+xTObrEDZXzxk4rVqQxPxpRz
+ /X+9sWYptM7Uw==
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "linux-ext4" <linux-ext4@vger.kernel.org>,
  "linux-btrfs" <linux-btrfs@vger.kernel.org>,
@@ -76,17 +76,17 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "Eric Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>,
  "Carlos Maiolino" <cem@kernel.org>, "fsverity" <fsverity@lists.linux.dev>,
  "linux-xfs" <linux-xfs@vger.kernel.org>
-Date: Sat, 12 Dec 2026 00:32:30 +0100
-Message-ID: <20261211233232.76047-25-aalbersh@kernel.org>
+Date: Sat, 12 Dec 2026 00:32:31 +0100
+Message-ID: <20261211233232.76047-26-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261211233232.76047-1-aalbersh@kernel.org>
 References: <20261211233232.76047-1-aalbersh@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xcACI-000000005bc-3D77
-Subject: [f2fs-dev] [PATCH v22 24/26] xfs: check and repair the verity inode
- flag state
+X-Headers-End: 1xcACM-000000005c3-0Kgv
+Subject: [f2fs-dev] [PATCH v22 25/26] xfs: introduce health state for
+ corrupted fsverity metadata
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -111,483 +111,163 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "Darrick J. Wong" <djwong@kernel.org>
+Report corrupted fsverity descriptor through health system.
 
-If an inode has the incore verity iflag set, make sure that we can
-actually activate fsverity on that inode.  If activation fails due to
-a fsverity metadata validation error, clear the flag and delete
-fs-verity metadata. The usage model for fsverity requires that any
-program that cares about verity state is required to call statx/getflags
-to check that the flag is set after opening the file, so clearing the
-flag will not compromise that model.
-
-Signed-off-by: Darrick J. Wong <djwong@kernel.org>
+Reviewed-by: Darrick J. Wong <djwong@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 ---
- fs/xfs/scrub/common.c       |  87 ++++++++++++++++++++
- fs/xfs/scrub/common.h       |   1 +
- fs/xfs/scrub/inode.c        |  34 ++++++++
- fs/xfs/scrub/inode_repair.c | 157 +++++++++++++++++++++++++++++++++---
- fs/xfs/scrub/scrub.h        |  11 +++
- 5 files changed, 277 insertions(+), 13 deletions(-)
+ fs/xfs/libxfs/xfs_fs.h     |  1 +
+ fs/xfs/libxfs/xfs_health.h |  4 +++-
+ fs/xfs/scrub/inode.c       | 17 +++++++++++++++++
+ fs/xfs/xfs_fsverity.c      | 21 ++++++++++++++++-----
+ fs/xfs/xfs_health.c        |  1 +
+ 5 files changed, 38 insertions(+), 6 deletions(-)
 
-diff --git a/fs/xfs/scrub/common.c b/fs/xfs/scrub/common.c
-index cbfe5e6f779d..814ef452022b 100644
---- a/fs/xfs/scrub/common.c
-+++ b/fs/xfs/scrub/common.c
-@@ -38,6 +38,7 @@
- #include "xfs_rtrmap_btree.h"
+diff --git a/fs/xfs/libxfs/xfs_fs.h b/fs/xfs/libxfs/xfs_fs.h
+index c80133784419..84d62b7506a9 100644
+--- a/fs/xfs/libxfs/xfs_fs.h
++++ b/fs/xfs/libxfs/xfs_fs.h
+@@ -422,6 +422,7 @@ struct xfs_bulkstat {
+ #define XFS_BS_SICK_SYMLINK	(1 << 6)  /* symbolic link remote target */
+ #define XFS_BS_SICK_PARENT	(1 << 7)  /* parent pointers */
+ #define XFS_BS_SICK_DIRTREE	(1 << 8)  /* directory tree structure */
++#define XFS_BS_SICK_FSVERITY	(1 << 9)  /* fsverity metadata */
+ 
+ /*
+  * Project quota id helpers (previously projid was 16bit only
+diff --git a/fs/xfs/libxfs/xfs_health.h b/fs/xfs/libxfs/xfs_health.h
+index 1d45cf5789e8..932b447190da 100644
+--- a/fs/xfs/libxfs/xfs_health.h
++++ b/fs/xfs/libxfs/xfs_health.h
+@@ -104,6 +104,7 @@ struct xfs_rtgroup;
+ /* Don't propagate sick status to ag health summary during inactivation */
+ #define XFS_SICK_INO_FORGET	(1 << 12)
+ #define XFS_SICK_INO_DIRTREE	(1 << 13)  /* directory tree structure */
++#define XFS_SICK_INO_FSVERITY	(1 << 14)  /* fsverity metadata */
+ 
+ /* Primary evidence of health problems in a given group. */
+ #define XFS_SICK_FS_PRIMARY	(XFS_SICK_FS_COUNTERS | \
+@@ -140,7 +141,8 @@ struct xfs_rtgroup;
+ 				 XFS_SICK_INO_XATTR | \
+ 				 XFS_SICK_INO_SYMLINK | \
+ 				 XFS_SICK_INO_PARENT | \
+-				 XFS_SICK_INO_DIRTREE)
++				 XFS_SICK_INO_DIRTREE | \
++				 XFS_SICK_INO_FSVERITY)
+ 
+ #define XFS_SICK_INO_ZAPPED	(XFS_SICK_INO_BMBTD_ZAPPED | \
+ 				 XFS_SICK_INO_BMBTA_ZAPPED | \
+diff --git a/fs/xfs/scrub/inode.c b/fs/xfs/scrub/inode.c
+index ebbe11d67c29..e16b2910f3ab 100644
+--- a/fs/xfs/scrub/inode.c
++++ b/fs/xfs/scrub/inode.c
+@@ -21,11 +21,15 @@
+ #include "xfs_rmap.h"
  #include "xfs_bmap_util.h"
- #include "xfs_rtrefcount_btree.h"
+ #include "xfs_rtbitmap.h"
 +#include "xfs_health.h"
  #include "scrub/scrub.h"
  #include "scrub/common.h"
+ #include "scrub/btree.h"
  #include "scrub/trace.h"
-@@ -45,6 +46,8 @@
- #include "scrub/health.h"
- #include "scrub/tempfile.h"
- 
+ #include "scrub/repair.h"
++#include "scrub/health.h"
++
 +#include <linux/fsverity.h>
-+
- /* Common code for the metadata scrubbers. */
  
- /*
-@@ -1765,3 +1768,87 @@ xchk_inode_count_blocks(
- 	return xfs_bmap_count_blocks(sc->tp, sc->ip, whichfork, nextents,
- 			count);
- }
-+
-+/*
-+ * If this inode has S_VERITY set on it, read the verity info and record in
-+ * sc->verity_state whether activation failed and why.
-+ *
-+ * - ENODATA: the data fork was read successfully, but nothing is mapped past
-+ *   EOF
-+ * - EFSCORRUPTED: the data fork mappings could not be loaded
-+ * - EINVAL, EMSGSIZE, ERANGE, EBADMSG: the descriptor was read and is
-+ *   invalid. EBADMSG is also EFSBADCRC for a bad bmbt block checksum, so the
-+ *   sickness check below catches that case.
-+ * - EFBIG, EOPNOTSUPP, EPERM, ENOKEY, EKEYREJECTED, EKEYEXPIRED,
-+ *   EKEYREVOKED, ENOPKG: this kernel cannot handle the file (too large for
-+ *   the page size or 32-bit page cache, unsupported block size) or the
-+ *   signature policy or keyring rejects it.
-+ *
-+ * If the data fork is damaged, we cannot tell if the verity metadata is bad,
-+ * and we must not disable fsverity because the post-EOF Merkle tree could not
-+ * be freed.
-+ *
-+ * Callers must hold the IOLOCK and must not hold the ILOCK or a transaction.
-+ */
-+int
-+xchk_inode_setup_verity(
-+	struct xfs_scrub	*sc)
-+{
-+	struct inode		*inode = VFS_I(sc->ip);
-+	int			error;
-+
-+	sc->verity_state = XCHK_VERITY_OK;
-+
-+	if (!S_ISREG(inode->i_mode) || xfs_is_internal_inode(sc->ip))
-+		return 0;
-+
-+	if (!fsverity_active(inode))
-+		return 0;
-+
-+	error = fsverity_ensure_verity_info(inode);
-+	switch (error) {
-+	case 0:
-+		/* fsverity is active */
-+		return 0;
-+	case -EFSCORRUPTED:
-+		sc->verity_state = XCHK_VERITY_BAD_FORK;
-+		return 0;
-+	case -EFBIG:
-+	case -EOPNOTSUPP:
-+	case -EPERM:
-+	case -ENOKEY:
-+	case -EKEYREJECTED:
-+	case -EKEYEXPIRED:
-+	case -EKEYREVOKED:
-+	case -ENOPKG:
-+		sc->verity_state = XCHK_VERITY_UNCHECKED;
-+		return 0;
-+	case -ENODATA:
-+	case -EINVAL:
-+	case -EMSGSIZE:
-+	case -ERANGE:
-+	case -EBADMSG:
-+		if (xfs_inode_has_sickness(sc->ip, XFS_SICK_INO_BMBTD |
-+						   XFS_SICK_INO_BMBTD_ZAPPED)) {
-+			sc->verity_state = XCHK_VERITY_BAD_FORK;
-+		} else {
-+			sc->verity_state = XCHK_VERITY_BAD_DESC;
-+
-+			/*
-+			 * Repair will free the Merkle tree, invalidate them or
-+			 * they would sit over a hole.
-+			 * Scrub teardown releases the MMAPLOCK.
-+			 */
-+			if (xchk_could_repair(sc)) {
-+				xchk_ilock(sc, XFS_MMAPLOCK_EXCL);
-+				truncate_inode_pages(inode->i_mapping,
-+						     XFS_ISIZE(sc->ip));
-+			}
-+		}
-+		return 0;
-+	default:
-+		/* runtime errors */
-+		return error;
-+	}
-+	return 0;
-+}
-diff --git a/fs/xfs/scrub/common.h b/fs/xfs/scrub/common.h
-index 181028f0c655..3507073e44f3 100644
---- a/fs/xfs/scrub/common.h
-+++ b/fs/xfs/scrub/common.h
-@@ -261,6 +261,7 @@ int xchk_inode_is_allocated(struct xfs_scrub *sc, xfs_agino_t agino,
- 		bool *inuse);
- int xchk_inode_count_blocks(struct xfs_scrub *sc, int whichfork,
- 		xfs_extnum_t *nextents, xfs_filblks_t *count);
-+int xchk_inode_setup_verity(struct xfs_scrub *sc);
+ /* Prepare the attached inode for scrubbing. */
+ static inline int
+@@ -867,6 +871,19 @@ xchk_inode(
+ 	if (sc->verity_state == XCHK_VERITY_UNCHECKED)
+ 		xchk_ino_set_warning(sc, sc->sm->sm_ino);
  
- bool xchk_inode_is_dirtree_root(const struct xfs_inode *ip);
- bool xchk_inode_is_sb_rooted(const struct xfs_inode *ip);
-diff --git a/fs/xfs/scrub/inode.c b/fs/xfs/scrub/inode.c
-index bb8d2bc008e0..ebbe11d67c29 100644
---- a/fs/xfs/scrub/inode.c
-+++ b/fs/xfs/scrub/inode.c
-@@ -36,6 +36,10 @@ xchk_prepare_iscrub(
- 
- 	xchk_ilock(sc, XFS_IOLOCK_EXCL);
- 
-+	error = xchk_inode_setup_verity(sc);
-+	if (error)
-+		return error;
-+
- 	error = xchk_trans_alloc(sc, 0);
- 	if (error)
- 		return error;
-@@ -101,6 +105,8 @@ xchk_setup_inode(
- 	if (xchk_need_intent_drain(sc))
- 		xchk_fsgates_enable(sc, XCHK_FSGATES_DRAIN);
- 
-+	sc->verity_state = XCHK_VERITY_OK;
-+
- 	/* We want to scan the opened inode, so lock it and exit. */
- 	if (sc->sm->sm_ino == 0 || sc->sm->sm_ino == I_INO(ip_in)) {
- 		error = xchk_install_live_inode(sc, ip_in);
-@@ -388,6 +394,28 @@ xchk_inode_flags2(
- 	if ((flags2 & XFS_DIFLAG2_NREXT64) && !xfs_has_large_extent_counts(mp))
- 		goto bad;
- 
-+	/* no verity iflag without the filesystem feature or on non-files */
-+	if ((flags2 & XFS_DIFLAG2_VERITY) &&
-+	    (!xfs_has_verity(mp) || !S_ISREG(mode)))
-+		goto bad;
-+
-+	/* no verity iflag on metadata inodes */
-+	if ((flags2 & XFS_DIFLAG2_VERITY) && xfs_is_internal_inode(sc->ip))
-+		goto bad;
-+
-+	/* verity and DAX do not mix */
-+	if ((flags2 & XFS_DIFLAG2_VERITY) && (flags2 & XFS_DIFLAG2_DAX))
-+		goto bad;
-+
 +	/*
-+	 * no verity iflag on realtime files that cannot support it, i.e.
-+	 * zoned files and files with a realtime allocation unit larger
-+	 * than a filesystem block
++	 * If this is (or was) a verity inode, record that we checked its
++	 * verity state and clear any stale sickness.  After repair zaps
++	 * verity, S_VERITY is gone, so the sick bit is what tells us that
++	 * there is a stale health flag to clear.  Don't touch non-verity
++	 * inodes, and don't clear the sick bit while we cannot activate
++	 * fsverity.
 +	 */
-+	if ((flags2 & XFS_DIFLAG2_VERITY) && (flags & XFS_DIFLAG_REALTIME) &&
-+	    (xfs_has_zoned(mp) || mp->m_sb.sb_rextsize > 1))
-+		goto bad;
-+
- 	return;
- bad:
- 	xchk_ino_set_corrupt(sc, ino);
-@@ -833,6 +861,12 @@ xchk_inode(
- 	if (S_ISREG(VFS_I(sc->ip)->i_mode))
- 		xchk_inode_check_reflink_iflag(sc, I_INO(sc->ip));
- 
-+	if (sc->verity_state == XCHK_VERITY_BAD_DESC)
-+		xchk_ino_set_corrupt(sc, sc->sm->sm_ino);
-+
-+	if (sc->verity_state == XCHK_VERITY_UNCHECKED)
-+		xchk_ino_set_warning(sc, sc->sm->sm_ino);
++	if (sc->verity_state == XCHK_VERITY_OK &&
++	    (fsverity_active(VFS_I(sc->ip)) ||
++	     xfs_inode_has_sickness(sc->ip, XFS_SICK_INO_FSVERITY)))
++		xchk_mark_healthy_if_clean(sc, XFS_SICK_INO_FSVERITY);
 +
  	xchk_inode_check_unlinked(sc);
  
  	xchk_inode_xref(sc, I_INO(sc->ip), &di);
-diff --git a/fs/xfs/scrub/inode_repair.c b/fs/xfs/scrub/inode_repair.c
-index a9ccf763c059..88340f9da9a2 100644
---- a/fs/xfs/scrub/inode_repair.c
-+++ b/fs/xfs/scrub/inode_repair.c
-@@ -90,6 +90,11 @@
-  *   fork data is inconsistent.  It is necessary to run the bmapbtd or bmapbta
-  *   repair functions to recover the space mapping.
-  *
-+ * - fsverity is disabled and the Merkle tree is freed if the verity metadata
-+ *   cannot be activated.  If the data fork is damaged, fsverity is left
-+ *   enabled so that the bmapbtd repair reattaches the post-EOF Merkle tree to
-+ *   a verity file; the verity metadata is checked again afterwards.
-+ *
-  * - ACLs will not be recovered if the attr fork is zapped or the extended
-  *   attribute structure itself requires salvaging.
-  *
-@@ -136,6 +141,13 @@ struct xrep_inode {
- 	/* Must we remove all access from this file? */
- 	bool			zap_acls;
+diff --git a/fs/xfs/xfs_fsverity.c b/fs/xfs/xfs_fsverity.c
+index 5a6779ba00cf..b94be575253e 100644
+--- a/fs/xfs/xfs_fsverity.c
++++ b/fs/xfs/xfs_fsverity.c
+@@ -165,8 +165,10 @@ xfs_fsverity_get_descriptor(
+ 	if (error)
+ 		return error;
  
-+	/*
-+	 * Did we have to clear the fsverity flag while repairing the ondisk
-+	 * inode?  If so, free the orphaned Merkle tree after reloading the
-+	 * inode.
-+	 */
-+	bool			zap_verity;
-+
- 	/* Inode scanner to see if we can find the ftype from dirents */
- 	struct xchk_iscan	ftype_iscan;
- 	uint8_t			alleged_ftype;
-@@ -542,14 +554,15 @@ xrep_dinode_nlinks(
- /* Fix any conflicting flags that the verifiers complain about. */
- STATIC void
- xrep_dinode_flags(
--	struct xfs_scrub	*sc,
--	struct xfs_dinode	*dip,
--	bool			isrt)
-+	struct xrep_inode	*ri,
-+	struct xfs_dinode	*dip)
- {
-+	struct xfs_scrub	*sc = ri->sc;
- 	struct xfs_mount	*mp = sc->mp;
- 	uint64_t		flags2 = be64_to_cpu(dip->di_flags2);
- 	uint16_t		flags = be16_to_cpu(dip->di_flags);
- 	uint16_t		mode = be16_to_cpu(dip->di_mode);
-+	bool			isrt = ri->rt_extents > 0;
+-	if (is_empty)
++	if (is_empty) {
++		xfs_inode_mark_sick(ip, XFS_SICK_INO_FSVERITY);
+ 		return -ENODATA;
++	}
  
- 	trace_xrep_dinode_flags(sc, dip);
+ 	/*
+ 	 * Make sure we can open large file on a 32-bit kernel
+@@ -180,8 +182,10 @@ xfs_fsverity_get_descriptor(
  
-@@ -589,6 +602,22 @@ xrep_dinode_flags(
- 		}
- 	}
+ 	last_block_offset =
+ 		XFS_FSB_TO_B(mp, rec.br_startoff + rec.br_blockcount);
+-	if (last_block_offset <= xfs_fsverity_metadata_offset(ip))
++	if (last_block_offset <= xfs_fsverity_metadata_offset(ip)) {
++		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
+ 		return -ENODATA;
++	}
  
-+	if (!xfs_has_verity(mp) || !S_ISREG(mode) ||
-+	    (flags2 & XFS_DIFLAG2_METADATA) ||
-+	    xfs_is_sb_inum(mp, sc->sm->sm_ino))
-+		flags2 &= ~XFS_DIFLAG2_VERITY;
-+
-+	/*
-+	 * The realtime flag cannot be cleared here because the file's data
-+	 * is already stored on the realtime device, so the fsverity flag
-+	 * has to go.
-+	 */
-+	if ((flags & XFS_DIFLAG_REALTIME) && (flags2 & XFS_DIFLAG2_VERITY) &&
-+	    (xfs_has_zoned(mp) || mp->m_sb.sb_rextsize > 1)) {
-+		flags2 &= ~XFS_DIFLAG2_VERITY;
-+		ri->zap_verity = true;
+ 	desc_size_pos = last_block_offset - sizeof(__be32);
+ 	error = fsverity_pagecache_read(inode, (char *)&d_desc_size,
+@@ -190,10 +194,15 @@ xfs_fsverity_get_descriptor(
+ 		return error;
+ 
+ 	desc_size = be32_to_cpu(d_desc_size);
+-	if (XFS_IS_CORRUPT(mp, desc_size > FS_VERITY_MAX_DESCRIPTOR_SIZE))
++	if (XFS_IS_CORRUPT(mp, desc_size > FS_VERITY_MAX_DESCRIPTOR_SIZE)) {
++		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
+ 		return -ERANGE;
+-	if (XFS_IS_CORRUPT(mp, desc_size > desc_size_pos))
 +	}
 +
- 	dip->di_flags = cpu_to_be16(flags);
- 	dip->di_flags2 = cpu_to_be64(flags2);
- }
-@@ -665,6 +694,17 @@ xrep_dinode_size(
- 	case S_IFREG:
- 		/* Regular files can't be larger than 2^63-1 bytes. */
- 		dip->di_size = cpu_to_be64(size & ~(1ULL << 63));
-+
-+		/*
-+		 * A verity inode with an impossible size cannot have valid
-+		 * metadata.  Clear the flag so that iget can succeed, and let
-+		 * xrep_inode_verity free the orphaned metadata.
-+		 */
-+		if ((be64_to_cpu(dip->di_flags2) & XFS_DIFLAG2_VERITY) &&
-+		    be64_to_cpu(dip->di_size) > XFS_FSVERITY_MAX_DI_SIZE) {
-+			dip->di_flags2 &= cpu_to_be64(~XFS_DIFLAG2_VERITY);
-+			ri->zap_verity = true;
-+		}
- 		break;
- 	case S_IFLNK:
- 		/*
-@@ -1621,7 +1661,7 @@ xrep_dinode_core(
- 	if (iget_error)
- 		goto write;
- 	xrep_dinode_nlinks(dip);
--	xrep_dinode_flags(sc, dip, ri->rt_extents > 0);
-+	xrep_dinode_flags(ri, dip);
- 	xrep_dinode_size(ri, dip);
- 	xrep_dinode_extsize_hints(sc, dip);
- 	xrep_dinode_zap_forks(ri, dip);
-@@ -1659,17 +1699,22 @@ xrep_dinode_core(
- 	if (iget_error)
- 		return iget_error;
- 
--	error = xchk_trans_alloc(sc, 0);
--	if (error)
--		return error;
--
--	error = xrep_ino_dqattach(sc);
--	if (error)
--		return error;
--
--	xchk_ilock(sc, XFS_ILOCK_EXCL);
- 	if (ri->ino_sick_mask)
- 		xfs_inode_mark_sick(sc->ip, ri->ino_sick_mask);
-+
-+	error = xchk_inode_setup_verity(sc);
-+	if (error)
-+		return error;
-+
-+	error = xchk_trans_alloc(sc, 0);
-+	if (error)
-+		return error;
-+
-+	error = xrep_ino_dqattach(sc);
-+	if (error)
-+		return error;
-+
-+	xchk_ilock(sc, XFS_ILOCK_EXCL);
- 	return 0;
- }
- 
-@@ -1890,9 +1935,26 @@ xrep_inode_flags(
- 	if (!xfs_has_reflink(sc->mp) || !S_ISREG(mode))
- 		sc->ip->i_diflags2 &= ~XFS_DIFLAG2_REFLINK;
- 
-+	/*
-+	 * fsverity only applies to regular user files; these inodes should not
-+	 * have a Merkle tree
-+	 */
-+	if (!S_ISREG(mode) || xfs_is_internal_inode(sc->ip)) {
-+		sc->ip->i_diflags2 &= ~XFS_DIFLAG2_VERITY;
-+		inode_set_flags(VFS_I(sc->ip), 0, S_VERITY);
++	if (XFS_IS_CORRUPT(mp, desc_size > desc_size_pos)) {
++		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
+ 		return -ERANGE;
 +	}
-+
- 	/* DAX only applies to files and dirs. */
- 	if (!(S_ISREG(mode) || S_ISDIR(mode)))
- 		sc->ip->i_diflags2 &= ~XFS_DIFLAG2_DAX;
-+
-+	/*
-+	 * DAX and fsverity do not mix.  Verity flags with bad verity metadata
-+	 * were already cleared by xrep_inode_verity, so any remaining verity
-+	 * flag is either valid or waiting for the data fork to be repaired.
-+	 */
-+	if (sc->ip->i_diflags2 & XFS_DIFLAG2_VERITY)
-+		sc->ip->i_diflags2 &= ~XFS_DIFLAG2_DAX;
- }
  
- /*
-@@ -2198,6 +2260,71 @@ xrep_inode_reset_dquots(
- # define xrep_inode_reset_dquots(sc)		(0)
- #endif
+ 	if (!buf_size)
+ 		return desc_size;
+@@ -202,8 +211,10 @@ xfs_fsverity_get_descriptor(
+ 		return -ERANGE;
  
-+STATIC int
-+xrep_inode_clear_verity(
-+	struct xfs_scrub	*sc)
-+{
-+	sc->ip->i_diflags2 &= ~XFS_DIFLAG2_VERITY;
-+	inode_set_flags(VFS_I(sc->ip), 0, S_VERITY);
-+
-+	xfs_trans_log_inode(sc->tp, sc->ip, XFS_ILOG_CORE);
-+	return xrep_roll_trans(sc);
-+}
-+
-+STATIC int
-+xrep_inode_zap_verity(
-+	struct xfs_scrub	*sc)
-+{
-+	struct xfs_mount	*mp = sc->mp;
-+	int			error;
-+
-+	if (S_ISREG(VFS_I(sc->ip)->i_mode) && !xfs_is_internal_inode(sc->ip)) {
-+		error = xfs_bunmapi_range(&sc->tp, sc->ip, 0,
-+				XFS_B_TO_FSB(mp, XFS_ISIZE(sc->ip)),
-+				XFS_MAX_FILEOFF);
-+		if (error)
-+			return error;
+ 	desc_pos = round_down(desc_size_pos - desc_size, blocksize);
+-	if (desc_pos < xfs_fsverity_metadata_offset(ip))
++	if (desc_pos < xfs_fsverity_metadata_offset(ip)) {
++		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
+ 		return -ERANGE;
 +	}
-+
-+	return xrep_inode_clear_verity(sc);
-+}
-+
-+static inline bool
-+xrep_inode_can_unmap_verity(
-+	struct xfs_scrub	*sc,
-+	struct xrep_inode	*ri)
-+{
-+	if (xfs_inode_has_bigrtalloc(sc->ip))
-+		return false;
-+	if (ri->ino_sick_mask & XFS_SICK_INO_BMBTD_ZAPPED)
-+		return false;
-+	if (xfs_inode_has_sickness(sc->ip, XFS_SICK_INO_BMBTD |
-+					   XFS_SICK_INO_BMBTD_ZAPPED))
-+		return false;
-+	return xfs_iread_extents(sc->tp, sc->ip, XFS_DATA_FORK) == 0;
-+}
-+
-+STATIC int
-+xrep_inode_verity(
-+	struct xfs_scrub	*sc)
-+{
-+	struct xrep_inode	*ri = sc->buf;
-+
-+	/* xchk_inode_setup_verity dropped the Merkle trees in page cache */
-+	if (sc->verity_state == XCHK_VERITY_BAD_DESC)
-+		return xrep_inode_zap_verity(sc);
-+
-+	if (ri && ri->zap_verity) {
-+		if (!xrep_inode_can_unmap_verity(sc, ri)) {
-+			xfs_inode_set_eofblocks_tag(sc->ip);
-+			return xrep_inode_clear_verity(sc);
-+		}
-+		return xrep_inode_zap_verity(sc);
-+	}
-+
-+	return 0;
-+}
-+
- /* Repair an inode's fields. */
- int
- xrep_inode(
-@@ -2232,6 +2359,10 @@ xrep_inode(
  
- 	xfs_trans_ijoin(sc->tp, sc->ip, 0);
- 
-+	error = xrep_inode_verity(sc);
-+	if (error)
-+		return error;
-+
- 	/* If we found corruption of any kind, try to fix it. */
- 	if ((sc->sm->sm_flags & XFS_SCRUB_OFLAG_CORRUPT) ||
- 	    (sc->sm->sm_flags & XFS_SCRUB_OFLAG_XCORRUPT)) {
-diff --git a/fs/xfs/scrub/scrub.h b/fs/xfs/scrub/scrub.h
-index b093945f3631..8b809aed82fe 100644
---- a/fs/xfs/scrub/scrub.h
-+++ b/fs/xfs/scrub/scrub.h
-@@ -132,6 +132,14 @@ struct xchk_rt {
- 	struct xfs_btree_cur	*refc_cur;
+ 	error = fsverity_pagecache_read(inode, buf, desc_size, desc_pos);
+ 	if (error)
+diff --git a/fs/xfs/xfs_health.c b/fs/xfs/xfs_health.c
+index 239b843e83d4..be66760fb120 100644
+--- a/fs/xfs/xfs_health.c
++++ b/fs/xfs/xfs_health.c
+@@ -625,6 +625,7 @@ static const struct ioctl_sick_map ino_map[] = {
+ 	{ XFS_SICK_INO_DIR_ZAPPED,	XFS_BS_SICK_DIR },
+ 	{ XFS_SICK_INO_SYMLINK_ZAPPED,	XFS_BS_SICK_SYMLINK },
+ 	{ XFS_SICK_INO_DIRTREE,	XFS_BS_SICK_DIRTREE },
++	{ XFS_SICK_INO_FSVERITY,	XFS_BS_SICK_FSVERITY },
  };
  
-+/* fsverity state on inode */
-+enum xchk_verity_state {
-+	XCHK_VERITY_OK = 0,	/* not a verity file, or activation worked */
-+	XCHK_VERITY_BAD_DESC,	/* verity metadata is bad or missing */
-+	XCHK_VERITY_BAD_FORK,	/* data fork is damaged, can't judge verity */
-+	XCHK_VERITY_UNCHECKED,	/* this kernel can't validate verity metadata */
-+};
-+
- struct xfs_scrub {
- 	/* General scrub state. */
- 	struct xfs_mount		*mp;
-@@ -194,6 +202,9 @@ struct xfs_scrub {
- 	 */
- 	unsigned int			healthy_mask;
- 
-+	/* fsverity activation state of the inode being scrubbed. */
-+	enum xchk_verity_state		verity_state;
-+
- 	/* next time we want to cond_resched() */
- 	struct xchk_relax		relax;
- 
+ /* Fill out bulkstat health info. */
 -- 
 2.54.0
 
