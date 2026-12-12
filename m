@@ -1,84 +1,82 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B76606A31A
-	for <linux-f2fs-devel@archiver.kernel.org>; Sat, 12 Dec 2026 10:23:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF3A606A31A
+	for <linux-f2fs-devel@archiver.kernel.org>; Sat, 12 Dec 2026 16:39:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=lbLDvy6s;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=YkzHWNKu;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Qc8lQAZ1;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnTgk72f
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=gpKKSC/i;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Ucz0rHS0;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=mlb2ye1e;
+	dkim=neutral header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=WlhvSvt1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:MIME-Version:Message-ID:Date:To:Sender:
+	List-Unsubscribe:List-Id:Subject:Mime-Version:Message-Id:Date:To:Sender:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MaxsAiRhUbR95kE1b6yLtOdZJfuN/jOPE3XZLFwyK1k=; b=lbLDvy6sdpk9Ms86JWDRJdf/hu
-	96/EWQlAKM8kSU8tgymuxyKZMQ/Qt5T+IUNcYbgppuTp1gmXUkpzHxbiiZys5y0Thkc4FbdUnkinx
-	TN97wfqMq+W2+3iBvMs3eCtMrxdIjPurTuSTMRCY0LD81sLU/eQ10KtrM9dbeD/qm4p0=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=8c0ZL7n2EDhWvSTd/2eNyt+u/MrGMgobhMu6lZHdPjI=; b=gpKKSC/ihPbPbs1WV5ogjJubsk
+	qnplmspsEPZV1clAoheh97RjZNgJ5ghkpXPqMEXERxdn48i8FN/D+8IlrFVhV8glgdF67lZ9O2Iv8
+	qguv+nJPOsbGx52KijSO53RKa7Y5+6W6aofTekqTR1h/6KZW/+u9YHZSC5l+gRPTXyi4=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xcKGG-000000002rw-2lg1;
-	Sat, 12 Dec 2026 10:23:28 +0000
+	id 1xcQ7c-000000007qQ-3s69;
+	Sat, 12 Dec 2026 16:38:56 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xcKGG-000000002ro-1RYg
+ (envelope-from <luojiahao.fs@bytedance.com>)
+ id 1xcQ7E-000000007p4-31Aa
  for linux-f2fs-devel@lists.sourceforge.net;
- Sat, 12 Dec 2026 10:23:28 +0000
+ Sat, 12 Dec 2026 16:38:32 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-ID:
- Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+ d=sourceforge.net; s=x; h=From:Mime-Version:Subject:Cc:Message-Id:Date:
+ Content-Type:Content-Transfer-Encoding:To:Sender:Reply-To:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=AhoDVssUlpoCZRBjM/ReP44EPb4wqtQAZv6SgGlMhq4=; b=YkzHWNKuFEo2kZlCY4sm6Xciql
- y5pbUyX1KVZMWSbAhYRWjMXjgvQZVVrmJcxxdIF8NhTYyCHhu8wATQGX3bcF64JpOu9NFIPJEBDgL
- 0m+XXH6AZRZOgYCd9boNuGRz2f3HqoZ+8F3ov51Ja0nsQwTRh/esZ/iaTVlpQXkRV1hE=;
+ bh=GjFkmap4LYUhUMQRxH+Bg+UNE2+NKl6vptx1iZvqfag=; b=Ucz0rHS0AvYm9kDSXM39UWaVrX
+ LCz7g1vF6dsZ6ziveD2y+2h9piDATAjOqXoryYHk7glnioixDxiKMnE0JPD2RzkapJEebyMteBe4d
+ oURiVzRvYd/zTOzmFoUnY6Cs4j1B83+HdRBqf75Gurh+NBGBL94y9XTGG6x2um3Zipjg=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
- ;
- h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From
- :Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
- Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
- References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
- List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=AhoDVssUlpoCZRBjM/ReP44EPb4wqtQAZv6SgGlMhq4=; b=Qc8lQAZ1aUB0LdK2Zm3SRiFgxk
- N+e/4PuKiqLGiqq7aOK/aj6UrI5PrQPFN5m+ltlySLB6dmJSa+GPqyLkJq91IUQfVEANztTA3br0P
- xmCkgDn3XhKtTD0fNxQApNe2M6c2psv0iNDWh0MdkWSU2tgTCNiX2ut6kNydcbWwZY+U=;
-Received: from tor.source.kernel.org ([172.105.4.254])
+ ; h=From:Mime-Version:Subject:Cc:Message-Id:Date:Content-Type:
+ Content-Transfer-Encoding:To:Sender:Reply-To:Content-ID:Content-Description:
+ Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+ In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+ bh=GjFkmap4LYUhUMQRxH+Bg+UNE2+NKl6vptx1iZvqfag=; b=mlb2ye1ep5YyPxy40SB0DzHC3w
+ CkbY1jTQBtMm3Qa41nW1H88HNPWR0eiXGcSpN6AAzMMstBF9iO6tjQe8ZOVR2GNbN7/pUM8x4WMLR
+ ZnDUM3m0BzHlN5J1v150QYE2QPLLSwzIf2o70iQcwPYMHsTUbqTEnNnI8JQ7xFWmjSsY=;
+Received: from va-1-114.ptr.blmpb.com ([209.127.230.114])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
- (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xcKGF-000000005oo-3nMf
+ (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
+ id 1xcQ7D-0000000057t-0wKa
  for linux-f2fs-devel@lists.sourceforge.net;
- Sat, 12 Dec 2026 10:23:28 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3BBFB60126
- for <linux-f2fs-devel@lists.sourceforge.net>;
- Sat, 12 Dec 2026 10:23:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7C031F01562;
- Sat, 12 Dec 2026 10:23:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797071001;
- bh=AhoDVssUlpoCZRBjM/ReP44EPb4wqtQAZv6SgGlMhq4=;
- h=From:To:Cc:Subject:Date;
- b=mnTgk72fCy4tG8I4+8TU34WmjXEEVpOkvMrqNqgCQpqfaWcefVV41uFWKxlKHb3Oa
- R2IfxBMM+VpJYtG7guxh2zmBt10YAqkrrNTf5gFndZzAq+ZpsG+xNqDdgooa3cxz+D
- nFLGHxw0nW0fhpkOz2ZNBmObyThtD/NEycbO/AktZ5ouBRIyTtDvcFSNDoSEMU3Va1
- aFN0BtPP+N+I+j3KDP99mhQkiuoWwAWh9dmd45njqpK2jqBjjd7hXu8gYbqwUNTfJ9
- C9oTrczFmuAYHLq4xeY6QJ23CghS5szARZkmpzThZfzu5Nxd8HF/bwM3E9Jj2QG7lC
- QyLTF+f4LSnXg==
-To: jaegeuk@kernel.org
-Date: Sat, 12 Dec 2026 18:22:55 +0800
-Message-ID: <20261212102255.1236734-1-chao@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+ Sat, 12 Dec 2026 16:38:32 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797093501; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=GjFkmap4LYUhUMQRxH+Bg+UNE2+NKl6vptx1iZvqfag=;
+ b=WlhvSvt10SCvbPvkxcXNARjbCvYF/l7hGN5R7+7Gd9xdasbos5/myazfZK4cdZymjfGeKZ
+ cVnWZgwzvsKgpzQLkrlqYVRyUGw1WBP+BjT3PaH4ntADqgDRje829eN4ZxBFshSUuFHmCr
+ 8KGKebGptsuoGwmTm5L5tWG03EkDoziOX6KTdsNTYmdo0isjIHodA0Aki1PNtfIoQDVEwu
+ omp2Wpo/SXycidLW0OYUb7df235k73C9ji4aijWI6CdZgXrd+UUxQyYHNnWa5lJKeyc2YB
+ YR3Yl2LC7m+nlFe0/ejey4+c/r6Nuh/98zvLfeHe8hxwl47IjCpHn75HPoA8mQ==
+To: <jaegeuk@kernel.org>, <chao@kernel.org>, 
+ <linux-f2fs-devel@lists.sourceforge.net>
+X-Lms-Return-Path: <lba+26b1d787b+63e604+lists.sourceforge.net+luojiahao.fs@bytedance.com>
+Date: Sun, 13 Dec 2026 00:37:56 +0800
+Message-Id: <20261212163756.2906324-1-luojiahao.fs@bytedance.com>
+X-Mailer: git-send-email 2.20.1
+X-Original-From: Jiahao Luo <luojiahao.fs@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Mime-Version: 1.0
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xcKGF-000000005oo-3nMf
-Subject: [f2fs-dev] [PATCH] f2fs: fix to add missing trace_f2fs_writepage()
+X-Headers-End: 1xcQ7D-0000000057t-0wKa
+Subject: [f2fs-dev] [PATCH] f2fs: reject fallocate() on compressed files
+ with released blocks
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -88,10 +86,10 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: Chao Yu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: Chao Yu <chao@kernel.org>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net
+From: Jiahao Luo via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
+Reply-To: Jiahao Luo <luojiahao.fs@bytedance.com>
+Cc: Jiahao Luo <luojiahao.fs@bytedance.com>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -101,34 +99,62 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chao Yu <chao@kernel.org>
+F2FS_IOC_RELEASE_COMPRESS_BLOCKS gives up the blocks reserved for the
+clusters of a compressed file and marks the inode with
+FI_COMPRESS_RELEASED, so that the reservation can be restored later with
+F2FS_IOC_RESERVE_COMPRESS_BLOCKS.
 
-We missed to add trace_f2fs_writepage() in f2fs_write_cache_folios(), fix
-to add it.
+fallocate() is still allowed on such a file.  Its preallocation path
+reserves every NULL_ADDR block in range, including those inside the
+released clusters, without the accounting that the release and reserve
+ioctls maintain.  After
 
+    fd = open(file, O_RDWR);
+    ioctl(fd, F2FS_IOC_RELEASE_COMPRESS_BLOCKS, &count);
+    fallocate(fd, 0, 0, size);
+    ioctl(fd, F2FS_IOC_RESERVE_COMPRESS_BLOCKS, &count);
+
+a file of four clusters that saved 12 blocks is left with
+i_compr_blocks = 0, the reserve ioctl reports 0 reserved blocks, and a
+second release fails with -EPERM, although the clusters are still
+compressed.  The counts only recover once every cluster has been
+rewritten.
+
+Writes and mmap writes already refuse released compressed files, and
+f2fs_setattr() refuses unaligned truncation on them for the same
+reason.  Refuse fallocate() as well.
+
+Fixes: c61404153eb6 ("f2fs: introduce FI_COMPRESS_RELEASED instead of using IMMUTABLE bit")
 Cc: stable@vger.kernel.org
-Fixes: ea3356a5f783 ("f2fs: support large folio writeback")
-Signed-off-by: Chao Yu <chao@kernel.org>
+Signed-off-by: Jiahao Luo <luojiahao.fs@bytedance.com>
 ---
- fs/f2fs/data.c | 2 ++
- 1 file changed, 2 insertions(+)
+ fs/f2fs/file.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index 9e929ed1a04b..4044e05f1ee5 100644
---- a/fs/f2fs/data.c
-+++ b/fs/f2fs/data.c
-@@ -4875,6 +4875,8 @@ static int f2fs_write_cache_folios(struct address_space *mapping,
- 				goto retry_out;
- 		}
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index 6993c3016235..ccc806660954 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -2368,6 +2368,17 @@ static long f2fs_fallocate(struct file *file, int mode,
+ 		goto out;
+ 	}
  
-+		trace_f2fs_writepage(folio, DATA);
++	/*
++	 * A released compressed file has given up the blocks reserved for its
++	 * clusters.  Preallocating into it reserves blocks in those clusters
++	 * without the accounting F2FS_IOC_RESERVE_COMPRESS_BLOCKS maintains,
++	 * leaving i_compr_blocks stale, so refuse it like a write.
++	 */
++	if (is_inode_flag_set(inode, FI_COMPRESS_RELEASED)) {
++		ret = -EOPNOTSUPP;
++		goto out;
++	}
 +
- 		/*
- 		 * Checked after the retry block, so that it also covers cp_error
- 		 * being set while the folio lock was dropped for f2fs_balance_fs()
+ 	ret = file_modified(file);
+ 	if (ret)
+ 		goto out;
 -- 
-2.49.0
-
+2.20.1
 
 
 _______________________________________________
