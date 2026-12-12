@@ -1,87 +1,84 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37356606A31A
-	for <linux-f2fs-devel@archiver.kernel.org>; Sat, 12 Dec 2026 10:17:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B76606A31A
+	for <linux-f2fs-devel@archiver.kernel.org>; Sat, 12 Dec 2026 10:23:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=BfJOSUBW;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=FAXC7XaJ;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=S5z8ZMCA;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLIPtIse
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=lbLDvy6s;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=YkzHWNKu;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Qc8lQAZ1;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnTgk72f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=Content-Type:Content-Transfer-Encoding:Cc:
+	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:In-Reply-To:References:To:MIME-Version:Date:
-	Message-ID:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cetY6gIMOkv+Tkx7Ta9WE7T4F8ujpUfhHYyFdNW5tqY=; b=BfJOSUBWCoo1ZF
-	jFcTuCAZmOUntElszh/7+ISSQ4jtZLTqD0yQO+lM1ITqnla8wq2F31NOdLLhekVS07oVPmW0epVGk
-	ZY3jr2P29WUq9qo1mCWJ2QTnJFIKdK74UG1Zuq84O0lJlSuFFHr6Mjq5UWPkOGWXFSoGAgZvm0ucN
-	d4k=;
+	List-Unsubscribe:List-Id:Subject:MIME-Version:Message-ID:Date:To:Sender:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=MaxsAiRhUbR95kE1b6yLtOdZJfuN/jOPE3XZLFwyK1k=; b=lbLDvy6sdpk9Ms86JWDRJdf/hu
+	96/EWQlAKM8kSU8tgymuxyKZMQ/Qt5T+IUNcYbgppuTp1gmXUkpzHxbiiZys5y0Thkc4FbdUnkinx
+	TN97wfqMq+W2+3iBvMs3eCtMrxdIjPurTuSTMRCY0LD81sLU/eQ10KtrM9dbeD/qm4p0=;
 Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
 	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xcKAS-000000001Tu-24QA;
-	Sat, 12 Dec 2026 10:17:28 +0000
+	id 1xcKGG-000000002rw-2lg1;
+	Sat, 12 Dec 2026 10:23:28 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xcKAR-000000001Tm-2yUJ
+ (envelope-from <chao@kernel.org>) id 1xcKGG-000000002ro-1RYg
  for linux-f2fs-devel@lists.sourceforge.net;
- Sat, 12 Dec 2026 10:17:27 +0000
+ Sat, 12 Dec 2026 10:23:28 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:
- From:References:To:Subject:Cc:MIME-Version:Date:Message-ID:Sender:Reply-To:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-ID:
+ Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=S4PUJOlW1GnDDv8d6i8LyWwiP9OuBswqOsppyRIJE/4=; b=FAXC7XaJLSz9JmH8VWNLIx0/N+
- 7mUI6/+ge14PhGr//Fj1t1iTwPQwPtw6kgtFjgAqINV5GeobheMdhO+fsDEa62WMu3emZQ94Avp1d
- NTwdU6HPMsj44KMWetTo3DwpQumw5u2H2H8qHsHI1lO9nGy/ek2vDswUaaUiJ+hRYVeg=;
+ bh=AhoDVssUlpoCZRBjM/ReP44EPb4wqtQAZv6SgGlMhq4=; b=YkzHWNKuFEo2kZlCY4sm6Xciql
+ y5pbUyX1KVZMWSbAhYRWjMXjgvQZVVrmJcxxdIF8NhTYyCHhu8wATQGX3bcF64JpOu9NFIPJEBDgL
+ 0m+XXH6AZRZOgYCd9boNuGRz2f3HqoZ+8F3ov51Ja0nsQwTRh/esZ/iaTVlpQXkRV1hE=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:To:
- Subject:Cc:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From
+ :Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+ References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=S4PUJOlW1GnDDv8d6i8LyWwiP9OuBswqOsppyRIJE/4=; b=S5z8ZMCAoH5GvrTIV+BLdIPOhp
- TzXgQrbD2GWSbpWnzN5Y1y6y0VL8Lq/lEBlD1EI+mLYEF4/Tqtra9Z5Mtm3qt/D0BS7OxuPN7qnJy
- MWnor1QhMqI7C9fYxhyreLbWfcNxM6JoydZdnN8RIfB3xAIVSS9K4C4tZWvPVPTrd+o8=;
-Received: from sea.source.kernel.org ([172.234.252.31])
+ bh=AhoDVssUlpoCZRBjM/ReP44EPb4wqtQAZv6SgGlMhq4=; b=Qc8lQAZ1aUB0LdK2Zm3SRiFgxk
+ N+e/4PuKiqLGiqq7aOK/aj6UrI5PrQPFN5m+ltlySLB6dmJSa+GPqyLkJq91IUQfVEANztTA3br0P
+ xmCkgDn3XhKtTD0fNxQApNe2M6c2psv0iNDWh0MdkWSU2tgTCNiX2ut6kNydcbWwZY+U=;
+Received: from tor.source.kernel.org ([172.105.4.254])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xcKAR-000000005S0-1B4z
+ id 1xcKGF-000000005oo-3nMf
  for linux-f2fs-devel@lists.sourceforge.net;
- Sat, 12 Dec 2026 10:17:27 +0000
+ Sat, 12 Dec 2026 10:23:28 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E8AA040F88;
- Sat, 12 Dec 2026 10:17:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA2071F01562;
- Sat, 12 Dec 2026 10:17:20 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3BBFB60126
+ for <linux-f2fs-devel@lists.sourceforge.net>;
+ Sat, 12 Dec 2026 10:23:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7C031F01562;
+ Sat, 12 Dec 2026 10:23:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797070641;
- bh=S4PUJOlW1GnDDv8d6i8LyWwiP9OuBswqOsppyRIJE/4=;
- h=Date:Cc:Subject:To:References:From:In-Reply-To;
- b=iLIPtIseX+Xl46zHFQTAH7VnbxQdQ30H5KxgC566aUwzHGjIxIU07KmRdjKE7XTvH
- 2miv52GUPgA/ZuZPj1CwAwuvgrcSoai1bk1Hyw6T28Zgv3Femojeibgha1OQ4FwwJm
- 6ed0ahi697BDfxgsJujFXQaIlXjRmSX06hT1ihz3AKjglvdmPROSxyfu0z6S0U3FFF
- PhfvhjHv4IVg25If78FfX889R4UmKFXWqeb/ygEfkxCOEbgI/wLurUZXNlJgDaYg2g
- aEQveVQr1bOG0FgRJgQAesm3hX/sYMszVMUuh84auGlEs8dhSYilwH2Xmgic+M1TKE
- NnkpWG+NjHA/g==
-Message-ID: <b3c87ca7-c58f-4b7e-beda-e8712c7cdebb@kernel.org>
-Date: Sat, 12 Dec 2026 18:17:18 +0800
+ s=k20260515; t=1797071001;
+ bh=AhoDVssUlpoCZRBjM/ReP44EPb4wqtQAZv6SgGlMhq4=;
+ h=From:To:Cc:Subject:Date;
+ b=mnTgk72fCy4tG8I4+8TU34WmjXEEVpOkvMrqNqgCQpqfaWcefVV41uFWKxlKHb3Oa
+ R2IfxBMM+VpJYtG7guxh2zmBt10YAqkrrNTf5gFndZzAq+ZpsG+xNqDdgooa3cxz+D
+ nFLGHxw0nW0fhpkOz2ZNBmObyThtD/NEycbO/AktZ5ouBRIyTtDvcFSNDoSEMU3Va1
+ aFN0BtPP+N+I+j3KDP99mhQkiuoWwAWh9dmd45njqpK2jqBjjd7hXu8gYbqwUNTfJ9
+ C9oTrczFmuAYHLq4xeY6QJ23CghS5szARZkmpzThZfzu5Nxd8HF/bwM3E9Jj2QG7lC
+ QyLTF+f4LSnXg==
+To: jaegeuk@kernel.org
+Date: Sat, 12 Dec 2026 18:22:55 +0800
+Message-ID: <20261212102255.1236734-1-chao@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Kelvin Zhang <zhangkelvin@google.com>, Jaegeuk Kim <jaegeuk@kernel.org>
-References: <20261210213219.489972-1-zhangkelvin@google.com>
-Content-Language: en-US
-In-Reply-To: <20261210213219.489972-1-zhangkelvin@google.com>
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xcKAR-000000005S0-1B4z
-Subject: Re: [f2fs-dev] [PATCH] f2fs: cache: mark cached block allocations
- as __GFP_RECLAIMABLE
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xcKGF-000000005oo-3nMf
+Subject: [f2fs-dev] [PATCH] f2fs: fix to add missing trace_f2fs_writepage()
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -93,42 +90,45 @@ List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>,
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
 From: Chao Yu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
 Reply-To: Chao Yu <chao@kernel.org>
-Cc: Daeho Jeong <daehojeong@google.com>, linux-f2fs-devel@lists.sourceforge.net
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/11/26 05:32, Kelvin Zhang wrote:
-> f2fs_create_cache() allocates struct f2fs_cached_block and its block
-> data buffer with GFP_NOFS, placing them in unreclaimable kmalloc slabs
-> (such as kmalloc-16k on 16KB-block filesystems). Because cached blocks
-> are already reclaimed on demand by f2fs_shrink_cache() via
-> f2fs_shrink_scan(), omitting __GFP_RECLAIMABLE mixes reclaimable cache
-> objects into unmovable slabs and pageblocks, inflates SUnreclaim, and
-> undercounts MemAvailable.
-> 
-> Pass __GFP_RECLAIMABLE in f2fs_create_cache() (and use gfp_t for flags)
-> so both allocations are served from kmalloc-rcl-* caches and accounted
-> under SReclaimable, matching the SLAB_RECLAIM_ACCOUNT slabs used by
-> f2fs_kmem_cache_create().
-> 
-> On an arm64 Android device with 16KB pages and 16KB F2FS blocks, this
-> moves >98% of 16KB kmalloc allocations (~423 MiB, ~27k objects) from
-> kmalloc-16k to kmalloc-rcl-16k, shifting them from SUnreclaim to
-> SReclaimable.
-> 
-> Fixes: 4e80250bcfbc ("f2fs: cache: implement metadata cache")
-> Assisted-by: Gemini
-> Signed-off-by: Kelvin Zhang <zhangkelvin@google.com>
+From: Chao Yu <chao@kernel.org>
 
-Reviewed-by: Chao Yu <chao@kernel.org>
+We missed to add trace_f2fs_writepage() in f2fs_write_cache_folios(), fix
+to add it.
 
-Thanks,
+Cc: stable@vger.kernel.org
+Fixes: ea3356a5f783 ("f2fs: support large folio writeback")
+Signed-off-by: Chao Yu <chao@kernel.org>
+---
+ fs/f2fs/data.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+index 9e929ed1a04b..4044e05f1ee5 100644
+--- a/fs/f2fs/data.c
++++ b/fs/f2fs/data.c
+@@ -4875,6 +4875,8 @@ static int f2fs_write_cache_folios(struct address_space *mapping,
+ 				goto retry_out;
+ 		}
+ 
++		trace_f2fs_writepage(folio, DATA);
++
+ 		/*
+ 		 * Checked after the retry block, so that it also covers cp_error
+ 		 * being set while the folio lock was dropped for f2fs_balance_fs()
+-- 
+2.49.0
+
 
 
 _______________________________________________
