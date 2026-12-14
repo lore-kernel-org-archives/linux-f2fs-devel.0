@@ -1,90 +1,84 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0279C606A31D
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:01:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81AD0606B0E7
+	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 14 Dec 2026 11:09:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=HW3opKFH;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=J6Tg/TZG;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=hQwHW7mc;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gu2TTpnX
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ZpN47sJ8;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=YJS8kzPo;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=fAUk1qJJ;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPcEQyDb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:In-Reply-To:MIME-Version:References:
-	Message-ID:To:Date:Sender:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe:List-Id:Subject:MIME-Version:Message-ID:Date:To:Sender:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=X2Bv7bO3/BrymfiaZwSHR14D13gv37LOi3OLKHEF00c=; b=HW3opKFHV0p/v4t7vGlDCikMpu
-	swgoTFg13ATg99JDKSXm/K42YEr5uL3YXTG9YOEx1PvuLorUhQbadFXQO3UCaU035BiXZujVyBhIM
-	uttmGzMODfARYkQ8YVUEqyTUZr21dM4wrnyd71OhYsxziXplJQurr6MLtNFvcKmgTf0M=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=siadAsT1oLU2CrMPAnYMFvKcRBoQ5c+TXMvbqgCg0WU=; b=ZpN47sJ8Lsxsv0aWGeg1n+RRnb
+	+hzjXHlVAf7GTsR+u0qQTU2myep6gY6i7U/nxLs2M8Y83F63tayNB0Qmgm8nqcCKBrOljmCRvL1IC
+	YA+mB/zRARq65pGi6a+DElYud4qQ7TcG0PQoDr+8PxPytLrdPekCoviYIX7dXhxsoJck=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xd1wT-000000002va-1qX2;
-	Mon, 14 Dec 2026 09:01:57 +0000
+	id 1xd3wL-000000007U6-0IAz;
+	Mon, 14 Dec 2026 11:09:57 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <aalbersh@kernel.org>) id 1xd1wG-000000002v8-3r7J
+ (envelope-from <chao@kernel.org>) id 1xd3wJ-000000007Tn-1ZV8
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 14 Dec 2026 09:01:44 +0000
+ Mon, 14 Dec 2026 11:09:55 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=In-Reply-To:Content-Type:MIME-Version:References:
- Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-ID:
+ Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=gZD9aqPpjJ+FtdQ+DHhpupLvMrYoXHnJImd1xeVvaHk=; b=J6Tg/TZGklM75r9vcDK4bDJxXa
- N8Qybn8npdUWhO2/uEpF7UQxwLpB1YLhHRYOJGSpqMEgth7XszJMz+tztoRxran/ctmi3C0Q4Q83E
- 8NjiULe03VoycR8Bwru4eh8hP3TS8qRndcOgJWX+jknHWnU2/tMyu3Df4aq0NGLkj08M=;
+ bh=dcoEPGOqEh2ADh1wfbIfovuFkZuyGPWi1drjsoheizA=; b=YJS8kzPo/p+ZbFmjwd8ITR/p9w
+ g2Dn7qQ7bUOPPBFsqrEzFsKAtRuAl3C4CXDblCydMJmp8eEw4rzoC62t0gO4Vn6H5Ab+8TP4FdbK9
+ xdoAYHa45WDhRz++lpCivJCDj5k6iYKvsSDj5gJms+nbyry9TTYrqxppFeNYFAyxoPFo=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To
- :From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From
+ :Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+ References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=gZD9aqPpjJ+FtdQ+DHhpupLvMrYoXHnJImd1xeVvaHk=; b=hQwHW7mc5Yc5br++ysi/mLej3O
- IaGKjzCD/HQJcb0yATsRubP7X+hQaRLGrfx0IVarMY4xwkA3hTycgIYqaAuFquLpcZ8FXLsS4OXeD
- e6btX+Bch8y43eK5RbK85z2Kn8W/zqlCMs7mOjxNfcjg4t1Yk1omgXvm0QEVpICuRqxU=;
-Received: from sea.source.kernel.org ([172.234.252.31])
+ bh=dcoEPGOqEh2ADh1wfbIfovuFkZuyGPWi1drjsoheizA=; b=fAUk1qJJC+WUdTPqOqrhqEUx32
+ ymHIwQ+HVshGfi1ederrvzWV5ltoUOFthMiVUTOLec2FPVefVAeT8mqoh8sQSfldDedKTAZzOW/62
+ 92UY0XKqjAqYPjYWXBH6AuUIEH3SNXN0pfYZ9gtPJgm43icTYXafxlKN/uEdfZ4UkxMc=;
+Received: from tor.source.kernel.org ([172.105.4.254])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xd1wE-0000000085e-1a6Y
+ id 1xd3wF-000000001Z8-01bn
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 14 Dec 2026 09:01:44 +0000
+ Mon, 14 Dec 2026 11:09:55 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1624343217;
- Mon, 14 Dec 2026 09:01:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FE231F01563;
- Mon, 14 Dec 2026 09:01:34 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 5B000620D7;
+ Mon, 14 Dec 2026 11:09:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A5C1F00936;
+ Mon, 14 Dec 2026 11:09:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797238897;
- bh=gZD9aqPpjJ+FtdQ+DHhpupLvMrYoXHnJImd1xeVvaHk=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=gu2TTpnX+/DgNdZF2IkNm91mxlnG3zXIA57VpEJYemd2i5tJnZxPm3vwos3tOhK45
- HyPwpIExCdSrq5F7scPPNJLDiD5wVu9kjik9fuxfkVgWdSC/gK8/LpJWAjPqCipwlZ
- 03F0r0NkKTwKiLVHmwJxHv0M9cYivZ0CstH4nDaLnKkH/efbXJCiv3eAziZDhWOebg
- rqRrXfnAzOheZW2eY1JBEk0+53U8g4NxA42noSw/QcOZrXw/uqNBX6eh4VjsGV+IqB
- yUQAIc+cQVeW4MMBZ1ul2VQkIFJnAeL5kwES2tpUwaQ+nZ8wknkXemFvEAJ3AwukXL
- Z8jZ+wCVz5btA==
-Date: Mon, 14 Dec 2026 10:01:32 +0100
-To: Christoph Hellwig <hch@lst.de>
-Message-ID: <ax-wZBbDs6GPM1o0@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261211233232.76047-1-aalbersh@kernel.org>
- <20261211233232.76047-5-aalbersh@kernel.org>
- <20261214074455.GA8589@lst.de>
- <ax-kdI1FrU4IVEkL@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
- <20261214084929.GB10118@lst.de>
+ s=k20260515; t=1797246585;
+ bh=dcoEPGOqEh2ADh1wfbIfovuFkZuyGPWi1drjsoheizA=;
+ h=From:To:Cc:Subject:Date;
+ b=jPcEQyDbEtD5mA9WtbrnZwyC5IEqjBqSo5OCsZ3n85j9NRjrR1AJLFgQIrLB1Jdb2
+ 28CEKiojPvZPbrhrkJ94qYJzfClOAG7nR23Pqa630sAoOwgQp6rMislgn8TlpePtn9
+ 464JNTfBCzg/tBoKq2suqjlzSLcmCQ+fXw03i+iL2ndA/jQMejLpfelwR4XYaAyUyg
+ 6Tcx+L/52guyHPDAUcE/QRAQ28kOfeNU1Z/Q0tfoy9DSg7fIEsCr/3CsIf+XiSOcn4
+ neg2386Q8TyWs2XFlM3Jv0CcmyWcDl7qptRcdwRU8qYdt726LPUyKNzIxNwVNtCj5H
+ 3aNU/30MMOP2Q==
+To: jaegeuk@kernel.org
+Date: Mon, 14 Dec 2026 11:09:34 +0000
+Message-ID: <20261214110933.3293047-2-chao@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261214084929.GB10118@lst.de>
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xd1wE-0000000085e-1a6Y
-Subject: Re: [f2fs-dev] [PATCH v22 04/26] fs,
- fsverity: add I_VERITY_BUILDING inode state flag
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xd3wF-000000001Z8-01bn
+Subject: [f2fs-dev] [PATCH] f2fs: cache: use refcount_t for
+ f2fs_cached_block.refcount
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -94,37 +88,147 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: Andrey Albershteyn via Linux-f2fs-devel
- <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: Andrey Albershteyn <aalbersh@kernel.org>
-Cc: fsverity <fsverity@lists.linux.dev>, linux-xfs <linux-xfs@vger.kernel.org>,
- Christian Brauner <brauner@kernel.org>, Carlos Maiolino <cem@kernel.org>,
- david@fromorbit.com, linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>,
- Eric Biggers <ebiggers@kernel.org>, fsdevel <linux-fsdevel@vger.kernel.org>,
- linux-ext4 <linux-ext4@vger.kernel.org>,
- linux-btrfs <linux-btrfs@vger.kernel.org>
+From: Chao Yu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
+Reply-To: Chao Yu <chao@kernel.org>
+Cc: kernel test robot <lkp@intel.com>, linux-kernel@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-14 09:49:29, Christoph Hellwig wrote:
-> On Mon, Dec 14, 2026 at 09:45:07AM +0100, Andrey Albershteyn wrote:
-> > Yes, but make sense for me to still have to return early. On a large
-> > file calling enable() again would return immediately instead of
-> > waiting for the original enable() to finish and then just fail. The
-> > early return here is probably a much more common than the race found.
-> 
-> True.  Maybe add a comment that it is intentionally racy?
-> 
+From: Chao Yu <chao@kernel.org>
 
-sure
+Kernel test robot reports a coccinelle warning:
 
+  fs/f2fs/cache.c:147:5-24: WARNING: atomic_dec_and_test variation before object free at line 148.
+
+Convert f2fs_cached_block->refcount from atomic_t to refcount_t and
+initialize the radix tree reference with refcount_set(&e->refcount, 1)
+upon insertion in f2fs_insert_cache(), so that refcount_inc()/
+refcount_add()/refcount_dec()/refcount_dec_and_test()/
+refcount_sub_and_test() can be used for reference counting and
+saturation protection.
+
+Fixes: 4e80250bcfbc ("f2fs: cache: implement metadata cache")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261212215246.InZo46N3-lkp@intel.com/
+Signed-off-by: Chao Yu <chao@kernel.org>
+---
+ fs/f2fs/cache.c | 24 ++++++++++--------------
+ fs/f2fs/cache.h |  3 ++-
+ 2 files changed, 12 insertions(+), 15 deletions(-)
+
+diff --git a/fs/f2fs/cache.c b/fs/f2fs/cache.c
+index f22acf3e51ff..543ae8d3beae 100644
+--- a/fs/f2fs/cache.c
++++ b/fs/f2fs/cache.c
+@@ -127,15 +127,12 @@ void f2fs_start_cache_writeback(struct f2fs_cached_block *entry)
+ 
+ static void f2fs_cache_pin(struct f2fs_cached_block *entry)
+ {
+-	atomic_add(F2FS_CACHE_PIN_BIAS, &entry->refcount);
++	refcount_add(F2FS_CACHE_PIN_BIAS, &entry->refcount);
+ }
+ 
+ static void f2fs_cache_unpin(struct f2fs_cached_block *entry)
+ {
+-	int ref = atomic_sub_return(F2FS_CACHE_PIN_BIAS, &entry->refcount);
+-
+-	WARN_ON_ONCE(ref < 0);
+-	if (!ref)
++	if (refcount_sub_and_test(F2FS_CACHE_PIN_BIAS, &entry->refcount))
+ 		f2fs_free_cache(entry);
+ }
+ 
+@@ -158,13 +155,13 @@ void f2fs_end_cache_writeback(struct f2fs_cached_block *entry)
+ 	f2fs_cache_unpin(entry);
+ }
+ 
+-static int f2fs_cache_refcount(struct f2fs_cached_block *entry)
++static unsigned int f2fs_cache_refcount(struct f2fs_cached_block *entry)
+ {
+-	return atomic_read(&entry->refcount);
++	return refcount_read(&entry->refcount);
+ }
+ 
+ /* the number of regular references, excluding the temporary ones */
+-static int f2fs_cache_users(struct f2fs_cached_block *entry)
++static unsigned int f2fs_cache_users(struct f2fs_cached_block *entry)
+ {
+ 	return f2fs_cache_refcount(entry) & (F2FS_CACHE_PIN_BIAS - 1);
+ }
+@@ -184,13 +181,12 @@ static void f2fs_free_cache(struct f2fs_cached_block *entry)
+ 
+ void f2fs_cache_get(struct f2fs_cached_block *entry)
+ {
+-	atomic_inc(&entry->refcount);
++	refcount_inc(&entry->refcount);
+ }
+ 
+ static bool f2fs_cache_put(struct f2fs_cached_block *entry)
+ {
+-	WARN_ON_ONCE(!f2fs_cache_refcount(entry));
+-	if (atomic_dec_and_test(&entry->refcount)) {
++	if (refcount_dec_and_test(&entry->refcount)) {
+ 		f2fs_free_cache(entry);
+ 		return true;
+ 	}
+@@ -225,7 +221,7 @@ static struct f2fs_cached_block *f2fs_create_cache(
+ 	}
+ 	entry->index = index;
+ 
+-	atomic_set(&entry->refcount, 0);
++	refcount_set(&entry->refcount, 0);
+ 	if (!IS_COMPRESS_CACHE(cache))
+ 		entry->next_entry = NULL;
+ 	else
+@@ -260,7 +256,7 @@ static struct f2fs_cached_block *f2fs_insert_cache(
+ 		f2fs_bug_on(cache->sbi, ret);
+ 
+ 		/* radix tree referenced cache entry */
+-		f2fs_cache_get(e);
++		refcount_set(&e->refcount, 1);
+ 		f2fs_bug_on(cache->sbi, !list_empty(&e->list));
+ 		list_add_tail(&e->list, &cache->lru_list);
+ 		cache->num_entries++;
+@@ -488,7 +484,7 @@ static void f2fs_do_truncate_cache(struct f2fs_cached_block *entry,
+ 	entry->cache = NULL;
+ 	cache->num_entries--;
+ 
+-	atomic_dec(&entry->refcount);
++	refcount_dec(&entry->refcount);
+ 	f2fs_bug_on(cache->sbi, !f2fs_cache_refcount(entry));
+ 
+ 	f2fs_bug_on(cache->sbi, list_empty(&entry->list));
+diff --git a/fs/f2fs/cache.h b/fs/f2fs/cache.h
+index cd017c1b188f..5f5e1612ffd0 100644
+--- a/fs/f2fs/cache.h
++++ b/fs/f2fs/cache.h
+@@ -13,6 +13,7 @@
+ #include <linux/spinlock.h>
+ #include <linux/wait.h>
+ #include <linux/types.h>
++#include <linux/refcount.h>
+ 
+ struct f2fs_rwsem;
+ struct f2fs_io_info;
+@@ -29,7 +30,7 @@ struct f2fs_cached_block {
+ 	unsigned long index;		/* key in radix tree, (meta/compress: pba, node: nid) */
+ 	unsigned long state;		/* cache entry state (e.g., Dirty, UpToDate) */
+ 	void *data;			/* blocksize-aligned memory (4KB or 16KB) */
+-	atomic_t refcount;		/* reference count */
++	refcount_t refcount;		/* reference count */
+ };
+ 
+ struct f2fs_sb_info;
 -- 
-- Andrey
+2.49.0
+
 
 
 _______________________________________________
