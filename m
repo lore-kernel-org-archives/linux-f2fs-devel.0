@@ -1,106 +1,89 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05457606A31D
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 14 Dec 2026 23:32:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194C5606A31D
+	for <linux-f2fs-devel@archiver.kernel.org>; Tue, 15 Dec 2026 03:51:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=LJgFd+aC;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=GK1Pdt7I;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=QOzXYGgO;
-	dkim=neutral header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T62BXPeX
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=idgJ3iVd;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=BOBVcW0I;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=aA9y+ATM;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQFuUrQu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:To:Message-ID:Mime-Version:Date:Sender:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe:List-Id:Subject:MIME-Version:References:In-Reply-To:
+	Message-ID:To:Date:Sender:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zAver80QMxef38P1zKV2BiPpOJ8H9Ymy26Z9hHxeCLc=; b=LJgFd+aCaLlZe8Y9nEY5xpVHay
-	gORorxhuMTDP3+Xv+y/5ZakYyrVQAtK4SKG+al0K5VCicZB4wLV710oMjHYJJhynTu4UAnmk83kJr
-	EINJHIlT9BVnPwI49IKSf8mDI7nkF914ubJ/2zlBCAPGFNSUhZalQuG7Q38ZU/qlQqwI=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=kLlBr4uiKXoobs8SD0yMKhHFO5Im+MvmMVajNQ08nQE=; b=idgJ3iVdA853DhPyKXnQolzmtH
+	BfRMlxCHD2twEBs3o/ZcMaDM3Xp/C5Cdpq48jLsdibzlvuJ8Cn7FuAjv7OfFMHV6RlT0PnmmsLdm/
+	7+XQcN7qRTytY95ub5tGL2FDsLqPHSez7TCdXQMggcvA4O3/KRe2VcGoJbMRXZ2Z6wqo=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xdFWq-000000001iw-3D5O;
-	Mon, 14 Dec 2026 23:32:24 +0000
+	id 1xdJa1-000000006Mc-20B2;
+	Tue, 15 Dec 2026 03:51:57 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
- TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1) (envelope-from
- <3k3UgawsKAGAXFCLEB8LGCJEMMEJC.AMK@flex--zhengdaniel.bounces.google.com>)
- id 1xdFWp-000000001iq-3WHJ
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
+ (envelope-from <jaegeuk@kernel.org>) id 1xdJZz-000000006MU-28oA
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 14 Dec 2026 23:32:23 +0000
+ Tue, 15 Dec 2026 03:51:55 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Type:Cc:To:From:Subject:Message-ID:
- Mime-Version:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:MIME-Version
+ :References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+ Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=kNmh/3Sr230uClVuXYaguMA/9SbYqF1V8eMuESylApM=; b=GK1Pdt7I+5J0kc7uolZ2iWj9vg
- QiT7lKVxmfdvU/cO2mFLBcZaWgf5b4TSqo7Qehz+Xk5dPi9ARCd3kh0kGbF0xAWkfQiPhlLpXg8Nc
- X8ANjhZ9Gu32sh2cvlfAnZhwhOCjrsME7hyXwCyEjD4795QFuOil8z9UsCKsJN0KiWt8=;
+ bh=rE1fo7M08eJSXguOave92h5U40O1Evf+nUNSAKIQdpA=; b=BOBVcW0IyIH9ShyjeMKLDlBdhx
+ Uuuww4A+8ozwuJ4Qe3aWtdohyaPDtTXMCNUDKXjYnsx2mQaBHivMG1cSpcnvigvPMKgbFVeD/6uit
+ f0GiTt3fEkoFT6LQ2tiqnSMD3iTflH1G5/Eov/Usyv0CJK3o+Da6YVePHChYf8XWT1Zk=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Type:Cc:To:From:Subject:Message-ID:Mime-Version:Date:Sender:
- Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
- :Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
- References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:Content-Type:MIME-Version:References:
+ In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=kNmh/3Sr230uClVuXYaguMA/9SbYqF1V8eMuESylApM=; b=QOzXYGgOjKA2ic3gwzqsmLLMj3
- 4ZIS/NbVNpQ1vsBob01JKpbTprn01jaKEG0tKUc9q0r/c7uILTI7PINL7U15krqwqrCYlI9q8JiK5
- VqMs3WtETTLs6f8JECk9BIs+BACU/abaQUl4wVAYfxKJDVP1scOwysKTdNOFYr/1XjDw=;
-Received: from mail-oi1-f199.google.com ([209.85.167.199])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
- (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xdFWp-0000000057i-1fUY
+ bh=rE1fo7M08eJSXguOave92h5U40O1Evf+nUNSAKIQdpA=; b=aA9y+ATM9R/THuV6N95TbFs4XT
+ WxMFQwV/sssl3UGn15KauPtGjvm7OXPYp+pMwx/78C9QmajES781nd4WamNgBmpDP19+2do4eOo/s
+ 7Pqgc0URllBQTwFdymhxk5vx+4tq7P/FKUH8sefxV2VO7K4hER9arTNQFIsNjUmLewqI=;
+Received: from tor.source.kernel.org ([172.105.4.254])
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
+ id 1xdJZy-000000000LE-2sKi
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 14 Dec 2026 23:32:23 +0000
-Received: by mail-oi1-f199.google.com with SMTP id
- 5614622812f47-4c7f887ac6bso274923b6e.3
- for <linux-f2fs-devel@lists.sourceforge.net>;
- Mon, 14 Dec 2026 15:32:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797291138; x=1797895938;
- darn=lists.sourceforge.net; 
- h=content-type:cc:to:from:subject:message-id:mime-version:date:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=kNmh/3Sr230uClVuXYaguMA/9SbYqF1V8eMuESylApM=;
- b=T62BXPeXRpELxTUMl+ClIPqvaBsc+Gp6u7uVpkcpvBf5GNualgqkPB9mt7P5nQfLDJ
- TVDYBsmmbN/6rtJMHAz5IKkf3IbiiED9nply2U0Yv2PINnYQE9X+5R7Q4mxc27kwjUPY
- nbmFeKB+X49cW0+wEuYb/90rNLfoC4onx/gt+FHNeytF8es2N68ArKtEVxvpmApzOI7L
- CDHZPx7nyoy88UPBNVCWHREB76FD3llZDjmzC/jOydLq4vWRAVofdc5+3dZ6KaJxVUL5
- +D9dhV1DghyUPCERduzgFUXPu8wtt0ZfeoxQsIS6B1a5E5nf+OyPsqMDyrq63jhsEzy2
- 9+XQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797291138; x=1797895938;
- h=content-type:cc:to:from:subject:message-id:mime-version:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=kNmh/3Sr230uClVuXYaguMA/9SbYqF1V8eMuESylApM=;
- b=ryXonV/fNwJ8/YZPJm3/QjRmmdckGLL3LskCutkRjlhbSFy0p0UlISvuUQaPNcRWmU
- 8gUVZUGV11ip6+mnKY0lKp93PZQ3dAl98DukvNRKCU/b9SAABAIzMLAP3zvHReewnp3q
- Sj4/3iwLmOeTFb1lDLNhw+7JRrAf502F0uOw1SnyVEaaKU4dTAFixYLkCZnGYInIJz/3
- waz0Vm2d4mg3+nIo+MGCa8vpyxeiF1fbvh4E0XqgqMlZNPqEGkfg4uimnm5CmBva1KGv
- VxsRCRy8f6ETWFMPr+3cVk+76fITBfCUckXoyKJr6ZfeubiUk7eczed4Yrm1FfWeoTkl
- E+Cw==
-X-Gm-Message-State: APuU4Z+/KkvAKyp2+ILeKKTIfLhLrbL94wg0LmPhRhvP8z+iPPmkaeUj
- v3PjshhlO61KnBzkBqg8hfdM+dncbtUGHW0oMVfVI4nCADpBGIimmA6RCyJbXMRHsXVj5TZ5qLk
- Qu5wUrc9lv+GKnlx5VZgQP1AsrA==
-X-Received: from pggo29-n1.prod.google.com
- ([2002:a05:6a02:829d:10b0:ce1:50cd:1de2])
- (user=zhengdaniel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:c47:20b0:423:5c29:1ab1 with SMTP id
- adf61e73a8af0-42708b2b21amr79559637.91.1797289363925; 
- Mon, 14 Dec 2026 15:02:43 -0800 (PST)
-Date: Mon, 14 Dec 2026 23:02:38 +0000
+ Tue, 15 Dec 2026 03:51:55 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 088EE60CB5;
+ Tue, 15 Dec 2026 03:51:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1391F00936;
+ Tue, 15 Dec 2026 03:51:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797306708;
+ bh=rE1fo7M08eJSXguOave92h5U40O1Evf+nUNSAKIQdpA=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References;
+ b=GQFuUrQuohQsDPnD5+AQ7VQXopedK86TOg6qcH6ovRTwAfqtxckeqaP2RWeaBxuWH
+ Ga30oJFoutxjCrctrbcM/yNowxAanxIihAlkjEdpGQkvJdiO6n7sAV+oHQrAq+D9Mp
+ yxTuy/z9idoToLuD1cEsSFBRRORi5I3eNp5K2tJs5KEyxX8mH37E4bFJ9+7ubD9Vgj
+ 4RPG/Z2bk3kAwbGwXCsviSHnA3XuoB7NQ3jLNrEcA7GtbtckjdUd+j8P9njZHG1ytY
+ GrBXEiehm464HA9J7N8hIi5Yru1tIT3BITuGizsvlLOvzhkMpvkTKmIeTpIUMLZvHb
+ LZVQzsjB0abiQ==
+Date: Tue, 15 Dec 2026 03:51:47 +0000
+To: "Chao Yu" <chao@kernel.org>
+Message-ID: <20261215035147.6ab0b6b88a8164eb@kernel.org>
+In-Reply-To: <4b185c54-bdfd-4510-ab41-3afeacaf18db@kernel.org>
+References: <20261211025157.2630393-1-zhiguo.niu@unisoc.com>
+ <20261211025157.2630393-2-zhiguo.niu@unisoc.com>
+ <20261211081812.3305626-1-zhiguo.niu@unisoc.com>
+ <4b185c54-bdfd-4510-ab41-3afeacaf18db@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214230238.4139665-1-zhengdaniel@google.com>
-To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
-X-Spam-Score: -7.6 (-------)
-X-Headers-End: 1xdFWp-0000000057i-1fUY
-Subject: [f2fs-dev] [PATCH] f2fs: fix multi-device resize div-by-zero
+MIME-Version: 1.0
+User-Agent: Routine-Desk/1.0
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xdJZy-000000000LE-2sKi
+Subject: Re: [f2fs-dev] [PATCH v2 2/3] f2fs: fix atomic block accounting on
+ write retry
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -110,72 +93,264 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: Daniel Zheng via Linux-f2fs-devel
- <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: Daniel Zheng <zhengdaniel@google.com>
-Cc: Daeho Jeong <daehojeong@google.com>, Daniel Zheng <zhengdaniel@google.com>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net
+From: Jaegeuk Kim via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
+Reply-To: Jaegeuk Kim <jaegeuk@kernel.org>
+Cc: Daeho Jeong <daehojeong@google.com>, ke.wang@unisoc.com,
+ linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+ Zhiguo Niu <zhiguo.niu@unisoc.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-update_fs_metadata() updates nr_blkz of the last device with
-div_u64(blks, sbi->blocks_per_blkz) whenever CONFIG_BLK_DEV_ZONED is
-enabled. blocks_per_blkz is only set when a zoned device is present, so
-F2FS_IOC_RESIZE_FS on a multi-device filesystem of regular block devices
-divides by zero. On x86 this oopses after the shrunk superblock has
-been committed:
+Hi,
 
-  Oops: divide error: 0000 [#1] PREEMPT SMP NOPTI
-  RIP: 0010:update_fs_metadata+0x110/0x130
-  Call Trace:
-   f2fs_resize_fs+0x45f/0x5b0
-   f2fs_ioc_resize_fs+0x84/0xb0
-   __f2fs_ioctl+0x74d/0x840
+Note, I haven't merged this yet.
 
-blks is also negative when shrinking, which div_u64() does not handle.
+Thanks,
 
-Only update nr_blkz when the last device is zoned, and divide signed.
-
-Tested by shrinking the last (non-zoned) device of a multi-device f2fs
-on an x86_64 6.12-based kernel with CONFIG_BLK_DEV_ZONED=y, which oopsed
-without this fix. Build-tested on this tree for arm64 with W=1.
-
-The fix and changelog were drafted with an AI coding assistant (Gemini)
-and reviewed and tested by the submitter.
-
-Fixes: 2e2c6e9b72ce ("f2fs: remove power-of-two limitation of zoned device")
-Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Zheng <zhengdaniel@google.com>
----
- fs/f2fs/gc.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/fs/f2fs/gc.c b/fs/f2fs/gc.c
-index eaecad5e6..d2d62a188 100644
---- a/fs/f2fs/gc.c
-+++ b/fs/f2fs/gc.c
-@@ -2458,8 +2458,9 @@ static void update_fs_metadata(struct f2fs_sb_info *sbi, int secs)
- 		FDEV(last_dev).end_blk =
- 				(long long)FDEV(last_dev).end_blk + blks;
- #ifdef CONFIG_BLK_DEV_ZONED
--		FDEV(last_dev).nr_blkz = FDEV(last_dev).nr_blkz +
--					div_u64(blks, sbi->blocks_per_blkz);
-+		if (bdev_is_zoned(FDEV(last_dev).bdev))
-+			FDEV(last_dev).nr_blkz = FDEV(last_dev).nr_blkz +
-+					div_s64(blks, sbi->blocks_per_blkz);
- #endif
- 	}
- }
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+On 2026-12-12, Chao Yu wrote:
+> On 12/11/26 16:18, Zhiguo Niu wrote:
+> > A short copy on a non-uptodate folio makes f2fs_write_end() return zero
+> > copied bytes. generic_perform_write() then calls f2fs_write_begin()
+> > again for the same append position. The block was already reserved in
+> > the first attempt, but the append fast path reserves again and counts
+> > the existing reservation a second time.
+> > 
+> > This is not limited to large folios: a full-page order-0 write also
+> > returns a non-uptodate page from f2fs_write_begin(), so a short copy
+> > rejects the page and hits the same retry.
+> > 
+> > The simplified failing flow is:
+> > 
+> > generic_perform_write()
+> >    f2fs_write_begin()                  /* first attempt: append */
+> >      prepare_atomic_write_begin()
+> >        __reserve_data_block()          /* hole: reserve NEW_ADDR */
+> >        inc_atomic_write_cnt()          /* first reservation */
+> >    copy_folio_from_iter_atomic()       /* short copy */
+> >    f2fs_write_end(copied=0)
+> >    f2fs_write_begin()                  /* retry: append again */
+> >      prepare_atomic_write_begin()
+> >        __reserve_data_block()          /* NEW_ADDR: no allocation */
+> >        inc_atomic_write_cnt()          /* counted twice */
+> > 
+> > The COW block is allocated only once, but atomic_write_cnt and
+> > current_atomic_write are incremented twice, inflating the committed or
+> > revoked atomic block statistics later.
+> > 
+> > Let __reserve_data_block() report whether a new block was really
+> > allocated, and count the reservation only in that case. The retried
+> > parameter becomes unnecessary and is dropped.
+> > 
+> > Fixes: f8e2f32bcde5 ("f2fs: introduce sysfs atomic write statistics")
+>
+> Daeho, can you please help to confirm whether we really need the accurate
+> atomic write stat numbers?
+>
+> Thanks,
+>
+> > Signed-off-by: Zhiguo Niu <zhiguo.niu@unisoc.com>
+> > 
+> > ---
+> > Changes:
+> > - check FI_ATOMIC_REPLACE after the cow_inode lookup.
+> > Changes in v2 (per sashiko review suggestions):
+> > - keep the append fast path and let __reserve_data_block() report
+> >    whether a new block was allocated, instead of always looking up the
+> >    COW inode first
+> > - point the Fixes tag to the commit that introduced the accounting and
+> >    note that order-0 append retries are affected as well
+> > ---
+> >   fs/f2fs/data.c | 58 +++++++++++++++++++++++++++++---------------------
+> >   1 file changed, 34 insertions(+), 24 deletions(-)
+> > 
+> > diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+> > index aecedd3a4298..3ee8bc753d3d 100644
+> > --- a/fs/f2fs/data.c
+> > +++ b/fs/f2fs/data.c
+> > @@ -1686,7 +1686,8 @@ int f2fs_reserve_new_block(struct dnode_of_data *dn)
+> >   	return ret;
+> >   }
+> >   
+> > -int f2fs_reserve_block(struct dnode_of_data *dn, pgoff_t index)
+> > +static int __f2fs_reserve_block(struct dnode_of_data *dn, pgoff_t index,
+> > +		bool *newly_reserved)
+> >   {
+> >   	bool need_put = dn->inode_entry ? false : true;
+> >   	int err;
+> > @@ -1695,13 +1696,21 @@ int f2fs_reserve_block(struct dnode_of_data *dn, pgoff_t index)
+> >   	if (err)
+> >   		return err;
+> >   
+> > -	if (dn->data_blkaddr == NULL_ADDR)
+> > +	if (dn->data_blkaddr == NULL_ADDR) {
+> >   		err = f2fs_reserve_new_block(dn);
+> > +		if (!err && newly_reserved)
+> > +			*newly_reserved = true;
+> > +	}
+> >   	if (err || need_put)
+> >   		f2fs_put_dnode(dn);
+> >   	return err;
+> >   }
+> >   
+> > +int f2fs_reserve_block(struct dnode_of_data *dn, pgoff_t index)
+> > +{
+> > +	return __f2fs_reserve_block(dn, index, NULL);
+> > +}
+> > +
+> >   static inline struct fsverity_info *f2fs_need_verity(const struct inode *inode,
+> >   						     pgoff_t idx)
+> >   {
+> > @@ -5309,7 +5318,8 @@ static int __find_data_block(struct inode *inode, pgoff_t index,
+> >   }
+> >   
+> >   static int __reserve_data_block(struct inode *inode, pgoff_t index,
+> > -				block_t *blk_addr, bool *node_changed)
+> > +				block_t *blk_addr, bool *node_changed,
+> > +				bool *newly_reserved)
+> >   {
+> >   	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+> >   	struct dnode_of_data dn;
+> > @@ -5328,7 +5338,7 @@ static int __reserve_data_block(struct inode *inode, pgoff_t index,
+> >   
+> >   	if (!f2fs_lookup_read_extent_cache_block(dn.inode, index,
+> >   						&dn.data_blkaddr))
+> > -		err = f2fs_reserve_block(&dn, index);
+> > +		err = __f2fs_reserve_block(&dn, index, newly_reserved);
+> >   
+> >   	*blk_addr = dn.data_blkaddr;
+> >   	*node_changed = dn.node_changed;
+> > @@ -5341,21 +5351,17 @@ static int __reserve_data_block(struct inode *inode, pgoff_t index,
+> >   
+> >   static int prepare_atomic_write_begin(struct f2fs_sb_info *sbi,
+> >   			struct inode *inode, pgoff_t index,
+> > -			block_t *blk_addr, bool *node_changed,
+> > -			bool check_reserved)
+> > +			block_t *blk_addr, bool *node_changed)
+> >   {
+> >   	struct inode *cow_inode = F2FS_I(inode)->cow_inode;
+> >   	int err = 0;
+> >   	block_t ori_blk_addr = NULL_ADDR;
+> >   	bool cow_has_reserved_block = false;
+> > +	bool newly_reserved = false;
+> >   	bool append = F2FS_BLK_TO_BYTES(sbi, index) >= i_size_read(inode);
+> >   
+> > -	/*
+> > -	 * On the first attempt, an append write can skip the COW lookup and
+> > -	 * reserve directly.  On retry, check the COW block first so the same
+> > -	 * block is not reserved and accounted twice.
+> > -	 */
+> > -	if (append && !check_reserved)
+> > +	/* If pos is beyond the end of file, reserve a new block in COW inode */
+> > +	if (append)
+> >   		goto reserve_block;
+> >   
+> >   	/* Look for the block in COW inode first */
+> > @@ -5369,7 +5375,7 @@ static int prepare_atomic_write_begin(struct f2fs_sb_info *sbi,
+> >   	if (*blk_addr == NEW_ADDR)
+> >   		cow_has_reserved_block = true;
+> >   
+> > -	if (append || is_inode_flag_set(inode, FI_ATOMIC_REPLACE))
+> > +	if (is_inode_flag_set(inode, FI_ATOMIC_REPLACE))
+> >   		goto reserve_block;
+> >   
+> >   	/* Look for the block in the original inode */
+> > @@ -5381,12 +5387,20 @@ static int prepare_atomic_write_begin(struct f2fs_sb_info *sbi,
+> >   	/* Finally, we should reserve a new block in COW inode for the update */
+> >   	if (!cow_has_reserved_block) {
+> >   		err = __reserve_data_block(cow_inode, index, blk_addr,
+> > -					   node_changed);
+> > +					   node_changed, &newly_reserved);
+> >   		if (err)
+> >   			return err;
+> > -		inc_atomic_write_cnt(inode);
+> >   	}
+> >   
+> > +	/*
+> > +	 * Count the reservation only when a new block was really allocated,
+> > +	 * so that a write_begin() retry, either internal or started by
+> > +	 * generic_perform_write() after a short copy, won't account the
+> > +	 * same block twice.
+> > +	 */
+> > +	if (newly_reserved)
+> > +		inc_atomic_write_cnt(inode);
+> > +
+> >   	if (ori_blk_addr != NULL_ADDR)
+> >   		*blk_addr = ori_blk_addr;
+> >   	return 0;
+> > @@ -5461,7 +5475,7 @@ static int prepare_large_folio_write_begin(struct inode *inode,
+> >   			bool node_changed = false;
+> >   
+> >   			err = __reserve_data_block(inode, idx, &blkaddr,
+> > -						   &node_changed);
+> > +						   &node_changed, NULL);
+> >   			if (err)
+> >   				return err;
+> >   			if (balance &&
+> > @@ -5545,7 +5559,7 @@ static int prepare_large_folio_write_begin(struct inode *inode,
+> >   
+> >   static int prepare_large_folio_atomic_write_begin(struct inode *inode,
+> >   		struct address_space *mapping, struct folio *folio, loff_t pos,
+> > -		unsigned int len, bool retried)
+> > +		unsigned int len)
+> >   {
+> >   	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+> >   	size_t ori_off = offset_in_folio(folio, pos);
+> > @@ -5571,8 +5585,7 @@ static int prepare_large_folio_atomic_write_begin(struct inode *inode,
+> >   		size_t off = f2fs_folio_byte_offset(sbi, folio, index);
+> >   
+> >   		err = prepare_atomic_write_begin(sbi, inode, index,
+> > -						&blkaddr, &node_changed,
+> > -						retried);
+> > +						&blkaddr, &node_changed);
+> >   		if (err)
+> >   			return err;
+> >   
+> > @@ -5629,7 +5642,6 @@ static int f2fs_write_begin(const struct kiocb *iocb,
+> >   	struct folio *folio;
+> >   	pgoff_t index = pos >> PAGE_SHIFT;
+> >   	bool need_balance = false;
+> > -	bool retried = false;
+> >   	block_t blkaddr = NULL_ADDR;
+> >   	fgf_t fgp = FGP_LOCK | FGP_WRITE | FGP_CREAT;
+> >   	unsigned int blen;
+> > @@ -5733,13 +5745,13 @@ static int f2fs_write_begin(const struct kiocb *iocb,
+> >   
+> >   	if (f2fs_is_atomic_file(inode) && !f2fs_is_multiblock_folio(sbi, folio)) {
+> >   		err = prepare_atomic_write_begin(sbi, inode, folio->index,
+> > -					&blkaddr, &need_balance, retried);
+> > +					&blkaddr, &need_balance);
+> >   	} else if (!f2fs_is_multiblock_folio(sbi, folio)) {
+> >   		err = prepare_write_begin(sbi, folio, pos, blen,
+> >   					&blkaddr, &need_balance);
+> >   	} else if (f2fs_is_atomic_file(inode)) {
+> >   		err = prepare_large_folio_atomic_write_begin(inode,
+> > -					mapping, folio, pos, len, retried);
+> > +					mapping, folio, pos, len);
+> >   	} else {
+> >   		err = prepare_large_folio_write_begin(inode, folio, pos, blen,
+> >   				false,
+> > @@ -5748,7 +5760,6 @@ static int f2fs_write_begin(const struct kiocb *iocb,
+> >   	}
+> >   	if (err) {
+> >   		if (err == -EAGAIN) {
+> > -			retried = true;
+> >   			f2fs_folio_put(folio, true);
+> >   			goto repeat;
+> >   		}
+> > @@ -5756,7 +5767,6 @@ static int f2fs_write_begin(const struct kiocb *iocb,
+> >   	}
+> >   
+> >   	if (f2fs_balance_fs_folio_locked(folio, mapping, need_balance)) {
+> > -		retried = true;
+> >   		f2fs_folio_put(folio, true);
+> >   		goto repeat;
+> >   	}
 
 
 _______________________________________________
