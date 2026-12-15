@@ -1,43 +1,43 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E017C606A31D
-	for <linux-f2fs-devel@archiver.kernel.org>; Tue, 15 Dec 2026 04:51:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F3F3606A31D
+	for <linux-f2fs-devel@archiver.kernel.org>; Tue, 15 Dec 2026 04:52:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=mxXiQhP3;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=mFyGG7RJ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=lxgeQPxt;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PyEnK5+o
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=iWlfkQ0z;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=fuZM4oV3;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=VNqH2JGk;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUx29P/E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
 	List-Unsubscribe:List-Id:Subject:In-Reply-To:References:To:MIME-Version:Date:
 	Message-ID:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6q/zibzKg49Skuw18p3yG1pW60b+lV5Bg6iW+xt10A4=; b=mxXiQhP3n8Z17Z
-	RU3EXHDRFcLeKk6mLNqgUB73Bzl5ffhMPbbIKumP63GDRjmrWDjeYHkw/qGPOdFRkmX4RJ2ucfjRW
-	ussAHDKT+uc0MmDNBE8EJDHtMlUqQMcXuM2kVCQsYEhSiGA6LY9d7FIPhTwy57649cyTDnrC4148W
-	lig=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Owner; bh=afqHNgT9vfFTzZ+7GMBpUNL65E5UhCYDvHmaC0JHG+4=; b=iWlfkQ0zGjB15r
+	joPlm08YQidQQ3CGkxLtxPUZMj0JAcOCBvA/niBYIt8Pv/qP5Ur40dFvyQwhr7bWIlA09Rkk39+bS
+	76R49gksxH5gaiNsIUIR/2PbkwHB7phVyd3hsBds64Pul5cptnPBYIIWgszLvC4kEbT3wmUkOWBy8
+	ncg=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xdKVj-000000001sO-2hdW;
-	Tue, 15 Dec 2026 04:51:35 +0000
+	id 1xdKWi-00000000380-3br2;
+	Tue, 15 Dec 2026 04:52:36 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xdKVi-000000001sH-3YKk
+ (envelope-from <chao@kernel.org>) id 1xdKWh-0000000037t-1RVE
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 15 Dec 2026 04:51:34 +0000
+ Tue, 15 Dec 2026 04:52:35 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:
  From:References:To:Subject:Cc:MIME-Version:Date:Message-ID:Sender:Reply-To:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=M4zulDEzh8dltgDkQrwDyGvx1ytpPAE29JVgaWuWmnA=; b=mFyGG7RJwYFdg5bkjwQzJaxS9b
- JN4apfhprfIveOlZ1obXeEd7Ec3rYXVlWa+TgwKoaPrWDZYaEzUaNxWL2hSo4n3mx+MTZ1K2bFoXd
- zA/+6ltVlSuNnj8Ku31/8oqRulfxnChv9s4KSD6V41iDJKNgK+lIYeQM2MceXJsjdsz0=;
+ bh=fo1UTmdWJYNgNu+c3nvqRBBXC5uJExwJbjxpILHyd4U=; b=fuZM4oV3nKnHARsfs6R30Rvsmv
+ cm1YY028lv7Bfcm0qkGpgSfUz1oxzEpiP5RQLy2Co2BAXA5cIOO+ASuGJXcoZzs3xTccBSli9wDUc
+ LsHrmB5Y3QFNHEQpci4r4Ux+Z4jpsteEvIJwwkLAJjs+lg4eb3JT8p1rVeUM0ar9QUKY=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:To:
@@ -45,42 +45,43 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=M4zulDEzh8dltgDkQrwDyGvx1ytpPAE29JVgaWuWmnA=; b=lxgeQPxtmrrTIpqSOFsWfSX866
- Mc1Y+QmEnD9f8S/PyUz9GOheKpLIr/q5luLpCHqxIhg+sybGGOdWh99+w50y0FDrtFh+Z1k5cLpTJ
- K+lQRmzAjItTleyDqHKcCvhkGjYklbURyxf6J3xE7v7vdl64GlDwfRQVYh32C4LZjqHg=;
-Received: from sea.source.kernel.org ([172.234.252.31])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=fo1UTmdWJYNgNu+c3nvqRBBXC5uJExwJbjxpILHyd4U=; b=VNqH2JGkfJocFkTaQO1fvzqLgg
+ WrFg/1+WomMDlyJcmPR7VnHPg5AheUcvStY5PnoCGeoLMw1FvofWn1hQl6sLq5H8Q+ccJbv00BKes
+ cSBb2ExIAxhf1o/eltl5q0HzhTomvCPKehxXOkm/XxsfpTy0uyQFKYesNbCEXPRegDzg=;
+Received: from tor.source.kernel.org ([172.105.4.254])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xdKVi-000000006ML-1uTN
+ id 1xdKWf-000000004qo-3p3O
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 15 Dec 2026 04:51:34 +0000
+ Tue, 15 Dec 2026 04:52:35 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1CDAB40361;
- Tue, 15 Dec 2026 04:51:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E04B11F01564;
- Tue, 15 Dec 2026 04:51:27 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 462F76144B;
+ Tue, 15 Dec 2026 04:52:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CA571F01571;
+ Tue, 15 Dec 2026 04:52:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797310289;
- bh=M4zulDEzh8dltgDkQrwDyGvx1ytpPAE29JVgaWuWmnA=;
+ s=k20260515; t=1797310348;
+ bh=fo1UTmdWJYNgNu+c3nvqRBBXC5uJExwJbjxpILHyd4U=;
  h=Date:Cc:Subject:To:References:From:In-Reply-To;
- b=PyEnK5+o42KZU7xaRSxGBx/4ph51yYfMaSSVMVIAsFchP9Ybo5rybESWUeMSC6m1n
- 8hug3zz7o66NubyxhzIY2TRwtJmQ4iH+DcGLg0Hvg9mMqs2cmqjNBL8lf2mWB677o2
- M/UBkjyufRhGCVgXjcd4RNp9Pgbq05fa+EJ7eHgcIzm1BzSG7ADccl7bd05D7Vu9Eg
- gqsVuzT0+EEcOfb/avZkq3XGtovx6XtlIUjJrDiMyZm1Msxw/PDH9nAD1kS2f755Ub
- JcnENC6Hq2fRIBBAYYCO4F1TZ9QRVAQ+UrYuekgmsBEd4ELJb3OFxlZ/TQoWz888uJ
- Tp1vVxGctbMmg==
-Message-ID: <5e6b540e-b2ef-466f-9408-ba09f75f1b5c@kernel.org>
-Date: Tue, 15 Dec 2026 12:51:26 +0800
+ b=dUx29P/ExCnuar7kFpdEcP8eSDI1t120y3HiHoxGS8fR5xBaWARt2nx/jlPBP+gGj
+ q+czxEuFtciaLqqVWHZP7W/2Obk7F5PWH4LGCciAUvEf3oP6gm9GODskW7f9dtAK0I
+ fW0NlHHjToS38dbXHYqFwn1h2a7O3uwfoRbTsCEnTdL0ikSZd2Vqa1UF+Vg+/nHiCf
+ P4rTvgeBewu5XPrMzu+tW0RzyRDLSJddMYqSC3hWvb2Nh8my0QVvkj7COMk7MAX53n
+ EPnugnny6g2cUSG5AdzspC3zaQkDWPveO65Pavp8RLELqtsccaPB0MMLlD0GiF7ES3
+ GO1i0oNuQJyMw==
+Message-ID: <05c29d51-6752-435a-9dca-813f25dd8b2f@kernel.org>
+Date: Tue, 15 Dec 2026 12:52:24 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: Daniel Zheng <zhengdaniel@google.com>, Jaegeuk Kim <jaegeuk@kernel.org>
-References: <20261214230238.4139665-1-zhengdaniel@google.com>
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>, jaegeuk@kernel.org
+References: <20261117063959.2925223-1-zhanxusheng1024@gmail.com>
 Content-Language: en-US
-In-Reply-To: <20261214230238.4139665-1-zhengdaniel@google.com>
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xdKVi-000000006ML-1uTN
-Subject: Re: [f2fs-dev] [PATCH] f2fs: fix multi-device resize div-by-zero
+In-Reply-To: <20261117063959.2925223-1-zhanxusheng1024@gmail.com>
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xdKWf-000000004qo-3p3O
+Subject: Re: [f2fs-dev] [PATCH v2] f2fs: fold casefolded names of
+ F2FS_NAME_LEN bytes or more
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -92,10 +93,11 @@ List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>,
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
 From: Chao Yu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
 Reply-To: Chao Yu <chao@kernel.org>
-Cc: Daeho Jeong <daehojeong@google.com>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Cc: zhanxusheng@xiaomi.com, andrealmeid@igalia.com,
+ linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+ ebiggers@kernel.org, krisman@kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
@@ -103,42 +105,25 @@ X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 07:02, Daniel Zheng wrote:
-> update_fs_metadata() updates nr_blkz of the last device with
-> div_u64(blks, sbi->blocks_per_blkz) whenever CONFIG_BLK_DEV_ZONED is
-> enabled. blocks_per_blkz is only set when a zoned device is present, so
-> F2FS_IOC_RESIZE_FS on a multi-device filesystem of regular block devices
-> divides by zero. On x86 this oopses after the shrunk superblock has
-> been committed:
-> 
->   Oops: divide error: 0000 [#1] PREEMPT SMP NOPTI
->   RIP: 0010:update_fs_metadata+0x110/0x130
->   Call Trace:
->    f2fs_resize_fs+0x45f/0x5b0
->    f2fs_ioc_resize_fs+0x84/0xb0
->    __f2fs_ioctl+0x74d/0x840
-> 
-> blks is also negative when shrinking, which div_u64() does not handle.
-> 
-> Only update nr_blkz when the last device is zoned, and divide signed.
-> 
-> Tested by shrinking the last (non-zoned) device of a multi-device f2fs
-> on an x86_64 6.12-based kernel with CONFIG_BLK_DEV_ZONED=y, which oopsed
-> without this fix. Build-tested on this tree for arm64 with W=1.
-> 
-> The fix and changelog were drafted with an AI coding assistant (Gemini)
-> and reviewed and tested by the submitter.
-> 
-> Fixes: 2e2c6e9b72ce ("f2fs: remove power-of-two limitation of zoned device")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Daniel Zheng <zhengdaniel@google.com>
-
-Reviewed-by: Chao Yu <chao@kernel.org>
-
-Thanks,
-
-
-_______________________________________________
-Linux-f2fs-devel mailing list
-Linux-f2fs-devel@lists.sourceforge.net
-https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
+T24gMTEvMTcvMjYgMTQ6MzksIFpoYW4gWHVzaGVuZyB3cm90ZToKPiBGcm9tOiBaaGFuIFh1c2hl
+bmcgPHpoYW54dXNoZW5nQHhpYW9taS5jb20+Cj4gCj4gZjJmc19pbml0X2Nhc2Vmb2xkZWRfbmFt
+ZSgpIGZvbGRzIGludG8gYW4gRjJGU19OQU1FX0xFTiBieXRlIGJ1ZmZlciwKPiBidXQgdXRmOF9j
+YXNlZm9sZCgpIGFsc28gd3JpdGVzIGEgdGVybWluYXRpbmcgTlVMLCBhbmQgY2Fub25pY2FsCj4g
+ZGVjb21wb3NpdGlvbiBjYW4gbWFrZSBhIG5hbWUgdXAgdG8gdGhyZWUgdGltZXMgbG9uZ2VyLiAg
+QSBuYW1lIHRoYXQKPiBmb2xkcyB0byBGMkZTX05BTUVfTEVOIGJ5dGVzIG9yIG1vcmUgaXMgdGhl
+cmVmb3JlIG5vdCBmb2xkZWQsIGFuZCBpcwo+IGhhc2hlZCBhbmQgY29tcGFyZWQgYXMgZ2l2ZW4u
+ICBJbiBhIGNhc2Vmb2xkZWQgZGlyZWN0b3J5LCBjcmVhdGluZwo+ICdBJyB4IDI1NSBmYWlscyB3
+aXRoIEVJTlZBTCB1bmRlciB1dGY4OnN0cmljdC4gIFdpdGhvdXQgc3RyaWN0LCBhZnRlcgo+IGNy
+ZWF0aW5nICdBJyB4IDI1NSwgc3RhdCBvZiAnYScgeCAyNTUgcmV0dXJucyBFTk9FTlQgYW5kIGNy
+ZWF0aW5nIGl0Cj4gYWRkcyBhIHNlY29uZCBlbnRyeSwgYW5kICfDhScgeCAxMjcgKDI1NCBieXRl
+cykgY2Fubm90IGJlIGZvdW5kIGFzCj4gJ8OlJyB4IDEyNy4KPiAKPiBGb2xkIGludG8gMyAqIEYy
+RlNfTkFNRV9MRU4gKyAxIGJ5dGVzLiAgRW50cmllcyBjcmVhdGVkIGJlZm9yZSB0aGlzCj4gZm9y
+IHN1Y2ggbmFtZXMgYXJlIGhhc2hlZCBieSB0aGUgbmFtZSBhcyBnaXZlbiwgc28gc2VhcmNoIGxp
+bmVhcmx5Cj4gZm9yIHRoZW0gYmVmb3JlIGNvbmNsdWRpbmcgdGhhdCB0aGUgbmFtZSBpcyBhYnNl
+bnQuCj4gCgpDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZwoKPiBGaXhlczogNDNjNzgwYmEyNjI0
+ICgiZjJmczogcmV3b3JrIGZpbGVuYW1lIGhhbmRsaW5nIikKPiBTaWduZWQtb2ZmLWJ5OiBaaGFu
+IFh1c2hlbmcgPHpoYW54dXNoZW5nQHhpYW9taS5jb20+CgpSZXZpZXdlZC1ieTogQ2hhbyBZdSA8
+Y2hhb0BrZXJuZWwub3JnPgoKVGhhbmtzLAoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fCkxpbnV4LWYyZnMtZGV2ZWwgbWFpbGluZyBsaXN0CkxpbnV4LWYy
+ZnMtZGV2ZWxAbGlzdHMuc291cmNlZm9yZ2UubmV0Cmh0dHBzOi8vbGlzdHMuc291cmNlZm9yZ2Uu
+bmV0L2xpc3RzL2xpc3RpbmZvL2xpbnV4LWYyZnMtZGV2ZWwK
