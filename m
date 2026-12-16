@@ -1,89 +1,93 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC33606A322
-	for <linux-f2fs-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:00:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBC93606A31D
+	for <linux-f2fs-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:48:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=VRtmPij5;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=dW9Rwgue;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=lQlI4lkW;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=afa346j6
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=TGnGoqag;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=FrNfPy5O;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=DLefafvu;
+	dkim=neutral header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=bpu2NySK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:To:In-Reply-To:References:Date:Message-Id:
-	MIME-Version:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1ku0BzTiIts6FF5q0Y/2Vg057mTMmQ6PzZ+W3C48JnI=; b=VRtmPij5NVSro2
-	2NYWYQPpnas1RTBlllDw1eNK+KfB8blLn7E7ID0m3ztE9JBsW1DbJu9HC2Krxzp5cbPpySkescjwR
-	zzw0rJ6h7IhDJKa9sS7dQvZ/e/wmyVAir9MtF6e/nx8Uf+unbjgv38vAmECHXLa5xpFtT69wOUbNa
-	Mjc=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Unsubscribe:List-Id:Subject:MIME-Version:Message-ID:Date:To:Sender:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=ef1tRfl+F1pdT6RLMSk/tf956wQC2xySirMbk+lSezc=; b=TGnGoqag2lvMJu8l0S205rpTEK
+	d2ycfWZnnspsC0V6eFe1Af48Qz0p/tfrLLLvk+ufnEtXm9d4r5VMYlQO764NzpwMdJ6TQhPL2DZFF
+	VhN/8mice+5APN0xCZdiLkCG+dgmTLBTUBFu4O1oxBor6XuOHaRa4yOha1JUy19O0sFE=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xdh7i-000000006D9-1Vac;
-	Wed, 16 Dec 2026 05:00:18 +0000
+	id 1xdhs1-000000003Si-3zJm;
+	Wed, 16 Dec 2026 05:48:09 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <patchwork-bot+f2fs@kernel.org>)
- id 1xdh7g-000000006Cp-13Lv
+ (envelope-from <Zhiguo.Niu@unisoc.com>) id 1xdhrp-000000003SE-0wkW
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 16 Dec 2026 05:00:16 +0000
+ Wed, 16 Dec 2026 05:47:57 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Cc:To:In-Reply-To:References:Date:Message-Id:From:
- Subject:Content-Transfer-Encoding:MIME-Version:Content-Type:Sender:Reply-To:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
+ :Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=L9PsfhfUwT9H9nrGestmbE2e1dNgjsb/e2tNfWV94Q4=; b=dW9Rwgue5BvPTG2RVO5CJNPa5g
- SMzyt+47Gk9YGRZC93qFvYpL4RVgunow4nXvBAR7UawTYYXqU0P5zDjjWirdC9iWTNMeZAIdvcWjP
- iancsRrSW1/FWJ73WOhGrG9CHiA61v3bG0jiqnIMFtfmi1kL3YqtAmsheNgvc01v4p3k=;
+ bh=2h9zsKfvQc4EMjrhS+CYmOADdn9+r4/5yaslej3tYPE=; b=FrNfPy5OVRb3lz9Lhsu7hu9WLu
+ 5AQFfRwOQtvBdnS+pmLmL1yR6HVPR8vTujrRi7ZaeQhdDYaBMldLA8eC6+97JKKR/W9zmMTNRvCV9
+ GGtl9c5IY1/KBwLymmZz0l0S15C4DqGLwEoyRY6+8+59gvHNVdVoYp6PWAi+F9LF9I+4=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
- ; h=Cc:To:In-Reply-To:References:Date:Message-Id:From:Subject:
- Content-Transfer-Encoding:MIME-Version:Content-Type:Sender:Reply-To:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
- List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=L9PsfhfUwT9H9nrGestmbE2e1dNgjsb/e2tNfWV94Q4=; b=lQlI4lkW/8RzVCIkrMvuLjXvTp
- hw+8FaXDiLXguvvB665/2Q9gGDgtHHCXr7sUI9QYdK43p9+69QPMpeEcR42DRqlSRhVHYyLfrmk1i
- 201xoGaAQg2PiKB/js5dDW/FkuUfZ762unqDKNkaIGtsrIyERvJLYDn8LjqXo/H0QSc8=;
-Received: from sea.source.kernel.org ([172.234.252.31])
+ ;
+ h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
+ Subject:CC:To:From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date
+ :Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+ References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ List-Subscribe:List-Post:List-Owner:List-Archive;
+ bh=2h9zsKfvQc4EMjrhS+CYmOADdn9+r4/5yaslej3tYPE=; b=DLefafvuRBv6irwmLA6nNiL0T3
+ 7jmF1XEnWigJ1R4OQDECNekc5ki72/BIatYcvMaVhwSB4A4DpyrrHlr7Ri2uMM1LyIBEpX3MbOzdI
+ 1K9x8yQLo6cLOvjlNqVIPzAbLL76CNMaaMan6khZzuvaGIoa+DPWawjFZ31ymrqG2/h4=;
+Received: from mx1.unisoc.com ([222.66.158.135] helo=SHSQR01.spreadtrum.com)
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xdh7d-000000000Aj-0KPp
+ id 1xdhrm-0000000013P-3ovE
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 16 Dec 2026 05:00:16 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id BD7C2412F1
- for <linux-f2fs-devel@lists.sourceforge.net>;
- Wed, 16 Dec 2026 05:00:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0C291F00936;
- Wed, 16 Dec 2026 05:00:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797397207;
- bh=L9PsfhfUwT9H9nrGestmbE2e1dNgjsb/e2tNfWV94Q4=;
- h=Subject:From:Date:References:In-Reply-To:To:Cc;
- b=afa346j6sZ2V44Q8NljGphug5gee5b13P4WkqXOUorCZ9ssyCf6CKF1FjJqUfarCP
- RY2Q4+aJweCviFbjzzlP2t063JYtKFAZJpoXgGhKTlD7aWYrt7LSDNMNGj/iLxIes/
- Pd17VZAbk4VwIh1pzBu2D8zhXeygCL8n2hIRGEm6TPTw7FIh4kqqyArJKPWFaH68VT
- 6EoS6PlYf0fcxnabA4ENtLzpxo29A5ySphBVJ3Aqaj+kFJw4TnITCJ8hDlZOijcly8
- 2BSO8dKQmp1G2Z+jUPJcch15wAUB8g4JZmkFndZvkoM34mug2DKFX6URaVMeQK+RDI
- n/tedEeJmJ56g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
- by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id
- 96957392ED48; Wed, 16 Dec 2026 05:00:07 +0000 (UTC)
+ Wed, 16 Dec 2026 05:47:57 +0000
+Received: from dlp.unisoc.com ([10.29.3.83])
+ by SHSQR01.spreadtrum.com with ESMTPS id 6BG5l2Xa016412
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+ Wed, 16 Dec 2026 13:47:02 +0800 (+08)
+ (envelope-from Zhiguo.Niu@unisoc.com)
+Received: from SHDLP.spreadtrum.com (BJMBX02.spreadtrum.com [10.0.64.8])
+ by dlp.unisoc.com (SkyGuard) with ESMTPS id 4jq2wJ1pdPz1VVX;
+ Wed, 16 Dec 2026 13:46:24 +0800 (CST)
+Received: from bj08434pcu10.spreadtrum.com (10.0.70.50) by
+ BJMBX02.spreadtrum.com (10.0.64.8) with Microsoft SMTP Server (TLS) id
+ 15.0.1497.48; Wed, 16 Dec 2026 13:47:01 +0800
+To: <jaegeuk@kernel.org>, <chao@kernel.org>
+Date: Wed, 16 Dec 2026 13:46:27 +0800
+Message-ID: <20261216054627.153037-1-zhiguo.niu@unisoc.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <179739720614.867303.8959920076834945237.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 05:00:06 +0000
-References: <20261215074704.252194-1-chao@kernel.org>
-In-Reply-To: <20261215074704.252194-1-chao@kernel.org>
-To: Chao Yu <chao@kernel.org>
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xdh7d-000000000Aj-0KPp
-Subject: Re: [f2fs-dev] [PATCH] f2fs: fix to check curseg w/ sentry_lock in
- do_garbage_collect()
+X-ClientProxiedBy: SHCAS03.spreadtrum.com (10.0.1.207) To
+ BJMBX02.spreadtrum.com (10.0.64.8)
+X-MAIL: SHSQR01.spreadtrum.com 6BG5l2Xa016412
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unisoc.com;
+ s=default; t=1797400037;
+ bh=2h9zsKfvQc4EMjrhS+CYmOADdn9+r4/5yaslej3tYPE=;
+ h=From:To:CC:Subject:Date;
+ b=bpu2NySKjD3peW/VpZgbnkI2H+iFiyD+0r01KR8oRm0WV29rNKN14kINJsaZV9V8t
+ uqXS1Jy1lGlhGB+pEjKo7gD1YiPq/zJo3b3DhJaAXJkuQlAtYba5e/J4VGMSMNJEYW
+ qUc0axR1GNPkgxmg3Eh6zvuHa4UsLOo7+Z49eHQXsB48vmV0D0vSYPlLhzMQFIREhP
+ 3216V7qbH8roW6DFXFpgdVs4G2HpRPa767dkw+wJ9ij6vhs2rp2xGx1uQX59xuL2s9
+ sZEtD80AI7bblQBGV991f/gW7vrE2HHIrh2kzPmnC9cxLFp4amNK9Kof1EcWjkRUd3
+ d2fIcxocsZ+bg==
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xdhrm-0000000013P-3ovE
+Subject: [f2fs-dev] [PATCH] f2fs: fix LFS remount failure with
+ ipu_policy=NOCACHE
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -93,50 +97,60 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: patchwork-bot+f2fs--- via Linux-f2fs-devel
- <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: patchwork-bot+f2fs@kernel.org
-Cc: jaegeuk@kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+From: Zhiguo Niu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
+Reply-To: Zhiguo Niu <zhiguo.niu@unisoc.com>
+Cc: ke.wang@unisoc.com, zhiguo.niu@unisoc.com, linux-kernel@vger.kernel.org,
  linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
+commit ae87b9c2dc98 ("f2fs: allow F2FS_IPU_NOCACHE for pinned file")
+allowed ipu_policy = BIT(F2FS_IPU_NOCACHE) to be set via sysfs in LFS
+mode, as NOCACHE is only a modifier that disables the IPU bio cache:
+in-place updates of a pinned file are done regardless of ipu_policy,
+and the NOCACHE bit itself triggers no IPU.
 
-This patch was applied to jaegeuk/f2fs.git (dev)
-by Jaegeuk Kim <jaegeuk@kernel.org>:
+However, the remount check still assumes any non-zero ipu_policy means
+IPU is enabled in LFS mode. As a result, every remount (e.g. ro <-> rw)
+fails with "LFS is not compatible with IPU" after setting the policy:
 
-On Tue, 15 Dec 2026 15:47:04 +0800 you wrote:
-> From: Chao Yu <chao@kernel.org>
-> 
-> BG GC hit the f2fs_bug_on() in do_garbage_collect() during a
-> consistency test w/ atomic write workload and fault injection:
-> 
->  F2FS-fs (vdd): do_garbage_collect: segment 236 is used by log
->  kernel BUG at fs/f2fs/gc.c:1974!
->  RIP: 0010:do_garbage_collect+0x431e/0x4bc0
->  Call Trace:
->   f2fs_gc+0xa00/0x28f0
->   gc_thread_func+0x199e/0x2a50
->   kthread+0x363/0x460
-> 
-> [...]
+  mount -o mode=lfs /dev/sdX /mnt
+  echo 64 > /sys/fs/f2fs/sdX/ipu_policy
+  mount -o remount /mnt
 
-Here is the summary with links:
-  - [f2fs-dev] f2fs: fix to check curseg w/ sentry_lock in do_garbage_collect()
-    https://git.kernel.org/jaegeuk/f2fs/c/a03f911ca93d
+Check the policy bits that can actually trigger IPU instead, so that
+a policy consisting of only F2FS_IPU_NOCACHE passes remount, matching
+the sysfs rule.
 
-You are awesome, thank you!
+Fixes: ae87b9c2dc98 ("f2fs: allow F2FS_IPU_NOCACHE for pinned file")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhiguo Niu <zhiguo.niu@unisoc.com>
+---
+ fs/f2fs/super.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+index 830142e1a8ce..c8ed294ed74c 100644
+--- a/fs/f2fs/super.c
++++ b/fs/f2fs/super.c
+@@ -1839,7 +1839,8 @@ static int f2fs_sanity_check_options(struct f2fs_sb_info *sbi, bool remount)
+ 		return -EINVAL;
+ 	}
+ #endif
+-	if (f2fs_lfs_mode(sbi) && !IS_F2FS_IPU_DISABLE(sbi)) {
++	if (f2fs_lfs_mode(sbi) &&
++	    (SM_I(sbi)->ipu_policy & ~BIT(F2FS_IPU_NOCACHE))) {
+ 		f2fs_warn(sbi, "LFS is not compatible with IPU");
+ 		return -EINVAL;
+ 	}
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.43.0
 
 
 
