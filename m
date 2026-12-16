@@ -1,87 +1,90 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DA6F606A31D
-	for <linux-f2fs-devel@archiver.kernel.org>; Wed, 16 Dec 2026 03:44:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89704606A31D
+	for <linux-f2fs-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:00:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=KGTiqiN1;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=hKePDzq3;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=UZeQ2uH2;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2/h7BFe
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ag8agY2Z;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=ZWw+OZVR;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=A+lAtjgX;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuC3UOVz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
+	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:In-Reply-To:References:To:MIME-Version:Date:
-	Message-ID:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/+Glurbdso2eDoHSoFANVeLzbknklXMcKF8Hy3kv9bw=; b=KGTiqiN1b4vHRJ
-	TGWjnhzjHQDlhdBysWmoOXXqGfWqHll22apUD/wn493kZSEVCn8X2MrK3gFGla5j9r7ikW7j52uEu
-	d1u/ks5YmXPgd9tolFZJ0xX0ZpP4BAmO3X994csY9bPMlv7ETCzbbT4MbtQxQU/C1GbF8AfWC3AOW
-	V+0=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Unsubscribe:List-Id:Subject:To:Date:Message-Id:MIME-Version:Sender:Cc:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=hORHSKsAz8IZ7as6FvP07bEGfLcytNbFwukvnDkMj6o=; b=ag8agY2ZiUn/E1Fw2EE/g300G8
+	ubEK3tJbn13A/fEA1PaXSsE3K4FCw/Yem6jNlZVMFt95G0ZndfhejAV9DRy2TDzop1vdlvsT88qnM
+	TgS7mJQgZ+Jd10GILIeqIr0/d99mp13WvrPSoUYeQKGmxyW0JX6Hb5hLza0rMkN+jDak=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xdfwO-000000004W9-2A7B;
-	Wed, 16 Dec 2026 03:44:32 +0000
+	id 1xdh7b-0000000068G-2w3p;
+	Wed, 16 Dec 2026 05:00:11 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xdfwN-000000004W2-0j7o
+ (envelope-from <patchwork-bot+f2fs@kernel.org>)
+ id 1xdh7a-0000000068A-3SrZ
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 16 Dec 2026 03:44:31 +0000
+ Wed, 16 Dec 2026 05:00:10 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:
- From:References:To:Subject:Cc:MIME-Version:Date:Message-ID:Sender:Reply-To:
+ d=sourceforge.net; s=x; h=To:Date:Message-Id:From:Subject:
+ Content-Transfer-Encoding:MIME-Version:Content-Type:Sender:Reply-To:Cc:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
- List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=nJ9isUamEYLEZwJGR4/MBP9zvF1EfY81fWa7VIsLAPA=; b=hKePDzq3TJGWw/maiEr7Y1S+9v
- pJsq0LS1rrAxyq5PtdOAkvy6dvVJaysOoE2vg9tnJBxTmPXSuCzZ6p9ldlzaiT/NnKaoWlOJq7FJF
- cYU6558FgA7DiM/HeJ08VwL3IDr5hgcBI1nr8I3rjEjfzVF4wa76AlqkDy03eceIILac=;
+ Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:List-Id:
+ List-Help:List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:
+ List-Owner:List-Archive; bh=oioOukgxf6DyAc/7eewKT1t/sfc9qHQwLUtCqfKBVgE=; b=Z
+ Ww+OZVRkyjFrk1R+Tjol6rIDVo9AYyekS6c7u/PDLqQTDepGUGwurK3VaYgBy8TpVXoeMTYoO+joQ
+ +u/VwX/Z83baMnWTGXUzdytgxTp+qyFpG0aonH5MfqPHISvxzNtp5dS7bHzkMPHBX2SNll0Dpxgzo
+ Zu5MTuy/NG6DASu4=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:To:
- Subject:Cc:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=To:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
+ Content-Type:Sender:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+ References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=nJ9isUamEYLEZwJGR4/MBP9zvF1EfY81fWa7VIsLAPA=; b=UZeQ2uH2EpoiBjGoMQzK7GzSbM
- NlxrhltuFGIRrNKYvDNpUZdvq4Ee2uWfsGW38keUupzUWGwUXHozZCFqm1ejMUqypLc1r3ecfy3MZ
- wvTDzqRQJnadmXn9ySbiIlcGQIgIuyciHh3jyM2e3qjmLYWmc6UfK8o9+hsf+el15aLY=;
+ bh=oioOukgxf6DyAc/7eewKT1t/sfc9qHQwLUtCqfKBVgE=; b=A+lAtjgXcQfPfxyJiFkWcw1nfq
+ NVvnN5feUnNnn+aacw+xNTWNxeOywt7+aVaLtRZu12tUMUi7X26EuKD1PefmIwnH1N7Wjl+oyhFq5
+ zPunjyW/HRq2CQ2zG/Fxk7Znhq3n0TcnQsFuvnRSwVFg/Pts+HnGw0MthBK5X86uQgD8=;
 Received: from sea.source.kernel.org ([172.234.252.31])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xdfwL-000000007yC-3Mqu
+ id 1xdh7a-00000000104-0Z0Y
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 16 Dec 2026 03:44:31 +0000
+ Wed, 16 Dec 2026 05:00:10 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 65A6641B02;
- Wed, 16 Dec 2026 03:44:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BDCF1F00936;
- Wed, 16 Dec 2026 03:44:23 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C921243587
+ for <linux-f2fs-devel@lists.sourceforge.net>;
+ Wed, 16 Dec 2026 05:00:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B036D1F01565
+ for <linux-f2fs-devel@lists.sourceforge.net>;
+ Wed, 16 Dec 2026 05:00:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797392664;
- bh=nJ9isUamEYLEZwJGR4/MBP9zvF1EfY81fWa7VIsLAPA=;
- h=Date:Cc:Subject:To:References:From:In-Reply-To;
- b=o2/h7BFeCgfSI/vJ2okCq18K1R6/UxUlhhL5WP5uKx7B3IgIVXLo+3QTvSZORQ0vp
- ra6FzeEE1QsBaP89GLkNTe437mOjVXdIWuNQBRgbcvNKq32THwBE89eOaNbec2kf9r
- 9m/OR1nBC/OjZB7XQ6s+FImzZ5UVSIB3JhtVYnEyvU1W+icq88qy5ksIAqhfHCTkx+
- IwimuOqWxztK4qODwzPK3ApUSyO7SbcVzcO00kP2GzxXoJIfWDxNcTDXNJGjnKBPb1
- LkcMyOND75VVex545FCAdkAGqvtifjkNOb/EyA+Bu7q9/U46rbJragzwVE1mCmdNLf
- y1wIXweo/K11Q==
-Message-ID: <c6dc7b7f-1fb8-4ac7-9685-a8aad6da8440@kernel.org>
-Date: Wed, 16 Dec 2026 11:44:21 +0800
+ s=k20260515; t=1797397204;
+ bh=oioOukgxf6DyAc/7eewKT1t/sfc9qHQwLUtCqfKBVgE=;
+ h=Subject:From:Date:To;
+ b=UuC3UOVzMFtHv/V7rfbHbpeXEm3rAU5b0iVJTtA5U4DOPQiAb08ACBpnC7xtce7ai
+ pAxEehPWGXD3pu5G2N3ICu8L8gOat6DJnkC0I/6VPnLHvJp6DZ/s1MKk2LpNit8YmW
+ PbAFJOKfel6t9mWxvaJmROW10g8xCvNMPEwVeyVmbMPEqCL3sN8yScjCx/y+x8fczO
+ MDbbyiPwMgjfzpJUaf99MXCabEuXCX2HI7v76OLXNCxhHnnNZVq6+hKBPiF7lFiz4E
+ NzzY8f7NROeShFputXXWaspPidCqOllCtcQuMkRT2kouQDh4Gd02Nbvv9g34JA/TUz
+ S0CZAY9I8akxw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+ by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id
+ 98F30392ED48 for <linux-f2fs-devel@lists.sourceforge.net>;
+ Wed, 16 Dec 2026 05:00:04 +0000 (UTC)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Seongjae Jeong <jsjlee1020@gmail.com>, jaegeuk@kernel.org
-References: <20261012095130.17231-1-jsjlee1020@gmail.com>
-Content-Language: en-US
-In-Reply-To: <20261012095130.17231-1-jsjlee1020@gmail.com>
+Message-Id: <179739720339.867303.3379088428206804602.git-patchwork-summary@kernel.org>
+Date: Wed, 16 Dec 2026 05:00:03 +0000
+To: linux-f2fs-devel@lists.sourceforge.net
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xdfwL-000000007yC-3Mqu
-Subject: Re: [f2fs-dev] [PATCH] f2fs: detach remaining IPU bio on error in
- f2fs_inplace_write_data()
+X-Headers-End: 1xdh7a-00000000104-0Z0Y
+Subject: [f2fs-dev] Patchwork summary for: f2fs
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -91,42 +94,48 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: Chao Yu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: Chao Yu <chao@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
+From: patchwork-bot+f2fs--- via Linux-f2fs-devel
+ <linux-f2fs-devel@lists.sourceforge.net>
+Reply-To: patchwork-bot+f2fs@kernel.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 10/12/26 17:51, Seongjae Jeong wrote:
-> add_bio_entry() adds an IPU bio to bio_list and takes an additional
-> reference. However, the drop_bio path in f2fs_inplace_write_data()
-> only calls bio_endio() and clears *(fio->bio), without removing
-> the bio_entry from bio_list or releasing the additional reference.
-> 
-> This leaves a completed bio on the bio_list, allowing a later
-> submission path to submit it again.
-> 
-> Add a helper to detach the bio_entry from bio_list and release the
-> caller's reference regardless of whether the entry is found.
-> Call this helper in the drop_bio path and call bio_endio() only if
-> the helper successfully removes the entry. If another path has already
-> removed the entry for submission, leave completion to that path.
-> 
+Hello:
 
-Cc: stable@vger.kernel.org
+The following patches were marked "accepted", because they were applied to
+jaegeuk/f2fs.git (dev):
 
-> Fixes: 955772787667 ("f2fs: drop inplace IO if fs status is abnormal")
-> Signed-off-by: Seongjae Jeong <jsjlee1020@gmail.com>
+Patch: [f2fs-dev] f2fs: detach remaining IPU bio on error in f2fs_inplace_write_data()
+  Submitter: Seongjae Jeong <jsjlee1020@gmail.com>
+  Committer: Jaegeuk Kim <jaegeuk@kernel.org>
+  Patchwork: https://patchwork.kernel.org/series/1183743/
+  Lore link: https://lore.kernel.org/r/20261012095130.17231-1-jsjlee1020@gmail.com
 
-Reviewed-by: Chao Yu <chao@kernel.org>
+Patch: [f2fs-dev] f2fs: fix to check curseg w/ sentry_lock in do_garbage_collect()
+  Submitter: Chao Yu <chao@kernel.org>
+  Committer: Jaegeuk Kim <jaegeuk@kernel.org>
+  Patchwork: https://patchwork.kernel.org/series/1243880/
+  Lore link: https://lore.kernel.org/r/20261215074704.252194-1-chao@kernel.org
 
-Thanks,
+Patch: [f2fs-dev,v2] f2fs: cache: use refcount_t for f2fs_cached_block.refcount
+  Submitter: Chao Yu <chao@kernel.org>
+  Committer: Jaegeuk Kim <jaegeuk@kernel.org>
+  Patchwork: https://patchwork.kernel.org/series/1244861/
+  Lore link: https://lore.kernel.org/r/20261216025121.2720621-2-chao@kernel.org
+
+
+Total patches: 3
+
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
 
 
 _______________________________________________
