@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43908606A32D
-	for <linux-f2fs-devel@archiver.kernel.org>; Thu, 17 Dec 2026 11:24:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D741606A32D
+	for <linux-f2fs-devel@archiver.kernel.org>; Thu, 17 Dec 2026 11:25:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=km4f9VxJ;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=P5ibp4zc;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=C/7COW6C;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h69xX/Gv
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=chWyRdKC;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=JkXUYfOp;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=jY5LzsDx;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luzDWyjl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2H3E3XRJihNHpiJb+GvLav01IDhaKhR5rssmBQ5SLWs=; b=km4f9VxJx1AE+A5rSnDl4ZbVr+
-	AzQrM3ZV5fb+/RzqOKz7vXs7xaIH58jEYALBh84r8RKDU5BItlEHgcqAx/rD7pLOoLEo5Otu1ucfK
-	NrocNKuCR1lxt2F4ryNTWCxGU4U43hT624uyfR+YYKPu09p2rAkNr8eeNghBvvSGIRtI=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=eR8tVXRINuMDQ9wVE/JFZ0v5ODKtdgk59P3TC3OYknM=; b=chWyRdKCcJBzJu1ZgXW+RsGlDf
+	WBVfF34fZpSGbjbCfV9EJVbsC8K3QpPga9vbDL0gaOL8vLiQUuECMKYXHQxOpm31xJji3p3fVHgC3
+	Ed/NrXNiqu0S1Yh2pppciBBL4MMtNYJjq8/aWLx5vsIYpd3oUhvMvRBJhF0iCW98ZApc=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xe9az-0000000043e-07Cm;
-	Thu, 17 Dec 2026 11:24:25 +0000
+	id 1xe9be-000000005aa-35h6;
+	Thu, 17 Dec 2026 11:25:06 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xe9ay-0000000043W-0Z9g
+ (envelope-from <chao@kernel.org>) id 1xe9bJ-000000005ZP-1ejE
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 17 Dec 2026 11:24:24 +0000
+ Thu, 17 Dec 2026 11:24:45 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-ID:
  Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=wNT92vSImrLdUe+7WIGo2yfxhX7rd7VGHBdMihzYYW8=; b=P5ibp4zcKV+K7J79ixJGKcq4AC
- 65Nir/H2Feg1SXo8p7yIKoYhxfN2Y6JJXtQNWHg4F8PRyOXIGAL5JyJEpuw3plgTICHx5R4ITQScX
- UGVE32LjWymyTKkY74yBn20DiG2rvMuB40e3as8GjdyLmF9a3325wUyJod8dXS7iNK7g=;
+ bh=Qqj8CecuULvGjJ0SoQUuqETE9RiLvjn1ubQb9qu+Il8=; b=JkXUYfOpdKXmr7YmupKX645S3n
+ oikwD0lkCwYgGbTUL4sMP+fYAvIx1qF95YOfu4fhHy09XSx1/7XjGlCdA+jMPAvDhqHBHj4QQvaNe
+ axTcleVhFVNwMq8EcQEqbIzkEr4DE0PuxKMbnqDvWThnQ0C5me0gpKLOc5NXDEkORiTc=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From
@@ -45,40 +45,40 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
  References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=wNT92vSImrLdUe+7WIGo2yfxhX7rd7VGHBdMihzYYW8=; b=C/7COW6C6dysKluYmk2NevnR+Y
- EsWn7rchcLiWSvI7++66gITTL8oWguvJiwRPxujdlbLTuVkBBl+Rm5vakcb0oCjKhR3HHXga8nI8+
- KNp5qErcNCwtmaopfNAIvKh8NWtaFKM/WiBd2nqnTABd1DoYm1nlKdyS/dsx0IpP3hjA=;
+ bh=Qqj8CecuULvGjJ0SoQUuqETE9RiLvjn1ubQb9qu+Il8=; b=jY5LzsDxo1rkh2Gwic26sem4+K
+ 9/cT+lgvZrvfKAs8vtpgVXHFSVaihhl3yIWRijubFn59PjBuYDBw8l+UI2zwALS2Fnf5QLJH+xwiO
+ YuMy9IckRSXoSmu7X86ooaN+4KmdgdUBviYIeXyuYNmlQYUjYfC6ol03RUPHe8bQK2sg=;
 Received: from tor.source.kernel.org ([172.105.4.254])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xe9ax-0000000078v-2kJN
+ id 1xe9bB-000000006OQ-1Cle
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 17 Dec 2026 11:24:24 +0000
+ Thu, 17 Dec 2026 11:24:40 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0A38B6214D
+ by tor.source.kernel.org (Postfix) with ESMTP id B5A0F623CB
  for <linux-f2fs-devel@lists.sourceforge.net>;
- Thu, 17 Dec 2026 11:24:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 033E21F01568;
- Thu, 17 Dec 2026 11:24:16 +0000 (UTC)
+ Thu, 17 Dec 2026 11:24:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7D921F00936;
+ Thu, 17 Dec 2026 11:24:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797506657;
- bh=wNT92vSImrLdUe+7WIGo2yfxhX7rd7VGHBdMihzYYW8=;
+ s=k20260515; t=1797506671;
+ bh=Qqj8CecuULvGjJ0SoQUuqETE9RiLvjn1ubQb9qu+Il8=;
  h=From:To:Cc:Subject:Date;
- b=h69xX/Gv/0jasrGH1UFhV5IEYFWnGHMvf9xYGMUTq4aj01ZqBIg0iGmD0r1m6N8CR
- ilOkfzwBleu7Vly2YNnUypRLo39EeDEiQ5v9NUW7DL77UdxIqE7QtE92G+sWmkPMdr
- WEMu6U6meGL+qFJKkW7FtM+WN6WJ2ZzYnKn8QOfg2tVxPeJhBXIeR3lgD6TnR9BNhB
- skUlDxkkqXWi0tZiSu0rYDczTnULdjTDxcSKXR7OgYHd6yXQcBFqAucYuQh8OUKoMu
- aJLPQktgT+HSSO/Ylu1LKoxb96aJSIH1Do76uDOR3y+6prpkjE+XooR/uguJ3diGLT
- adASf5mrymSPw==
+ b=luzDWyjl8C8TtQy5Y0JlBn4dgb2w4hN2QjkA+SUReBTRIlVqlS06fMwyy11E+NFxH
+ PiEsYullX8Gl7/SVThCen4Opm/mz7jFAiHClSltpUqcBTLQltf/DKdsIHn77TLnCFN
+ rGDc5j7ZR0FJJZ5ISeZxLmqsDk5m806DKSERNaW8hV36f9hDtRi1YVifrA/LpG/xmw
+ GIqx70ZaTEZQ5GUUDaycwcPBlOb+Doqej/EbkP7YI2wODkPNz0znGndE9uSfgO2Jzp
+ ZwFawGUVSTScuAcLmGrPLXohYG5okraXotag4CFJGtjCk+LsUXYgxDpV1km2CkFSNJ
+ bcc5PA+RvaanQ==
 To: jaegeuk@kernel.org
-Date: Thu, 17 Dec 2026 11:24:11 +0000
-Message-ID: <20261217112410.3621073-2-chao@kernel.org>
+Date: Thu, 17 Dec 2026 11:24:28 +0000
+Message-ID: <20261217112427.3621260-2-chao@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xe9ax-0000000078v-2kJN
-Subject: [f2fs-dev] [PATCH] f2fs: drop data area in folio.private layout
+X-Headers-End: 1xe9bB-000000006OQ-1Cle
+Subject: [f2fs-dev] [PATCH] mailmap: update entry for Chao Yu
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -102,34 +102,27 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Yu <chao@kernel.org>
 
-After we use metadata cache to cache compressed block data, we
-no long reuse folio.private to store compressed inode number,
-instead we use struct f2fs_cached_block.ino to store it, let's
-drop comments on folio.private layout.
+Update my last two email addresses in mailmap, it helps to let people
+find me w/ different email addresses signed-off in commits.
 
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
- fs/f2fs/f2fs.h | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .mailmap | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
-index 8d5ecee0ee86..cdc603ff8c0a 100644
---- a/fs/f2fs/f2fs.h
-+++ b/fs/f2fs/f2fs.h
-@@ -1638,12 +1638,11 @@ static inline void f2fs_clear_bit(unsigned int nr, char *addr);
-  * Layout of f2fs folio->private:
-  *
-  * Layout A: lowest bit should be 1
-- * | bit0 = 1 | bit1 | bit2 | ... | bit MAX | private data .... |
-+ * | bit0 = 1 | bit1 | bit2 | ... | bit MAX-1 |
-  * bit 0	F2FS_FOLIO_PRIVATE_NOT_POINTER
-  * bit 1	F2FS_FOLIO_PRIVATE_ONGOING_MIGRATION
-  * bit 2	F2FS_FOLIO_PRIVATE_REF_RESOURCE
-  * bit 3	F2FS_FOLIO_PRIVATE_ATOMIC_WRITE
-- * bit 4-	f2fs private data
-  *
-  * Layout B: lowest bit should be 0
-  * folio->private is a wrapped pointer.
+diff --git a/.mailmap b/.mailmap
+index 0d05be949eff..5f40c527e3b6 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -204,6 +204,8 @@ Carlos Bilbao <carlos.bilbao@kernel.org> <bilbao@vt.edu>
+ Changbin Du <changbin.du@intel.com> <changbin.du@gmail.com>
+ Chao Yu <chao@kernel.org> <chao2.yu@samsung.com>
+ Chao Yu <chao@kernel.org> <yuchao0@huawei.com>
++Chao Yu <chao@kernel.org> <chao.yu@oppo.com>
++Chao Yu <chao@kernel.org> <chaseyu@google.com>
+ Charlie Jenkins <thecharlesjenkins@gmail.com> <charlie@rivosinc.com>
+ Chen-Yu Tsai <wens@kernel.org> <wens@csie.org>
+ Chester Lin <chester62515@gmail.com> <clin@suse.com>
 -- 
 2.49.0
 
