@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33CC760D3360
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56916608BA76
+	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Vlbfmtgi;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Fxmj7ewB;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=IbD2/ldP;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QFnddxhz
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=j0wEWcwz;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=kuXPLU9W;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=U+ZKA6M2;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGACbXxA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mqvfCggENguIle943BMBjX8OsdGyLdYx0GvYFbjsx9c=; b=VlbfmtgitCssEADOgJDEXSDid2
-	KQczjNhmjcpyjhbnYPRhgsym2sNC8AYozpboIL7JEfM9lO6T4nTbULoWZStDPwnwuX2JCFOF8IV3T
-	ptWhwHf/mCqsvXbeO4Yw4oXgHmcKoZ4rGuFKjaFzkPdVfHuNDEH9gdhEUElWCijbxI6Q=;
+	bh=1GB5ZHX2rN9lEbsW0gq7//JH7REB3AUn0/p0+hQ07Zs=; b=j0wEWcwzj+oYFMTmGbiL6Rwapk
+	GA++qrPpOnzwwJFgOQXz1kwNsIvG/iRpMnpcA/loYCQPRKciNUxTI/DFxl36TTLcX30IQ1XEBnqxP
+	fpM/at4ZTUZ8rYwKfjc65sr/EXMNBWO35VOYia8d28ABW5cRJJYQQ1EK/0f3rx+P0SfQ=;
 Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
 	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xfhTy-000000007NW-3s9j;
-	Mon, 21 Dec 2026 17:47:34 +0000
+	id 1xfhU2-000000007Oo-0JUh;
+	Mon, 21 Dec 2026 17:47:38 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <aalbersh@kernel.org>) id 1xfhTw-000000007N2-3ifl
+ (envelope-from <aalbersh@kernel.org>) id 1xfhTz-000000007O9-3IPD
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 21 Dec 2026 17:47:32 +0000
+ Mon, 21 Dec 2026 17:47:35 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=C2bpIvZZhRU1sN92Gr5GzGvSTRkECjyygYf2xiQ+CQo=; b=Fxmj7ewBE2cwtQDmw/dnHEXVii
- IpaE3RfOutb1bnbkzpjXD1Wex+g10xhW0Ye/6SyaXOIbTzET5eFy+VAracDn29UApP5TOQe518dj+
- dnGB7rvHu2Oe4qo+479eViBwcR1xg5TTRZE1lYzxJBmmEFvaC0FU85kjqUu9Ur3FvtD8=;
+ bh=ofXBM7nnjfag5tEpRd7QiV9p1CIXYkxy8cOL5UjiyPY=; b=kuXPLU9Wzt2wUFMhNiJKMXbGS2
+ eFWmNBbd+L7HywVGii/cNQ6Z2vfDHaV62owdjjpxc4rPrY0X1bg+yA+rPpLFeW/LdHrEjyZc94x0H
+ u2eiOehekSbFOYlqSP1fOmBKMKqUVzhR0ejxtnQNJ4n84ZRPbtpQHni8GR1IUIcSRwIs=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,30 +45,30 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=C2bpIvZZhRU1sN92Gr5GzGvSTRkECjyygYf2xiQ+CQo=; b=IbD2/ldPrGjbmWx1CwUKgbAP4x
- 50J3WrC39+mrvGGiljXv57b3K+GQvP/rq2jq8oFKgKhMl7njQk8SA9keucUvzqA2sVUBDF+JcqkMV
- z95tUan5Z4vf72xamye2Cw1uC4FOxXo48IPXYpmfXgm53gjXhfJYWRI5gbD6d1ba4u+8=;
-Received: from tor.source.kernel.org ([172.105.4.254])
+ bh=ofXBM7nnjfag5tEpRd7QiV9p1CIXYkxy8cOL5UjiyPY=; b=U+ZKA6M2ARCVyUwSv+Domrj0wl
+ 4RIhLQ+YT7z3nD9+8nqqfwoUNeFPBg4zSRHQPiA6d/Unskr4y/IL1exXal6c4CRmvXO2gHqEyo9ak
+ r7+/m+8wbbbTsqTWMXLxXZnJ3m+11samkl+ajCGyp8p0BP7A+La7kxccYqBMZfHIQDN0=;
+Received: from sea.source.kernel.org ([172.234.252.31])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xfhTv-000000000pT-1Pcj
+ id 1xfhTx-000000000pi-496a
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 21 Dec 2026 17:47:32 +0000
+ Mon, 21 Dec 2026 17:47:35 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C13AE62784;
+ by sea.source.kernel.org (Postfix) with ESMTP id A9FDC43F3F;
+ Mon, 21 Dec 2026 17:47:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBD681F000E4;
  Mon, 21 Dec 2026 17:47:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D90661F008B4;
- Mon, 21 Dec 2026 17:47:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875245;
- bh=C2bpIvZZhRU1sN92Gr5GzGvSTRkECjyygYf2xiQ+CQo=;
+ s=k20260515; t=1797875248;
+ bh=ofXBM7nnjfag5tEpRd7QiV9p1CIXYkxy8cOL5UjiyPY=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=QFnddxhzqdgJTrPykSw6Aq1Dv8gfYFR7XXfXj6mWqccTsFbuZf0sfAxoXRt1zCgmb
- Ji0NADAe34qNCWqQoUflFyfo9356II7KQMOGsMFDL6QAcNQIxy45Y7wvXeD0xyp6FX
- rHeT00RnU+oZ/8LzFuJ5gP5xpTzu/z/vqaG4rCtPdLoL7H0dFBGqnwivGBnwqFVU0d
- puLNEyXNYPjC3CTBaksDQ5txf6ioi054TMAP/g5UuE1DfGqVfgs/+9yyi3KrSIlrYV
- ujRSDv1CIKEm4IqBR4cnEppSvw+XkbPJEP8IFu4AC51nXfxEVBsgX7/LrCCP1ldEYc
- 9elTrpRhSs+qg==
+ b=ZGACbXxA9gOSx+bZj1z2OA9JpJXbSeBq30QP9dbk3HHO1D1tTat+2Ryv+E/mpynCn
+ 6QrY8OUfvP6jE4Rx4WUThN85Zfzy+PA4TAOV6oNoA0oJoTd2K/z5VYkt9DiQVqhkAX
+ l8QEWn5G5kHdmNr9gMxqvqWANhkf/LUjvWqLjoKN79hvDPLTS76wB++5g7yVD7NkaR
+ S6P6nCH24MFUZ2MRBOGp4WvTJHW0SS1U/AeAiH12aN61l24mtedgFkR6kXpjgRH423
+ q/xQmPAdko8vvQu10c/TuJGKlSjYclqFfnv+Y7/ZH1b/yRb8a7WMbGJ56L6dEj/6Kw
+ N0dBBnnXKYV2w==
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "linux-ext4" <linux-ext4@vger.kernel.org>,
  "linux-btrfs" <linux-btrfs@vger.kernel.org>,
@@ -76,16 +76,16 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "Eric Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>,
  "Carlos Maiolino" <cem@kernel.org>, "fsverity" <fsverity@lists.linux.dev>,
  "linux-xfs" <linux-xfs@vger.kernel.org>
-Date: Mon, 21 Dec 2026 18:46:28 +0100
-Message-ID: <20261221174645.47242-11-aalbersh@kernel.org>
+Date: Mon, 21 Dec 2026 18:46:29 +0100
+Message-ID: <20261221174645.47242-12-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261221174645.47242-1-aalbersh@kernel.org>
 References: <20261221174645.47242-1-aalbersh@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xfhTv-000000000pT-1Pcj
-Subject: [f2fs-dev] [PATCH v23 10/27] fsverity: measure i_size under i_rwsem
+X-Spam-Score: 0.8 (/)
+X-Headers-End: 1xfhTx-000000000pi-496a
+Subject: [f2fs-dev] [PATCH v23 11/27] xfs: don't read-modify inode flags
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -109,68 +109,51 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sample the file size only after taking i_lock.  deny_write_access()
-prevents writes through the pagecache, but it doesn't exclude every
-operation that can change i_size.  For example, a pNFS client can commit
-a larger size to a file that it holds a layout for, without the server
-having a writable file open.
+The read-modify without lock and inode_set_flags() is racy. Other
+threads can modify flags in between.
 
-The Merkle tree parameters must be computed from the same i_size, so
-do that here too.
-
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Fixes: 840d493dff1a ("fs/xfs: Combine xfs_diflags_to_linux() and xfs_diflags_to_iflags()")
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 ---
- fs/verity/enable.c | 30 ++++++++++++++++++------------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+ fs/xfs/xfs_iops.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/fs/verity/enable.c b/fs/verity/enable.c
-index 4f6bc8a2b57e..01f3e47a1658 100644
---- a/fs/verity/enable.c
-+++ b/fs/verity/enable.c
-@@ -239,18 +239,6 @@ static int enable_verity(struct file *filp,
- 	}
- 	desc->sig_size = cpu_to_le32(arg->sig_size);
+diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
+index e04b7d9d212d..8e387b748fdb 100644
+--- a/fs/xfs/xfs_iops.c
++++ b/fs/xfs/xfs_iops.c
+@@ -1406,6 +1406,8 @@ xfs_diflags_to_iflags(
+ 	struct inode            *inode = VFS_I(ip);
+ 	unsigned int            xflags = xfs_ip2xflags(ip);
+ 	unsigned int            flags = 0;
++	unsigned int            mask =
++		S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME;
  
--	desc->data_size = cpu_to_le64(inode->i_size);
--
--	/* Prepare the Merkle tree parameters */
--	err = fsverity_init_merkle_tree_params(&params, inode,
--					       arg->hash_algorithm,
--					       desc->log_blocksize,
--					       desc->salt, desc->salt_size);
--	if (err)
--		goto out;
--
--	trace_fsverity_enable(inode, &params);
--
+ 	ASSERT(!(IS_DAX(inode) && init));
+ 
+@@ -1417,15 +1419,17 @@ xfs_diflags_to_iflags(
+ 		flags |= S_SYNC;
+ 	if (xflags & FS_XFLAG_NOATIME)
+ 		flags |= S_NOATIME;
+-	if (init && xfs_inode_should_enable_dax(ip))
+-		flags |= S_DAX;
++	if (init) {
++		mask |= S_DAX;
++		if (xfs_inode_should_enable_dax(ip))
++			flags |= S_DAX;
++	}
+ 
  	/*
- 	 * Fail fast with -EBUSY if verity is already being enabled, instead of
- 	 * blocking on the inode lock for the whole Merkle tree build.  This
-@@ -279,6 +267,24 @@ static int enable_verity(struct file *filp,
- 		err = -EEXIST;
- 		goto out_unlock;
- 	}
-+
-+	/*
-+	 * Sample the file size now that i_rwsem is held.  deny_write_access()
-+	 * prevents writes through the pagecache, but it doesn't exclude every
-+	 * operation that can change i_size.
-+	 */
-+	desc->data_size = cpu_to_le64(inode->i_size);
-+
-+	/* Prepare the Merkle tree parameters */
-+	err = fsverity_init_merkle_tree_params(&params, inode,
-+					       arg->hash_algorithm,
-+					       desc->log_blocksize,
-+					       desc->salt, desc->salt_size);
-+	if (err)
-+		goto out_unlock;
-+
-+	trace_fsverity_enable(inode, &params);
-+
- 	err = vops->begin_enable_verity(filp);
- 	if (err)
- 		goto out_unlock;
+ 	 * S_DAX can only be set during inode initialization and is never set by
+ 	 * the VFS, so we cannot mask off S_DAX in i_flags.
+ 	 */
+-	inode->i_flags &= ~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME);
+-	inode->i_flags |= flags;
++	inode_set_flags(inode, flags, mask);
+ }
+ 
+ /*
 -- 
 2.54.0
 
