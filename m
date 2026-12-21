@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56916608BA76
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA7B6196BAD
+	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=j0wEWcwz;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=kuXPLU9W;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=U+ZKA6M2;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGACbXxA
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=APpsc1lB;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=PR6LAUcO;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=j6sk4hXt;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESPOl+kj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1GB5ZHX2rN9lEbsW0gq7//JH7REB3AUn0/p0+hQ07Zs=; b=j0wEWcwzj+oYFMTmGbiL6Rwapk
-	GA++qrPpOnzwwJFgOQXz1kwNsIvG/iRpMnpcA/loYCQPRKciNUxTI/DFxl36TTLcX30IQ1XEBnqxP
-	fpM/at4ZTUZ8rYwKfjc65sr/EXMNBWO35VOYia8d28ABW5cRJJYQQ1EK/0f3rx+P0SfQ=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=KtapH5HQMVPeO0WFrHW7MSL+sdTX2qVUgS1a2pXHELE=; b=APpsc1lBPJzTgWsNLXQQ7qekbO
+	gu85D62T7vQLQz3jz5E9oCABfhAQTmXATPt1cC5lm1nfX++M4YfnKICJhiuGrDl1WK+nxEiRlSoQB
+	YmR3oPzYz+JJNISBxpwNnyugFziGSlQb7N8w9Lj0nDJDCbba0HswRDwQ7EYJ/rnfiEdY=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xfhU2-000000007Oo-0JUh;
-	Mon, 21 Dec 2026 17:47:38 +0000
+	id 1xfhUA-0000000084R-42mb;
+	Mon, 21 Dec 2026 17:47:46 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <aalbersh@kernel.org>) id 1xfhTz-000000007O9-3IPD
+ (envelope-from <aalbersh@kernel.org>) id 1xfhU9-0000000084E-1Szf
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 21 Dec 2026 17:47:35 +0000
+ Mon, 21 Dec 2026 17:47:45 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=ofXBM7nnjfag5tEpRd7QiV9p1CIXYkxy8cOL5UjiyPY=; b=kuXPLU9Wzt2wUFMhNiJKMXbGS2
- eFWmNBbd+L7HywVGii/cNQ6Z2vfDHaV62owdjjpxc4rPrY0X1bg+yA+rPpLFeW/LdHrEjyZc94x0H
- u2eiOehekSbFOYlqSP1fOmBKMKqUVzhR0ejxtnQNJ4n84ZRPbtpQHni8GR1IUIcSRwIs=;
+ bh=U7PlcQXNG2y/uBqo8rArugE4nJyORMnVKkbLQQEQYa4=; b=PR6LAUcONvWTL5nf54zVlsVIKS
+ PD5ysgEX/TAfwprla5xRe0gLrnoZMqlleQGNWytP+voUAuJgFMWy+cEJcczd6mTx4o15MP6kMjNjB
+ Gez7W9iOAcQG6WYnpv7Ww0WWzAY+0xkIzV+1Agh7cbOytP5ilby+9wGeM/O+uh8hZSSw=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,30 +45,30 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=ofXBM7nnjfag5tEpRd7QiV9p1CIXYkxy8cOL5UjiyPY=; b=U+ZKA6M2ARCVyUwSv+Domrj0wl
- 4RIhLQ+YT7z3nD9+8nqqfwoUNeFPBg4zSRHQPiA6d/Unskr4y/IL1exXal6c4CRmvXO2gHqEyo9ak
- r7+/m+8wbbbTsqTWMXLxXZnJ3m+11samkl+ajCGyp8p0BP7A+La7kxccYqBMZfHIQDN0=;
-Received: from sea.source.kernel.org ([172.234.252.31])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=U7PlcQXNG2y/uBqo8rArugE4nJyORMnVKkbLQQEQYa4=; b=j6sk4hXtAa+ItUU3OzIlFHEXGx
+ JLFGiIS8SdSqME+hiOI+clOEIWxxQnkJeBavRL2yKDp6eahHjMAQq8NOuyVl2hWe9J30jkPy70Plg
+ DOJKTSZAq1HMqUdaJF7JXXHsgwTa09nwxY8DoozgOJbH8vcF9+vSJG9B2Tu9fjej2vsM=;
+Received: from tor.source.kernel.org ([172.105.4.254])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xfhTx-000000000pi-496a
+ id 1xfhU1-000000000Vj-26Ln
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 21 Dec 2026 17:47:35 +0000
+ Mon, 21 Dec 2026 17:47:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A9FDC43F3F;
+ by tor.source.kernel.org (Postfix) with ESMTP id EA2F26278C;
+ Mon, 21 Dec 2026 17:47:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DE921F000DA;
  Mon, 21 Dec 2026 17:47:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBD681F000E4;
- Mon, 21 Dec 2026 17:47:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875248;
- bh=ofXBM7nnjfag5tEpRd7QiV9p1CIXYkxy8cOL5UjiyPY=;
+ s=k20260515; t=1797875251;
+ bh=U7PlcQXNG2y/uBqo8rArugE4nJyORMnVKkbLQQEQYa4=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=ZGACbXxA9gOSx+bZj1z2OA9JpJXbSeBq30QP9dbk3HHO1D1tTat+2Ryv+E/mpynCn
- 6QrY8OUfvP6jE4Rx4WUThN85Zfzy+PA4TAOV6oNoA0oJoTd2K/z5VYkt9DiQVqhkAX
- l8QEWn5G5kHdmNr9gMxqvqWANhkf/LUjvWqLjoKN79hvDPLTS76wB++5g7yVD7NkaR
- S6P6nCH24MFUZ2MRBOGp4WvTJHW0SS1U/AeAiH12aN61l24mtedgFkR6kXpjgRH423
- q/xQmPAdko8vvQu10c/TuJGKlSjYclqFfnv+Y7/ZH1b/yRb8a7WMbGJ56L6dEj/6Kw
- N0dBBnnXKYV2w==
+ b=ESPOl+kjGWZAyTWL4aWgLfmUiL9WpNx5UQmiihqRqHdpHfAR56uKEjFf6FexR85MH
+ xed5bYT7efOirZwuX50w3VYdwMdYvqLPiX4cQ9JHlg9kDqx2xwiZtnsDRw+dzjAp4J
+ kGiS4R1G8tUOXTKpR5bmsqHHOwLAUPf5t9YUUrbqMaNT04v1fiMFb8WQYvo6IWWEHm
+ Rh2goGbKQ23JygWCBcl1Sp4iSNk3iVC0A04ThjJGYhEjv2BU5X0hOOifLDm9wnNo5n
+ NN21EpRKQrgoFH3UnM0XoehGZGsL/LlSzcq9ptN6kaByZ4btQ3qMVDTxObsP2NgrBW
+ ESjsvNahM9B2g==
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "linux-ext4" <linux-ext4@vger.kernel.org>,
  "linux-btrfs" <linux-btrfs@vger.kernel.org>,
@@ -76,16 +76,16 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
  "Eric Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>,
  "Carlos Maiolino" <cem@kernel.org>, "fsverity" <fsverity@lists.linux.dev>,
  "linux-xfs" <linux-xfs@vger.kernel.org>
-Date: Mon, 21 Dec 2026 18:46:29 +0100
-Message-ID: <20261221174645.47242-12-aalbersh@kernel.org>
+Date: Mon, 21 Dec 2026 18:46:30 +0100
+Message-ID: <20261221174645.47242-13-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261221174645.47242-1-aalbersh@kernel.org>
 References: <20261221174645.47242-1-aalbersh@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xfhTx-000000000pi-496a
-Subject: [f2fs-dev] [PATCH v23 11/27] xfs: don't read-modify inode flags
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xfhU1-000000000Vj-26Ln
+Subject: [f2fs-dev] [PATCH v23 12/27] xfs: introduce fsverity on-disk changes
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -109,51 +109,256 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The read-modify without lock and inode_set_flags() is racy. Other
-threads can modify flags in between.
+Introduce XFS_DIFLAG2_VERITY for inodes with fsverity. This flag
+indicates that inode has fs-verity enabled (i.e. descriptor exist,
+tree is built and file is read-only).
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Fixes: 840d493dff1a ("fs/xfs: Combine xfs_diflags_to_linux() and xfs_diflags_to_iflags()")
+Introduce XFS_SB_FEAT_RO_COMPAT_VERITY for filesystems having
+fsverity inodes. As on-disk changes applies to fsverity inodes only, let
+older kernels read-only access. This will be enabled in the further
+patch after full fsverity support.
+
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 ---
- fs/xfs/xfs_iops.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ fs/xfs/libxfs/xfs_format.h     | 34 +++++++++++++++++++-
+ fs/xfs/libxfs/xfs_inode_buf.c  | 58 ++++++++++++++++++++++++++++++++++
+ fs/xfs/libxfs/xfs_inode_util.c |  5 ++-
+ fs/xfs/libxfs/xfs_sb.c         |  2 ++
+ fs/xfs/xfs_iops.c              | 13 +++++++-
+ fs/xfs/xfs_mount.h             |  2 ++
+ 6 files changed, 111 insertions(+), 3 deletions(-)
 
-diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
-index e04b7d9d212d..8e387b748fdb 100644
---- a/fs/xfs/xfs_iops.c
-+++ b/fs/xfs/xfs_iops.c
-@@ -1406,6 +1406,8 @@ xfs_diflags_to_iflags(
- 	struct inode            *inode = VFS_I(ip);
- 	unsigned int            xflags = xfs_ip2xflags(ip);
- 	unsigned int            flags = 0;
-+	unsigned int            mask =
-+		S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME;
+diff --git a/fs/xfs/libxfs/xfs_format.h b/fs/xfs/libxfs/xfs_format.h
+index 469e879149ac..e6711a486883 100644
+--- a/fs/xfs/libxfs/xfs_format.h
++++ b/fs/xfs/libxfs/xfs_format.h
+@@ -374,6 +374,7 @@ xfs_sb_has_compat_feature(
+ #define XFS_SB_FEAT_RO_COMPAT_RMAPBT   (1 << 1)		/* reverse map btree */
+ #define XFS_SB_FEAT_RO_COMPAT_REFLINK  (1 << 2)		/* reflinked files */
+ #define XFS_SB_FEAT_RO_COMPAT_INOBTCNT (1 << 3)		/* inobt block counts */
++#define XFS_SB_FEAT_RO_COMPAT_VERITY   (1 << 4)		/* fs-verity */
+ #define XFS_SB_FEAT_RO_COMPAT_ALL \
+ 		(XFS_SB_FEAT_RO_COMPAT_FINOBT | \
+ 		 XFS_SB_FEAT_RO_COMPAT_RMAPBT | \
+@@ -1234,16 +1235,21 @@ static inline void xfs_dinode_put_rdev(struct xfs_dinode *dip, xfs_dev_t rdev)
+  */
+ #define XFS_DIFLAG2_METADATA_BIT	5
  
- 	ASSERT(!(IS_DAX(inode) && init));
++/* inodes sealed with fs-verity */
++#define XFS_DIFLAG2_VERITY_BIT		6
++
+ #define XFS_DIFLAG2_DAX		(1ULL << XFS_DIFLAG2_DAX_BIT)
+ #define XFS_DIFLAG2_REFLINK	(1ULL << XFS_DIFLAG2_REFLINK_BIT)
+ #define XFS_DIFLAG2_COWEXTSIZE	(1ULL << XFS_DIFLAG2_COWEXTSIZE_BIT)
+ #define XFS_DIFLAG2_BIGTIME	(1ULL << XFS_DIFLAG2_BIGTIME_BIT)
+ #define XFS_DIFLAG2_NREXT64	(1ULL << XFS_DIFLAG2_NREXT64_BIT)
+ #define XFS_DIFLAG2_METADATA	(1ULL << XFS_DIFLAG2_METADATA_BIT)
++#define XFS_DIFLAG2_VERITY	(1ULL << XFS_DIFLAG2_VERITY_BIT)
  
-@@ -1417,15 +1419,17 @@ xfs_diflags_to_iflags(
- 		flags |= S_SYNC;
- 	if (xflags & FS_XFLAG_NOATIME)
- 		flags |= S_NOATIME;
--	if (init && xfs_inode_should_enable_dax(ip))
--		flags |= S_DAX;
-+	if (init) {
-+		mask |= S_DAX;
-+		if (xfs_inode_should_enable_dax(ip))
-+			flags |= S_DAX;
-+	}
+ #define XFS_DIFLAG2_ANY \
+ 	(XFS_DIFLAG2_DAX | XFS_DIFLAG2_REFLINK | XFS_DIFLAG2_COWEXTSIZE | \
+-	 XFS_DIFLAG2_BIGTIME | XFS_DIFLAG2_NREXT64 | XFS_DIFLAG2_METADATA)
++	 XFS_DIFLAG2_BIGTIME | XFS_DIFLAG2_NREXT64 | XFS_DIFLAG2_METADATA | \
++	 XFS_DIFLAG2_VERITY)
  
- 	/*
- 	 * S_DAX can only be set during inode initialization and is never set by
- 	 * the VFS, so we cannot mask off S_DAX in i_flags.
- 	 */
--	inode->i_flags &= ~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME);
--	inode->i_flags |= flags;
-+	inode_set_flags(inode, flags, mask);
+ static inline bool xfs_dinode_has_bigtime(const struct xfs_dinode *dip)
+ {
+@@ -2031,4 +2037,30 @@ struct xfs_acl {
+ #define SGI_ACL_FILE_SIZE	(sizeof(SGI_ACL_FILE)-1)
+ #define SGI_ACL_DEFAULT_SIZE	(sizeof(SGI_ACL_DEFAULT)-1)
+ 
++/*
++ * fs-verity stores the Merkle tree in the data fork past EOF, so the file data
++ * blocks and the tree blocks share the inode's xfs_fileoff_t address space.
++ * Cap a verity file at half of the addressable file-offset range (in filesystem
++ * blocks) so the Merkle tree always fits in the other half.
++ */
++#define XFS_FSVERITY_LARGEST_FILE_FSB(mp) \
++	(XFS_B_TO_FSBT((mp), MAX_LFS_FILESIZE) >> 1)
++
++/*
++ * Largest di_size, in bytes, that an fs-verity inode can have on disk.
++ *
++ * fs-verity stores the Merkle tree and descriptor in the data fork past EOF,
++ * so reserve half of the signed 64-bit file offset space for them.
++ */
++#define XFS_FSVERITY_MAX_DI_SIZE	(LLONG_MAX >> 1)
++
++/*
++ * Alignment of the fsverity metadata placement. This is largest supported PAGE
++ * SIZE for fsverity. This is used to space out data and metadata in page cache.
++ * The spacing is necessary for non-exposure of metadata to userspace and
++ * correct merkle tree synthesis in the iomap.
++ */
++#define XFS_FSVERITY_START_ALIGN	(65536)
++
++
+ #endif /* __XFS_FORMAT_H__ */
+diff --git a/fs/xfs/libxfs/xfs_inode_buf.c b/fs/xfs/libxfs/xfs_inode_buf.c
+index 8c9d296ebfe9..3037089299a5 100644
+--- a/fs/xfs/libxfs/xfs_inode_buf.c
++++ b/fs/xfs/libxfs/xfs_inode_buf.c
+@@ -587,6 +587,60 @@ xfs_dinode_verify_metadir(
+ 	return NULL;
  }
  
- /*
++static xfs_failaddr_t
++xfs_dinode_verify_verity(
++	struct xfs_mount	*mp,
++	xfs_ino_t		ino,
++	struct xfs_dinode	*dip,
++	uint16_t		mode,
++	uint16_t		flags,
++	uint64_t		flags2)
++{
++	uint64_t		di_size;
++
++	if (!(flags2 & XFS_DIFLAG2_VERITY))
++		return NULL;
++
++	if (!xfs_has_verity(mp))
++		return __this_address;
++
++	if (!S_ISREG(mode))
++		return __this_address;
++
++	/*
++	 * fsverity is only allowed on user regular files, exlude
++	 * metadata inodes
++	 *
++	 * Pre-metadir filesystems do not mark quota and rt metadata
++	 * inodes with XFS_DIFLAG2_METADATA, so reject them by inumber.
++	 */
++	if (flags2 & XFS_DIFLAG2_METADATA)
++		return __this_address;
++	if (xfs_is_sb_inum(mp, ino))
++		return __this_address;
++
++	di_size = be64_to_cpu(dip->di_size);
++	if (di_size > XFS_FSVERITY_MAX_DI_SIZE)
++		return __this_address;
++
++	/*
++	 * fs-verity stores the Merkle tree past EOF, so it cannot
++	 * coexist with a realtime allocation unit larger than a single
++	 * filesystem block. This is because we remove any unwritten
++	 * extents beyond EOF for fs-verity inodes. The realtime inode
++	 * with larger extents could have EOF in the middle of the
++	 * extent. Enabling fsverity on such inode could lead to removal
++	 * of data before EOF.
++	 */
++	if ((flags & XFS_DIFLAG_REALTIME) && mp->m_sb.sb_rextsize > 1)
++		return __this_address;
++
++	if (xfs_has_zoned(mp) && (flags & XFS_DIFLAG_REALTIME))
++		return __this_address;
++
++	return NULL;
++}
++
+ xfs_failaddr_t
+ xfs_dinode_verify(
+ 	struct xfs_mount	*mp,
+@@ -758,6 +812,10 @@ xfs_dinode_verify(
+ 	    !xfs_has_rtreflink(mp))
+ 		return __this_address;
+ 
++	fa = xfs_dinode_verify_verity(mp, ino, dip, mode, flags, flags2);
++	if (fa)
++		return fa;
++
+ 	if (xfs_has_zoned(mp) &&
+ 	    dip->di_metatype == cpu_to_be16(XFS_METAFILE_RTRMAP)) {
+ 		if (be32_to_cpu(dip->di_used_blocks) > mp->m_sb.sb_rgextents)
+diff --git a/fs/xfs/libxfs/xfs_inode_util.c b/fs/xfs/libxfs/xfs_inode_util.c
+index f486b23a9b52..a717b19558af 100644
+--- a/fs/xfs/libxfs/xfs_inode_util.c
++++ b/fs/xfs/libxfs/xfs_inode_util.c
+@@ -73,7 +73,8 @@ xfs_flags2diflags2(
+ 	uint64_t		di_flags2 =
+ 		(ip->i_diflags2 & (XFS_DIFLAG2_REFLINK |
+ 				   XFS_DIFLAG2_BIGTIME |
+-				   XFS_DIFLAG2_NREXT64));
++				   XFS_DIFLAG2_NREXT64 |
++				   XFS_DIFLAG2_VERITY));
+ 
+ 	if (xflags & FS_XFLAG_DAX)
+ 		di_flags2 |= XFS_DIFLAG2_DAX;
+@@ -125,6 +126,8 @@ xfs_ip2xflags(
+ 			flags |= FS_XFLAG_DAX;
+ 		if (ip->i_diflags2 & XFS_DIFLAG2_COWEXTSIZE)
+ 			flags |= FS_XFLAG_COWEXTSIZE;
++		if (ip->i_diflags2 & XFS_DIFLAG2_VERITY)
++			flags |= FS_XFLAG_VERITY;
+ 	}
+ 
+ 	if (xfs_inode_has_attr_fork(ip))
+diff --git a/fs/xfs/libxfs/xfs_sb.c b/fs/xfs/libxfs/xfs_sb.c
+index ce44123c98ce..7629fc3f499f 100644
+--- a/fs/xfs/libxfs/xfs_sb.c
++++ b/fs/xfs/libxfs/xfs_sb.c
+@@ -164,6 +164,8 @@ xfs_sb_version_to_features(
+ 		features |= XFS_FEAT_REFLINK;
+ 	if (sbp->sb_features_ro_compat & XFS_SB_FEAT_RO_COMPAT_INOBTCNT)
+ 		features |= XFS_FEAT_INOBTCNT;
++	if (sbp->sb_features_ro_compat & XFS_SB_FEAT_RO_COMPAT_VERITY)
++		features |= XFS_FEAT_VERITY;
+ 	if (sbp->sb_features_incompat & XFS_SB_FEAT_INCOMPAT_FTYPE)
+ 		features |= XFS_FEAT_FTYPE;
+ 	if (sbp->sb_features_incompat & XFS_SB_FEAT_INCOMPAT_SPINODES)
+diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
+index 8e387b748fdb..65943c2f2a4a 100644
+--- a/fs/xfs/xfs_iops.c
++++ b/fs/xfs/xfs_iops.c
+@@ -1398,6 +1398,15 @@ xfs_inode_should_enable_dax(
+ 	return false;
+ }
+ 
++static bool
++xfs_inode_should_enable_verity(
++	struct xfs_inode *ip)
++{
++	if (ip->i_diflags2 & XFS_DIFLAG2_VERITY)
++		return true;
++	return false;
++}
++
+ void
+ xfs_diflags_to_iflags(
+ 	struct xfs_inode	*ip,
+@@ -1420,9 +1429,11 @@ xfs_diflags_to_iflags(
+ 	if (xflags & FS_XFLAG_NOATIME)
+ 		flags |= S_NOATIME;
+ 	if (init) {
+-		mask |= S_DAX;
++		mask |= (S_DAX | S_VERITY);
+ 		if (xfs_inode_should_enable_dax(ip))
+ 			flags |= S_DAX;
++		if (xfs_inode_should_enable_verity(ip))
++			flags |= S_VERITY;
+ 	}
+ 
+ 	/*
+diff --git a/fs/xfs/xfs_mount.h b/fs/xfs/xfs_mount.h
+index cbcfb89c67a4..700964048587 100644
+--- a/fs/xfs/xfs_mount.h
++++ b/fs/xfs/xfs_mount.h
+@@ -403,6 +403,7 @@ typedef struct xfs_mount {
+ #define XFS_FEAT_EXCHANGE_RANGE	(1ULL << 27)	/* exchange range */
+ #define XFS_FEAT_METADIR	(1ULL << 28)	/* metadata directory tree */
+ #define XFS_FEAT_ZONED		(1ULL << 29)	/* zoned RT device */
++#define XFS_FEAT_VERITY		(1ULL << 30)	/* fs-verity */
+ 
+ /* Mount features */
+ #define XFS_FEAT_NOLIFETIME	(1ULL << 47)	/* disable lifetime hints */
+@@ -460,6 +461,7 @@ __XFS_HAS_FEAT(exchange_range, EXCHANGE_RANGE)
+ __XFS_HAS_FEAT(metadir, METADIR)
+ __XFS_HAS_FEAT(zoned, ZONED)
+ __XFS_HAS_FEAT(nolifetime, NOLIFETIME)
++__XFS_HAS_FEAT(verity, VERITY)
+ 
+ static inline bool xfs_has_rtgroups(const struct xfs_mount *mp)
+ {
 -- 
 2.54.0
 
