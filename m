@@ -1,85 +1,130 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A544F606A333
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 21 Dec 2026 13:08:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20360606A31A
+	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 21 Dec 2026 13:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=dK60nynu;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Wo+EuEbP;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=iKpFBHyA;
-	dkim=neutral header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=K0NimxfH
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=lr183iXG;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=mTcco4jx;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=FtdqHLmL;
+	dkim=neutral header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=P4IPi/2S
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
+	d=lists.sourceforge.net; s=beta; h=Content-Type:Content-Transfer-Encoding:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:Mime-Version:References:In-Reply-To:To:
-	Message-Id:Date:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
-	:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5VKENwLo2W8muIOBaO/pLPuIx2qqHEkdL5SA2+hg0eM=; b=dK60nynuXoWIw4
-	ig0I0fFNIQdJR7lszRQTUhGCT6sOBOcbzaoiznlZbuHvDlu0087cigQiG+3GBJP+4D8UinmAjrvkw
-	++D0bG3dqbAUFjw1DRNNauj+s+GL6VSym5glpyiv0VjCoVuaP7w6WAeIvZRr3brrlJmgEFGX2U3zD
-	Scc=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Unsubscribe:List-Id:Subject:In-Reply-To:References:To:MIME-Version:Date:
+	Message-ID:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=WxuqLHoE1c1R+YKwpReVto4E96h9X6L0uO7RDIJsfKo=; b=lr183iXGDO8bJs
+	Gp4rRkWFE5LbGfHGV20Opl22oFTcGLR3cpfWyyVCOtw8KR0wEqfqORA5brDsWLnckFvpj1O29PNXF
+	poo8I7d+81wz2NKoz0kbvYCezxIi1pGkD6XYayptA6rWQ0ncfGHl3WA6h/ge+II/xBixvfnUEQwOb
+	QDI=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xfd8L-000000000YW-3Vha;
-	Mon, 21 Dec 2026 13:08:57 +0000
+	id 1xfdDR-000000004wU-2yel;
+	Mon, 21 Dec 2026 13:14:13 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <luojiahao.fs@bytedance.com>)
- id 1xfd8L-000000000YN-16aL
+ (envelope-from <xiubo.li@clyso.com>) id 1xfdDJ-000000004wJ-0yjr
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 21 Dec 2026 13:08:57 +0000
+ Mon, 21 Dec 2026 13:14:05 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Mime-Version:Subject:
- References:From:In-Reply-To:Cc:To:Content-Type:Message-Id:Date:Sender:
- Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
- :Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:
+ From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
+ Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=HGSXv7odIHCB+voQ8gfT4uTUZhId9zDUtedc9F/4k6s=; b=Wo+EuEbP8cPL8+0GFdqFqBjOLe
- A4yzhMo+Xhr/xK6olVesYQW6ELgwo+yD4PaScYr5vwd5R57lHGwXmUYqNlZsCvhjg6xQEnhYFPPgZ
- AqUw9WhuFArh+vgmwG62x/hPzm1o7kN5tlJK+tjzeR7FWXNp6hWKwEo1W8pEIRtzdSds=;
+ bh=zSGNULJ2/NRJTpTVYtuXPQCezB9MDLEYs/byvdCu9JY=; b=mTcco4jxh4WiJqEY4HSVsYAB4V
+ w25uZs1c8IPy6bkOLvvcfX6eIeYg27c9KYNusQGQ/o+S7ngWpCB4y8sbQU//yCb1nsRTtiyHr1PK2
+ vQg+M7LzuFqYQpoHR3GIWDnJwBh8HgcXXKOJo1dsSw8btFJ2c8wLVoWUZk3RH+XSXY3w=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:Mime-Version:Subject:References:From:
- In-Reply-To:Cc:To:Content-Type:Message-Id:Date:Sender:Reply-To:Content-ID:
+ h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+ Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=HGSXv7odIHCB+voQ8gfT4uTUZhId9zDUtedc9F/4k6s=; b=iKpFBHyAvKywES67hKUls4DUi8
- eyIWJQ0q0DigOgy9prJEoN3Y/fvMfPuYTxJTg/XXoD3nIo/voBu74NS8ErXfxyRJMQ/E1uzGdaE31
- AyCjdQXPCsshfl1waeGz27Qjq/ClFV4sBPs00aRZlZREyhKyAaDul0q/s+jwVw+tot6Q=;
-Received: from va-1-111.ptr.blmpb.com ([209.127.230.111])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=zSGNULJ2/NRJTpTVYtuXPQCezB9MDLEYs/byvdCu9JY=; b=FtdqHLmLJKAbxPxGFAtOIZLzSr
+ 5mfQjcnlHwchnwS3VzEKhovCGEiM6kd/slsLLEEwu7MVPkTcIwuWZjamkO4ByYlOBl6h7u8oH95ZN
+ 3NkMLQQTwXKJ2YQjEuTyOObdksu4e9Il/oKjx0Dq1kENCZoRzFq0lKdZpeY31EQ6ybh8=;
+Received: from mail-ej1-f54.google.com ([209.85.218.54])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xfd8K-000000002bL-14X1
+ id 1xfdDH-000000002H5-1fFf
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 21 Dec 2026 13:08:57 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797858526; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=HGSXv7odIHCB+voQ8gfT4uTUZhId9zDUtedc9F/4k6s=;
- b=K0NimxfHtsM96z+MRHQB1lkev6sWR3C5oBjuvg2b7e1wb7w/7pG1YQvqHHZ6kYQ5sYHTZ8
- eW4qkB1OWTCthvf6JwvT2MhwMWfK2eDv561r/dLN+V5T0PTAql61wtn4A9qC8jwbZdw0xG
- LPLtq5usMqe8xAJsEGsSiv9WdZpfLzC5m0avDjHGNUOWZmAYju3XzaRyf9aBMztP52ztz+
- eo9pBgvNmMbXOVIQKsGXfJFw49e83yOqSX09wNmckLbE4AZo3hnYIeBpqpBNB5SyCz5ABv
- jZZJaxgNqpBTbULP6FkXcwrZxHSWD+Gp8KDpK02qyyzKKssQY4Q2esKjk7jaIg==
-Date: Mon, 21 Dec 2026 21:08:27 +0800
-Message-Id: <20261221130827.1005815-1-luojiahao.fs@bytedance.com>
-X-Mailer: git-send-email 2.20.1
-To: <jaegeuk@kernel.org>, <chao@kernel.org>, 
- <linux-f2fs-devel@lists.sourceforge.net>, <nzzhao.sigma@gmail.com>
-X-Original-From: Jiahao Luo <luojiahao.fs@bytedance.com>
-In-Reply-To: <20261221062230.3151139-1-nzzhao.sigma@gmail.com>
-X-Lms-Return-Path: <lba+26b2924dc+25b0dc+lists.sourceforge.net+luojiahao.fs@bytedance.com>
-References: <20261221062230.3151139-1-nzzhao.sigma@gmail.com>
+ Mon, 21 Dec 2026 13:14:05 +0000
+Received: by mail-ej1-f54.google.com with SMTP id
+ a640c23a62f3a-c521de65d01so687917766b.1
+ for <linux-f2fs-devel@lists.sourceforge.net>;
+ Mon, 21 Dec 2026 05:14:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=clyso.com; s=google; t=1797858837; x=1798463637; darn=lists.sourceforge.net; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=zSGNULJ2/NRJTpTVYtuXPQCezB9MDLEYs/byvdCu9JY=;
+ b=P4IPi/2S7amq2YRdUv2/O8u4IP5dQJ0YnHlgbOp5PBLJsYAD3wKLwW+vUJ1EUA+mGi
+ SGtHmpvzO1Go+Ur3lnb/oJ/K4OAqjUkDrC5xOymDWbXLVZL4Y5Xaai3Tp9iFDvgrhMqS
+ y00tMWB9tWn+nzJJd0hNAABVNyJ/HzHwf98HE8c16fSQYV98KbsUxA41u5ahWclXI3Rc
+ 3AiTxhbJGBsa3l+lA5DzwXHaqLg47pW0jfEjB6X4aL73YuM60lH9pxBVJVd4ekv55eXY
+ GW1yCUUtv81KNeEcSVgyDshZJDQpCN+KVafLMgwPjcChKVQNvODYS/SUxhUvymf4xz3n
+ pMlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797858837; x=1798463637;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=zSGNULJ2/NRJTpTVYtuXPQCezB9MDLEYs/byvdCu9JY=;
+ b=RFW/TTmfMTXUqhOC75T2AA9mfRGT0BZlNi2tr0Woe02cRYmbSgU0+PO4We+P4Qgs5v
+ asDj8hipA6BxNPsHRRZi26exP9DJ24OiUmOl97L8c2hf52TGjyrbyo6NVDidXBc7kdrb
+ RMNj6KqDoGBEXc/XDxBYJ87JWJ7+uyEVo9J7vIuHYWiQkOl6lTcTGdqMoSsn1l/CpIjw
+ 5RCead0dTcfG5RlnFZqy/kw2z7U+Xhogc53TXI1h/lHCwdCVGAzqCICe7ubRGgTGuNfm
+ 8d2rbJ2pmMhLr9rhZi+3av2befKywD9JDoeoZ2+ycqurdOOeQJ0wl3rvJr6eEDzm73NR
+ lF5A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFmGOXq5xCAWwcUyIKlQikIr7glI+wHFaOLKzlWXNq8/D/OAIahVfG4tDXW7+iwVZV/dVaZaJUDeWDthA3fTeJV@lists.sourceforge.net
+X-Gm-Message-State: AB4q+uE46ts/xl2XF1fOO1n2yNkQaUUm3rtR73TIwMiAr1Dy7XIlJ7Cl
+ R4cgprtxLpEjJF2M0sg7pSwyrKdIIC0xlC9vCQfPNKW3WSoinAYABzvCR+KEfb5Gbl7FnjgVObs
+ 9c9oeTE4=
+X-Gm-Gg: AZFdTZeyBEJVQkaebB60IXFgNRTW2qM+RqJPK1ycRiw2SMKyyiG8pzJCeppdZ0leTAU
+ DUWVgrPfVEmD5OJgD/EMrC86ykz+AErFO+im90NQcCTT1LdtZejg+Qffgyy/KSf1WUdtVwtB5GO
+ Cy80OhiLONazTtnjf1BnsbKIarZbHDA4erwM8tVULghgbSG8GNFH9I3ENtQusUuNPY3I1f39lHq
+ x0gzNFddkfinlQP80CUmiqsHHTtqog1eJRONIXzbJ5BYi3WZm7UjiYEDWbPk+HwavmRaUmMd3KX
+ 3KMZTp7eJ3DMq5/adPYjJiwR7h1FoAziRFCol0wGhMSifJ427LR6kSIGE5XDfxdJohhY1FCcY5L
+ 9fK38rLUVYRVuPdBLJLZHNZqdfhUVkMN+MUU4envvg+48/yE4OQbHJj/0PQPQMpR9cPGrA1909G
+ 8Jt8WA0r98nGBeFlAjMATrGppwMXrHnjlGpCBoI1dYDvBu//nTOMEPKajUBfM+cL+h/Go1jvsgP
+ xTBQWTwWwSefTxCgg92NHgU+c57mllc96WyPeKdSjU/qX9kgPyhW+CKDNAPx5sjyVxWwqurDeqX
+ mnLiadUf6ZEVOWa5zK/G10fWmhg6tD8oGCJgmhQp4KTDt9DEUdOKliC8lFrHK2v4nBrvwRk1HdK
+ gzPMwgM+GfoMqUNXIT0BaKZ1xeIoHCJJ6hTW6qh2ly/VjfiRLj6Kg3O1FLgABgSk0UOmIaYv38o
+ sCN74cRiY=
+X-Received: by 2002:a05:600c:c088:b0:4bd:b54d:318e with SMTP id
+ 5b1f17b1804b1-4bdb54d367amr88297365e9.21.1797858520054; 
+ Mon, 21 Dec 2026 05:08:40 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce?
+ ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f58a4ff7f6sm46191985ad.32.2026.12.21.05.08.31
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 21 Dec 2026 05:08:37 -0800 (PST)
+Message-ID: <57c614be-21e0-4f39-abb3-1aa9942734c4@clyso.com>
+Date: Mon, 21 Dec 2026 14:08:27 +0100
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+To: Chao Yu <chao@kernel.org>, linux-fscrypt@vger.kernel.org,
+ Eric Biggers <ebiggers@kernel.org>
+References: <20261218120533.2866891-3-chao@kernel.org>
+ <20261218120533.2866891-4-chao@kernel.org>
+ <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
+ <953b151e-4168-4392-acf6-22c69fbe0063@kernel.org>
+Content-Language: en-US
+In-Reply-To: <953b151e-4168-4392-acf6-22c69fbe0063@kernel.org>
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xfd8K-000000002bL-14X1
-Subject: [f2fs-dev] [PATCH v2] f2fs: compress: fix FI_COMPRESS_RELEASED
- checks
+X-Headers-End: 1xfdDH-000000002H5-1fFf
+Subject: Re: [f2fs-dev] [PATCH 2/2] fscrypt: don't report errors as policy
+ violation in permitted context check
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -89,179 +134,95 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: Jiahao Luo via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: Jiahao Luo <luojiahao.fs@bytedance.com>
-Cc: zhaonanzhe@xiaomi.com, Jiahao Luo <luojiahao.fs@bytedance.com>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+From: Xiubo Li via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
+Reply-To: Xiubo Li <xiubo.li@clyso.com>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, linux-mtd@lists.infradead.org,
+ Jaegeuk Kim <jaegeuk@kernel.org>, ceph-devel@vger.kernel.org,
+ linux-ext4@vger.kernel.org
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-FI_COMPRESS_RELEASED is only meaningful for compressed files, but
-several checks test the flag alone.  f2fs_disable_compressed_file()
-clears FI_COMPRESSED_FILE without clearing FI_COMPRESS_RELEASED, so an
-inode whose compression was disabled can keep the flag and be treated
-as a released compressed file: writes fail with -EPERM in
-f2fs_write_checks(), mmap writes fail with -EIO in
-f2fs_vm_page_mkwrite(), defragmentation fails with -EINVAL, and
-f2fs_setattr() rejects non-cluster-aligned truncation.
+On Mon, Dec 21, 2026 at 08:15:07PM +0800, Chao Yu wrote:
+ > Seems even w/o patch 2/2, previously, open() may return ENOBUFS when 
+dentry
+ > cache exists, then after patch 2/2, it becomes more consistent for 
+all error
+ > paths now.
 
-Add f2fs_is_compress_released() to check f2fs_compressed_file()
-together with FI_COMPRESS_RELEASED, and use it in the write, mmap,
-truncation, defragmentation and fallocate paths.
+Yes.  -ENOBUFS has been there since 2d332d5bc424 ("ceph: fscrypt_auth
+handling for ceph"), it is not something this series adds.  2/2 only
+lets it reach the first open(), link() and rename() too.
 
-This also makes fallocate() reject a released compressed file.  Its
-preallocation path reserves every NULL_ADDR block in range, including
-those inside the released clusters, without the accounting that the
-release and reserve ioctls maintain.  After
+One small note: the cached open() gives -ENOBUFS for regular files
+only.  ceph_open() calls fscrypt_file_open() only for S_ISREG, so a
+cached open() of a directory with a broken context still succeeds.
+That is the separate ceph issue from the end of my last mail.
 
-    fd = open(file, O_RDWR);
-    ioctl(fd, F2FS_IOC_RELEASE_COMPRESS_BLOCKS, &count);
-    fallocate(fd, 0, 0, size);
-    ioctl(fd, F2FS_IOC_RESERVE_COMPRESS_BLOCKS, &count);
+ > For the log, we can return -EPERM from ceph_crypt_get_context() to 
+keep caller
+ > to print "Inconsistent encryption context" message, or maybe we can 
+print more
+ > details in below error path inside ceph_crypt_get_context()? Do you 
+have any
+ > suggestion on this? :)
 
-a file of four clusters that saved 12 blocks is left with
-i_compr_blocks = 0, the reserve ioctl reports 0 reserved blocks, and a
-second release fails with -EPERM, although the clusters are still
-compressed.  The counts only recover once every cluster has been
-rewritten.
+I would do neither, and leave ceph_crypt_get_context() alone in this
+series.
 
-Fixes: c61404153eb6 ("f2fs: introduce FI_COMPRESS_RELEASED instead of using IMMUTABLE bit")
-Cc: stable@vger.kernel.org
-Suggested-by: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
-Signed-off-by: Jiahao Luo <luojiahao.fs@bytedance.com>
----
-v2:
-- Check f2fs_compressed_file() along with FI_COMPRESS_RELEASED via a
-  f2fs_is_compress_released() helper and use it in the affected paths
-  (suggested by Nanzhe Zhao).
----
- fs/f2fs/compress.c |  2 +-
- fs/f2fs/f2fs.h     |  6 ++++++
- fs/f2fs/file.c     | 31 ++++++++++++++++++++-----------
- 3 files changed, 27 insertions(+), 12 deletions(-)
+-EPERM from ->get_context() does not look right to me:
 
-diff --git a/fs/f2fs/compress.c b/fs/f2fs/compress.c
-index 84cd5c686d5c..ed7e14de6c9d 100644
---- a/fs/f2fs/compress.c
-+++ b/fs/f2fs/compress.c
-@@ -1019,7 +1019,7 @@ bool f2fs_sanity_check_cluster(struct dnode_of_data *dn)
- 	}
- 
- 	f2fs_bug_on(F2FS_I_SB(dn->inode), count != cluster_size &&
--		!is_inode_flag_set(dn->inode, FI_COMPRESS_RELEASED));
-+		!f2fs_is_compress_released(dn->inode));
- 
- 	return false;
- out:
-diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
-index d3a800280c57..d549f335ec10 100644
---- a/fs/f2fs/f2fs.h
-+++ b/fs/f2fs/f2fs.h
-@@ -3826,6 +3826,12 @@ static inline int f2fs_compressed_file(struct inode *inode)
- 		is_inode_flag_set(inode, FI_COMPRESSED_FILE);
- }
- 
-+static inline bool f2fs_is_compress_released(struct inode *inode)
-+{
-+	return f2fs_compressed_file(inode) &&
-+		is_inode_flag_set(inode, FI_COMPRESS_RELEASED);
-+}
-+
- static inline bool f2fs_need_compress_data(struct inode *inode)
- {
- 	int compress_mode = F2FS_OPTION(F2FS_I_SB(inode)).compress_mode;
-diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index 6993c3016235..c15fd93273f7 100644
---- a/fs/f2fs/file.c
-+++ b/fs/f2fs/file.c
-@@ -163,7 +163,7 @@ static vm_fault_t f2fs_vm_page_mkwrite(struct vm_fault *vmf)
- 	if (unlikely(IS_IMMUTABLE(inode)))
- 		return VM_FAULT_SIGBUS;
- 
--	if (is_inode_flag_set(inode, FI_COMPRESS_RELEASED)) {
-+	if (f2fs_is_compress_released(inode)) {
- 		err = -EIO;
- 		goto out;
- 	}
-@@ -1063,8 +1063,7 @@ int f2fs_truncate_blocks(struct inode *inode, u64 from, bool lock)
- 	 * For compressed file, after release compress blocks, don't allow write
- 	 * direct, but we should allow write direct after truncate to zero.
- 	 */
--	if (f2fs_compressed_file(inode) && !free_from
--			&& is_inode_flag_set(inode, FI_COMPRESS_RELEASED))
-+	if (!free_from && f2fs_is_compress_released(inode))
- 		clear_inode_flag(inode, FI_COMPRESS_RELEASED);
- 
- 	if (from != free_from) {
-@@ -1266,9 +1265,9 @@ int f2fs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 			return -EPERM;
- 		if (!f2fs_is_compress_backend_ready(inode))
- 			return -EOPNOTSUPP;
--		if (is_inode_flag_set(inode, FI_COMPRESS_RELEASED) &&
--			!IS_ALIGNED(attr->ia_size,
--			F2FS_BLK_TO_BYTES(sbi, fi->i_cluster_size)))
-+		if (f2fs_is_compress_released(inode) &&
-+		    !IS_ALIGNED(attr->ia_size,
-+				F2FS_BLK_TO_BYTES(sbi, fi->i_cluster_size)))
- 			return -EINVAL;
- 
- 		if (f2fs_is_pinned_file(inode)) {
-@@ -2368,6 +2367,17 @@ static long f2fs_fallocate(struct file *file, int mode,
- 		goto out;
- 	}
- 
-+	/*
-+	 * A released compressed file has given up the blocks reserved for its
-+	 * clusters.  Preallocating into it reserves blocks in those clusters
-+	 * without the accounting F2FS_IOC_RESERVE_COMPRESS_BLOCKS maintains,
-+	 * leaving i_compr_blocks stale, so refuse it like a write.
-+	 */
-+	if (f2fs_is_compress_released(inode)) {
-+		ret = -EOPNOTSUPP;
-+		goto out;
-+	}
-+
- 	ret = file_modified(file);
- 	if (ret)
- 		goto out;
-@@ -3334,8 +3344,8 @@ static int f2fs_defragment_range(struct f2fs_sb_info *sbi,
- 				F2FS_BYTES_TO_BLK(sbi, range->start + range->len),
- 				F2FS_BLK_ALIGN(sbi, i_size_read(inode)));
- 
--	if (is_inode_flag_set(inode, FI_COMPRESS_RELEASED) ||
--		f2fs_is_atomic_file(inode)) {
-+	if (f2fs_is_compress_released(inode) ||
-+	    f2fs_is_atomic_file(inode)) {
- 		err = -EINVAL;
- 		goto unlock_out;
- 	}
-@@ -4817,8 +4827,7 @@ static int f2fs_reserve_compress_blocks(struct file *filp, unsigned long arg)
- 
- 	inode_lock(inode);
- 
--	if (!f2fs_compressed_file(inode) ||
--		!is_inode_flag_set(inode, FI_COMPRESS_RELEASED)) {
-+	if (!f2fs_is_compress_released(inode)) {
- 		ret = -EINVAL;
- 		goto unlock_inode;
- 	}
-@@ -5779,7 +5788,7 @@ static ssize_t f2fs_write_checks(struct kiocb *iocb, struct iov_iter *from)
- 	if (IS_IMMUTABLE(inode))
- 		return -EPERM;
- 
--	if (is_inode_flag_set(inode, FI_COMPRESS_RELEASED))
-+	if (f2fs_is_compress_released(inode))
- 		return -EPERM;
- 
- 	count = generic_write_checks(iocb, from);
--- 
-2.20.1
+- ->get_context() is not only called for the permitted context check.
+   Every fscrypt_get_encryption_info() caller gets its return value, so
+   open() and truncate (through fscrypt_require_key()), readdir() and
+   so on would fail with -EPERM, with no "Inconsistent encryption
+   context" message there.
+
+- After 2/2, -EPERM from fscrypt_check_permitted_context() means "the
+   two policies differ".  If a filesystem returns -EPERM for a context
+   it cannot read, the two cases are mixed again, only one level down,
+   and link/rename map it back to -EXDEV.
+
+The ceph case is the same question as the ext4 one in 2): the inode is
+marked encrypted, but there is no context that can be read.  ext4
+reports it as -ENODATA, ceph as -ENOBUFS.  The MDS stores fscrypt_auth
+as an opaque blob and does not check it, so for ceph this is the
+"somebody else wrote a bad context" case as well.  I think both should
+get the same answer.  If Eric wants them to stay a policy violation,
+the place for that is fscrypt_check_permitted_context(), which can map
+the ->get_context() error for every filesystem, not ceph's
+->get_context().  If the error is returned as is, as Eric suggested to
+you before, that is fine for ceph too.
+
+For the log, I don't think ceph needs more. 
+fscrypt_get_encryption_info() already prints
+
+   fscrypt (ceph, inode ...): Error -105 getting encryption context
+
+which has the inode and the reason, and it is rate limited.  Losing the
+"Inconsistent encryption context" line for this case is OK, since that
+message is now for a real policy mismatch only.
+
+-ENOBUFS itself is an odd errno to return to userspace, I agree, but
+that is for ceph to sort out and not for a fix that goes to fs/crypto.
+If we change it, I will send it as a separate ceph patch.
+
+
+ > Either way, I'll update the commit message table to not imply only
+ > transient errors will be propagated.
+
+Thanks.  Maybe name the two cases there, a missing context (-ENODATA,
+seen on ext4) and a context that ceph cannot parse (-ENOBUFS), so the
+errno change is easy to find later.
+
+Thanks,
+- Xiubo
 
 
 _______________________________________________
