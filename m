@@ -1,43 +1,43 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC42606A337
-	for <linux-f2fs-devel@archiver.kernel.org>; Tue, 22 Dec 2026 07:12:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1990606A31A
+	for <linux-f2fs-devel@archiver.kernel.org>; Tue, 22 Dec 2026 07:56:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=FhIp17nc;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=lyvTe9mh;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=j73jWcrr;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EexlmhXf
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=g3+5UJ9I;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=iZ5gvz9a;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=dUPjfxOv;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcXSmHEs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
 	List-Unsubscribe:List-Id:Subject:In-Reply-To:References:To:MIME-Version:Date:
 	Message-ID:Sender:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=C8BN2nGhvFFFH15ey6hUM5IyOi2LC/6iV1TijgQHnp8=; b=FhIp17ncfJBszU
-	ImbTp7bodeKnm10jxixq8uTNfOUUmgmU9xL+mohht7AzssYIj2Lx1Z4BtFD0LGyE0k8z2xjjvJWgA
-	A/NxBYoGhqMHBqowLWL3hR9lb7mIswampGy4ZyqM6w3tqyUzB4dfAr8aUxr5W2Ywh3X3DAIHlszXH
-	2g0=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Owner; bh=tTKrbHDHZi8vbbiM6xQZB0Tj7cbGPdD04DofSjWGUdc=; b=g3+5UJ9IemE2gF
+	I2U0rFebCq2fgwStrSpgtjZwNc92ZPrsBgeMx7cOSFb2LtXShAS9vNfwvzY30Za+xX1JsAltPp2Dh
+	eCabi72R6lIN69Hsts+neIH5ucJgcdGLn64ZfkEF5GV1E+NvSZveaLD+gdRHsxgTAdGFngo7Hag/X
+	yOs=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xfu3M-000000006f8-3VjE;
-	Tue, 22 Dec 2026 07:12:56 +0000
+	id 1xfujK-000000004QF-1rNN;
+	Tue, 22 Dec 2026 07:56:18 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xfu3L-000000006f1-3qWY
+ (envelope-from <chao@kernel.org>) id 1xfujJ-000000004Q8-0dKo
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 22 Dec 2026 07:12:55 +0000
+ Tue, 22 Dec 2026 07:56:17 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:
  From:References:To:Subject:Cc:MIME-Version:Date:Message-ID:Sender:Reply-To:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=qXNjQZFxHXwWJ7FBCoCtUMmrPki94H/crbh+AvPr4Ec=; b=lyvTe9mhcOQDsm5Og7AWsNrMsX
- 6rmxp35+jbyiGqf/OfZwmFgGUB+tCTF9whQNt6Mwqqxrmu2j2cGzewxdsFVOo8nO8Qlw+Pkn5qQog
- +HakLxOMtgf1f/Ku4Ou5XgQNsV4PCWv7hV1pSP1G4YfMtMY4REnDzTz/V6ruC+P2bPPE=;
+ bh=Eg8vPR4fo+h9kwOrvHvrVmeiew5MAnHbiAHuccwS4i4=; b=iZ5gvz9asMabRQj/X7YfTfNWw0
+ vWgVnT41+D+UjX6b6gFZA0fFe99jU7XTrUeNrv6fKu8ehW8vXskDlmdNrXIjzNOCmqLuVjrdMlO++
+ XP77WQntwIEQfuoua/TRD4+5FMZEopHj2zlKxYjqVMXTRlyaTTqJ0Rx9Ri+q5yaiIqRs=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:To:
@@ -45,48 +45,45 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=qXNjQZFxHXwWJ7FBCoCtUMmrPki94H/crbh+AvPr4Ec=; b=j73jWcrrwE5Y6U8J5dy14C1EfB
- yp+DnDssuB08nqWmuIVFYZXBtSlGk+/Wkia4sXQPj6qyUADvQ66mZfkMD6by3q0yJU2UHd/hy1zOV
- 8igF5rFwE4h9wiyE8QeQkzecZLHaKMYVuREaC6A5O1T+Udl3j3NwOFPjz0xbnk6xy/Qg=;
+ bh=Eg8vPR4fo+h9kwOrvHvrVmeiew5MAnHbiAHuccwS4i4=; b=dUPjfxOvIfzYJAQTZxnyVo6pPY
+ 1MLpW2f7BdQZKntH4H9F3TMmsb6DbSznD244ngYpjsqOqWXn6A4DWWLlFKTwyI3GtDmTEd5lR36FS
+ IQr0XKMyG97WwChN1qK1SRjFSwl01qE8RLSq/s2agcDm6HriAFvVoauAmN1vUKnHLjZk=;
 Received: from sea.source.kernel.org ([172.234.252.31])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xfu3J-000000008IP-0miX
+ id 1xfujI-000000000VE-1eSI
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 22 Dec 2026 07:12:55 +0000
+ Tue, 22 Dec 2026 07:56:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C448A44D03;
- Tue, 22 Dec 2026 07:12:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5B61F000DA;
- Tue, 22 Dec 2026 07:12:44 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 1688740671;
+ Tue, 22 Dec 2026 07:56:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E21CF1F000D9;
+ Tue, 22 Dec 2026 07:56:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797923567;
- bh=qXNjQZFxHXwWJ7FBCoCtUMmrPki94H/crbh+AvPr4Ec=;
+ s=k20260515; t=1797926171;
+ bh=Eg8vPR4fo+h9kwOrvHvrVmeiew5MAnHbiAHuccwS4i4=;
  h=Date:Cc:Subject:To:References:From:In-Reply-To;
- b=EexlmhXf+vvc4Fr7A7i2ErRdYkwy51UrnRKW/VEZ1Cl2dvwA0vbaL9LhnnXcUC4db
- XrzA/JtW9qIgLYe/MMTsAxcWK2Fzqik+ckkas5uPzwJuNRInDtOy+XLOnfR/LLzDYQ
- nHFgRJjHH9x/mQfN3XvD+YempY+0jLHuY81FP0iMcI09x1v2z2cVHRHSqrh3EjK7+U
- Mc+9n9WKUdcjPFdgYHhr2plTUn2ymivwKuETI3ekjx9kSE9iBDoxUWeUK6SNkTgkuf
- RBO8fJZA4JvP7Bbe6kzoZt/8cJXHE5ezzkRvhU8rRJSdFFGlXa9iVb00sIxV5XIkuH
- k1UQM+LJVV92A==
-Message-ID: <0efb18cd-f745-48e1-a569-57f84e144bca@kernel.org>
-Date: Tue, 22 Dec 2026 15:12:41 +0800
+ b=LcXSmHEsDJ23I+SmGQUmNni1KHIYCOkHb/lkbqUJhLYAY7uEcmt6ENPcMD95xJh3A
+ PMkFZkp26XlIf8DnIZfPmNM+U8BSPrv3e1VoL05sQyX83EumHjkHlkM+kvwmHGSqdp
+ RC+fz2l0Owzycr+Hmzjef3DM3IEXMe/N/xvJaG+HNIF6ovFYlaMeXkTFXx9EdC3ZAI
+ b+WD5PITBeJClgDzCwnXnR+CSTu6qiRr1J6i5r1NHbE7Pt11/5HhMrnpvEFL1ntm7I
+ PoIZ+A3rcYPAslKQK2i0ALTFDClJXS8IKdZV63nB3Yncvk2eAuitNx5lTswzSN2uat
+ LIL50tbVVrYrQ==
+Message-ID: <e2d50289-43eb-4164-b577-3b5dc8b7e033@kernel.org>
+Date: Tue, 22 Dec 2026 15:56:08 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: syzbot <syzbot+d60be66dd00b4490fa96@syzkaller.appspotmail.com>,
- edwards@nvidia.com, hemanth.selam@gmail.com, jaegeuk@kernel.org,
- jgg@ziepe.ca, kartikey406@gmail.com, leon@kernel.org,
- linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
- linux-rdma@vger.kernel.org, michael.j.ruhl@intel.com, mrgolin@amazon.com,
- syzkaller-bugs@googlegroups.com, yishaih@nvidia.com
-References: <6aed92ff.a716b02e.a4a62.0000.GAE@google.com>
+To: syzbot <syzbot+014a7b70788139e6196d@syzkaller.appspotmail.com>,
+ jaegeuk@kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+ linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com
+References: <6a834262.4d75e56a.c9a88.0002.GAE@google.com>
 Content-Language: en-US
-In-Reply-To: <6aed92ff.a716b02e.a4a62.0000.GAE@google.com>
+In-Reply-To: <6a834262.4d75e56a.c9a88.0002.GAE@google.com>
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xfu3J-000000008IP-0miX
-Subject: Re: [f2fs-dev] [syzbot] [rdma?] [f2fs?] memory leak in
- radix_tree_insert (3)
+X-Headers-End: 1xfujI-000000000VE-1eSI
+Subject: Re: [f2fs-dev] [syzbot] [f2fs?] WARNING: suspicious RCU usage in
+ __f2fs_add_ino_entry
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -107,115 +104,102 @@ X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-#syz set subsystems: rdma
+#syz fix: f2fs: reduce memory footprint of ino management
 
-On 11/6/26 16:42, syzbot wrote:
-> syzbot has found a reproducer for the following issue on:
+On 8/18/26 01:18, syzbot wrote:
+> Hello,
 > 
-> HEAD commit:    d68ce4e71248 Merge tag 'mm-core-7.4-rc2' of git://git.kern..
-> git tree:       git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-> console output: https://syzkaller.appspot.com/x/log.txt?x=1781772d580000
-> kernel config:  https://syzkaller.appspot.com/x/.config?x=4361b1bb937ae1c4
-> dashboard link: https://syzkaller.appspot.com/bug?extid=d60be66dd00b4490fa96
-> compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-> C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=169572fd580000
+> syzbot found the following issue on:
 > 
-> AI-generated root cause summary:
-> In lib/radix-tree.c:__radix_tree_create(), intermediate radix_tree_node
-> (xa_node) structures are allocated and linked into parent slots as the function
-> descends through tree levels (shift -= RADIX_TREE_MAP_SHIFT). If a subsequent
-> node allocation fails with -ENOMEM before reaching the leaf slot,
-> __radix_tree_create() returns the error immediately without unwinding or
-> deleting the newly allocated empty intermediate nodes. Consequently, slot-based
-> iterators such as radix_tree_for_each_slot() used during cleanup (e.g. in
-> uverbs_destroy_api() -> uapi_remove_range()) never encounter the empty nodes
-> (which have count == 0), causing those radix_tree_node objects to leak when the
-> containing object is destroyed.
+> HEAD commit:    4477a78374a5 Add linux-next specific files for 20260814
+> git tree:       linux-next
+> console output: https://syzkaller.appspot.com/x/log.txt?x=150bea25580000
+> kernel config:  https://syzkaller.appspot.com/x/.config?x=9b32a36dd637b06f
+> dashboard link: https://syzkaller.appspot.com/bug?extid=014a7b70788139e6196d
+> compiler:       Debian clang version 22.1.8 (++20260613092233+e80beda6e255-1~exp1~20260613092250.77), Debian LLD 22.1.8
+> syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=12d3fa79580000
 > 
-> full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=d60be66dd00b4490fa96
+> Downloadable assets:
+> disk image: https://storage.googleapis.com/syzbot-assets/994c1c8c560e/disk-4477a783.raw.xz
+> vmlinux: https://storage.googleapis.com/syzbot-assets/cd54543d69ae/vmlinux-4477a783.xz
+> kernel image: https://storage.googleapis.com/syzbot-assets/407cdf8f3fc2/bzImage-4477a783.xz
+> mounted in repro: https://storage.googleapis.com/syzbot-assets/12687adce9ef/mount_0.gz
+>   fsck result: failed (log: https://syzkaller.appspot.com/x/fsck.log?x=171cd949580000)
 > 
 > IMPORTANT: if you fix the issue, please add the following tag to the commit:
-> Reported-by: syzbot+d60be66dd00b4490fa96@syzkaller.appspotmail.com
+> Reported-by: syzbot+014a7b70788139e6196d@syzkaller.appspotmail.com
 > 
-> BUG: memory leak
-> unreferenced object 0xffff8881102cb918 (size 576):
->   comm "syz.1.20", pid 6842, jiffies 4294945826
->   hex dump (first 32 bytes):
->     0c 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
->     00 ef c5 11 81 88 ff ff 30 b9 2c 10 81 88 ff ff  ........0.,.....
->   backtrace (crc c4ea6eb8):
->     kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
->     slab_post_alloc_hook mm/slub.c:4733 [inline]
->     slab_alloc_node mm/slub.c:5033 [inline]
->     kmem_cache_alloc_noprof+0x35b/0x3e0 mm/slub.c:5047
->     radix_tree_node_alloc.constprop.0+0x81/0x1a0 lib/radix-tree.c:276
->     __radix_tree_create lib/radix-tree.c:624 [inline]
->     radix_tree_insert+0x140/0x390 lib/radix-tree.c:712
->     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:27 [inline]
->     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:16 [inline]
->     uapi_add_get_elm+0x61/0x140 drivers/infiniband/core/uverbs_uapi.c:41
->     uapi_merge_obj_tree drivers/infiniband/core/uverbs_uapi.c:178 [inline]
->     uapi_merge_def+0x4c4/0xb60 drivers/infiniband/core/uverbs_uapi.c:297
->     uapi_merge_def+0xf0/0xb60 drivers/infiniband/core/uverbs_uapi.c:286
->     uverbs_alloc_api+0x85/0xc50 drivers/infiniband/core/uverbs_uapi.c:659
->     ib_uverbs_create_uapi drivers/infiniband/core/uverbs_main.c:1140 [inline]
->     ib_uverbs_add_one+0x1b1/0x350 drivers/infiniband/core/uverbs_main.c:1196
->     add_client_context+0x290/0x480 drivers/infiniband/core/device.c:755
->     enable_device_and_get+0x106/0x250 drivers/infiniband/core/device.c:1375
->     ib_register_device drivers/infiniband/core/device.c:1503 [inline]
->     ib_register_device+0x4fe/0x7f0 drivers/infiniband/core/device.c:1441
->     siw_device_register drivers/infiniband/sw/siw/siw_main.c:71 [inline]
->     siw_newlink drivers/infiniband/sw/siw/siw_main.c:433 [inline]
->     siw_newlink+0x36a/0x3f0 drivers/infiniband/sw/siw/siw_main.c:415
->     nldev_newlink+0x26f/0x3e0 drivers/infiniband/core/nldev.c:1859
->     rdma_nl_rcv_msg+0x1ad/0x2d0 drivers/infiniband/core/netlink.c:195
->     rdma_nl_rcv_skb.constprop.0.isra.0+0x175/0x1f0 drivers/infiniband/core/netlink.c:239
->     netlink_unicast_kernel net/netlink/af_netlink.c:1335 [inline]
->     netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1361
+> =============================
+> WARNING: suspicious RCU usage
+> syzkaller #0 Not tainted
+> -----------------------------
+> ./include/linux/radix-tree.h:179 suspicious rcu_dereference_check() usage!
 > 
-> BUG: memory leak
-> unreferenced object 0xffff88811021f488 (size 576):
->   comm "syz.1.20", pid 6842, jiffies 4294945826
->   hex dump (first 32 bytes):
->     06 09 00 00 00 00 00 00 18 b9 2c 10 81 88 ff ff  ..........,.....
->     00 ef c5 11 81 88 ff ff a0 f4 21 10 81 88 ff ff  ..........!.....
->   backtrace (crc 8219f7d7):
->     kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
->     slab_post_alloc_hook mm/slub.c:4733 [inline]
->     slab_alloc_node mm/slub.c:5033 [inline]
->     kmem_cache_alloc_noprof+0x35b/0x3e0 mm/slub.c:5047
->     radix_tree_node_alloc.constprop.0+0x81/0x1a0 lib/radix-tree.c:276
->     __radix_tree_create lib/radix-tree.c:624 [inline]
->     radix_tree_insert+0x140/0x390 lib/radix-tree.c:712
->     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:27 [inline]
->     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:16 [inline]
->     uapi_add_get_elm+0x61/0x140 drivers/infiniband/core/uverbs_uapi.c:41
->     uapi_merge_obj_tree drivers/infiniband/core/uverbs_uapi.c:178 [inline]
->     uapi_merge_def+0x4c4/0xb60 drivers/infiniband/core/uverbs_uapi.c:297
->     uapi_merge_def+0xf0/0xb60 drivers/infiniband/core/uverbs_uapi.c:286
->     uverbs_alloc_api+0x85/0xc50 drivers/infiniband/core/uverbs_uapi.c:659
->     ib_uverbs_create_uapi drivers/infiniband/core/uverbs_main.c:1140 [inline]
->     ib_uverbs_add_one+0x1b1/0x350 drivers/infiniband/core/uverbs_main.c:1196
->     add_client_context+0x290/0x480 drivers/infiniband/core/device.c:755
->     enable_device_and_get+0x106/0x250 drivers/infiniband/core/device.c:1375
->     ib_register_device drivers/infiniband/core/device.c:1503 [inline]
->     ib_register_device+0x4fe/0x7f0 drivers/infiniband/core/device.c:1441
->     siw_device_register drivers/infiniband/sw/siw/siw_main.c:71 [inline]
->     siw_newlink drivers/infiniband/sw/siw/siw_main.c:433 [inline]
->     siw_newlink+0x36a/0x3f0 drivers/infiniband/sw/siw/siw_main.c:415
->     nldev_newlink+0x26f/0x3e0 drivers/infiniband/core/nldev.c:1859
->     rdma_nl_rcv_msg+0x1ad/0x2d0 drivers/infiniband/core/netlink.c:195
->     rdma_nl_rcv_skb.constprop.0.isra.0+0x175/0x1f0 drivers/infiniband/core/netlink.c:239
->     netlink_unicast_kernel net/netlink/af_netlink.c:1335 [inline]
->     netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1361
+> other info that might help us debug this:
 > 
-> connection error: failed to recv *flatrpc.ExecutorMessageRawT: EOF
+> 
+> rcu_scheduler_active = 2, debug_locks = 1
+> locks held by kworker/u9:3/5775: 4, last CPU#0:
+>  #0: ffff88807f597940 ((wq_completion)f2fs_evict_wq){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
+>  #0: ffff88807f597940 ((wq_completion)f2fs_evict_wq){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
+>  #0: ffff88807f597940 ((wq_completion)f2fs_evict_wq){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3352 [inline]
+>  #0: ffff88807f597940 ((wq_completion)f2fs_evict_wq){+.+.}-{0:0}, at: process_scheduled_works+0x97a/0x1630 kernel/workqueue.c:3470
+>  #1: ffffc90003fb7c40 ((work_completion)(&ew->work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
+>  #1: ffffc90003fb7c40 ((work_completion)(&ew->work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
+>  #1: ffffc90003fb7c40 ((work_completion)(&ew->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3352 [inline]
+>  #1: ffffc90003fb7c40 ((work_completion)(&ew->work)){+.+.}-{0:0}, at: process_scheduled_works+0x97a/0x1630 kernel/workqueue.c:3470
+>  #2: ffff8880b863a820 (lock){+.+.}-{3:3}, at: local_lock_acquire include/linux/local_lock_internal.h:46 [inline]
+>  #2: ffff8880b863a820 (lock){+.+.}-{3:3}, at: __radix_tree_preload+0x82/0x870 lib/radix-tree.c:334
+>  #3: ffff8880338688c8 (&im->ino_lock){+.+.}-{3:3}, at: spin_lock include/linux/spinlock.h:347 [inline]
+>  #3: ffff8880338688c8 (&im->ino_lock){+.+.}-{3:3}, at: __set_ino_bitmap fs/f2fs/checkpoint.c:781 [inline]
+>  #3: ffff8880338688c8 (&im->ino_lock){+.+.}-{3:3}, at: __f2fs_add_ino_entry+0x14c/0x830 fs/f2fs/checkpoint.c:842
+> 
+> stack backtrace:
+> CPU: 0 UID: 0 PID: 5775 Comm: kworker/u9:3 Not tainted syzkaller #0 PREEMPT(full) 
+> Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 07/24/2026
+> Workqueue: f2fs_evict_wq f2fs_evict_inode_work
+> Call Trace:
+>  <TASK>
+>  dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+>  lockdep_rcu_suspicious+0x140/0x1d0 kernel/locking/lockdep.c:6938
+>  radix_tree_deref_slot include/linux/radix-tree.h:179 [inline]
+>  __set_ino_bitmap fs/f2fs/checkpoint.c:784 [inline]
+>  __f2fs_add_ino_entry+0x782/0x830 fs/f2fs/checkpoint.c:842
+>  f2fs_record_inode_state fs/f2fs/inode.c:877 [inline]
+>  f2fs_evict_inode_work+0xa1/0x120 fs/f2fs/inode.c:887
+>  process_one_work kernel/workqueue.c:3387 [inline]
+>  process_scheduled_works+0xc3d/0x1630 kernel/workqueue.c:3470
+>  worker_thread+0xa47/0xfb0 kernel/workqueue.c:3551
+>  kthread+0x38b/0x480 kernel/kthread.c:436
+>  ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+>  ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+>  </TASK>
 > 
 > 
 > ---
+> This report is generated by a bot. It may contain errors.
+> See https://goo.gl/tpsmEJ for more information about syzbot.
+> syzbot engineers can be reached at syzkaller@googlegroups.com.
+> 
+> syzbot will keep track of this issue. See:
+> https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+> 
+> If the report is already addressed, let syzbot know by replying with:
+> #syz fix: exact-commit-title
+> 
 > If you want syzbot to run the reproducer, reply with:
 > #syz test: git://repo/address.git branch-or-commit-hash
 > If you attach or paste a git patch, syzbot will apply it before testing.
+> 
+> If you want to overwrite report's subsystems, reply with:
+> #syz set subsystems: new-subsystem
+> (See the list of subsystem names on the web dashboard)
+> 
+> If the report is a duplicate of another one, reply with:
+> #syz dup: exact-subject-of-another-report
+> 
+> If you want to undo deduplication, reply with:
+> #syz undup
 
 
 
