@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC35606A31A
-	for <linux-f2fs-devel@archiver.kernel.org>; Tue, 22 Dec 2026 14:47:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8759960A2607
+	for <linux-f2fs-devel@archiver.kernel.org>; Tue, 22 Dec 2026 15:15:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=HZ1JV+iK;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=A6pP5eeT;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Tqe7qTGc;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVn3sCQ7
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=mz2MGquP;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=KjBtaSMN;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=aV5Cpeug;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUzukBpQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:To:Date:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yasCWBOzvSt16i6J+E7MHtEf/TmhT0+oCYl/+LqkyjY=; b=HZ1JV+iKDiXiTnBRklq2lY1fcX
-	XcCtE882bLab9/jcg3OR7/y2xXBur7iu3LI4LDbuunviPu1EyLMa3Rz3ePGEUY+k47XM7RefwRiQm
-	Q7uwn/NHTKikhFSAwORWLRDRtaPf3WChoIEcrRI6wTRMXS0u87xQr+aX5uk3xGlRzYZg=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=rVfcijUsUErIrjG7j/nUuQ+OxcSTcd2Y9K/qb1BnMeg=; b=mz2MGquPtHFLV2ULUZKoQ3SnU2
+	isiNQaICR7mCNME++yXHX45hqOizRMLpLVr/Ohj7wVDyY77FVQ9YReVF//RHmFB+1kcWSW7k21Gqa
+	zQchGsE/Wqm1WLHU/ZHh32eDSbcKMxIKzGTDByOE2JQNfFHBWMPHtqc2LeHhH8iAzSZ0=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xg199-000000005et-3qmk;
-	Tue, 22 Dec 2026 14:47:23 +0000
+	id 1xg1aM-000000004sJ-2GLx;
+	Tue, 22 Dec 2026 15:15:30 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <zlang@kernel.org>) id 1xg198-000000005eg-1xRw
+ (envelope-from <zlang@kernel.org>) id 1xg1aL-000000004sD-1L7F
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 22 Dec 2026 14:47:22 +0000
+ Tue, 22 Dec 2026 15:15:29 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=In-Reply-To:Content-Type:MIME-Version:References:
  Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=I2zjOG2Fuf+6ymov05weGR/aDftlPxkw85y9hIMprkw=; b=A6pP5eeTKzV33xFoiXkbLU0ze2
- zYUOWFDSFpWozqF8pupbv4mXQ0VjJDv7C0pu8uR8QEFVLZQ0vKAZ5mFqBojdOlvdi2UFLcAJ189xy
- zZwF3IXsX50yRVJFnHaj5y4PLZi1JFbqHqFDZCTZNGJzkNU2clxntCDz9pdxfnDIKw/c=;
+ bh=sb3OrDxwtsm4i4/N0RokPRUvpg/fwTtKO4ILtWJf9gw=; b=KjBtaSMNObNoPeavTvBNUHv6AG
+ +smEAM/fEz1Cmb59JumrW/xcwWrbPHCYCArtQFV1ZjGlpzaw8ht8SMPepu+xf2k+pUZW+q/P8sPBf
+ eG0FfGeDCYbHWWMi43YXDEoMuGbPRp1uta/2LlvMa0NTbKtwtj1DjRx3DS5RKv9MHizU=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To
@@ -45,48 +45,47 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=I2zjOG2Fuf+6ymov05weGR/aDftlPxkw85y9hIMprkw=; b=Tqe7qTGcDZ4Dqvn9Hhc2+OqCsH
- 4VZEA7Q5ytmBKeMhkwTg1XnvM87iU27aGMXUplv8Erb+7sDThINQcWT74wtjqAa/wQkK89vm2sqZB
- O69OOlv82Etrp5DlQ/U3XvfyYo9VoqJM4LPXJEKZymBDUygelCb2Vpc3ujugvElmhG2U=;
+ bh=sb3OrDxwtsm4i4/N0RokPRUvpg/fwTtKO4ILtWJf9gw=; b=aV5CpeugTDKoP2/bzZKwaUDNGB
+ mc6RlHc0CCi/QHX1ggQ/mexLSAMYLnii6Lzi3Y+E92Ifc3DCQh+j2e+VKA7C5am/NA6odZtatpDzG
+ Ez87yoEab99do2+dxI8xpLsQL495CM98vhMhB5KFAv0O36cH/z6lCmRTXbFRuw80T2Qw=;
 Received: from sea.source.kernel.org ([172.234.252.31])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xg197-000000003ra-3ixp
+ id 1xg1aI-000000004QC-2AHv
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 22 Dec 2026 14:47:22 +0000
+ Tue, 22 Dec 2026 15:15:29 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 84C73439CB
+ by sea.source.kernel.org (Postfix) with ESMTP id 39281419D4
  for <linux-f2fs-devel@lists.sourceforge.net>;
- Tue, 22 Dec 2026 14:47:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E020B1F000D9;
- Tue, 22 Dec 2026 14:47:13 +0000 (UTC)
+ Tue, 22 Dec 2026 15:15:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAE511F000D9;
+ Tue, 22 Dec 2026 15:15:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797950836;
- bh=I2zjOG2Fuf+6ymov05weGR/aDftlPxkw85y9hIMprkw=;
+ s=k20260515; t=1797952521;
+ bh=sb3OrDxwtsm4i4/N0RokPRUvpg/fwTtKO4ILtWJf9gw=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=OVn3sCQ7httdFHvCHdM8Xj3HT1HDlYqxOyQldlDvDuAsTkCzKhQtBwfIpLlNJhQ6c
- qOh3tV0VOJSOPp8vwg9VJfRJPQRaSdroeu5yd4/zuu/GchpKIRSCnIVMrIuqTW4ouf
- gB7xLb+JURcAWDP3aZyZRdvvnJv3Gj31+omKweumDdHTfIFeo/YVoqMbFljPtIYm2o
- xiOwAwFZsmfLIXI3dWTbkwyxTwH1mT4AZAETl/bqPErYkvPgSzsU0BCaJSE5NcCghf
- tbNLXBAxpahKHuaX6KN7npgZtT+pHtl9Wl6MRrtQCD1/1VgJcuJMouvAqqPTmCtYcL
- CSZsqNKKxmppA==
-Date: Tue, 22 Dec 2026 22:47:10 +0800
+ b=CUzukBpQcMvH7NoeSriIZIwEXtgxOPofmy8B4UySpo5PbIjSCBnkNj06iVuPGluEA
+ c8w1Kp0nOOb94JKVoJ0n7OdVIH4V4TF2srYuIUL3ehv9fli67Fm/1FpgobZR4+FgHQ
+ rMCEq5pizSN8kou2z4BK9VwCACsbmvvLJ9uPCyc0cj6fSpsSlAYcy/LzXUSh8Ecnax
+ lm2Br8gD2g98l3ig1eKI3gzzO3b7l0vs4w44xMEXVE77PqvskalPZmb6v7IBJOIaOG
+ xyrxDHAj1lLrnASmGzlwFfDwbDBpGrmTkWg35TsaazA+q6bxYt4jA0F8VX9nT1ANrr
+ 0PobxjCx+NRNA==
+Date: Tue, 22 Dec 2026 23:15:15 +0800
 To: Anand Jain <asj@kernel.org>
-Message-ID: <ayqNXUEx4LG-vhSs@zlang-mailbox>
+Message-ID: <ayqPSjDrKj8nIzvB@zlang-mailbox>
 Mail-Followup-To: Anand Jain <asj@kernel.org>, fstests@vger.kernel.org, 
  linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org,
  linux-xfs@vger.kernel.org, 
  linux-f2fs-devel@lists.sourceforge.net
 References: <20261213-f_fsid-v3-0-528f214bf54b@kernel.org>
- <20261213-f_fsid-v3-20-528f214bf54b@kernel.org>
+ <20261213-f_fsid-v3-5-528f214bf54b@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261213-f_fsid-v3-20-528f214bf54b@kernel.org>
+In-Reply-To: <20261213-f_fsid-v3-5-528f214bf54b@kernel.org>
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xg197-000000003ra-3ixp
-Subject: Re: [f2fs-dev] [PATCH v3 20/20] fstests: verify f_fsid for cloned
- filesystems
+X-Headers-End: 1xg1aI-000000004QC-2AHv
+Subject: Re: [f2fs-dev] [PATCH v3 05/20] fstests: add _require_fanotify_fid
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -110,137 +109,196 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 11:20:23PM +0530, Anand Jain wrote:
-> Verify that the cloned filesystem provides an f_fsid that is persistent
-> across mount cycles, yet unique from the original filesystem's f_fsid.
+On Sun, Dec 13, 2026 at 11:20:08PM +0530, Anand Jain wrote:
+> fanotify fid support may not be compiled into the kernel or older
+> kernel (<5.1). Add _require_fanotify_fid to skip tests when fanotify
+> fid is disabled / unsupported.
 > 
 > Signed-off-by: Anand Jain <asj@kernel.org>
 > ---
 
-This version is good to me,
-Reviewed-by: Zorro Lang <zlang@kernel.org>
+I think this patch should unify its semantics, is the series ultimately
+aiming to require "fanotify" or "fanotify fid" ? For example ...
 
->  tests/generic/908     | 103 ++++++++++++++++++++++++++++++++++++++++++++++++++
->  tests/generic/908.out |   2 +
->  2 files changed, 105 insertions(+)
+>  common/rc     | 16 ++++++++++++++++
+>  src/Makefile  |  1 +
+>  src/feature.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
+>  3 files changed, 60 insertions(+), 3 deletions(-)
 > 
-> diff --git a/tests/generic/908 b/tests/generic/908
-> new file mode 100644
-> index 000000000000..cbbf11288cdc
-> --- /dev/null
-> +++ b/tests/generic/908
-> @@ -0,0 +1,103 @@
-> +#! /bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +# Copyright (c) 2026 Anand Jain <asj@kernel.org>.  All Rights Reserved.
-> +#
-> +# FS QA Test No. 908
-> +# Check that the cloned filesystem provides an f_fsid that is persistent
-> +# across mount cycles if the block device maj:min remains unchanged.
-> +#
-> +# Currently, there are three different approaches for deriving statfs f_fsid:
-> +#   - XFS and F2FS: f_fsid is a hash of the uuid and dev_t.
-> +#   - Ext4: f_fsid is a hash of the uuid only.
-> +#   - Btrfs: f_fsid is a hash of the uuid for the original filesystem,
-> +#            and a hash of the uuid and dev_t for cloned filesystems.
-> +#            Mount order determines which is identified as the original
-> +#            versus the cloned filesystem.
-> +#
-> +# For Btrfs and Ext4, use external tools to update the uuid
-> +# and ensure a unique/consistent f_fsid for cloned filesystems.
-> +
-> +. ./common/preamble
-> +
-> +_begin_fstest auto quick mount tempfsid
-> +
-> +_require_test
-> +_require_loop
-> +
-> +_fixed_by_fs_commit btrfs df84f6c77377 \
-> +        "btrfs: use on-disk uuid for s_uuid in temp_fsid mounts"
-> +_fixed_by_fs_commit btrfs c2a74ed0494c \
-> +        "btrfs: derive f_fsid from on-disk fsuuid and dev_t"
-> +_fixed_by_fs_commit btrfs 72de4807ba84 \
-> +        "btrfs: derive f_fsid with dev_t only when temp_fsid is active"
-> +
-> +_cleanup()
+> diff --git a/common/rc b/common/rc
+> index 83a371fd7f48..7380572f4d54 100644
+> --- a/common/rc
+> +++ b/common/rc
+> @@ -6453,6 +6453,22 @@ _require_max_file_range_blocks()
+>  	esac
+>  }
+>  
+> +# this test requires that the kernel supports fanotify
+
+This comment ^^ require fanotify
+
+
+> +_require_fanotify_fid()
+
+then this function name require fanotify fid
+
 > +{
-> +	cd /
-> +	_unmount $mnt1 $mnt2 2>/dev/null
-> +	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
-> +	rm -rf $TEST_DIR/$seq 2>/dev/null
-> +	rm -r -f $tmp.*
+> +	$here/src/feature -F
+> +	case $? in
+> +	0)
+> +		;;
+> +	1)
+> +		_notrun "fanotify FID not supported"
+> +		;;
+> +	*)
+> +		_fail "unexpected error testing for fanotify support"
+> +		;;
+> +	esac
 > +}
 > +
-> +rm -rf $TEST_DIR/$seq 2>/dev/null
-> +mkdir -p $TEST_DIR/$seq
-> +# Setup base loop device and its clone
-> +devs=()
-> +_create_cloned_loop_devs devs
-> +mnt1=$TEST_DIR/$seq/mnt1
-> +mnt2=$TEST_DIR/$seq/mnt2
-> +mkdir -p $mnt1
-> +mkdir -p $mnt2
+>  _require_fanotify_ioerrors()
+>  {
+>  	local x
+> diff --git a/src/Makefile b/src/Makefile
+> index a1fc38d88b8a..a6cfafd57878 100644
+> --- a/src/Makefile
+> +++ b/src/Makefile
+> @@ -108,6 +108,7 @@ endif
+>  
+>  ifeq ($(HAVE_FANOTIFY_FID),yes)
+>       LINUX_TARGETS += fs-monitor
+> +     LCFLAGS += -DHAVE_FANOTIFY_FID
+
+This definition is "fanotify fid" related
+
+>  endif
+>  
+>  ifeq ($(HAVE_LIBBTRFSUTIL), true)
+> diff --git a/src/feature.c b/src/feature.c
+> index 7df36acf4caf..ac546d408cb0 100644
+> --- a/src/feature.c
+> +++ b/src/feature.c
+> @@ -19,6 +19,7 @@
+>   *
+>   * Test for machine features
+>   *   -A  test whether AIO syscalls are available
+> + *   -F  test whether fanotify FID syscalls are available
+
+this option is "fanotify fid" related
+
+>   *   -r  test whether mount_setattr syscall is supported
+>   *   -R  test whether IO_URING syscalls are available
+>   *   -o  report a number of online cpus
+> @@ -46,6 +47,10 @@
+>  #include <liburing.h>
+>  #endif
+>  
+> +#ifdef HAVE_FANOTIFY_FID
+> +#include <sys/fanotify.h>
+> +#endif
 > +
-> +# Mount both filesystems simultaneously using mandatory clone mount options
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-> +						_fail "Failed to mount dev1"
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-> +						_fail "Failed to mount dev2"
+>  #include "vfs/missing.h"
+>  
+>  #ifndef USRQUOTA
+> @@ -68,7 +73,7 @@ usage(void)
+>  	fprintf(stderr, "Usage: feature [-v] -<q|u|g|p|U|G|P> <filesystem>\n");
+>  	fprintf(stderr, "       feature [-v] -c <file>\n");
+>  	fprintf(stderr, "       feature [-v] -t <file>\n");
+> -	fprintf(stderr, "       feature -A | -r | -R | -o | -s | -w\n");
+> +	fprintf(stderr, "       feature -A | -F | -r | -R | -o | -s | -w\n");
+>  	exit(1);
+>  }
+>  
+> @@ -224,6 +229,34 @@ check_aio_support(void)
+>  #endif
+>  }
+>  
+> +static int
+> +check_fanotify_support(void)
+
+this function calls "fanotify" support
+
+> +{
+> +#ifdef HAVE_FANOTIFY_FID
+> +	int fd;
 > +
-> +# Capture baseline filesystem IDs for comparison
-> +fsid_scratch=$(stat -f -c "%i" $mnt1)
-> +fsid_clone=$(stat -f -c "%i" $mnt2)
+> +	fd = fanotify_init(FAN_CLASS_NOTIF | FAN_REPORT_FID, O_RDONLY);
+
+but it checks "FAN_REPORT_FID".
+
+So overall, this patch mixes fanotify with the narrower fanotify_fid
+concept, I think it should be unified in one direction.
+
+Thanks,
+Zorro
+
+> +	if (fd >= 0) {
+> +		close(fd);
+> +		return 0;
+> +	}
 > +
-> +# Verify that the fsids remain stable after a mount cycle, even when the
-> +# mount order is reversed.
-> +_unmount $mnt1
-> +_unmount $mnt2
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-> +						_fail "Failed to mount dev2"
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-> +						_fail "Failed to mount dev1"
+> +	/*
+> +	 * Catch CONFIG_FANOTIFY=n and older kernel < 5.1 where FAN_REPORT_FID
+> +	 * is not supported.
+> +	 */
+> +	if (errno == ENOSYS || errno == EINVAL)
+> +		return 1;
 > +
-> +# Compare post mount-cycle values against the baseline
-> +fsid_mnt1=$(stat -f -c "%i" $mnt1)
-> +fsid_mnt2=$(stat -f -c "%i" $mnt2)
+> +	fprintf(stderr, "unexpected error from fanotify_init(): %s\n",
+> +		strerror(errno));
+> +	return 2;
+> +#else
+> +	/* fanotify support was unavailable at build time */
+> +	return 1;
+> +#endif
+> +}
 > +
-> +case "$FSTYP" in
-> +btrfs)
-> +	# First-mounted btrfs device gets a consistent UUID-based f_fsid;
-> +	# subsequent mounts get a dev_t-based f_fsid.
-> +	[[ "$fsid_mnt2" == "$fsid_scratch" ]] || \
-> +		_fail "Original filesystem f_fsid is inconsistent"
-> +	;;
-> +ext4)
-> +	# f_fsid is always derived from the UUID for both the original
-> +	# and cloned devices, they all same.
-> +	[[ "$fsid_mnt1" == "$fsid_scratch" && \
-> +	"$fsid_mnt2" == "$fsid_clone" && \
-> +	"$fsid_mnt1" == "$fsid_mnt2" ]] || \
-> +		_fail "f_fsid is inconsistent"
-> +	;;
-> +xfs|f2fs)
-> +	# The f_fsid remains the same (UUID and devt based) regardless of the
-> +	# mount order.
-> +	[[ "$fsid_mnt1" != "$fsid_scratch" ]] && \
-> +		_fail "Scratch filesystem f_fsid is inconsistent"
-> +	[[ "$fsid_mnt2" != "$fsid_clone" ]] && \
-> +		_fail "Cloned filesystem f_fsid is inconsistent"
-> +	;;
-> +esac
+>  static int
+>  check_uring_support(void)
+>  {
+> @@ -279,6 +312,7 @@ main(int argc, char **argv)
+>  {
+>  	int	c;
+>  	int	Aflag = 0;
+> +	int	Fflag = 0;
+>  	int	cflag = 0;
+>  	int	tflag = 0;
+>  	int	gflag = 0;
+> @@ -295,11 +329,14 @@ main(int argc, char **argv)
+>  	int	oflag = 0;
+>  	char	*fs = NULL;
+>  
+> -	while ((c = getopt(argc, argv, "ActgGopPqrRsuUvw")) != EOF) {
+> +	while ((c = getopt(argc, argv, "AFctgGopPqrRsuUvw")) != EOF) {
+>  		switch (c) {
+>  		case 'A':
+>  			Aflag++;
+>  			break;
+> +		case 'F':
+> +			Fflag++;
+> +			break;
+>  		case 'c':
+>  			cflag++;
+>  			break;
+> @@ -355,7 +392,7 @@ main(int argc, char **argv)
+>  		if (optind != argc-1)	/* need a device */
+>  			usage();
+>  		fs = argv[argc-1];
+> -	} else if (Aflag || rflag || Rflag || wflag || sflag || oflag) {
+> +	} else if (Aflag || Fflag || rflag || Rflag || wflag || sflag || oflag) {
+>  		if (optind != argc)
+>  			usage();
+>  	} else
+> @@ -383,6 +420,9 @@ main(int argc, char **argv)
+>  	if (Aflag)
+>  		return(check_aio_support());
+>  
+> +	if (Fflag)
+> +		return(check_fanotify_support());
 > +
-> +echo Silence is golden
-> +
-> +_exit 0
-> diff --git a/tests/generic/908.out b/tests/generic/908.out
-> new file mode 100644
-> index 000000000000..e07ef7c28d50
-> --- /dev/null
-> +++ b/tests/generic/908.out
-> @@ -0,0 +1,2 @@
-> +QA output created by 908
-> +Silence is golden
+>  	if (rflag)
+>  		return(check_mount_setattr_support());
+>  
 > 
 > -- 
 > 2.43.0
