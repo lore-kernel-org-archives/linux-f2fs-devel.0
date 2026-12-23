@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13CDC606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E5EC606A684
 	for <linux-f2fs-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:42:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=HqS44i0C;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=RN5kxvLy;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=CIHnTLTa;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kINrN5F7
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=GHHY60tD;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=OOhl6KaK;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=hznpKr/9;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWg3kO6/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cqlMkjaV21j5OMf1aP3F3vetOdisTUTkWNqaxPc0GoQ=; b=HqS44i0COH2tYA1zKuybsXCEfE
-	sSpBY4YrITZYV6H2cqqC7FKIMQsLGaQn6OgGioSKjdV9vJj/k15h8eWy3IpjK3EuEUaMSQvQS1KNp
-	tuVcEWiOBRBi5kApyqYmYv/NtB3vDvj1NZfGaORWAxpeMeQz8fMsiAwihNUAl8Vp+DFc=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=f6JcvLTJdKNtjgPE7xyotB4tyed5RpG5fKzex81r6Sw=; b=GHHY60tDhDk6cXwb+5m2W+ar+H
+	CAqRY4T0Tcs01suaO1DSHtQGjRf8rAitCWyCD78s8+eSNcn9fdWf3Wvg8EI/6h/HbJIa7xhbu9Iu7
+	6h8bXAtyW9BmlhSr9KOXLw2XeTSs09ncXNW727LSBEZ5v7UVqDz+AUsl3FQ+IpB5H9JQ=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xgJnI-000000006U1-0JLM;
+	id 1xgJnI-0000000069v-3qPU;
 	Wed, 23 Dec 2026 10:42:04 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xgJnG-000000006To-1Fzv
+ (envelope-from <chao@kernel.org>) id 1xgJnH-0000000069p-2aBL
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 23 Dec 2026 10:42:02 +0000
+ Wed, 23 Dec 2026 10:42:03 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=8FJsShhraezk589aJcTJhCRFb0W2c+5pLFp/OuZubig=; b=RN5kxvLyNDzd2AQFX4/Wcu4229
- rlsQrUiDiqVVZ4nft1PLFpQUwg9zRp1/PTC7nDrmbeshOQNaLvwOdb7WGob87LStnT2mzB3mtSNCB
- SLz0DNRR3fDr0TBB0PvPed5UKwyxZ1JpqHdYONQwVK8HEizDM9MWpPaQiN487AvLKBOU=;
+ bh=gtaRDJ4iW7C+/DlPl+tZjDOZo3a+jV471gm49ZKJtJs=; b=OOhl6KaK2s2Yn1V9exRp59x+7H
+ GY90N9IdUCphkyaKrRo4/iAPWbFFJKXdUHr+mqDwuTX5egFmG7+/p8cVdVtj1VpOifv7i7H4+K82F
+ nIZYhd03OmDqmB3cnw11E2gLDYsEb1WYOP4O0ZtL3YxPkdj7yW//FyNn7FxVCEdQugjk=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,42 +45,43 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=8FJsShhraezk589aJcTJhCRFb0W2c+5pLFp/OuZubig=; b=CIHnTLTawEvzLPDvJliJR8Ezrq
- Mc3pDw2fzZ+4w3UtUy/VV0d+JrtziwW00eXaeBI4F/Oz/WuHau9qqMp/WMvkgTqv/XLPCyLcBeoWi
- 4hXBiIcW9iIffGbr1ByTTDdO+yUE4dQ1tda4LG6laQ1lVouPi3GN33BcocrC6hStMiPk=;
+ bh=gtaRDJ4iW7C+/DlPl+tZjDOZo3a+jV471gm49ZKJtJs=; b=hznpKr/9SIUj+SPVLM/xvBIulz
+ +p616M+ZkEmkrn6XpWdULXCTgoIiCj0F8EnM2sE92KhjLcXQL5VJIt7IF7EVhm1kAksN77Pli1x2C
+ aMZk+iYAr+cWtfoEvDLJrwbXTubj9//9+4css/lo5tEDji8Bnv+9ygTpVn7Aj8ND35og=;
 Received: from sea.source.kernel.org ([172.234.252.31])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xgJnE-000000002eY-2WRT
+ id 1xgJnG-000000002ea-0ss4
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 23 Dec 2026 10:42:01 +0000
+ Wed, 23 Dec 2026 10:42:03 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4BAE145056;
+ by sea.source.kernel.org (Postfix) with ESMTP id E7D6B44E69
+ for <linux-f2fs-devel@lists.sourceforge.net>;
+ Wed, 23 Dec 2026 10:41:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A05B31F000E7;
  Wed, 23 Dec 2026 10:41:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDD1C1F000DE;
- Wed, 23 Dec 2026 10:41:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798022515;
- bh=8FJsShhraezk589aJcTJhCRFb0W2c+5pLFp/OuZubig=;
+ s=k20260515; t=1798022516;
+ bh=gtaRDJ4iW7C+/DlPl+tZjDOZo3a+jV471gm49ZKJtJs=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=kINrN5F741C+SDfP0QfJ1Yte6aheIVC/Nf4Z08Pw7CebkI3lu+L20mQonDuQfUVGN
- +FRfVajSgq7mMaS7/FCuGC4zwhoYeXIQzDcgTse8g70ipK8vSgnTRWdhW+PwVcXhgp
- BtzUQxBckeKiWKp/MRfwCKj6Wqb/l+vYRuvlWBCfbHuXdRj+QZwU92OtbcRoKU6pGz
- eVIABbePyR19DfcupD6x3xtSF/2GrTjoMCcoubPjOUOIoPxiEFJRwnH4/I4d9RWhOp
- MVUuIFMPboSvgSjtLUNC7YEBHUcdb8zDQ5YE5QeW3NqVs0OAOyAPaX4St+3ahlQvB4
- xDVMwb2KBBYhA==
+ b=VWg3kO6/lzGNBhicq5I//uDbiEP4o5VmephdkDmE2+VLCZjmEyE6ukto5qNNYtyHx
+ 1gn03ZmE+nYgs9KZYdeVlel4AtZsPZM+JUVxXA2J15eNVuiP1m3068ZDYjZCqdFD2v
+ oyMCw+k36iRrhNPSZ1la34DfeWs+Z/059WoxVtsCV9afsrkTNciln/XDfP4dlfK5d7
+ 6KN1e1YboeLGb6MJcrB4ODnJ8fqATO3gvAX9oUfyIRV/3/SD51b/89dfWMQB4yUmaV
+ 0XS8MKACE8G+FpJobgi4X2hOrRS84Mbiz3KWdvyXiNKlLeOP3c2VnffoCw1XVMr6mA
+ s3hedDUlD8DcQ==
 To: jaegeuk@kernel.org
-Date: Wed, 23 Dec 2026 18:41:37 +0800
-Message-ID: <20261223104141.1472321-2-chao@kernel.org>
+Date: Wed, 23 Dec 2026 18:41:38 +0800
+Message-ID: <20261223104141.1472321-3-chao@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261223104141.1472321-1-chao@kernel.org>
 References: <20261223104141.1472321-1-chao@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xgJnE-000000002eY-2WRT
-Subject: [f2fs-dev] [PATCH 2/6] f2fs: fix to do sanity check on
- i_current_depth in sanity_check_inode()
+X-Headers-End: 1xgJnG-000000002ea-0ss4
+Subject: [f2fs-dev] [PATCH 3/6] f2fs: fix to avoid dirtying inode when
+ precaching read extents
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -92,8 +93,7 @@ List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>,
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
 From: Chao Yu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
 Reply-To: Chao Yu <chao@kernel.org>
-Cc: syzbot+5c81eb8c0a380fa578b5@syzkaller.appspotmail.com,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
  linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
@@ -106,12 +106,49 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Yu <chao@kernel.org>
 
-syzbot reported a kernel BUG in f2fs_evict_inode():
+f2fs_precache_extents() is called from non-write paths that do not hold
+mnt_want_write(), such as F2FS_IOC_PRECACHE_EXTENTS, f2fs_fiemap(),
+f2fs_file_mmap(), and swapon. Inside f2fs_map_blocks() under
+F2FS_GET_BLOCK_PRECACHE, f2fs_update_read_extent_cache_range() updates the
+read extent tree and calls f2fs_mark_inode_dirty_sync() whenever the
+largest extent changes.
+
+Because these callers do not hold mnt_want_write(), they are not blocked by
+sb_prepare_remount_readonly() (s_readonly_remount) during RW -> RO remount:
+
+  Thread A (remount RO)            Thread B (precache on O_RDONLY fd)
+  ---------------------            ----------------------------------
+  reconfigure_super()
+   sb_prepare_remount_readonly()
+    // s_readonly_remount = 1
+    // SB_RDONLY is NOT set yet
+   __f2fs_remount()
+    sync_inodes_sb(sb)
+    f2fs_sync_fs(sb, 1)
+     // writes CP w/ CP_UMOUNT_FLAG
+                                   f2fs_ioc_precache_extents()
+                                    f2fs_precache_extents()
+                                     f2fs_map_blocks(PRECACHE)
+                                      f2fs_update_read_extent_cache_range()
+                                       __update_extent_tree_range()
+                                        // et->largest_updated == true
+                                        f2fs_mark_inode_dirty_sync()
+                                         // f2fs_readonly(sb) is false
+                                         f2fs_inode_dirtied()
+   __f2fs_remount() returns 0
+   WRITE_ONCE(sb->s_flags, ...|RO)
+
+Without this patch, FI_DIRTY_INODE is left set on a read-only superblock
+after remount completes. When the filesystem is later unmounted
+(sync_filesystem() is skipped because sb_rdonly(sb) is true) or the inode
+is evicted under memory pressure (kswapd / drop_caches),
+f2fs_post_evict_inode() hits f2fs_bug_on(sbi, FI_DIRTY_INODE):
+- with CONFIG_F2FS_CHECK_FS=y, this triggers a kernel BUG/panic:
 
   ------------[ cut here ]------------
-  kernel BUG at fs/f2fs/inode.c:1002!
+  kernel BUG at fs/f2fs/inode.c:1010!
   Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
-  CPU: 1 UID: 0 PID: 330 Comm: repro_clean Not tainted 7.4.0-rc1+ #2 PREEMPT(full)
+  CPU: 1 UID: 0 PID: 335 Comm: precache_extent Not tainted 7.4.0-rc1+ #46
   RIP: 0010:f2fs_evict_inode+0x14bf/0x1f20
   Call Trace:
    <TASK>
@@ -121,98 +158,134 @@ syzbot reported a kernel BUG in f2fs_evict_inode():
    generic_shutdown_super+0xc2/0x330
    kill_block_super+0x43/0x130
    kill_f2fs_super+0x2a4/0x450
-   deactivate_locked_super+0x9c/0xf0
-   cleanup_mnt+0x9f/0x130
-   task_work_run+0x116/0x200
-   exit_to_user_mode_loop+0x1e7/0x5a0
-   do_syscall_64+0x2e8/0x660
    </TASK>
 
-On a crafted image whose directory inode has i_current_depth exceeding
-MAX_DIR_HASH_DEPTH (e.g. 4294967295 on root inode 3), sanity_check_inode()
-does not validate i_current_depth, so the inode is loaded as valid.
-Later, a read-only path lookup (__f2fs_find_entry()) sees max_depth >
-MAX_DIR_HASH_DEPTH and calls f2fs_i_depth_write() ->
-f2fs_mark_inode_dirty_sync(), which dirties the inode without holding
-mnt_want_write().
+- with CONFIG_F2FS_CHECK_FS=n, this triggers WARN_ON(1) and falsely marks
+  a healthy filesystem with SBI_NEED_FSCK.
 
-This races with RW -> RO remount:
+Precaching read extents is a pure in-memory optimization and should not
+dirty the inode. Introduce f2fs_precache_read_extent_cache_range() which
+updates the in-memory extent tree without calling
+f2fs_mark_inode_dirty_sync().
 
-  Thread A (remount RO)                  Thread B (path lookup on dir)
-  ---------------------                  -----------------------------
-  reconfigure_super()
-   sb_prepare_remount_readonly(sb)
-    // sets sb->s_readonly_remount = 1
-    // SB_RDONLY is NOT set yet
-   __f2fs_remount()
-    sync_inodes_sb(sb)
-    f2fs_sync_fs(sb, 1)
-     // writes CP w/ CP_UMOUNT_FLAG
-                                         f2fs_lookup()
-                                          __f2fs_find_entry()
-                                           max_depth > MAX_DIR_HASH_DEPTH
-                                           f2fs_i_depth_write()
-                                            f2fs_mark_inode_dirty_sync()
-                                             // f2fs_readonly(sb) is false
-                                             f2fs_inode_dirtied()
-   __f2fs_remount() returns 0
-   WRITE_ONCE(sb->s_flags, ...|SB_RDONLY)
-
-When the read-only filesystem is later unmounted (or the inode is
-reclaimed), sync_filesystem() is skipped because sb_rdonly(sb) is true,
-and f2fs_post_evict_inode() hits f2fs_bug_on(sbi, FI_DIRTY_INODE).
-
-Fix this by rejecting directory inodes with i_current_depth >
-MAX_DIR_HASH_DEPTH in sanity_check_inode() with -EFSCORRUPTED, and remove
-the obsolete max_depth workaround in __f2fs_find_entry() so a read-only
-lookup path never dirties an inode.
-
-Reported-by: syzbot+5c81eb8c0a380fa578b5@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=5c81eb8c0a380fa578b5
-Fixes: 205b98221cdf ("f2fs: call mark_inode_dirty_sync for i_field changes")
+Fixes: c4020b2da4c9 ("f2fs: support F2FS_IOC_PRECACHE_EXTENTS")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
- fs/f2fs/dir.c   | 6 ------
- fs/f2fs/inode.c | 8 ++++++++
- 2 files changed, 8 insertions(+), 6 deletions(-)
+ fs/f2fs/data.c         |  4 ++--
+ fs/f2fs/extent_cache.c | 28 +++++++++++++++++++++-------
+ fs/f2fs/f2fs.h         |  2 ++
+ 3 files changed, 25 insertions(+), 9 deletions(-)
 
-diff --git a/fs/f2fs/dir.c b/fs/f2fs/dir.c
-index 243bb5112c8a..717cd39e4f25 100644
---- a/fs/f2fs/dir.c
-+++ b/fs/f2fs/dir.c
-@@ -399,12 +399,6 @@ struct f2fs_dir_entry *__f2fs_find_entry(struct inode *dir,
- 		goto out;
+diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+index c952c526aa04..948119f12b02 100644
+--- a/fs/f2fs/data.c
++++ b/fs/f2fs/data.c
+@@ -2362,7 +2362,7 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
+ 		if (map->m_flags & F2FS_MAP_MAPPED) {
+ 			unsigned int ofs = start_pgofs - map->m_lblk;
  
- 	max_depth = F2FS_I(dir)->i_current_depth;
--	if (unlikely(max_depth > MAX_DIR_HASH_DEPTH)) {
--		f2fs_warn(F2FS_I_SB(dir), "Corrupted max_depth of %llu: %u",
--			  dir->i_ino, max_depth);
--		max_depth = MAX_DIR_HASH_DEPTH;
--		f2fs_i_depth_write(dir, max_depth);
--	}
+-			f2fs_update_read_extent_cache_range(&dn,
++			f2fs_precache_read_extent_cache_range(&dn,
+ 				start_pgofs, map->m_pblk + ofs,
+ 				map->m_len - ofs);
+ 		}
+@@ -2408,7 +2408,7 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
+ 			unsigned int ofs = start_pgofs - map->m_lblk;
  
- 	for (level = 0; level < max_depth; level++) {
- 		de = find_in_level(dir, level, fname, dentry_block, use_hash);
-diff --git a/fs/f2fs/inode.c b/fs/f2fs/inode.c
-index ec34da863202..5eb6495e04a5 100644
---- a/fs/f2fs/inode.c
-+++ b/fs/f2fs/inode.c
-@@ -307,6 +307,14 @@ static bool sanity_check_inode(struct inode *inode,
- 		return false;
+ 			if (map->m_len > ofs)
+-				f2fs_update_read_extent_cache_range(&dn,
++				f2fs_precache_read_extent_cache_range(&dn,
+ 					start_pgofs, map->m_pblk + ofs,
+ 					map->m_len - ofs);
+ 		}
+diff --git a/fs/f2fs/extent_cache.c b/fs/f2fs/extent_cache.c
+index 5a944428aca0..e77ce27992f8 100644
+--- a/fs/f2fs/extent_cache.c
++++ b/fs/f2fs/extent_cache.c
+@@ -661,7 +661,8 @@ static unsigned int __destroy_extent_node(struct inode *inode,
+ }
+ 
+ static void __update_extent_tree_range(struct inode *inode,
+-			struct extent_info *tei, enum extent_type type)
++			struct extent_info *tei, enum extent_type type,
++			bool dirty_inode)
+ {
+ 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+ 	struct extent_tree *et = F2FS_I(inode)->extent_tree[type];
+@@ -829,7 +830,7 @@ static void __update_extent_tree_range(struct inode *inode,
+ 	if (is_inode_flag_set(inode, FI_NO_EXTENT))
+ 		__destroy_extent_node(inode, EX_READ);
+ 
+-	if (updated)
++	if (updated && dirty_inode)
+ 		f2fs_mark_inode_dirty_sync(inode, true);
+ }
+ 
+@@ -970,7 +971,7 @@ static void __update_extent_cache(struct dnode_of_data *dn, enum extent_type typ
+ 		if (__get_new_block_age(dn->inode, &ei, dn->data_blkaddr))
+ 			return;
  	}
+-	__update_extent_tree_range(dn->inode, &ei, type);
++	__update_extent_tree_range(dn->inode, &ei, type, true);
+ }
  
-+	if (S_ISDIR(inode->i_mode) &&
-+	    unlikely(fi->i_current_depth > MAX_DIR_HASH_DEPTH)) {
-+		f2fs_warn(sbi, "%s: directory inode (ino=%llx) has corrupted i_current_depth: %u, max: %u",
-+			  __func__, inode->i_ino, fi->i_current_depth,
-+			  MAX_DIR_HASH_DEPTH);
-+		return false;
-+	}
+ static unsigned int __shrink_extent_tree(struct f2fs_sb_info *sbi, int nr_shrink,
+@@ -1078,8 +1079,9 @@ void f2fs_update_read_extent_cache(struct dnode_of_data *dn)
+ 	return __update_extent_cache(dn, EX_READ);
+ }
+ 
+-void f2fs_update_read_extent_cache_range(struct dnode_of_data *dn,
+-				pgoff_t fofs, block_t blkaddr, unsigned int len)
++static void __update_read_extent_cache_range(struct dnode_of_data *dn,
++				pgoff_t fofs, block_t blkaddr, unsigned int len,
++				bool dirty_inode)
+ {
+ 	struct extent_info ei = {
+ 		.fofs = fofs,
+@@ -1090,7 +1092,19 @@ void f2fs_update_read_extent_cache_range(struct dnode_of_data *dn,
+ 	if (!__may_extent_tree(dn->inode, EX_READ))
+ 		return;
+ 
+-	__update_extent_tree_range(dn->inode, &ei, EX_READ);
++	__update_extent_tree_range(dn->inode, &ei, EX_READ, dirty_inode);
++}
 +
- 	if (f2fs_has_extra_attr(inode)) {
- 		if (!f2fs_sb_has_extra_attr(sbi)) {
- 			f2fs_warn(sbi, "%s: inode (ino=%llx) is with extra_attr, but extra_attr feature is off",
++void f2fs_update_read_extent_cache_range(struct dnode_of_data *dn,
++				pgoff_t fofs, block_t blkaddr, unsigned int len)
++{
++	__update_read_extent_cache_range(dn, fofs, blkaddr, len, true);
++}
++
++void f2fs_precache_read_extent_cache_range(struct dnode_of_data *dn,
++				pgoff_t fofs, block_t blkaddr, unsigned int len)
++{
++	__update_read_extent_cache_range(dn, fofs, blkaddr, len, false);
+ }
+ 
+ unsigned int f2fs_shrink_read_extent_tree(struct f2fs_sb_info *sbi, int nr_shrink)
+@@ -1128,7 +1142,7 @@ void f2fs_update_age_extent_cache_range(struct dnode_of_data *dn,
+ 	if (!__may_extent_tree(dn->inode, EX_BLOCK_AGE))
+ 		return;
+ 
+-	__update_extent_tree_range(dn->inode, &ei, EX_BLOCK_AGE);
++	__update_extent_tree_range(dn->inode, &ei, EX_BLOCK_AGE, true);
+ }
+ 
+ unsigned int f2fs_shrink_age_extent_tree(struct f2fs_sb_info *sbi, int nr_shrink)
+diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
+index cdc603ff8c0a..93455b0415eb 100644
+--- a/fs/f2fs/f2fs.h
++++ b/fs/f2fs/f2fs.h
+@@ -4922,6 +4922,8 @@ bool f2fs_lookup_read_extent_cache_block(struct inode *inode, pgoff_t index,
+ void f2fs_update_read_extent_cache(struct dnode_of_data *dn);
+ void f2fs_update_read_extent_cache_range(struct dnode_of_data *dn,
+ 			pgoff_t fofs, block_t blkaddr, unsigned int len);
++void f2fs_precache_read_extent_cache_range(struct dnode_of_data *dn,
++			pgoff_t fofs, block_t blkaddr, unsigned int len);
+ unsigned int f2fs_shrink_read_extent_tree(struct f2fs_sb_info *sbi,
+ 			int nr_shrink);
+ 
 -- 
 2.49.0
 
