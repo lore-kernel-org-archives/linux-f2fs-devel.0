@@ -1,86 +1,126 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CE09606A333
-	for <linux-f2fs-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:42:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B44C606A31F
+	for <linux-f2fs-devel@archiver.kernel.org>; Wed, 23 Dec 2026 11:31:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=H64YgmXt;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Wo0cWNFN;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=TYGhWyq/;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pw2i+U/F
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=U4oRmB/7;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=SA6HCB1K;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=N4UwY4Ai;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oEQXPuaZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe:List-Id:Subject:To:Message-Id:MIME-Version:Date:Sender:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=z5Y5hQNZ+Km6mmR9Z93XjXt4eWDuMZFmmNIAQ5u7pho=; b=H64YgmXtCGSKeBPUekXtqiTtaf
-	NZ5jbs1YcfLjyoIK7QhOkvFPtpUfJT8/p476rKcsUf475V0X2i/vwmSTAnBaQvUKIT+nyybaZnfp4
-	kGAZCAS0srFXFodF4GL7ba4oyT7eGIdDBv4/q57WpQ/azZt1zOdfTYz0E8AFUXj8obk8=;
+	bh=ajDHWLE9HOZXgi4g2Nb6E8WzWkr0ewkHt/AN173EXao=; b=U4oRmB/73zmkkRr3UpNTsnHgea
+	A39ImsZgNllnf/QXORtdglNPRaKKLanXnQd+LlaqMFIIr5oDqew+WBuPSoAQWYptQxvQvPPQJDY3g
+	GDw9muymwxxFKQHpX8DUMNSbtAu8UDZPH3BxDoicbVvCq/OEbQySoep9wS7fyE6KfPDU=;
 Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
 	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xgJnP-000000006V3-0yJI;
-	Wed, 23 Dec 2026 10:42:11 +0000
+	id 1xgKZK-000000001vz-1zn5;
+	Wed, 23 Dec 2026 11:31:42 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xgJnO-000000006Uw-1Bb1
+ (envelope-from <devnull+daejun7.park.samsung.com@kernel.org>)
+ id 1xgKZF-000000001vT-0dSF
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 23 Dec 2026 10:42:10 +0000
+ Wed, 23 Dec 2026 11:31:37 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
- In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Reply-To:Cc:To:Message-Id
+ :Content-Type:MIME-Version:Subject:Date:From:Sender:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=Rp7YsNULgJTkH6dTQbtMZ+x6BkHnntv7zQyNBFGsOGA=; b=Wo0cWNFNLm/lPlCT8nlU1ZnM4z
- V1amZ4wpFj3REgMVUgsC60RHh3qXhAwvLzq8Q+phQC2JcG/I4jfoQ/D+/o2H3aIcBsHEWoRyBtcRC
- BycsBpeCbUEOb4MBBcDgF+W3nX255DuEJ5UuUvlc+bbnbidMuWWidHpiiatqCk6aTMUk=;
+ bh=wb/XZ0030dhlzXe4HPEb7h3fbd/3ILNq/7HNyIcYx4w=; b=SA6HCB1KNoS+CuLcqDXpqEP1io
+ 35C78PVnCG1Mba2LU6zOOtX2OO6V1VI6qp8aWhGOVnS8/TYJQVhd3ESBry7r6MDZ93pDDzTTs+2hk
+ JvKpCOI78xmYxrJuTV5wy23TdppP4O92/DSlXTtc0AAwtXhXfIw9W8KYz7/XIflZeVHY=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
- Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
- List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=Rp7YsNULgJTkH6dTQbtMZ+x6BkHnntv7zQyNBFGsOGA=; b=TYGhWyq/H2zKzN+GVioRFOModb
- iwSZr4L8+feoSjxdLFiThazh3ZkivVyH8/OSP+XiixzsDPmpee+dHhgM1awthngBv0jjE90xOZsCw
- 9me+YjJrlLGhDmKt2rJqbQ6CKbmriI/knPmBsP9mahvOta8iJgHlUn4zxBERuPif2Mig=;
-Received: from sea.source.kernel.org ([172.234.252.31])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ h=Content-Transfer-Encoding:Reply-To:Cc:To:Message-Id:Content-Type:
+ MIME-Version:Subject:Date:From:Sender:Content-ID:Content-Description:
+ Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+ In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+ bh=wb/XZ0030dhlzXe4HPEb7h3fbd/3ILNq/7HNyIcYx4w=; b=N4UwY4AipyDNDkveoN8Yet2YUg
+ ePzgCyBhzISwdGt5W9dTjGOSdomXQJ/rSIAqs/GX5q5xAYmhcUlA/zTprQdi7EO5WjaXcUgwIQMDj
+ DJngXxjlve6I7EccC/EDM++yid6VKOKnh1Uc+8oUlY4UFH5NdBsKrV2fVEujwF+RlDDY=;
+Received: from tor.source.kernel.org ([172.105.4.254])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xgJnL-000000000P5-23Qw
+ id 1xgKZD-0000000045m-1GgW
  for linux-f2fs-devel@lists.sourceforge.net;
- Wed, 23 Dec 2026 10:42:10 +0000
+ Wed, 23 Dec 2026 11:31:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3479144E1D;
- Wed, 23 Dec 2026 10:42:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3AF61F000DD;
- Wed, 23 Dec 2026 10:42:00 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 9D45A60239;
+ Wed, 23 Dec 2026 11:31:29 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1798025489;
+ b=Qr5FzIehcZg3PuEUh72fW+5vweV6Okh+xKKShjCkyjGWTZQ653EhJQuNGmk/GhplKgcl
+ bNcw+h1j8wdQWqS7OggnmExdv2uTGCqLYSroppNA4SVbZ/JaRC9/OXg/SHXJE4S2NeBd4
+ 7r7N59SG5cMpHIt+76Y5Og5rMux+9I2N11c+B0nGUco7i1cJgzkigpXkSmMeFx0V51Bd+
+ SbZpqf0tFH6HNdh5hHEnp/ZPihRfLFl5WqBrZr7yTpgz8aYsH8sdJT0HH13Ge9+E6Uy8p
+ 67pgtUEx7KOOo/IJVdv3mU4wR4aG1t3y4dsUei37W93KdRwF5fxzWAbEp0K4Np8zliQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1798025489;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+ X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+ Content-Transfer-Encoding;
+ bh=wb/XZ0030dhlzXe4HPEb7h3fbd/3ILNq/7HNyIcYx4w=;
+ b=dNb0lu8Ygr3DEFs5okuKmH6vL+rLfqIjYgdyx1Z/Pmf3VX3TYOAXa6qxJ39J5JD9/wJE
+ ukFD80MGf++0BizqZleq0WqHbBovihwURao5EuBgvV5yeSgKNRlaM0ZVw7GY8EVMguN2r
+ 1rP9j4iOy+7hNyC5q1hHjIk0K4iNQ2U2ybJduEBsNV53h9JpE+Hi93YLi8PUX3pkFllly
+ DydYqGXXPZmc26fflXlix6P+ovqS8dsKUuXd54zxL+T7jOVrp2u5LGHKSVdbCYI9L8wvH
+ 8oeDoi0Kf+wD7ihxV5CHwjy7N6p409uLMGWW5juuQbiz9Jj8UesSJseS7RT6VhnyUOg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id D267D1F000D9;
+ Wed, 23 Dec 2026 11:31:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798022522;
- bh=Rp7YsNULgJTkH6dTQbtMZ+x6BkHnntv7zQyNBFGsOGA=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Pw2i+U/Fl1ly3ukR7yPJgsHXGKLP08Z+1SAFev/2yayFdcqe5pzdAt040LhxHzRIz
- MD/HuTjKHx8dVNTpzTtKujuYQ2nvjxSxDtiT2zWNnmTcnF/0jCuBhGN+bwk043qFrF
- IW4Xfo38HYH7/074OdNbg8BJa9xjJ6/oOfxW0S0eFcq80tYINOraxQjteEwCXdzqG1
- HRHUzK1qIyRy2C+QTB5V5DbfF6dCa9d1eKAKCZNR26B+vJBtMxPqzFz4hFrx32QtqD
- vpmR4V59cVUq4jPI3xcXtG7TGETIA7AmbCo7appD7Dxy/Cp5/mRsjudPfQHFpV3yTO
- LPL2hperOaX5g==
-To: jaegeuk@kernel.org
-Date: Wed, 23 Dec 2026 18:41:41 +0800
-Message-ID: <20261223104141.1472321-6-chao@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261223104141.1472321-1-chao@kernel.org>
-References: <20261223104141.1472321-1-chao@kernel.org>
+ s=k20260515; t=1798025489;
+ bh=wb/XZ0030dhlzXe4HPEb7h3fbd/3ILNq/7HNyIcYx4w=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=oEQXPuaZxuQSmg+8PBPZEJjRM5STiODxN7/x1rIl9TTg9o/0MG3B0Y6Imq5o9q4hL
+ Rrck+vU5CfrfwifRkLnloDGzQnvQ2UHluQeBkyvZALvp8edkfUgrj18/pZXEhok7Aw
+ hhk0QZm5wDQMs46Ou0hU2UeB8t5nr0f0a5ezojvdiQh0fDkBRcyZxRxW6rJ0enK5A0
+ fc+qjMcv8y6jmsPxnuZwr77cDb5NxDi/8yWFyrq3bl6MnKEJZ/MWqL4CwyiNFKZmId
+ fXeiYSV4/LYw5wRKtud+lRIwb2kDwUMje6J5+jAmFRisjQ+AA+Nds9wgkRh/QL/tdX
+ rTO9v9MTu9E5A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 2D17756F55;
+ Wed, 23 Dec 2026 11:31:28 +0000 (UTC)
+Date: Wed, 23 Dec 2026 20:31:28 +0900
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xgJnL-000000000P5-23Qw
-Subject: [f2fs-dev] [PATCH 6/6] f2fs: fix to deny write access on quota file
- during quota_on
+Message-Id: <20261223-f2fs-shrink-rotate-v1-1-10d349fe96d3@samsung.com>
+X-B4-Tracking: v=1; b=H4sIAA+xK2sC/x3MzQpAUBBA4VfRrE0x/uJVZHExl0ldmpGUvLub5
+ bc45wFjFTbokgeULzHZQ0SeJjCtLiyMMkcDZVTnRAV68oa2qoQNdT/dyUjt6OaqyerSVxDDQ9n
+ L/U/74X0/8Vnt7WQAAAA=
+To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798025487; l=2159;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=9/ntBytpT7DhMV8tLqEWxWBMg3LCsjXT7GeJcJg0sq0=;
+ b=pZ28JCKd7tQZXRNQJX88kEFylan958PSwciLhA37V6sAUaBP8tjKmISo/4xBxqhnDoo9/3rth
+ dptE+Jih4wYBAJHLrLOeT6LmGuhX3rCLq+p/0Scuxn/9OxgsdH5ZRQ7
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xgKZD-0000000045m-1GgW
+Subject: [f2fs-dev] [PATCH] f2fs: cache: rotate busy entries in the shrinker
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -90,11 +130,13 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: Chao Yu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: Chao Yu <chao@kernel.org>
-Cc: syzbot+467d56faa7809a907f05@syzkaller.appspotmail.com,
+From: Daejun Park via B4 Relay via Linux-f2fs-devel
+ <linux-f2fs-devel@lists.sourceforge.net>
+Reply-To: daejun7.park@samsung.com
+Cc: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net
+ linux-f2fs-devel@lists.sourceforge.net, Wenjie Qi <qiwenjie@xiaomi.com>,
+ pdaejun@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -104,152 +146,70 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chao Yu <chao@kernel.org>
+From: Daejun Park <daejun7.park@samsung.com>
 
-syzbot reported a reference count leak and kernel BUG in f2fs_put_super()
-during unmount:
+f2fs_do_shrink_cache() leaves dirty, writeback, locked and in-use entries
+at the head of the LRU list, but counts them as scanned. A call usually
+scans 128 entries. Once 128 busy entries are at the head, every call
+looks at the same ones and frees nothing.
 
-  F2FS-fs (loop3): detect filesystem reference count leak during umount, type: 2, count: -1, err: -5, cp_err: 1
-  kernel BUG at fs/f2fs/super.c:2084!
+Inode blocks of regular files are normally written only by fsync or a
+checkpoint. In a guest with 1.5 GiB of memory and no swap, 1000 new files
+were enough. Repeated reads of a file with 280,000 direct node blocks
+then grew the node cache to 1.1 GiB. A program that needed 700 MiB was
+OOM-killed.
 
-F2FS_DIRTY_QDATA (type 2) is incremented in inode_add_dirty_blocks() and
-decremented in inode_sub_dirty_blocks() conditionally on IS_NOQUOTA(inode)
-(S_NOQUOTA). This issue is a race between quotactl(Q_QUOTAON) and a
-concurrent userspace write on the same external quota file (other files
-are unaffected, and hidden quota sysfiles are not exposed to userspace).
+Move busy entries to the tail, as is already done for referenced entries.
+The same program then completes.
 
-f2fs_quota_on() flushes dirty pages via filemap_fdatawrite()/fdatawait()
-and calls dquot_quota_on() without preventing concurrent userspace writes
-to that external quota file across the S_NOQUOTA transition:
-
-Thread A (quota_on on quota_file)      Thread B (write on same quota_file)
-- f2fs_quota_on(quota_file)
- - filemap_fdatawrite
- - filemap_fdatawait
-                                       - vfs_write / page_mkwrite
-                                        - f2fs_dirty_data_folio
-                                         - inode_add_dirty_blocks
-                                          : S_NOQUOTA is not set yet
-                                          : F2FS_DIRTY_DATA += 1
- - dquot_quota_on
-  - dquot_load_quota_inode
-   - vfs_setup_quota_inode             (set S_NOQUOTA)
-   - dquot_load_quota_sb
-    - sync_filesystem
-     - f2fs_write_cache_pages
-      - inode_sub_dirty_blocks
-       : IS_NOQUOTA(inode) is now true
-       : F2FS_DIRTY_QDATA -= 1         (drifts to -1)
-- umount
- - f2fs_put_super
-  : F2FS_DIRTY_QDATA == -1 -> kernel BUG!
-
-Conversely, if a concurrent write on the same external quota file dirties
-a folio after S_NOQUOTA is set and sync_filesystem() completes (or when
-dquot_load_quota_sb() fails before flushing), before
-vfs_cleanup_quota_inode() clears S_NOQUOTA on an error path, it increments
-F2FS_DIRTY_QDATA and fails to decrement it when cleaned afterwards,
-driving F2FS_DIRTY_QDATA positive:
-
-Thread A (quota_on on quota_file)      Thread B (write on same quota_file)
-- f2fs_quota_on(quota_file)
- - dquot_quota_on
-  - dquot_load_quota_inode
-   - vfs_setup_quota_inode             (set S_NOQUOTA)
-   - dquot_load_quota_sb
-    - sync_filesystem
-                                       - vfs_write / page_mkwrite
-                                        - f2fs_dirty_data_folio
-                                         - inode_add_dirty_blocks
-                                          : IS_NOQUOTA(inode) is true
-                                          : F2FS_DIRTY_QDATA += 1
-    - check_quota_file                 (returns -EINVAL)
-   - vfs_cleanup_quota_inode           (clear S_NOQUOTA)
-                                       - writeback / evict
-                                        - inode_sub_dirty_blocks
-                                         : IS_NOQUOTA(inode) is false
-                                         : F2FS_DIRTY_QDATA stays +1
-
-Fix this by denying userspace write access on that external quota inode
-via i_writecount in f2fs_quota_on() before converting inline data,
-flushing dirty pages, and enabling quota (returning -ETXTBSY if any writer
-already holds that quota file open or mapped for write; other files are
-unaffected), and releasing it only after F2FS_QUOTA_DEFAULT_FL (which
-includes S_IMMUTABLE) is set or dquot_quota_on() has cleaned up S_NOQUOTA
-on error:
-
-Thread A (quota_on on quota_file)      Thread B (write on same quota_file)
-- f2fs_quota_on(quota_file)
- - atomic_dec_unless_positive          (i_writecount: 0 -> -1)
- - filemap_fdatawrite / fdatawait      (flush dirty pages, S_NOQUOTA=0)
-                                       - open(quota_file, O_RDWR)
-                                        - get_write_access
-                                         : i_writecount < 0 -> -ETXTBSY
- - dquot_quota_on                      (set S_NOQUOTA; or clear on error)
- - set F2FS_QUOTA_DEFAULT_FL           (set S_IMMUTABLE)
- - atomic_inc(&i_writecount)           (i_writecount: -1 -> 0)
-                                       - open(quota_file, O_RDWR)
-                                        : S_IMMUTABLE -> -EPERM
-
-Fixes: 2c8a4a282334 ("f2fs: expose quota information in debugfs")
-Reported-by: syzbot+467d56faa7809a907f05@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=467d56faa7809a907f05
+Fixes: fe1c66b4a6e1 ("f2fs: cache: introduce shrinker")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chao Yu <chao@kernel.org>
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
- fs/f2fs/super.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+35 seconds of reads, then the 700 MiB program, on v7.4-rc1 with the f2fs
+files of the dev branch:
 
-diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index c50ad1c7a777..05b73d9d31b5 100644
---- a/fs/f2fs/super.c
-+++ b/fs/f2fs/super.c
-@@ -3598,27 +3598,39 @@ static int f2fs_quota_on(struct super_block *sb, int type, int format_id,
+  1000 new files, sequential reads: OOM in 3 of 3 runs, 0 of 4 patched
+   200 new files, random reads:     OOM in 3 of 3 runs, 0 of 3 patched
+
+A checkpoint 59 to 81 seconds after the start ended the state in two
+longer runs without the patch.
+---
+ fs/f2fs/cache.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/fs/f2fs/cache.c b/fs/f2fs/cache.c
+index 5804691e3..6c0b52736 100644
+--- a/fs/f2fs/cache.c
++++ b/fs/f2fs/cache.c
+@@ -623,13 +623,14 @@ static unsigned long f2fs_do_shrink_cache(struct f2fs_cached_block_list *cache,
+ 			continue;
+ 		}
  
- 	inode = d_inode(path->dentry);
++		/* Rotate busy entries too, to reach clean ones behind them */
+ 		if (f2fs_cache_test_dirty(entry) ||
+ 		    f2fs_cache_test_writeback(entry) ||
+-		    f2fs_cache_test_locked(entry))
+-			continue;
+-
+-		if (f2fs_cache_refcount(entry) != 1)
++		    f2fs_cache_test_locked(entry) ||
++		    f2fs_cache_refcount(entry) != 1) {
++			list_move_tail(&entry->list, &cache->lru_list);
+ 			continue;
++		}
  
-+	/*
-+	 * Deny write access before flushing dirty pages and toggling
-+	 * S_NOQUOTA so concurrent writers cannot dirty the quota file
-+	 * across the transition and corrupt F2FS_DIRTY_QDATA.
-+	 */
-+	if (!atomic_dec_unless_positive(&inode->i_writecount)) {
-+		err = -ETXTBSY;
-+		goto out;
-+	}
-+
- 	err = f2fs_quota_convert_inline(inode);
- 	if (err)
--		goto out;
-+		goto out_allow;
- 
- 	err = filemap_fdatawrite(inode->i_mapping);
- 	if (err)
--		goto out;
-+		goto out_allow;
- 
- 	err = filemap_fdatawait(inode->i_mapping);
- 	if (err)
--		goto out;
-+		goto out_allow;
- 
- 	err = dquot_quota_on(sb, type, format_id, path);
- 	if (err)
--		goto out;
-+		goto out_allow;
- 
- 	inode_lock(inode);
- 	F2FS_I(inode)->i_flags |= F2FS_QUOTA_DEFAULT_FL;
- 	f2fs_set_inode_flags(inode);
- 	inode_unlock(inode);
- 	f2fs_mark_inode_dirty_sync(inode, false);
-+out_allow:
-+	atomic_inc(&inode->i_writecount);
- out:
- 	F2FS_SB(sb)->umount_lock_holder = NULL;
- 	return err;
+ 		list_move_tail(&entry->list, &dispose_list);
+ 	}
+
+---
+base-commit: 7b9e3243d8c3b553e14c283d111f274308f8975a
+change-id: 20261223-f2fs-shrink-rotate-29bad57064f5
+
+Best regards,
 -- 
-2.49.0
+Daejun Park <daejun7.park@samsung.com>
+
 
 
 
