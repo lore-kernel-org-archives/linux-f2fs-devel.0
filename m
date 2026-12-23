@@ -1,40 +1,40 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A539E606A31A
-	for <linux-f2fs-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:14:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412FA606A31A
+	for <linux-f2fs-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:14:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Qd3cUqYZ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=FJOvPqmt;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=FFTRYgJ3
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=eh/yvKzh;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=nFQxxFxT;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=TkcUsOnw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:MIME-Version:References:In-Reply-To:Message-Id:Date:To:From:Sender:
 	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
 	:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=RLMzMsuYPLDiiPA2ZuOBJ44Ebft9y48X8DknJooSCp0=; b=Qd3cUqYZgQColCuG8dzrZDryJr
-	b4pN4kw6r9LKZmpo0Os5zABgJsOY+In6AjyQ3AL3pLBN1paTtJTU9FSrOXGTk4w95J33OlKWqKHjw
-	4hfw8k60Q/nnEQcthCpqkV26uPWqY7OGqoBIoFwKK3Ctefmenp4qzOF7XOrLchpo6DIA=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=SYRnXe7A0+Mb0uO0Q0As2WzesSkvLmlcs4Svam5t7+c=; b=eh/yvKzhaN9QpGU+AAuRnR3SC1
+	bQB67ppkhRsPEsRTzil6JB9Mg8DUCrhL1IJxLIOVgo37gT7iAPKVOZpRQCj8RYogNzG4othkI8nZo
+	YxVNZnEqA1z02Wpd7U7gsr5/DzH7UfVDYthDTauUIfFPuq08+GLNCYFtF5Ukagk7bmuw=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xgLEi-00000000782-1Xko;
-	Wed, 23 Dec 2026 12:14:28 +0000
+	id 1xgLEh-00000000827-05QD;
+	Wed, 23 Dec 2026 12:14:27 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <yebin@huaweicloud.com>) id 1xgLEg-0000000077h-00v3;
- Wed, 23 Dec 2026 12:14:26 +0000
+ (envelope-from <yebin@huaweicloud.com>) id 1xgLEa-0000000081i-2lK6;
+ Wed, 23 Dec 2026 12:14:20 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=COamOnMLujyhAlYby3f+RnEy4Oa0mE19cPr6DIDS7kI=; b=FJOvPqmtwjH03WY/h/fbvtfrR5
- Npzu0tHYn933KpfnsEfrDPVSwmkv7ntuXDQxlhizoB8dyUdA/1NtDp2+8KmK9yvDG0aVk3RZQIhex
- aY9IKCu41ZAt9L2fH8aCAgyC2FZDN5UBz7zPkugcDNvNYuqWnR7AVCkGXGCb4gNvU0Pw=;
+ bh=I1C8H8zsg1+xUovslIC0ez2HlO3BkrNKxzUA4A8pPUY=; b=nFQxxFxTnhYDbnJFKltg0nWWu9
+ u8sl9mYkv3UoFhaXWNwF1a+nnlk33U+CoqSBWPN03o8JFgaVvnNt3t2/+Ho5vHyREySF1jRTGx447
+ Fa9kX+i4YLBkn9kjIOXu7CkCw6mPbU86x5S9wEAaV5dZNCTvjcF8sQl+kreVqdRRNuSU=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-Id:
@@ -42,59 +42,59 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=COamOnMLujyhAlYby3f+RnEy4Oa0mE19cPr6DIDS7kI=; b=FFTRYgJ3JYBCUuTclTszF5nxAZ
- Eh1fU7gKJaVX8jLiZWOhELUd5WlSBzUrwCRjF+r4EO3kmIujCO0IBia09aqjTgU4IIFm9RkOZY+7I
- ZDrMPHNtToxa9/vxVzbmYrixtfV7sjml7ny9tzPRAxcvwKwN9UvpCqb+xLYChCixd/Fw=;
+ bh=I1C8H8zsg1+xUovslIC0ez2HlO3BkrNKxzUA4A8pPUY=; b=TkcUsOnwUzSumdV/HLkY1xfEVn
+ t7ULpdoHLzYOzZoYFT/Y/3PhFof1Ey2/IL48B1lArpI/p7Wb9cqMvWpfCE6RxG1euRZdzBa9lXeGV
+ gk28/o4njnSdOlaIyvnJ68K7C4oFdKtMpbYVhRo0y3ZotYc26dyuiRx4WjDDfFkVod2Q=;
 Received: from dggsgout11.his.huawei.com ([45.249.212.51])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xgLEb-000000002xn-1rfS; Wed, 23 Dec 2026 12:14:25 +0000
+ id 1xgLEY-000000005KP-3OUI; Wed, 23 Dec 2026 12:14:20 +0000
 Received: from dggmsgout11.his.huawei.com (unknown [172.19.92.147])
- by dggsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jvVnf1NtrzYQv0F;
- Wed, 23 Dec 2026 19:56:06 +0800 (CST)
+ by dggsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jvVnn5cKyzYQth6;
+ Wed, 23 Dec 2026 19:56:13 +0800 (CST)
 Received: from mail.maildlp.com (unknown [172.19.163.198])
- by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jvVnC2Vq0z1c1py;
- Wed, 23 Dec 2026 19:55:43 +0800 (CST)
+ by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jvVnD1rbfz1c1wd;
+ Wed, 23 Dec 2026 19:55:44 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.112])
- by mail.maildlp.com (Postfix) with ESMTP id E0E5740576;
- Wed, 23 Dec 2026 19:56:38 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTP id D2FFD40578;
+ Wed, 23 Dec 2026 19:56:39 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.50.87.132])
- by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S6;
- Wed, 23 Dec 2026 19:56:38 +0800 (CST)
+ by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S15;
+ Wed, 23 Dec 2026 19:56:39 +0800 (CST)
 From: Ye Bin <yebin@huaweicloud.com>
 To: Jan Kara <jack@suse.cz>, Theodore Ts'o <tytso@mit.edu>,
  Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>,
  Mark Fasheh <mark@fasheh.com>, Joseph Qi <joseph.qi@linux.alibaba.com>,
  Dave Kleikamp <shaggy@kernel.org>, Hugh Dickins <hughd@google.com>
-Date: Wed, 23 Dec 2026 19:56:26 +0800
-Message-Id: <20261223115636.275396-3-yebin@huaweicloud.com>
+Date: Wed, 23 Dec 2026 19:56:35 +0800
+Message-Id: <20261223115636.275396-12-yebin@huaweicloud.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261223115636.275396-1-yebin@huaweicloud.com>
 References: <20261223115636.275396-1-yebin@huaweicloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: cCh0CgDnzpX2titrxW_TCA--.10773S6
-X-Coremail-Antispam: 1UD129KBjvJXoWxWr4rAFy7Kr4Dur1xur4xXrb_yoWruFW7pF
- sxCrZ8tF4xXFyUWr4xXw17A34avF4vgwnxtrs3CryrtF17Cw1rKr1fK3yjvr9xJFWfuwnx
- WF48KayDWa13Xr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUPFb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
- 6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUXw
- A2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
- w2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
- WxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
- GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx
- 0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWU
- JVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxV
- W8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
- 14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIx
- kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
- wI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJV
- W8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUxeHq
- DUUUU
+X-CM-TRANSID: cCh0CgDnzpX2titrxW_TCA--.10773S15
+X-Coremail-Antispam: 1UD129KBjvJXoW7uw45uryUAF1xKFW3ZFyxZrb_yoW8Cr4DpF
+ srCF4rKFWvkF47uwsrJasxXa4fW3sru3W7Ary5ur12qr98tFW8tFy29345tF18ZrsxAw4r
+ XFWFga93Ar1fWrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUPvb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+ 6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUAV
+ Cq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0
+ rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267
+ AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E
+ 14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7
+ xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Y
+ z7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2
+ AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAq
+ x4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6r
+ W5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF
+ 7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14
+ v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuY
+ vjxUxrcTDUUUU
 X-CM-SenderInfo: p1hex046kxt4xhlfz01xgou0bp/
 X-Spam-Score: 0.0 (/)
-X-Headers-End: 1xgLEb-000000002xn-1rfS
-Subject: [f2fs-dev] [PATCH v4 02/12] shmem: support read-only dquot lookup
+X-Headers-End: 1xgLEY-000000005KP-3OUI
+Subject: [f2fs-dev] [PATCH v4 11/12] quota: wait for thaw for Q_SYNC
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -125,129 +125,51 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ye Bin <yebin10@huawei.com>
 
-Avoid creating a new rb-tree entry for read-only lookups.  Report the
-mount default limits instead and do not set DQ_ACTIVE_B, so a subsequent
-writable dqget() still creates the entry as usual.
+Q_SYNC may write dirty dquots and invoke ->sync_fs() and sync_blockdev().
+It was classified as a read-only quota command, so quotactl(2) for a
+device and quotactl_fd(2) could run it on a frozen filesystem while holding
+s_umount for reading.  If the sync then blocks on the filesystem freeze
+(e.g. in a transaction or filesystem specific sync code), thaw_super()
+that needs s_umount for writing deadlocks.
 
-Factor the mount default limit lookup into a small helper shared by
-read-only lookups, new quota_id initialization and
-shmem_is_default_dquot().
+Classify Q_SYNC as a write command so quotactl_block() waits for the
+filesystem to thaw and quotactl_fd() takes mnt_want_write().  Also skip
+frozen superblocks in quota_sync_all() used by Q_SYNC without a device,
+since there is no safe way to wait for thaw while iterating superblocks
+and a frozen filesystem was already synced before freezing.
 
+Fixes: dcdbed853d9f ("quota: Fix deadlock with suspend and quotas")
 Signed-off-by: Ye Bin <yebin10@huawei.com>
 ---
- mm/shmem_quota.c | 62 +++++++++++++++++++++++++++++++-----------------
- 1 file changed, 40 insertions(+), 22 deletions(-)
+ fs/quota/quota.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/mm/shmem_quota.c b/mm/shmem_quota.c
-index 63f0e797a12d..d6e967cf7261 100644
---- a/mm/shmem_quota.c
-+++ b/mm/shmem_quota.c
-@@ -162,9 +162,25 @@ static int shmem_get_next_id(struct super_block *sb, struct kqid *qid)
- 	return ret;
- }
- 
-+static void shmem_default_limits(struct shmem_sb_info *sbinfo, int type,
-+				 qsize_t *bhardlimit, qsize_t *ihardlimit)
-+{
-+	if (type == USRQUOTA) {
-+		*bhardlimit = sbinfo->qlimits.usrquota_bhardlimit;
-+		*ihardlimit = sbinfo->qlimits.usrquota_ihardlimit;
-+	} else if (type == GRPQUOTA) {
-+		*bhardlimit = sbinfo->qlimits.grpquota_bhardlimit;
-+		*ihardlimit = sbinfo->qlimits.grpquota_ihardlimit;
-+	} else {
-+		*bhardlimit = 0;
-+		*ihardlimit = 0;
-+	}
-+}
-+
- /*
-  * Load dquot with limits from existing entry, or create the new entry if
-- * it does not exist.
-+ * it does not exist.  For a read-only lookup never create an entry; report
-+ * the mount default limits instead.
-  */
- static int shmem_acquire_dquot(struct dquot *dquot, bool readonly)
+diff --git a/fs/quota/quota.c b/fs/quota/quota.c
+index 791cb0f766d3..60c8476e5f68 100644
+--- a/fs/quota/quota.c
++++ b/fs/quota/quota.c
+@@ -55,6 +55,13 @@ static void quota_sync_one(struct super_block *sb, void *arg)
  {
-@@ -172,7 +188,7 @@ static int shmem_acquire_dquot(struct dquot *dquot, bool readonly)
- 	struct rb_node **n;
- 	struct shmem_sb_info *sbinfo = dquot->dq_sb->s_fs_info;
- 	struct rb_node *parent = NULL, *new_node = NULL;
--	struct quota_id *new_entry, *entry;
-+	struct quota_id *new_entry, *entry, default_entry;
- 	qid_t id = from_kqid(&init_user_ns, dquot->dq_id);
- 	struct quota_info *dqopt = sb_dqopt(dquot->dq_sb);
- 	int ret = 0;
-@@ -194,6 +210,16 @@ static int shmem_acquire_dquot(struct dquot *dquot, bool readonly)
- 			goto found;
- 	}
+ 	int type = *(int *)arg;
  
-+	if (readonly) {
-+		memset(&default_entry, 0, sizeof(default_entry));
-+		default_entry.id = id;
-+		shmem_default_limits(sbinfo, dquot->dq_id.type,
-+				     &default_entry.bhardlimit,
-+				     &default_entry.ihardlimit);
-+		entry = &default_entry;
-+		goto found;
-+	}
-+
- 	/* We don't have entry for this id yet, create it */
- 	new_entry = kzalloc_obj(struct quota_id, GFP_NOFS);
- 	if (!new_entry) {
-@@ -202,13 +228,9 @@ static int shmem_acquire_dquot(struct dquot *dquot, bool readonly)
- 	}
- 
- 	new_entry->id = id;
--	if (dquot->dq_id.type == USRQUOTA) {
--		new_entry->bhardlimit = sbinfo->qlimits.usrquota_bhardlimit;
--		new_entry->ihardlimit = sbinfo->qlimits.usrquota_ihardlimit;
--	} else if (dquot->dq_id.type == GRPQUOTA) {
--		new_entry->bhardlimit = sbinfo->qlimits.grpquota_bhardlimit;
--		new_entry->ihardlimit = sbinfo->qlimits.grpquota_ihardlimit;
--	}
-+	shmem_default_limits(sbinfo, dquot->dq_id.type,
-+			     &new_entry->bhardlimit,
-+			     &new_entry->ihardlimit);
- 
- 	new_node = &new_entry->node;
- 	rb_link_node(new_node, parent, n);
-@@ -230,9 +252,11 @@ static int shmem_acquire_dquot(struct dquot *dquot, bool readonly)
- 		set_bit(DQ_FAKE_B, &dquot->dq_flags);
- 	spin_unlock(&dquot->dq_dqb_lock);
- 
--	/* Make sure flags update is visible after dquot has been filled */
--	smp_mb__before_atomic();
--	set_bit(DQ_ACTIVE_B, &dquot->dq_flags);
-+	if (!readonly) {
-+		/* Make sure flags update is visible after dquot has been filled */
-+		smp_mb__before_atomic();
-+		set_bit(DQ_ACTIVE_B, &dquot->dq_flags);
-+	}
- out_unlock:
- 	up_write(&dqopt->dqio_sem);
- 	mutex_unlock(&dquot->dq_lock);
-@@ -242,16 +266,10 @@ static int shmem_acquire_dquot(struct dquot *dquot, bool readonly)
- static bool shmem_is_default_dquot(struct dquot *dquot)
- {
- 	struct shmem_sb_info *sbinfo = dquot->dq_sb->s_fs_info;
--	qsize_t bhardlimit;
--	qsize_t ihardlimit;
--
--	if (dquot->dq_id.type == USRQUOTA) {
--		bhardlimit = sbinfo->qlimits.usrquota_bhardlimit;
--		ihardlimit = sbinfo->qlimits.usrquota_ihardlimit;
--	} else if (dquot->dq_id.type == GRPQUOTA) {
--		bhardlimit = sbinfo->qlimits.grpquota_bhardlimit;
--		ihardlimit = sbinfo->qlimits.grpquota_ihardlimit;
--	}
-+	qsize_t bhardlimit, ihardlimit;
-+
-+	shmem_default_limits(sbinfo, dquot->dq_id.type,
-+			     &bhardlimit, &ihardlimit);
- 
- 	/*
- 	 * Defaults are zero usage and soft limits, and the mount's hard limits.
++	/*
++	 * A frozen filesystem was already synced before freezing and must not
++	 * be written to.  There is no way to wait for thaw while iterating
++	 * superblocks with s_umount held for reading.
++	 */
++	if (sb->s_writers.frozen != SB_UNFROZEN)
++		return;
+ 	if (sb->s_qcop && sb->s_qcop->quota_sync &&
+ 	    (sb->s_quota_types & (1 << type)))
+ 		sb->s_qcop->quota_sync(sb, type);
+@@ -776,7 +783,6 @@ static int quotactl_cmd_write(int cmd)
+ 	case Q_GETINFO:
+ 	case Q_GETQUOTA:
+ 	case Q_GETNEXTQUOTA:
+-	case Q_SYNC:
+ 	case Q_XGETQSTAT:
+ 	case Q_XGETQSTATV:
+ 	case Q_XGETQUOTA:
 -- 
 2.34.1
 
