@@ -1,30 +1,30 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE6A606A337
-	for <linux-f2fs-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:14:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB2E606A33B
+	for <linux-f2fs-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:14:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=TggdEUGy;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=QqN7DIVs;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=ebO3VWs4
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Ya1502hp;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=PhpD55G2;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Kknh70vs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:MIME-Version:References:In-Reply-To:Message-Id:Date:To:From:Sender:
 	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
 	:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=6lfGzOHxIbO8pQZPQpRJPql1Bwu13nBiySb+1cH+bM0=; b=TggdEUGyHinmn+Jp16Tzq4U5By
-	L+BrW2gUHV32Y9LbrHba6Yjp3FQ8YeagaL7CdPTEUqlwaTJFk0bahuxJHqlNAe/Gh77DLXXlcHaCL
-	m6ruA1tIEdhNToPVx2L/+/kFHaQwb4Wd/NL10+O8NIeU/vPHw5c1wbSzzbgcvf8GuaNI=;
+	bh=MTm4dr3kQP8Pze/c/kIUmOMj2EeTen5sCJnInOQzUlw=; b=Ya1502hpbDNOS0A9fXuxFylAbe
+	pVID1t5B/xeR8OquLKsELQ+lxl9jmrIW/jQtceRj4+dPB8f5+RHhbGDGjJ7qvzcX4J/j8+Ya1dvXg
+	s2k8+OGAOISKnQSbuMENqoaREXth/Pj6zd+5CgasI25eM04ZnBMGk2pT0+6YEFsEGkUw=;
 Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
 	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xgLFA-000000007Cg-2aVw;
+	id 1xgLFA-000000007D0-3DfP;
 	Wed, 23 Dec 2026 12:14:56 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <yebin@huaweicloud.com>) id 1xgLF6-000000007Bd-35np;
+ (envelope-from <yebin@huaweicloud.com>) id 1xgLF6-000000007B2-376Q;
  Wed, 23 Dec 2026 12:14:52 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
@@ -32,9 +32,9 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=VuwfwwXhkOKqVu2brL16Y4A2IfUS+WoqhFFJ5gNqkcQ=; b=QqN7DIVsmfUfhAd2gfMyGa/RF5
- a3nqoRIGeIV+iqaU9kDEo2gycjtY3oZndq1Ukham2ov85cniBrxyuNiAG8MOhmbnfKITJXF8wh23S
- 6dAHukDRKXoI65hxdlWdQvezJaIPWgobr1mCtPPp0LRHFhQ+/a7ic2qCgtkLtgQM20ok=;
+ bh=hKkYL/MwSuuMWNWLnE46MpYQ5/u+FOWJCw5ef2hFbEg=; b=PhpD55G2VP1jC6mCCZGLQG3CqW
+ fjoJ2CSM228tyNTb458NVFP6kkQt7NiHusM2ZugmvEq6cZ5RR0UsV/M5W0uDQIIrSHJFmDG7CEue1
+ /2OS0Bf6qhOo8Rup81RQw8GZamaXzxz+WE2Ky4LCqmPuLbVAAG84qcveGsm3TYr4dWTk=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-Id:
@@ -42,41 +42,41 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=VuwfwwXhkOKqVu2brL16Y4A2IfUS+WoqhFFJ5gNqkcQ=; b=ebO3VWs4wTqfIGsDsAhFWRp155
- 9sqH80g2maAow5QQ9BwcAUGXUIHjb5Ea+1eaF5ACXGVRxKMOxxRkw3P/sW0f4mwKn/F9UMSh/X9sv
- Puv+NABU29YfVDDqGr37iUwk1b+q3qKucI09hHGQqPQTIiMd8M/4TtD65+eyjnhpcoZA=;
+ bh=hKkYL/MwSuuMWNWLnE46MpYQ5/u+FOWJCw5ef2hFbEg=; b=Kknh70vsyBn5LJXJrBfEg3PzTW
+ if0wtrlL3P800bybRUU3RoQk6IvcUsr1PO7zHpOgFYlnqZioHQPK07TPUC+n7b3VwOG7oP5ZWGKyC
+ QfwkSIuWt9pJSdLkKLy5ODB8vJ6HBhJ8w7qwOy0H17FoZc/QQxp+oTp7Upbqz687KiVQ=;
 Received: from dggsgout12.his.huawei.com ([45.249.212.56])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xgLF3-000000005M3-1uzZ; Wed, 23 Dec 2026 12:14:51 +0000
+ id 1xgLEv-000000002yn-246b; Wed, 23 Dec 2026 12:14:43 +0000
 Received: from dggmsgout11.his.huawei.com (unknown [172.19.92.147])
- by dggsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jvVnq32V2zKHMZR;
- Wed, 23 Dec 2026 19:56:15 +0800 (CST)
-Received: from mail.maildlp.com (unknown [172.19.163.198])
- by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jvVnC5Hwmz1c1wd;
+ by dggsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jvVnr2R6BzKHMYx;
+ Wed, 23 Dec 2026 19:56:16 +0800 (CST)
+Received: from mail.maildlp.com (unknown [172.19.163.177])
+ by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jvVnC6bkxz1c1pL;
  Wed, 23 Dec 2026 19:55:43 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.112])
- by mail.maildlp.com (Postfix) with ESMTP id 53CF640574;
+ by mail.maildlp.com (Postfix) with ESMTP id 83DCF40B29;
  Wed, 23 Dec 2026 19:56:39 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.50.87.132])
- by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S10;
- Wed, 23 Dec 2026 19:56:38 +0800 (CST)
+ by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S12;
+ Wed, 23 Dec 2026 19:56:39 +0800 (CST)
 From: Ye Bin <yebin@huaweicloud.com>
 To: Jan Kara <jack@suse.cz>, Theodore Ts'o <tytso@mit.edu>,
  Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>,
  Mark Fasheh <mark@fasheh.com>, Joseph Qi <joseph.qi@linux.alibaba.com>,
  Dave Kleikamp <shaggy@kernel.org>, Hugh Dickins <hughd@google.com>
-Date: Wed, 23 Dec 2026 19:56:30 +0800
-Message-Id: <20261223115636.275396-7-yebin@huaweicloud.com>
+Date: Wed, 23 Dec 2026 19:56:32 +0800
+Message-Id: <20261223115636.275396-9-yebin@huaweicloud.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261223115636.275396-1-yebin@huaweicloud.com>
 References: <20261223115636.275396-1-yebin@huaweicloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: cCh0CgDnzpX2titrxW_TCA--.10773S10
-X-Coremail-Antispam: 1UD129KBjvJXoW7tFyDXw1xAFyDJr4xZFW7twb_yoW8Zw1xpr
- n0yFZ5JFyUJryUZan5Jw4rZFy7K392ga1jqr95Cay7Xr1aqrn5XryYya4Yqr48Kry3ZFs3
- WF4Dta4kJrnxGrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID: cCh0CgDnzpX2titrxW_TCA--.10773S12
+X-Coremail-Antispam: 1UD129KBjvJXoWxGry7tFykAFyfXw4rJFy8Grg_yoW5tr1xpF
+ sru3Z5tF4UGF17uws3Ja1kA34F934kZ3y2yr4Iq34Sq3WYqw18tF1Ut34YvryfCrZ3Jrn8
+ XF40gry2grW7CFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
  9KBjDU0xBIdaVrnRJUUUPvb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
  6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUAV
  Cq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0
@@ -93,9 +93,9 @@ X-Coremail-Antispam: 1UD129KBjvJXoW7tFyDXw1xAFyDJr4xZFW7twb_yoW8Zw1xpr
  vjxUxrcTDUUUU
 X-CM-SenderInfo: p1hex046kxt4xhlfz01xgou0bp/
 X-Spam-Score: 0.0 (/)
-X-Headers-End: 1xgLF3-000000005M3-1uzZ
-Subject: [f2fs-dev] [PATCH v4 06/12] quota: serialize dq_dqb initialization
- in qtree_read_dquot()
+X-Headers-End: 1xgLEv-000000002yn-246b
+Subject: [f2fs-dev] [PATCH v4 08/12] jfs: protect dquot acquisition against
+ freezing
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -126,53 +126,90 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ye Bin <yebin10@huawei.com>
 
-qtree_read_dquot() clears dquot->dq_dqb when a quota entry does not exist
-or when reading it from the quota file fails.  These two paths update
-DQ_FAKE_B and zero dq_dqb without holding dquot->dq_dqb_lock, unlike the
-successful read path which performs disk2mem_dqblk() under the lock.
+Writable quota acquisition may need to extend the quota file.
+jfs_quota_write() calls jfs_get_block(..., create=1), which for a new
+quota entry enters extAlloc() -> txBeginAnon().  txBeginAnon() sleeps on
+log->syncwait while log_QUIESCE is set by jfs_freeze() until
+jfs_unfreeze() clears it, and the acquisition path already holds
+dquot->dq_lock and dqio_sem at that point.
 
-Readers such as dquot_get_dqblk() only take dq_dqb_lock, not the dquot's
-dq_lock, to copy dq_dqb.  Read-only dquot lookups keep the dquot inactive,
-so a concurrent lookup can call qtree_read_dquot() again on a dquot that
-another task is already reading.  The acquire-side locks only serialize
-qtree_read_dquot() against other quota file operations, so the unlocked
-writes can race with the reader.
+A read-only quota query on a frozen filesystem holds s_umount for reading
+and waits for dq_lock/dqio_sem, while thaw_super() needs s_umount for
+writing, so the blocked quota acquisition and thaw_super() deadlock.
 
-Protect the absent-entry and read-error paths with dq_dqb_lock just like
-the successful read path.
+Protect non-read-only quota acquisition with sb_start_intwrite() before
+dquot_acquire() takes dq_lock, matching the freeze protection added to
+ext4.  If the filesystem is already frozen, the task now blocks before
+taking any quota locks; otherwise freeze_super() waits for the acquisition
+to finish before calling jfs_freeze() and setting log_QUIESCE.  Read-only
+lookups skip the protection as they do not write the quota file.
 
-Fixes: 1ccd14b9c271 ("quota: Split off quota tree handling into a separate file")
+Fixes: 907f4554e252 ("dquot: move dquot initialization responsibility into the filesystem")
 Signed-off-by: Ye Bin <yebin10@huawei.com>
 ---
- fs/quota/quota_tree.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ fs/jfs/super.c | 35 ++++++++++++++++++++++++++++++++++-
+ 1 file changed, 34 insertions(+), 1 deletion(-)
 
-diff --git a/fs/quota/quota_tree.c b/fs/quota/quota_tree.c
-index afceef3ddfaa..415896b0363f 100644
---- a/fs/quota/quota_tree.c
-+++ b/fs/quota/quota_tree.c
-@@ -741,8 +741,10 @@ int qtree_read_dquot(struct qtree_mem_dqinfo *info, struct dquot *dquot)
- 					    from_kqid(&init_user_ns,
- 						      dquot->dq_id));
- 			dquot->dq_off = 0;
-+			spin_lock(&dquot->dq_dqb_lock);
- 			set_bit(DQ_FAKE_B, &dquot->dq_flags);
- 			memset(&dquot->dq_dqb, 0, sizeof(struct mem_dqblk));
-+			spin_unlock(&dquot->dq_dqb_lock);
- 			ret = offset;
- 			goto out;
- 		}
-@@ -758,8 +760,10 @@ int qtree_read_dquot(struct qtree_mem_dqinfo *info, struct dquot *dquot)
- 			ret = -EIO;
- 		quota_error(sb, "Error while reading quota structure for id %u",
- 			    from_kqid(&init_user_ns, dquot->dq_id));
-+		spin_lock(&dquot->dq_dqb_lock);
- 		set_bit(DQ_FAKE_B, &dquot->dq_flags);
- 		memset(&dquot->dq_dqb, 0, sizeof(struct mem_dqblk));
-+		spin_unlock(&dquot->dq_dqb_lock);
- 		kfree(ddquot);
- 		goto out;
- 	}
+diff --git a/fs/jfs/super.c b/fs/jfs/super.c
+index e7b43c2860a3..176b32ed66a0 100644
+--- a/fs/jfs/super.c
++++ b/fs/jfs/super.c
+@@ -42,6 +42,9 @@ static struct kmem_cache *jfs_inode_cachep;
+ 
+ static const struct super_operations jfs_super_operations;
+ static const struct export_operations jfs_export_operations;
++#ifdef CONFIG_QUOTA
++static const struct dquot_operations jfs_dquot_operations;
++#endif
+ static struct file_system_type jfs_fs_type;
+ 
+ #define MAX_COMMIT_THREADS 64
+@@ -510,7 +513,7 @@ static int jfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	sb->s_export_op = &jfs_export_operations;
+ 	sb->s_xattr = jfs_xattr_handlers;
+ #ifdef CONFIG_QUOTA
+-	sb->dq_op = &dquot_operations;
++	sb->dq_op = &jfs_dquot_operations;
+ 	sb->s_qcop = &jfs_quotactl_ops;
+ 	sb->s_quota_types = QTYPE_MASK_USR | QTYPE_MASK_GRP;
+ #endif
+@@ -821,6 +824,36 @@ static struct dquot __rcu **jfs_get_dquots(struct inode *inode)
+ 	return JFS_IP(inode)->i_dquot;
+ }
+ 
++static int jfs_acquire_dquot(struct dquot *dquot, bool readonly)
++{
++	int ret;
++
++	if (readonly)
++		return dquot_acquire(dquot, true);
++
++	/*
++	 * Quota acquisition may extend the quota file and start a JFS
++	 * anonymous transaction in extAlloc().  Take freeze protection
++	 * before dq_lock so we either finish before jfs_freeze() sets
++	 * log_QUIESCE or block before holding any quota locks.
++	 */
++	sb_start_intwrite(dquot->dq_sb);
++	ret = dquot_acquire(dquot, false);
++	sb_end_intwrite(dquot->dq_sb);
++	return ret;
++}
++
++static const struct dquot_operations jfs_dquot_operations = {
++	.write_dquot	= dquot_commit,
++	.alloc_dquot	= dquot_alloc,
++	.destroy_dquot	= dquot_destroy,
++	.acquire_dquot	= jfs_acquire_dquot,
++	.release_dquot	= dquot_release,
++	.mark_dirty	= dquot_mark_dquot_dirty,
++	.write_info	= dquot_commit_info,
++	.get_next_id	= dquot_get_next_id,
++};
++
+ static int jfs_quota_on(struct super_block *sb, int type, int format_id,
+ 			const struct path *path)
+ {
 -- 
 2.34.1
 
