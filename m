@@ -1,120 +1,117 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5BF2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAEED606A31F
 	for <linux-f2fs-devel@archiver.kernel.org>; Fri, 25 Dec 2026 12:19:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=aMfGkVPj;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=aHspJy+P;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=FEsaVaqE;
-	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V9cXIsKR
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=CBlZVxN4;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=hFjED1+G;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=F48t8rY2;
+	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RC00mnP1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=sIUvvAh0y96e4CidesQFLjp+LE79zWxXsGRf1r9I0YM=; b=aMfGkVPjPLeLff+epttumRnwqE
-	+6z/dmfCZiIF8GrlQG+fHfqFSZKs5Mmuq48TthIupTyVNKBZjzNtDj6yCIXUBljBw/WKZgiF8YLKv
-	/VBiFF46t8ROdma605I2l1BttenAK1xw6wkQTcX9sqLr8nwmeB3Y9VTXczaxLwf5VqO4=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	Subject:MIME-Version:Message-ID:Date:To:From:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Unsubscribe-Post:List-Owner;
+	bh=x/T+Kx34WXBf2N/L2ad3C+D+5jn7ufKQhAd80hIPnLk=; b=CBlZVxN4ilbTHt3lHxM9L/isyA
+	/cnzQpbfORvlc5gEHMNoivI79Dm8iAUlRiEin0vL6z0ukyY84kTIpdBOSy0Jx7/bi+sY8BKGgE136
+	zOn7M3NsvBltK+54Gy3FnB/ao0lpp5cJGjbKjSCdU8vxJzTrTGHwjWBX8Jtm710m9DUk=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xh4Gu-000000001ZY-2ys5;
+	id 1xh4Gu-000000002tX-01G1;
 	Fri, 25 Dec 2026 12:19:44 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <holyting07@gmail.com>) id 1xh4Gt-000000001ZQ-3YA5
+ (envelope-from <holyting07@gmail.com>) id 1xh4Gs-000000002tK-3Rx2
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 25 Dec 2026 12:19:43 +0000
+ Fri, 25 Dec 2026 12:19:42 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
- In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
- List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=kzcua8m+0B4RRkLYnocx5w7+fngA/3J4ed7BCgprgLM=; b=aHspJy+PFdQZ/ag8FPw0H4GktZ
- Roh9cr4c8noMkG3mPX7fyrf2SjuLAnIOFoVOACFlCwvAoVF3pIsCxFeOX4RrO9TogFwBiuUeV4Cax
- YHO6dlwAH2GahCir3lUqYUdR4Moebx6T1fXyGR5quT1tjqhVTLSOJ7YzO7/8qu3hye3A=;
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
- ;
- h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-ID:
  Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+ bh=85/ZLWTI7aAzNTsvm+34HuF4MPTMJViF4TUHYIIStJI=; b=hFjED1+GZUSGDFjz+uzKHRRU1U
+ Mix/wTrIUX+aTnEzf8dI3gDTpzGbxalzcEMcPQKRnoKG6nTpesxN1NLjClEPp4iY7ItOBzsv3PUTZ
+ w39U+joLWq9oryRt7fZGDmNls2A/igDZDUcoCgs4kPUZlFaimcO7yO31JE68Ikf1qRdg=;
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
+ ;
+ h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From
+ :Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+ References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=kzcua8m+0B4RRkLYnocx5w7+fngA/3J4ed7BCgprgLM=; b=FEsaVaqEmAsVvPssrK547wOG/a
- L9yWNClPxNelxYFWfYWW71Emvn9BomD8YN0PvDPbtdvOQ8SOqB2hMqA5D+Dlre5NZYhtWgZKhBM99
- CcBlrwu+IYNLCF+5tU7VnyKPgj/PIWirCl6TQVhAy8d9Svr/O04o6UnW4Jx0Eje+SkmE=;
-Received: from mail-pf1-f176.google.com ([209.85.210.176])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=85/ZLWTI7aAzNTsvm+34HuF4MPTMJViF4TUHYIIStJI=; b=F48t8rY2ACM+PG5EEPnWP4A1ME
+ RGmcRWNQm6yFD7v998YMJZqefbtCSzX1ST6uNUa3MOBPSIAV7oXnKVpLESfKBqwJrNnVO6OX8rTve
+ M/lOrF18lB3DqK/NHmquOkS4ZZEIL1x79IhljcgiwCgQ+36ObQ5sFAfJPaWs6t1dkcbE=;
+Received: from mail-pj1-f48.google.com ([209.85.216.48])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xh4Gt-000000008Gm-0A0S
+ id 1xh4Gr-000000004HM-1ntI
  for linux-f2fs-devel@lists.sourceforge.net;
- Fri, 25 Dec 2026 12:19:43 +0000
-Received: by mail-pf1-f176.google.com with SMTP id
- d2e1a72fcca58-8f22638ba4dso2359157b3a.2
+ Fri, 25 Dec 2026 12:19:42 +0000
+Received: by mail-pj1-f48.google.com with SMTP id
+ 98e67ed59e1d1-3bbeab7f0c3so1025272a91.1
  for <linux-f2fs-devel@lists.sourceforge.net>;
- Fri, 25 Dec 2026 04:19:42 -0800 (PST)
+ Fri, 25 Dec 2026 04:19:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798201177; x=1798805977; darn=lists.sourceforge.net;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=kzcua8m+0B4RRkLYnocx5w7+fngA/3J4ed7BCgprgLM=;
- b=V9cXIsKRKn6/pRv1HMqS+bpx0ajMszXyZudQSDQzF3w4+J+6xA2uEMJDhLRfCBVq4N
- eygtFn8qO/ylQN8dnlEVm7LpQGbfaY/YbZo80ufJmBlfoHIKAemP4o4e/VAkuw30Z/M5
- TM28kRMtWgj7b4aIOCi0unZ5e4EO/Kw8rby1Iym1Lothydgwl2j3N/ETOOSyPW6Duub4
- ZqyLBRkfBiEzw/duXX9fXVnGBBrphECc+m19E+yxdzIpGZAvWDRdwWtXVqOA7ItySKli
- FkGPOO/eeujTZDOzsSD+jt8y5/cjJxBktV8pJG5QgQdTdxet+E7e7DET3+FxRENoNv8r
- Ov7w==
+ d=gmail.com; s=20260707; t=1798201176; x=1798805976; darn=lists.sourceforge.net;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=85/ZLWTI7aAzNTsvm+34HuF4MPTMJViF4TUHYIIStJI=;
+ b=RC00mnP1iA/99vUWzKRmD3WrfiM3vpNMsidb6WGm6ZGHF2TlMlYparsRQv/7Hddbst
+ m8eolEHpBTvEKUCh5NaLXWwav2DRbFYaSUQHBXKSQahMTTLkPrFgz347SZPHN6u1n/wf
+ FIeXCsgBpvTOPDQ/CbFZ8ZEGfwMwfM4/17lQbyljR6QX0Yb+RT5OYKTl4BDwz/lxXzXE
+ Y9Hq6EK7YB+r2WhYVO5TtT46BvlKEJI5vp29wAvWVI8xPzXMoCcDk2cButIGwJ2SPNc5
+ XvTBm/oroRMJp6BwWMtbe3TzqQPx4A+sEZAcTp8suV2U08jdcYXvEsrA421odVFnf8LO
+ vwsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798201177; x=1798805977;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=kzcua8m+0B4RRkLYnocx5w7+fngA/3J4ed7BCgprgLM=;
- b=UdahhRJBaH3iuvmSqHK0V99qlBWO6GhehmcCiOeNKREjUFKbAeMNb3jyUHXq4fFYkc
- SJAexeIoVFHkloK6cihHBqdgRzlzcuvf1PQO7B264S7kFai+0EaFKiZC7gJ4EhTPo074
- Y6K3i8FjMJtmg9jQHBCoODZXDP5EUJ5BAhAOIOIww13fmI8DJ4+pXjmH1hHmSrIdLz8z
- AYcaAWgb5JFQ21Ig3gcW2LAMoKUjO3qnW/LZqcVSFEa0Gajjh/osiGTrQtc1f9MtaXVk
- vNAKCVGwE3G5RKaPZe26nqVUYSriXRCH9+flF6QpYdR5cNmB2WP/j0wic84CZ1EuMryv
- /GuQ==
-X-Gm-Message-State: AB4q+uFfVxyQsjz0hoJypgIeSwNxDuBLZIis32xyAnbc4P21CZwcJEgC
- +OVYX6sV2b0aPS5Los9SYFRaTfNuoFmw94Vzy/ymSIdD8PKSg2tKI/Cm
-X-Gm-Gg: AZFdTZcHp8Fpj2IlVp8siG44PbaWM8ebD2E6gyqyfmhpx/lWldMsJvQ8zSz/WuZxRb3
- 9dBdmrea+uG7TaZOiHWvhf8Xc4K1HJ9fREoxaM2zBsQUIlW5vXh/QEK9yOOiX2sJ1Lhv6KFNwPV
- zauDba7G7X/mSWY5ewcW/R8PFxHVJo8lRNJhLfhGGBmfOWJHWEhbSsezmxo/sKU75SmiMuGGcBb
- ZpPk7K912I01vWBNpCH8HWC5yO2Mzhd/4BOGWo5ip6+j3wt4NzEFXZMyccFXCKXR8WVrLFJkg6n
- KEHNC+TubtHJYyC1RuoTJdaoUVU9ndBYwU+jh67Jwbbl4JeJtM8rKaM0deg2/Fw1EoXjyJgTuif
- 3IoD0RHXNKy5JCx/kdh7s+uTMRrKyX8DCCppUIls1oWeC372jXsWtOINHQj7EVZSYtpCoNq086A
- HBTCTt2vniwoGLz2cnUcyXpRp2cPQ6zQqYImAAItwUOOLR3EmWZRZipNJXG5Z0YZJyCHKkrZDOw
- MtorMPGY2ziWShmtoX4/E4VLhXNzvKRTW3w8AbAqnSMmPfwKofllwP/n9FMdaXRXd/XsO2dIter
- FJEgtMwptMspZGdGxH5QxKHP1mbjBCb667/twPBI3lViyIXLEzwGBDemHhUHV1bdq7Eeg7bOgFz
- PtBCMy2GQIu+YGi55E55U0eueupdY/5yG84ue6S92
-X-Received: by 2002:a17:90a:ae15:b0:3b9:b9e6:9915 with SMTP id
- 98e67ed59e1d1-3bbbb7d5402mr7577967a91.54.1798201177194; 
- Fri, 25 Dec 2026 04:19:37 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798201176; x=1798805976;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=85/ZLWTI7aAzNTsvm+34HuF4MPTMJViF4TUHYIIStJI=;
+ b=KPpeqrcKqJ+AXo3CtVXtsHKcxFglWfMznRaswV/8zVuKijIU+GT5aFN5665sJwB+8m
+ OGk3jXtJOCxIX9wIEyP7zH3RWK291AjDemI/gkaqOYWvAr53J09sxjFDKH8CeQhTvc9t
+ /+WLr59jJ5B23Ppvo8fT4xQ6vmaIU9HjvTtYsMa90fY7ng1l6gALyC56cNLqOdN1UHZJ
+ 8I6/aEVxOUP/jyG5Xg1Nh3NLo8BeYbln3q7pBjGrZ7e/VBMJyUxFNF7pBjtBom+Cq7bH
+ hT3/Ke0ECBRpIyDJVpwkdp1dbymSsb2kLdZ3d2iKPD/GK8Roa9Y7vkmYhzKv9lIwmtyx
+ VmnQ==
+X-Gm-Message-State: AB4q+uFF7Tgz+bxv9010lqHx5MyW1i+mC87voFmd5TcGZx81yA/B7V/u
+ qCErEhIoZzyp/VruAJkH/PZtwhalzC2N/4G03vH9HMju6NFIWTVayWii
+X-Gm-Gg: AZFdTZe8g0OR34uKPCLN/Za0V8JU3xlPN1YbH8/y3Rjt4A8cCxUfzdOdFheQhxSt9Uv
+ /Vx6NmEH0eK1DwSAZ9LV2YTmDfqeXP8Lkugzt+SlUuQTIW7drulEoh3uyN9m11wVtGx5v+zC0aZ
+ ChUVJHdWku1J19vJWgh+KbN2zyo9u+B4Q44L/Q97mhF+rQ/B4izVIcKgPqc9GcRP7YPwVNn0M0z
+ jhGMptFRDJQsPjsFCIiA4w2VzemVNv6luyZVC3tqsE8dWXQzN7v3SNdrF+T4EQjDtgu/LpNffF7
+ wmax+jZBHKK+X6HLmO0BuTpiPMvHoJmPuYCI73ctSb0Zg0inw8D+/M+vJ1y+5fcniDeuaGmBKn9
+ eKAvDHKuYOy1bcUMYc+p98pj2w08eWtHkCGyR0fo7epQdFQ211Ou/enSutt1DL3vzCBv2BKWKa1
+ Tn3ZVk4Sztdr5uQQXMOXS/rElHEUIpF46UJJfmZK9ZznQxmhNnx+BHV2+zzB5ecjVB4Mxrf33VN
+ I2CfYae7uAm/ZjFLIuaJB9m51pqyxxhKHfvc1u0B2AN6yKpr02r5QOXDLjPwcNSbcTFmgVNo9Vz
+ TzI1lKCg9lQw3meNhFHzjOAiM3ZYcRdxQOE0t2d1cqKXNGdtUDSnxZa618812Z+kuAdE9+kDEQY
+ w+50DylEyRxIRFd+Wbc+Z0Ej0Y/drUlyYUgYvQENu
+X-Received: by 2002:a17:90b:3b52:b0:3b9:6f50:ab4b with SMTP id
+ 98e67ed59e1d1-3bbad9d3004mr8506955a91.8.1798201175534; 
+ Fri, 25 Dec 2026 04:19:35 -0800 (PST)
 Received: from Soun.skbroadband ([211.176.214.155])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24623b276sm14740529b3a.20.2026.12.25.04.19.35
+ d2e1a72fcca58-8f24623b276sm14740529b3a.20.2026.12.25.04.19.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Dec 2026 04:19:36 -0800 (PST)
+ Fri, 25 Dec 2026 04:19:35 -0800 (PST)
 From: Kyungjae Lee <holyting07@gmail.com>
 To: jaegeuk@kernel.org,
 	chao@kernel.org
-Date: Fri, 25 Dec 2026 21:19:31 +0900
-Message-ID: <20261225121931.2460982-2-holyting07@gmail.com>
+Date: Fri, 25 Dec 2026 21:19:30 +0900
+Message-ID: <20261225121931.2460982-1-holyting07@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261225121931.2460982-1-holyting07@gmail.com>
-References: <20261225121931.2460982-1-holyting07@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: 1.1 (+)
-X-Headers-End: 1xh4Gt-000000008Gm-0A0S
-Subject: [f2fs-dev] [PATCH 2/2] f2fs: update blocks in place while direct
- I/O is using them
+X-Headers-End: 1xh4Gr-000000004HM-1ntI
+Subject: [f2fs-dev] [PATCH 1/2] f2fs: keep out direct reads while blocks are
+ removed
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -135,286 +132,366 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Direct I/O looks up the blocks of an extent once, and then uses them for
-all of its bios.  If pages in the same range get dirty through a mapping
-meanwhile, writeback moves the data to new blocks.  After the next
-checkpoint, the old blocks can be used by another file.  But the direct I/O
-still uses them: a read returns the data of the other file, a write
-overwrites it.
+inode_dio_wait() must be called under a lock that keeps new direct I/O from
+starting.  Direct writes start under the inode lock, but
+f2fs_dio_read_iter() only takes i_gc_rwsem[READ].  So truncate and
+fallocate wait for the direct reads in progress, but another one can start
+right after that, look up the blocks, and go on using them after they have
+been removed.
 
-Garbage collection takes i_gc_rwsem and calls inode_dio_wait() to avoid
-this.  Writeback can't wait for direct I/O: it holds the folio lock, and
-the direct I/O may need the same folio for a page fault.
+Other places don't wait for direct reads at all: f2fs_move_file_range(),
+f2fs_defragment_range(), f2fs_migrate_blocks(), f2fs_end_enable_verity(),
+and f2fs_file_write_iter() and f2fs_write_failed(), when they remove the
+blocks of a failed write past the end of the file.
+f2fs_ioc_start_atomic_write() takes both i_gc_rwsem, but doesn't wait for
+asynchronous direct I/O.  f2fs_insert_range() removes the blocks past the
+end of the file before it takes i_gc_rwsem.
 
-Update the blocks in place while direct I/O is in progress.  Count it in
-the inode before __iomap_dio_rw() is called.  inode->i_dio_count can't be
-used for this, it's only incremented after the wait for writeback.
+After the next checkpoint, the blocks can be used by another file, and the
+direct read returns the data of that file.
 
-__iomap_dio_rw() waits for writeback in the range before it looks up the
-blocks, so the data that writeback has moved without seeing the counter is
-written by then.  But the new address may not be set yet, because
-f2fs_update_data_blkaddr() is called after the I/O has been submitted.  So
-remove the old address from the extent cache before that.  The lookup then
-has to wait for the lock of the node block.
-
-This doesn't help with mode=lfs and zoned devices, where blocks can't be
-updated in place, and after an error has set SBI_NEED_FSCK.
+Take i_gc_rwsem[READ], too, then call inode_dio_wait(), and hold the lock
+until the blocks are removed.  Garbage collection does the same.
 
 An AI assistant was used to find the bug and to write the fix.
 
-Fixes: eb47b8009dc9 ("f2fs: add address space operations for data")
+Fixes: 96cfeb038953 ("f2fs: fix to wait dio completion")
 Cc: stable@vger.kernel.org
 Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
 ---
-This needs a volume of more than 16 GiB to happen, smaller ones are updated
-in place by default.  Tested like patch 1.
+Tested in VMs with a reproducer that I'll send to the maintainers
+privately.  Without the patches, direct reads return blocks of files that
+have been written meanwhile.  With them, the reproducer had no effect in 400
+attempts.  A stress test with lockdep had no warnings.
 
-I only saw direct reads that find the old address in the extent cache with
-a delay added before f2fs_update_data_blkaddr(): 3897 of 15000 without the
-change in f2fs_outplace_write_data(), none with it.
+With this patch, new direct reads of a file wait until truncate, fallocate,
+F2FS_IOC_MOVE_RANGE or defragment are done with it, and also while these
+wait for a direct read in progress.  F2FS_IOC_MOVE_RANGE returns -EBUSY if
+there is a direct read of the destination file.
 
-This updates the extent cache twice for each block, unless it has been given
-up for the file.  60000 random 4 KiB overwrites of a 512 MiB file and the
-syncfs() after them took 0.201 s without and 0.209 s with the patches (mean
-of four boots, 0.198 to 0.205 s and 0.198 to 0.217 s, without the first boot,
-which was slower on both).  Most of this ran after the extent cache had been
-given up.
+f2fs_ioc_release_dev_alias() doesn't wait for direct I/O, either.  It needs
+CAP_SYS_ADMIN, so I left it alone.  f2fs_commit_atomic_write() and
+finish_preallocate_blocks() don't need it: there is no direct I/O to atomic
+files, or before the first open is done.
 
- fs/f2fs/data.c         |  7 +++++++
- fs/f2fs/extent_cache.c | 44 ++++++++++++++++++++++++++++++------------
- fs/f2fs/f2fs.h         |  4 ++++
- fs/f2fs/file.c         | 18 +++++++++++++++--
- fs/f2fs/segment.c      |  6 ++++++
- fs/f2fs/super.c        |  1 +
- 6 files changed, 66 insertions(+), 14 deletions(-)
+ fs/f2fs/data.c   |  8 +++---
+ fs/f2fs/f2fs.h   | 19 +++++++++++++
+ fs/f2fs/file.c   | 69 +++++++++++++++++++++++++-----------------------
+ fs/f2fs/verity.c |  5 ++--
+ 4 files changed, 62 insertions(+), 39 deletions(-)
 
 diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index 4862a0cda..7af9f3798 100644
+index c952c526a..4862a0cda 100644
 --- a/fs/f2fs/data.c
 +++ b/fs/f2fs/data.c
-@@ -3961,6 +3961,13 @@ static inline bool need_inplace_update(struct f2fs_io_info *fio)
- 	if (f2fs_should_update_outplace(inode, fio))
- 		return false;
+@@ -5208,7 +5208,7 @@ void f2fs_write_failed(struct inode *inode, loff_t to)
  
-+	/*
-+	 * Direct I/O that is in progress uses the old block.  An out-of-place
-+	 * update would free it, and it could end up in another file.
-+	 */
-+	if (atomic_read(&F2FS_I(inode)->i_dio_inplace))
-+		return true;
-+
- 	return f2fs_should_update_inplace(inode, fio);
- }
+ 	/* In the fs-verity case, f2fs_end_enable_verity() does the truncate */
+ 	if (to > i_size && !f2fs_verity_in_progress(inode)) {
+-		f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++		f2fs_lock_remove_blocks(inode);
+ 		filemap_invalidate_lock(inode->i_mapping);
  
-diff --git a/fs/f2fs/extent_cache.c b/fs/f2fs/extent_cache.c
-index 5a944428a..336e0e795 100644
---- a/fs/f2fs/extent_cache.c
-+++ b/fs/f2fs/extent_cache.c
-@@ -660,8 +660,10 @@ static unsigned int __destroy_extent_node(struct inode *inode,
- 	return node_cnt;
- }
+ 		truncate_pagecache(inode, i_size);
+@@ -5220,7 +5220,7 @@ void f2fs_write_failed(struct inode *inode, loff_t to)
+ 			f2fs_truncate_blocks(inode, i_size, true);
  
-+/* @moving: the blocks get a new address right after this */
- static void __update_extent_tree_range(struct inode *inode,
--			struct extent_info *tei, enum extent_type type)
-+			struct extent_info *tei, enum extent_type type,
-+			bool moving)
- {
- 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
- 	struct extent_tree *et = F2FS_I(inode)->extent_tree[type];
-@@ -798,15 +800,15 @@ static void __update_extent_tree_range(struct inode *inode,
- 		if (!__try_merge_extent_node(sbi, et, &ei, prev_en, next_en))
- 			__insert_extent_tree(sbi, et, &ei,
- 					insert_p, insert_parent, leftmost);
-+	}
- 
--		/* give up extent_cache, if split and small updates happen */
--		if (dei.len >= 1 &&
--				prev.len < F2FS_MIN_EXTENT_LEN &&
--				et->largest.len < F2FS_MIN_EXTENT_LEN) {
--			et->largest.len = 0;
--			et->largest_updated = true;
--			set_inode_flag(inode, FI_NO_EXTENT);
--		}
-+	/* give up extent_cache, if split and small updates happen */
-+	if ((tei->blk || moving) && dei.len >= 1 &&
-+			prev.len < F2FS_MIN_EXTENT_LEN &&
-+			et->largest.len < F2FS_MIN_EXTENT_LEN) {
-+		et->largest.len = 0;
-+		et->largest_updated = true;
-+		set_inode_flag(inode, FI_NO_EXTENT);
+ 		filemap_invalidate_unlock(inode->i_mapping);
+-		f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++		f2fs_unlock_remove_blocks(inode);
  	}
- 
- 	if (et->largest_updated) {
-@@ -970,7 +972,7 @@ static void __update_extent_cache(struct dnode_of_data *dn, enum extent_type typ
- 		if (__get_new_block_age(dn->inode, &ei, dn->data_blkaddr))
- 			return;
- 	}
--	__update_extent_tree_range(dn->inode, &ei, type);
-+	__update_extent_tree_range(dn->inode, &ei, type, false);
  }
  
- static unsigned int __shrink_extent_tree(struct f2fs_sb_info *sbi, int nr_shrink,
-@@ -1078,6 +1080,24 @@ void f2fs_update_read_extent_cache(struct dnode_of_data *dn)
- 	return __update_extent_cache(dn, EX_READ);
+@@ -6176,7 +6176,7 @@ static int f2fs_migrate_blocks(struct inode *inode, block_t start_blk,
+ 		return 0;
+ 	end_sec = end_blk / blk_per_sec;
+ 
+-	f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++	f2fs_lock_remove_blocks(inode);
+ 	filemap_invalidate_lock(inode->i_mapping);
+ 
+ 	set_inode_flag(inode, FI_ALIGNED_WRITE);
+@@ -6230,7 +6230,7 @@ static int f2fs_migrate_blocks(struct inode *inode, block_t start_blk,
+ 	clear_inode_flag(inode, FI_ALIGNED_WRITE);
+ 
+ 	filemap_invalidate_unlock(inode->i_mapping);
+-	f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++	f2fs_unlock_remove_blocks(inode);
+ 
+ 	return ret;
+ }
+diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
+index cdc603ff8..98d789f0c 100644
+--- a/fs/f2fs/f2fs.h
++++ b/fs/f2fs/f2fs.h
+@@ -3807,6 +3807,25 @@ static inline int f2fs_has_extra_attr(struct inode *inode)
+ 	return is_inode_flag_set(inode, FI_EXTRA_ATTR);
  }
  
 +/*
-+ * Remove the block of @dn, before f2fs_update_read_extent_cache() is called with
-+ * its new address.
++ * Blocks must not be freed or moved while direct I/O is using them.  Direct
++ * writes start under the inode lock, which the callers of this hold, but direct
++ * reads only take i_gc_rwsem[READ].  Take it, too, so that none can start after
++ * inode_dio_wait().
 + */
-+void f2fs_remove_read_extent_cache(struct dnode_of_data *dn)
++static inline void f2fs_lock_remove_blocks(struct inode *inode)
 +{
-+	struct extent_info ei = {
-+		.fofs = f2fs_start_bidx_of_node(ofs_of_node(F2FS_I_SB(dn->inode),
-+				dn->node_entry), dn->inode) + dn->ofs_in_node,
-+		.len = 1,
-+	};
-+
-+	if (!__may_extent_tree(dn->inode, EX_READ))
-+		return;
-+
-+	__update_extent_tree_range(dn->inode, &ei, EX_READ, true);
++	f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++	f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[READ]);
++	inode_dio_wait(inode);
 +}
 +
- void f2fs_update_read_extent_cache_range(struct dnode_of_data *dn,
- 				pgoff_t fofs, block_t blkaddr, unsigned int len)
- {
-@@ -1090,7 +1110,7 @@ void f2fs_update_read_extent_cache_range(struct dnode_of_data *dn,
- 	if (!__may_extent_tree(dn->inode, EX_READ))
- 		return;
- 
--	__update_extent_tree_range(dn->inode, &ei, EX_READ);
-+	__update_extent_tree_range(dn->inode, &ei, EX_READ, false);
- }
- 
- unsigned int f2fs_shrink_read_extent_tree(struct f2fs_sb_info *sbi, int nr_shrink)
-@@ -1128,7 +1148,7 @@ void f2fs_update_age_extent_cache_range(struct dnode_of_data *dn,
- 	if (!__may_extent_tree(dn->inode, EX_BLOCK_AGE))
- 		return;
- 
--	__update_extent_tree_range(dn->inode, &ei, EX_BLOCK_AGE);
-+	__update_extent_tree_range(dn->inode, &ei, EX_BLOCK_AGE, false);
- }
- 
- unsigned int f2fs_shrink_age_extent_tree(struct f2fs_sb_info *sbi, int nr_shrink)
-diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
-index 98d789f0c..6f3fb952b 100644
---- a/fs/f2fs/f2fs.h
-+++ b/fs/f2fs/f2fs.h
-@@ -1011,6 +1011,9 @@ struct f2fs_inode_info {
- 
- 	/* avoid racing between foreground op and gc */
- 	struct f2fs_rwsem i_gc_rwsem[2];
++static inline void f2fs_unlock_remove_blocks(struct inode *inode)
++{
++	f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[READ]);
++	f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++}
 +
-+	/* direct I/O in progress, writeback must not free the old blocks */
-+	atomic_t i_dio_inplace;
- 	struct f2fs_rwsem i_xattr_sem; /* avoid racing between reading and changing EAs */
- 
- 	int i_extra_isize;		/* size of extra space located in i_addr */
-@@ -4939,6 +4942,7 @@ bool f2fs_lookup_read_extent_cache(struct inode *inode, pgoff_t pgofs,
- bool f2fs_lookup_read_extent_cache_block(struct inode *inode, pgoff_t index,
- 			block_t *blkaddr);
- void f2fs_update_read_extent_cache(struct dnode_of_data *dn);
-+void f2fs_remove_read_extent_cache(struct dnode_of_data *dn);
- void f2fs_update_read_extent_cache_range(struct dnode_of_data *dn,
- 			pgoff_t fofs, block_t blkaddr, unsigned int len);
- unsigned int f2fs_shrink_read_extent_tree(struct f2fs_sb_info *sbi,
+ static inline int f2fs_has_inline_xattr(struct inode *inode)
+ {
+ 	return is_inode_flag_set(inode, FI_INLINE_XATTR);
 diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index cc8918761..a95eca0fd 100644
+index 6993c3016..cc8918761 100644
 --- a/fs/f2fs/file.c
 +++ b/fs/f2fs/file.c
-@@ -5617,6 +5617,7 @@ static int f2fs_dio_read_end_io(struct kiocb *iocb, ssize_t size, int error,
- 	struct f2fs_sb_info *sbi = F2FS_I_SB(file_inode(iocb->ki_filp));
+@@ -1336,14 +1336,11 @@ int f2fs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 				return err;
+ 		}
  
- 	dec_cache_count(sbi, F2FS_DIO_READ);
-+	atomic_dec(&F2FS_I(file_inode(iocb->ki_filp))->i_dio_inplace);
- 	if (error)
- 		return error;
- 	f2fs_update_iostat(sbi, NULL, APP_DIRECT_READ_IO, size);
-@@ -5673,14 +5674,21 @@ static ssize_t f2fs_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	 * We have to use __iomap_dio_rw() and iomap_dio_complete() instead of
- 	 * the higher-level function iomap_dio_rw() in order to ensure that the
- 	 * F2FS_DIO_READ counter will be decremented correctly in all cases.
-+	 *
-+	 * i_dio_inplace has to be incremented first.  __iomap_dio_rw() then
-+	 * waits for writeback, before it looks up the blocks.
- 	 */
-+	atomic_inc(&fi->i_dio_inplace);
-+	smp_mb__after_atomic();	/* see above */
- 	inc_cache_count(sbi, F2FS_DIO_READ);
- 	dio = __iomap_dio_rw(iocb, to, &f2fs_iomap_ops,
- 			     &f2fs_iomap_dio_read_ops, 0, NULL, 0);
- 	if (IS_ERR_OR_NULL(dio)) {
- 		ret = PTR_ERR_OR_ZERO(dio);
--		if (ret != -EIOCBQUEUED)
-+		if (ret != -EIOCBQUEUED) {
- 			dec_cache_count(sbi, F2FS_DIO_READ);
-+			atomic_dec(&fi->i_dio_inplace);
-+		}
- 	} else {
- 		ret = iomap_dio_complete(dio);
+-		/*
+-		 * wait for inflight dio, blocks should be removed after
+-		 * IO completion.
+-		 */
+-		if (attr->ia_size < old_size)
+-			inode_dio_wait(inode);
+-
+-		f2fs_down_write(&fi->i_gc_rwsem[WRITE]);
++		/* the same size removes blocks past the end of the file */
++		if (attr->ia_size <= old_size)
++			f2fs_lock_remove_blocks(inode);
++		else
++			f2fs_down_write(&fi->i_gc_rwsem[WRITE]);
+ 		filemap_invalidate_lock(inode->i_mapping);
+ 
+ 		if (attr->ia_size > old_size) {
+@@ -1367,7 +1364,10 @@ int f2fs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		 */
+ err_out:
+ 		filemap_invalidate_unlock(inode->i_mapping);
+-		f2fs_up_write(&fi->i_gc_rwsem[WRITE]);
++		if (attr->ia_size <= old_size)
++			f2fs_unlock_remove_blocks(inode);
++		else
++			f2fs_up_write(&fi->i_gc_rwsem[WRITE]);
+ 		if (err)
+ 			return err;
+ 
+@@ -1565,7 +1565,7 @@ static int f2fs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
+ 			byte_start = F2FS_BLK_TO_BYTES(sbi, blk_start);
+ 			byte_end = F2FS_BLK_TO_BYTES(sbi, blk_end);
+ 
+-			f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++			f2fs_lock_remove_blocks(inode);
+ 			filemap_invalidate_lock(inode->i_mapping);
+ 
+ 			f2fs_truncate_pagecache_range(inode, byte_start, byte_end);
+@@ -1575,7 +1575,7 @@ static int f2fs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
+ 			f2fs_unlock_op(sbi, &lc);
+ 
+ 			filemap_invalidate_unlock(inode->i_mapping);
+-			f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++			f2fs_unlock_remove_blocks(inode);
+ 		}
  	}
-@@ -5929,6 +5937,7 @@ static int f2fs_dio_write_end_io(struct kiocb *iocb, ssize_t size, int error,
- 	loff_t old_size = i_size_read(inode);
  
- 	dec_cache_count(sbi, F2FS_DIO_WRITE);
-+	atomic_dec(&F2FS_I(inode)->i_dio_inplace);
- 	if (error)
- 		return error;
- 
-@@ -6052,7 +6061,10 @@ static ssize_t f2fs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
- 	 * We have to use __iomap_dio_rw() and iomap_dio_complete() instead of
- 	 * the higher-level function iomap_dio_rw() in order to ensure that the
- 	 * F2FS_DIO_WRITE counter will be decremented correctly in all cases.
-+	 * See f2fs_dio_read_iter() for i_dio_inplace.
+@@ -1897,7 +1897,7 @@ static int f2fs_collapse_range(struct inode *inode, loff_t offset, loff_t len)
+ 	 * then, it holds the old data of the source blocks, which neither
+ 	 * page_mkwrite nor GC may write back.
  	 */
-+	atomic_inc(&fi->i_dio_inplace);
-+	smp_mb__after_atomic();	/* see above */
- 	inc_cache_count(sbi, F2FS_DIO_WRITE);
- 	dio_flags = 0;
- 	if (pos + count > inode->i_size)
-@@ -6063,8 +6075,10 @@ static ssize_t f2fs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
- 		ret = PTR_ERR_OR_ZERO(dio);
- 		if (ret == -ENOTBLK)
- 			ret = 0;
--		if (ret != -EIOCBQUEUED)
-+		if (ret != -EIOCBQUEUED) {
- 			dec_cache_count(sbi, F2FS_DIO_WRITE);
-+			atomic_dec(&fi->i_dio_inplace);
-+		}
- 	} else {
- 		ret = iomap_dio_complete(dio);
- 	}
-diff --git a/fs/f2fs/segment.c b/fs/f2fs/segment.c
-index 6f4bdaec2..5d50f6fbf 100644
---- a/fs/f2fs/segment.c
-+++ b/fs/f2fs/segment.c
-@@ -4277,6 +4277,12 @@ void f2fs_outplace_write_data(struct dnode_of_data *dn,
- 	if (fio->io_type == FS_DATA_IO || fio->io_type == FS_CP_DATA_IO)
- 		f2fs_update_age_extent_cache(dn);
- 	set_summary(&sum, dn->nid, dn->ofs_in_node, fio->version);
-+	/*
-+	 * The writeback can end before the new address is set below.  Don't let
-+	 * direct I/O find the old one in the extent cache.  Without it, the
-+	 * lookup waits for the lock of the node block.
-+	 */
-+	f2fs_remove_read_extent_cache(dn);
- 	do_write_block(&sum, fio);
- 	f2fs_update_data_blkaddr(dn, fio->new_blkaddr);
+-	f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++	f2fs_lock_remove_blocks(inode);
+ 	filemap_invalidate_lock(inode->i_mapping);
  
-diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index c8ed294ed..62ced3c70 100644
---- a/fs/f2fs/super.c
-+++ b/fs/f2fs/super.c
-@@ -1865,6 +1865,7 @@ static struct inode *f2fs_alloc_inode(struct super_block *sb)
- 	atomic_set(&fi->i_compr_blocks, 0);
- 	atomic_set(&fi->open_count, 0);
- 	atomic_set(&fi->writeback, 0);
-+	atomic_set(&fi->i_dio_inplace, 0);
- 	init_f2fs_rwsem(&fi->i_sem);
- 	spin_lock_init(&fi->i_size_lock);
- 	INIT_LIST_HEAD(&fi->dirty_list);
+ 	ret = f2fs_do_collapse(inode, offset, len);
+@@ -1917,7 +1917,7 @@ static int f2fs_collapse_range(struct inode *inode, loff_t offset, loff_t len)
+ 		f2fs_i_size_write(inode, new_size);
+ out_unlock:
+ 	filemap_invalidate_unlock(inode->i_mapping);
+-	f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++	f2fs_unlock_remove_blocks(inode);
+ 	return ret;
+ }
+ 
+@@ -2038,7 +2038,7 @@ static int f2fs_zero_range(struct inode *inode, loff_t offset, loff_t len,
+ 			unsigned int end_offset;
+ 			pgoff_t end;
+ 
+-			f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++			f2fs_lock_remove_blocks(inode);
+ 			filemap_invalidate_lock(mapping);
+ 
+ 			f2fs_truncate_pagecache_range(inode,
+@@ -2052,7 +2052,7 @@ static int f2fs_zero_range(struct inode *inode, loff_t offset, loff_t len,
+ 			if (ret) {
+ 				f2fs_unlock_op(sbi, &lc);
+ 				filemap_invalidate_unlock(mapping);
+-				f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++				f2fs_unlock_remove_blocks(inode);
+ 				goto out;
+ 			}
+ 
+@@ -2064,7 +2064,7 @@ static int f2fs_zero_range(struct inode *inode, loff_t offset, loff_t len,
+ 
+ 			f2fs_unlock_op(sbi, &lc);
+ 			filemap_invalidate_unlock(mapping);
+-			f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++			f2fs_unlock_remove_blocks(inode);
+ 
+ 			f2fs_balance_fs(sbi, dn.node_changed);
+ 
+@@ -2126,21 +2126,19 @@ static int f2fs_insert_range(struct inode *inode, loff_t offset, loff_t len)
+ 
+ 	f2fs_balance_fs(sbi, true);
+ 
+-	filemap_invalidate_lock(mapping);
+-	ret = f2fs_truncate_blocks(inode, i_size_read(inode), true);
+-	filemap_invalidate_unlock(mapping);
+-	if (ret)
+-		return ret;
+-
+ 	blk_start = F2FS_BYTES_TO_BLK(sbi, offset);
+ 	blk_end = F2FS_BYTES_TO_BLK(sbi, offset + len);
+ 	delta = blk_end - blk_start;
+ 	idx = F2FS_BLK_ALIGN(sbi, i_size_read(inode));
+ 
+ 	/* avoid gc operation during block exchange */
+-	f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++	f2fs_lock_remove_blocks(inode);
+ 	filemap_invalidate_lock(mapping);
+ 
++	ret = f2fs_truncate_blocks(inode, i_size_read(inode), true);
++	if (ret)
++		goto out_unlock;
++
+ 	/*
+ 	 * Write back under invalidate_lock, which blocks page_mkwrite, so
+ 	 * that truncate_pagecache() below cannot drop a racing mmap store to
+@@ -2187,7 +2185,7 @@ static int f2fs_insert_range(struct inode *inode, loff_t offset, loff_t len)
+ 		f2fs_i_size_write(inode, new_size);
+ out_unlock:
+ 	filemap_invalidate_unlock(mapping);
+-	f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++	f2fs_unlock_remove_blocks(inode);
+ 	return ret;
+ }
+ 
+@@ -2669,8 +2667,7 @@ static int f2fs_ioc_start_atomic_write(struct file *filp, bool truncate)
+ 	if (ret)
+ 		goto out;
+ 
+-	f2fs_down_write(&fi->i_gc_rwsem[WRITE]);
+-	f2fs_down_write(&fi->i_gc_rwsem[READ]);
++	f2fs_lock_remove_blocks(inode);
+ 	/* serialize with f2fs_vm_page_mkwrite(), see the comment there */
+ 	filemap_invalidate_lock(inode->i_mapping);
+ 
+@@ -2729,8 +2726,7 @@ static int f2fs_ioc_start_atomic_write(struct file *filp, bool truncate)
+ 
+ out_unlock:
+ 	filemap_invalidate_unlock(inode->i_mapping);
+-	f2fs_up_write(&fi->i_gc_rwsem[READ]);
+-	f2fs_up_write(&fi->i_gc_rwsem[WRITE]);
++	f2fs_unlock_remove_blocks(inode);
+ 	if (ret)
+ 		goto out;
+ 
+@@ -3329,6 +3325,7 @@ static int f2fs_defragment_range(struct f2fs_sb_info *sbi,
+ 	f2fs_balance_fs(sbi, true);
+ 
+ 	inode_lock(inode);
++	f2fs_lock_remove_blocks(inode);
+ 	pg_start = F2FS_BYTES_TO_BLK(sbi, range->start);
+ 	pg_end = min_t(pgoff_t,
+ 				F2FS_BYTES_TO_BLK(sbi, range->start + range->len),
+@@ -3472,6 +3469,7 @@ static int f2fs_defragment_range(struct f2fs_sb_info *sbi,
+ out:
+ 	clear_inode_flag(inode, FI_OPU_WRITE);
+ unlock_out:
++	f2fs_unlock_remove_blocks(inode);
+ 	inode_unlock(inode);
+ 	if (!err) {
+ 		range->len = F2FS_BLK_TO_BYTES(sbi, total);
+@@ -3630,11 +3628,16 @@ static int f2fs_move_file_range(struct file *file_in, loff_t pos_in,
+ 
+ 	f2fs_balance_fs(sbi, true);
+ 
+-	f2fs_down_write(&F2FS_I(src)->i_gc_rwsem[WRITE]);
++	f2fs_lock_remove_blocks(src);
+ 	if (src != dst) {
+ 		ret = -EBUSY;
+ 		if (!f2fs_down_write_trylock(&F2FS_I(dst)->i_gc_rwsem[WRITE]))
+ 			goto out_src;
++		if (!f2fs_down_write_trylock(&F2FS_I(dst)->i_gc_rwsem[READ])) {
++			f2fs_up_write(&F2FS_I(dst)->i_gc_rwsem[WRITE]);
++			goto out_src;
++		}
++		inode_dio_wait(dst);
+ 	}
+ 
+ 	/*
+@@ -3709,9 +3712,9 @@ static int f2fs_move_file_range(struct file *file_in, loff_t pos_in,
+ 	filemap_invalidate_unlock_two(src->i_mapping, dst->i_mapping);
+ 
+ 	if (src != dst)
+-		f2fs_up_write(&F2FS_I(dst)->i_gc_rwsem[WRITE]);
++		f2fs_unlock_remove_blocks(dst);
+ out_src:
+-	f2fs_up_write(&F2FS_I(src)->i_gc_rwsem[WRITE]);
++	f2fs_unlock_remove_blocks(src);
+ 	if (ret)
+ 		goto out_unlock;
+ 
+@@ -6184,12 +6187,12 @@ static ssize_t f2fs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 
+ 	/* Don't leave any preallocated blocks around past i_size. */
+ 	if (preallocated && i_size_read(inode) < target_size) {
+-		f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++		f2fs_lock_remove_blocks(inode);
+ 		filemap_invalidate_lock(inode->i_mapping);
+ 		if (!f2fs_truncate(inode))
+ 			file_dont_truncate(inode);
+ 		filemap_invalidate_unlock(inode->i_mapping);
+-		f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++		f2fs_unlock_remove_blocks(inode);
+ 	} else {
+ 		file_dont_truncate(inode);
+ 	}
+diff --git a/fs/f2fs/verity.c b/fs/f2fs/verity.c
+index 5f579d0b9..1409ced3e 100644
+--- a/fs/f2fs/verity.c
++++ b/fs/f2fs/verity.c
+@@ -171,8 +171,9 @@ static int f2fs_end_enable_verity(struct file *filp, const void *desc,
+ 	 * Taking i_gc_rwsem[WRITE] is needed to stop f2fs garbage collection
+ 	 * from re-instantiating cached pages we are truncating (since unlike
+ 	 * normal file accesses, garbage collection isn't limited by i_size).
++	 * Direct reads aren't either.
+ 	 */
+-	f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++	f2fs_lock_remove_blocks(inode);
+ 	truncate_inode_pages(inode->i_mapping, inode->i_size);
+ 	err2 = f2fs_truncate(inode);
+ 	if (err2) {
+@@ -180,7 +181,7 @@ static int f2fs_end_enable_verity(struct file *filp, const void *desc,
+ 			 err2);
+ 		set_sbi_flag(sbi, SBI_NEED_FSCK);
+ 	}
+-	f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++	f2fs_unlock_remove_blocks(inode);
+ 	clear_inode_flag(inode, FI_VERITY_IN_PROGRESS);
+ 	return err ?: err2;
+ }
+
+base-commit: 7b9e3243d8c3b553e14c283d111f274308f8975a
 -- 
 2.43.0
 
