@@ -1,93 +1,101 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E44E1606A320
-	for <linux-f2fs-devel@archiver.kernel.org>; Sat, 26 Dec 2026 03:16:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62EA7606A337
+	for <linux-f2fs-devel@archiver.kernel.org>; Sat, 26 Dec 2026 08:52:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=IAPOucRJ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=S6brRsL7;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Nl5WlXiX;
-	dkim=neutral header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=i9oqtLyr
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=EXijshP0;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=HFWK413U;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=TscBpKoY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=2f9hmbIgjD2o4asedz6+5JaewD51jX7iDJNVAMFfAZY=; b=IAPOucRJxVvABxLiteEwnVhPsB
-	lQnEaE5mWFbfc8KAjpvZiautwpCTM8ICdCXlujhgjV63PWbqnTnX3l+1l6P6i/V/OjMB4JCtGeqxr
-	Sn++5P1i+zSteZdIHH1pZsksn30S0D1bYL9SER2N8MwGcSnkh/Mol8Z+XKstwhlz4N1w=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	Subject:MIME-Version:Message-ID:Date:To:From:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Unsubscribe-Post:List-Owner;
+	bh=1q3ZU7JXijFuUSLuKN46OjGcwASuf7WVnyj/q7P9NwA=; b=EXijshP0lWxOs+mvWFS/mIoBKh
+	iVwS7yzK56NtoEeGtv5UsLuno3QErAUtSM7+eW2hddM0JVim44lHgSDZ1ZFNp6WtdRumHrqlcUrw7
+	mjxQ8zL6jDbcTB4mPKIk6rps0szth6rV1+VusWZBH70YYGIKhVnAjpGDIusmZlJ9HG2E=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xhIGO-000000004vC-2f8W;
-	Sat, 26 Dec 2026 03:16:08 +0000
+	id 1xhNVY-000000001uU-28n1;
+	Sat, 26 Dec 2026 08:52:08 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <laveeshb@laveeshbansal.com>)
- id 1xhIGN-000000004uz-0b3d
+ (envelope-from <yifeichu24@gmail.com>) id 1xhNVX-000000001uO-0Mcq
  for linux-f2fs-devel@lists.sourceforge.net;
- Sat, 26 Dec 2026 03:16:07 +0000
+ Sat, 26 Dec 2026 08:52:07 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
- In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:MIME-Version
+ :Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=3tdoIioeyltsWbZb5haimC87JSie5WYmzJmzz8JJPJ4=; b=S6brRsL7x86REC0e2ERG9x8nSp
- PS3tmiCvGx683xU2P2GCJwJ9YXfKNo6PaxSnvOy3vcMlMHhDO2VorW0V11uqby/WGwyhXXIm0q+/W
- dD7rrQL5lR6aM4ii32wGH5XXNjGu3FpZ10ZIdgKvodFjMSmAT6K48j2NFufaRFN0ZKZ0=;
+ bh=XurKa17qvqOWUmDEQ3novjWf4u35zWu3cFSiZxDLILM=; b=HFWK413UAHJnF683ApF+NnOweG
+ nPKsYTR1ezLUaDUPoMS0DAJCN9R2trPVKCmYCKs3I42H2AI23U3w8xIrvpbWufjpXTvVP0YjfORd3
+ aIvd7AF46CllsLxVhQluefcbUus6knWzWNjhdEkI5IvNIcydnjanPNXdQTBDm7ooxGcU=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
- Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:
+ Subject:Cc:To:From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date
+ :Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+ References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=3tdoIioeyltsWbZb5haimC87JSie5WYmzJmzz8JJPJ4=; b=Nl5WlXiX8S+JWZqJOTxyaTMWtc
- NkRZYeJx5tlmkpV+Ca0fcTRlZXAv+uD9SvkUSvypt/MM2Rkgzl4NuqMawj/3/Y0Y0p0LEKOK0uxDJ
- CZqsmmV8m4DwknY4RQe+QCg7I6Hk1ndjO6a2rl/olw2qIlycnv5UnNhrrshWqTNNd2vw=;
-Received: from sender6-op-o15.zoho.com ([165.173.180.15])
+ bh=XurKa17qvqOWUmDEQ3novjWf4u35zWu3cFSiZxDLILM=; b=TscBpKoYSYkkdFa1alqKwuOROs
+ D/Ia5VgjJRKfMSt2fIDbyuxribRupk1FrCYqvm3TNWqw8mxdGXW9tg3ApWtimWXH6mtH2qdPHHW2n
+ A721SPSBQnMcyxi2fvaN8M6VT4QYkF9seyV2ZvL8UMAxGGwQNyNFidpQHo/A66M7Rcto=;
+Received: from mail-dy2-f5.google.com ([74.125.229.5])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
- (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xhIGM-000000000pw-2x9l
+ (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
+ id 1xhNVW-000000007ps-1PRq
  for linux-f2fs-devel@lists.sourceforge.net;
- Sat, 26 Dec 2026 03:16:07 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1798254944; cv=none; 
- d=zohomail.com; s=zohoarc; 
- b=UsdxY0ZquPm1ZccPem1LbzjzYkCvwN9wmOMqUx8U4aJ0S5+cGaekbjELkOwzRjat03+bWwBhqSN9jqSgC8DPJpRjKhYTjSfZ+hKo8RBbUFmj38stFE8+gRB2GR3C8lqKqEAeZZOqdGZxJ9H59951urnyvJ+rfDNL9MeUSqW1WKc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1798254944;
- h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
- bh=3tdoIioeyltsWbZb5haimC87JSie5WYmzJmzz8JJPJ4=; 
- b=A382H6baN3Nz2m8K+C65ZMoz5Nzqx52KzINpClF7fdX/B+NYxaEpKWd7qnCo65a5fRy2e+Ug9iC2fGFoHHtfx7WbhEriGq76m9bCioSKgWX+D1JuPnedgij5Ce7A2MHsTD9QiB1tAlOYPQe5kYf5yxx9jhl01IDIWgpBjlHTn4w=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
- dkim=pass  header.i=laveeshbansal.com;
- spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
- dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256;
- b=i9oqtLyrQjUBaMTvzZraB8Tpd6X3TcY2kexBMKsSBIO9h7VAHZX1xSCfWOvhVwSmz7F9AMYCQQRHlzbXIRdpUtMz+GuSjWTnALUvzPDEDz1cPNS6LXYUx6emobdE83MyKDxcEQmtsnXMG7nZiOqAr7UfjksVw+LxLm7417jEknE=;
- c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1;
- bh=3tdoIioeyltsWbZb5haimC87JSie5WYmzJmzz8JJPJ4=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798254941530248.31070176514322; 
- Fri, 25 Dec 2026 19:15:41 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Eric Biggers <ebiggers@kernel.org>
-Date: Fri, 25 Dec 2026 19:15:32 -0800
-Message-ID: <20261226031532.71214-2-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261214022608.72385-2-ebiggers@kernel.org>
-References: <20261214022608.72385-1-ebiggers@kernel.org>
- <20261214022608.72385-2-ebiggers@kernel.org>
+ Sat, 26 Dec 2026 08:52:06 +0000
+Received: by mail-dy2-f5.google.com with SMTP id
+ 5a478bee46e88-38ac0bf9bbfso2424889eec.0
+ for <linux-f2fs-devel@lists.sourceforge.net>;
+ Sat, 26 Dec 2026 00:52:06 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798275121; x=1798879921;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=XurKa17qvqOWUmDEQ3novjWf4u35zWu3cFSiZxDLILM=;
+ b=09kbOQsIIYXOpP1L/wnwpTSR1llSD2UPADdfx5S1WJ8IYrn6G4W+Tc3D0upn7PCOX5
+ W14i6rdrPWfaDqG+l24GaJeVaGTp+usacFN0CpzHereEtolM0SW9yVwJ0vp+KS78P1V4
+ l6WVMhyv/Pf5yJbwNgSs047Rvl40GxRwGEa3M3g1tUBQCTsicvv/ED4Ej3/dPuzBrcUQ
+ ehWjs7lwGCCY7ev8WRUjTrGnxIIVk1FHipQyN5gHGChC+5lHK4Q9MzOWM/bKGElD+e8J
+ bwszXTOv6Vw04VE7b36ebr00TmPfUcpCkaofciqu2JXbsDgXEpyGglhVfio6yEScXqHi
+ yizg==
+X-Gm-Message-State: AB4q+uHsUn63lsI11mhEqRvnEUv2iiR74ItTTZeBUO0EbNRoI1WWUWks
+ Gj2iZJ49OwL/Fty0HS3sfaN/eBOgiJ5arRMQ9mrsAwvlmJAMYECTSACw
+X-Gm-Gg: AZFdTZcoZNE4Bo5F38lSjk9jVMH9NAbz1KLX2lhubNJAQPxFQfSUrjEtbnwubTcauTR
+ epN1HCrXiBEoMEwO5p6twOztctBtX64L0seXEbh2lAr8tCuG/fi6NsnM6xFdZCyE7ZZWo2wBs8M
+ pjGpn9gS3F5mp6nrqpvWQVoYfQJooQvbSJZrnxSAh4Dp0uzYb+ni/f/QSeI8Cf1+kHLA21dEEzD
+ FBQbHnzqv3Ob0yYVaYi8ZEb2tID5xMWTw1+ZTAsUUkG5NXVe/gFfRlOOdA8JYb+kt2RlK3N8j3g
+ R8p0xynEa8lWgO6MttdqfuktuBfgazkZNC0g9SPzGQacly2LZMkLAdVPNac0iQXSO8DhmXdFesL
+ vDLNG8o0qAsXQy1GiUqQ0Fd5VoGCsx8LCqpFdMY/sO/8RGg4OYDq6h7ZK2Oq3ZdVFo2/OiTXJjq
+ SIgfr95zYWib8LX2xpIUXkdiJ7lUkLda1Fd8m3FuucoXhoceTdI/3Q+w+B9EKDceovyHbWXqaaa
+ V2/fxfb2XphsjDom28XpqvfhEtv2pm0I7tbEmxd7kwfgZiB65+AJx7F5kZ6Sj0Ux9EYbv5Rwqez
+ xrfdXyGCyYsfFxN3ByogcuHIigNO841EURdYO7crN1LYJ6SoNXU=
+X-Received: by 2002:a05:7300:d0c:b0:38a:59bd:592d with SMTP id
+ 5a478bee46e88-38b1429a18emr21372377eec.0.1798275120595; 
+ Sat, 26 Dec 2026 00:52:00 -0800 (PST)
+Received: from [127.0.1.1] ([103.142.140.133])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38d38c24cecsm7202543eec.10.2026.12.26.00.51.58
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 26 Dec 2026 00:52:00 -0800 (PST)
+From: Y.f Chu <yifeichu24@gmail.com>
+To: jaegeuk@kernel.org, chao@kernel.org
+Date: Sat, 26 Dec 2026 16:51:56 +0800
+Message-ID: <20261226085156.2926933-1-yifeichu24@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ZohoMailClient: External
-X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xhIGM-000000000pw-2x9l
-Subject: Re: [f2fs-dev] [PATCH 1/5] blk-crypto: Use RCU and hlist_nulls for
- keyslot lookups
+X-Spam-Score: 1.5 (+)
+X-Headers-End: 1xhNVW-000000007ps-1PRq
+Subject: [f2fs-dev] [PATCH] f2fs: fix casefolding of long filenames
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -97,42 +105,102 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org,
- linux-fscrypt@vger.kernel.org, linux-ext4@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net
+Cc: linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 06:26:04PM -0800, Eric Biggers wrote:
-> If keyslot_program() fails, the slot is
-> returned to the front of idle_slots with no key mapped rather than
-> keeping the previous mapping as the code did before.  This is harmless
-> (and arguably safer, since the slot's hardware state after a failed
-> programming attempt is indeterminate anyway), as the old key will simply
-> be reprogrammed if needed again.
+f2fs_init_casefolded_name() allocates a F2FS_NAME_LEN-byte buffer and
+passes that size to utf8_casefold().  The Unicode helper needs room for
+a trailing NUL as well as the folded name, so it rejects names whose
+folded representation is at least F2FS_NAME_LEN bytes.  This includes
+valid 255-byte ASCII names and shorter UTF-8 names that expand during
+normalization.
 
-This also fixes a crash. I ran these steps on arm64 with dm-inlinecrypt
-and blk_crypto_fallback.num_keyslots=1:
+In strict-encoding mode, this makes otherwise valid names unusable.  In
+non-strict mode, F2FS falls back to hashing the unfolded name, and
+f2fs_match_name() performs a case-sensitive comparison.  The VFS
+casefolded dentry operations still consider equivalent names identical,
+so the filesystem and dcache can disagree about which file a name
+references.
 
-  1. Write with a normal key.
-  2. Write to a second device whose key has identical XTS halves. It
-     fails as expected.
-  3. Write with the normal key again, on the first device.
+Use a PATH_MAX-sized cache object for the temporary folded name, as
+ext4 does when hashing casefolded names.  This leaves the on-disk
+F2FS_NAME_LEN limit unchanged while allowing the normalized form and its
+terminator to fit.  Also use generic_ci_match() for casefolded
+directories when the encryption key is available, even if no folded
+name was cached.
 
-On mainline 86d355d34e65, step 3 crashes with a NULL pointer dereference
-in crypto_skcipher_encrypt(). With only this patch applied on top, it
-works.
+For names that previously failed to fold, the on-disk directory hash
+was computed from the original spelling.  Since the corrected code uses
+the folded spelling, a hash-only search would miss those existing
+entries.  Retry such lookups linearly when the folded name is at least
+F2FS_NAME_LEN bytes, including in LOOKUP_PERF mode.  This is limited to
+the names affected by the old buffer limit and preserves access across
+upgrades without changing directory entries or the on-disk format.
 
-IMO this merits a call out in the commit message.
+Fixes: 950d47f23352 ("f2fs: optimize case-insensitive lookups")
+Cc: stable@vger.kernel.org
+Signed-off-by: Y.f Chu <yifeichu24@gmail.com>
+---
+ fs/f2fs/dir.c   | 10 ++++++----
+ fs/f2fs/super.c | 2 +-
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-Thanks
-Laveesh
+diff --git a/fs/f2fs/dir.c b/fs/f2fs/dir.c
+--- a/fs/f2fs/dir.c
++++ b/fs/f2fs/dir.c
+@@ -76,7 +76,7 @@
+ 			return -ENOMEM;
+ 
+ 		len = utf8_casefold(sb->s_encoding, fname->usr_fname,
+-				    buf, F2FS_NAME_LEN);
++				    buf, PATH_MAX);
+ 		if (len <= 0) {
+ 			kmem_cache_free(f2fs_cf_name_slab, buf);
+ 			if (sb_has_strict_encoding(sb))
+@@ -211,7 +211,8 @@
+ 	struct fscrypt_name f;
+ 
+ #if IS_ENABLED(CONFIG_UNICODE)
+-	if (fname->cf_name.name)
++	if (IS_CASEFOLDED(dir) &&
++	    (!IS_ENCRYPTED(dir) || fscrypt_has_encryption_key(dir)))
+ 		return generic_ci_match(dir, fname->usr_fname,
+ 					&fname->cf_name,
+ 					de_name, de_name_len);
+@@ -389,8 +390,9 @@
+ 
+ out:
+ #if IS_ENABLED(CONFIG_UNICODE)
+-	if (f2fs_should_fallback_to_linear(dir) &&
+-		IS_CASEFOLDED(dir) && !de && use_hash) {
++	if ((f2fs_should_fallback_to_linear(dir) ||
++	     fname->cf_name.len >= F2FS_NAME_LEN) &&
++	    IS_CASEFOLDED(dir) && !de && use_hash) {
+ 		use_hash = false;
+ 		goto start_find_entry;
+ 	}
+diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+--- a/fs/f2fs/super.c
++++ b/fs/f2fs/super.c
+@@ -505,7 +505,7 @@
+ static int __init f2fs_create_casefold_cache(void)
+ {
+ 	f2fs_cf_name_slab = f2fs_kmem_cache_create("f2fs_casefolded_name",
+-						   F2FS_NAME_LEN);
++						   PATH_MAX);
+ 	return f2fs_cf_name_slab ? 0 : -ENOMEM;
+ }
+ 
+-- 
+2.47.0
 
 
 _______________________________________________
