@@ -1,42 +1,42 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65954606A68F
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 28 Dec 2026 14:06:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 721E5606A693
+	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 28 Dec 2026 14:06:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=d1jLBb9Z;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=kFBuZwLC;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=EUTIadKq;
-	dkim=neutral header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LtK7AFyn
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=jl5Hl6we;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=WJTPyv1V;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=F8bKgtue;
+	dkim=neutral header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=a9eP8yT8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:MIME-Version:Message-Id:Date:To:From:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:In-Reply-To:References:List-Unsubscribe-Post:List-Owner;
-	bh=l3ikqlaVa4iOdWS5DzXdBF2TY6OshT+9i15ltfpWUE4=; b=d1jLBb9ZGpM5yfx78qC1OQV3fQ
-	rASet2FlueBLsCWgVo7DS2kFSm8fByJ4s4pDNTOihfgTOWCnb/bA37g34WC4t0AfzkRU3tAnqflms
-	BcFODwJklmmqFoRAy3Wvo9d+6y3Ob5ePSLKEUzE9zEVCYLhjoSIYEVLP4MMtSva4/F/s=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=UgLMqisBoQdT+EeDc1ZR50h+juWRDp6YS3BnGQ+CqyA=; b=jl5Hl6we9lxOMTyFjHVWOBHXc8
+	xXuq0hdc+Ge88DwehSCG66d8+z9rqYV6XkOWb1eTzHESRK+qcxJx/kKFD4R2zAPIgru+vt0N2DKWX
+	gfR/AtQFJ3X21GFuBlRFwiM5yBwcA9MctNTeeydgl2jZQZCWWJxVjBO/APBiMvABhNNw=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xiBN2-000000000iJ-3D4G;
+	id 1xiBN2-000000001Zh-2830;
 	Mon, 28 Dec 2026 14:06:40 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <shawnq1@163.com>) id 1xiBN0-000000000iB-36FE
+ (envelope-from <shawnq1@163.com>) id 1xiBN0-000000001ZR-2kAV
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 28 Dec 2026 14:06:39 +0000
+ Mon, 28 Dec 2026 14:06:38 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-Id:
  Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=kP7OVo8uAgLj08NIutv1bJceY5nQZKkLxfWDG5RBqcg=; b=kFBuZwLCnDHnUN/ux22ylVbO8n
- /GPT6R4G5rvimM+HSc7RfcowX7YZ90iN82vlH4CLy2wM8Yyb0BCuBzE6B8+wL72L0CThz1vypsm45
- yyHTsn1fkySlp0olw5BlVbZPRvqIiZAe663y6bP5/wIcGZOaSqseFtlNPjlAqolLPOio=;
+ bh=OfXrMvfvl9WvSYs+qa1DfvD162d4CqZH4Pk+A3hx95s=; b=WJTPyv1Vr/tzReKsjugMALYMJ7
+ LV8O84AykpeyQtRGjRYRGhCsocys04BTmIFJ4q2b765S+qJ89gr/fdhvWmmRmjxF7BPhtK1HpALcZ
+ ALPuAEwhHWU/XLZSq8xjTy6zfwzfCX9xSEVnXzs51uB+jS5G2Z9V8/doXLC+F9R3afqk=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:Cc:To:From
@@ -44,42 +44,41 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
  References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=kP7OVo8uAgLj08NIutv1bJceY5nQZKkLxfWDG5RBqcg=; b=EUTIadKqLSZ3anFMrqe02+ECds
- jXKKxVyqA2GcTWCU8+oxG0JGcGXCAluTIUcoOFo7KqDA5NvZIR/jeyd1W3r1jIfwAEPBQdeXwKJIt
- lALKOISS6RwVOY0kIZaqt4wIAtq4iOcO9OXCLQUxek9TT9awQGcpx/ptbtsMQ0I7cIZ8=;
-Received: from m16.mail.163.com ([220.197.31.2])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ bh=OfXrMvfvl9WvSYs+qa1DfvD162d4CqZH4Pk+A3hx95s=; b=F8bKgtuenD359Eyy6wS/sSS1MP
+ jIziBqIaOOZGcZdutinIX42fWB3vEB/xpnP99HHkYUuLCg3ataPMJ8iJla3x3ZAryKWzdGFd3jXIY
+ VW08B2Lat5RyMiigjo7YQ8kmZxoehO3kv9iDMgbR5fWUCthQO/w5lPNizI6p5pn1U9Ys=;
+Received: from m16.mail.163.com ([220.197.31.4])
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xiBMz-000000002gL-2hwn
+ id 1xiBMy-000000002gb-2CSM
  for linux-f2fs-devel@lists.sourceforge.net;
  Mon, 28 Dec 2026 14:06:38 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=kP
- 7OVo8uAgLj08NIutv1bJceY5nQZKkLxfWDG5RBqcg=; b=LtK7AFynccw28Jv0R+
- jE9hdiQjGh1CsExG/3cWBf+RNaD1ib/KWpScTatLOBWFzcDxllX0+2ROONUgalON
- pQUciBT+0N7QxYiYSCeDi0U5ha+8A25ehzjuFF2aQoBYDHR2+Y+hl1MbJumZS4Y/
- TUG2h64q3rBuahSIVVDRz3LLQ=
+ s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Of
+ XrMvfvl9WvSYs+qa1DfvD162d4CqZH4Pk+A3hx95s=; b=a9eP8yT89qpkV8Nqdz
+ Lr+xzflcqE6dJwn6A9N0/8C2LegRY6MuzzlT/gkXFY0QAXn88LWKspIum9NJ5ViP
+ uvqJiKb1HsuNBybKoHFo+G2tQCGAdybYTE43ty/6BTjg3fHUBk8yjRQ4FgeQC3/5
+ wJWj32lR11NXpJfzCU8oE6PfU=
 Received: from shaos.localdomain (unknown [])
- by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id
- _____wD3fyHdbDJrmxu1Rw--.4957S2; 
- Mon, 28 Dec 2026 22:06:21 +0800 (CST)
+ by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id
+ _____wDXP17bbDJrpLOKRg--.20208S2; 
+ Mon, 28 Dec 2026 22:06:20 +0800 (CST)
 From: Shawn Shao <shawnq1@163.com>
 To: jaegeuk@kernel.org
-Date: Mon, 28 Dec 2026 14:06:21 +0000
-Message-Id: <20261228140621.3605754-1-shawnq1@163.com>
+Date: Mon, 28 Dec 2026 14:06:19 +0000
+Message-Id: <20261228140619.3605736-1-shawnq1@163.com>
 X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: _____wD3fyHdbDJrmxu1Rw--.4957S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWw4fAr4kKw17Wr4fZrW7CFg_yoWrXr43pr
- Z8K3W5G395Wry7Wrn5Xa1Uur1Fg3WkG3yUu3929a18Zrn8Wwn3K3W0vFyYgFWUtrWkJw4j
- qr4jkrZrJr1UAw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jeZXrUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8R65x2sybN6RlgAA39
+X-CM-TRANSID: _____wDXP17bbDJrpLOKRg--.20208S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zr17Wr17tF47ZFWfXFW3GFg_yoW8GrW3pr
+ yUGF1UG398uFy7WFyvyF18XryF93s8CFZ0qa15Krs5AF1DXw48Kr15t345ZF10yrWrZa4j
+ vF45uFn7uanxJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j5jjgUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzxy5x2sybNy9cwAA3K
 X-Spam-Score: 0.1 (/)
-X-Headers-End: 1xiBMz-000000002gL-2hwn
-Subject: [f2fs-dev] [PATCH] f2fs: preserve atomic file blocks on failed
- writes
+X-Headers-End: 1xiBMy-000000002gb-2CSM
+Subject: [f2fs-dev] [PATCH] f2fs: reject inline data inodes with blocks
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -100,98 +99,43 @@ X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Atomic replace sets the visible size of the original inode to zero
-while keeping its committed blocks for rollback. Buffered writes use the
-COW inode, but write preallocation and failed-write cleanup can still
-modify or truncate the original inode. setattr() and non-truncating
-fallocate() also bypass the COW path.
+f2fs_sanity_check_inline_data() returns false when an inode marked for
+inline data has blocks. The caller interprets false as a successful
+sanity check, so the inconsistent inode bypasses the remaining
+inline-data validation.
 
-Skip write preallocation for atomic files and direct failed-write block
-cleanup to the COW inode. Reject size changes and fallocate while atomic
-writing is active, so those operations cannot mutate the committed mapping
-outside the transaction.
+Return true when inode_has_blocks() detects blocks so the caller rejects
+the inconsistent inline-data inode. Valid inline-data inodes are
+unaffected.
 
-Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
+Fixes: c240c87bcd44 ("f2fs: fix to do sanity check on blocks for inline_data inode")
 Cc: stable@vger.kernel.org
-
-Tested: build of fs/f2fs/file.o and fs/f2fs/data.o.
 Signed-off-by: Shawn Shao <shawnq1@163.com>
----
- fs/f2fs/data.c |    5 ++++-
- fs/f2fs/file.c |   16 ++++++++++------
- 2 files changed, 14 insertions(+), 7 deletions(-)
 
-diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index 7c5aa95b7da85..d76dc6bbfb6e0 100644
---- a/fs/f2fs/data.c
-+++ b/fs/f2fs/data.c
-@@ -3883,6 +3883,7 @@ static int f2fs_write_data_pages(struct address_space *mapping,
+---
+Tested: The supplied QEMU evidence reports that the baseline accepted the
+        malformed inline-data inode. With the patch, the guest logged that
+        the inode should not have inline_data and rejected the later access
+        with EUCLEAN. The log identifies Linux 7.4.0-rc7+ but does not
+        record the source commit.
+
+fs/f2fs/inline.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/f2fs/inline.c b/fs/f2fs/inline.c
+index 273b6428c9f9..ffeb0732a339 100644
+--- a/fs/f2fs/inline.c
++++ b/fs/f2fs/inline.c
+@@ -53,7 +53,7 @@ bool f2fs_sanity_check_inline_data(struct inode *inode, struct f2fs_cached_block
+ 	if (!f2fs_has_inline_data(inode))
+ 		return false;
  
- void f2fs_write_failed(struct inode *inode, loff_t to)
- {
-+	struct inode *truncate_inode = inode;
- 	loff_t i_size = i_size_read(inode);
+ 	if (inode_has_blocks(inode, ientry))
+-		return false;
++		return true;
  
- 	if (IS_NOQUOTA(inode))
-@@ -3894,7 +3895,9 @@ void f2fs_write_failed(struct inode *inode, loff_t to)
- 		filemap_invalidate_lock(inode->i_mapping);
- 
- 		truncate_pagecache(inode, i_size);
--		f2fs_truncate_blocks(inode, i_size, true);
-+		if (f2fs_is_atomic_file(inode))
-+			truncate_inode = F2FS_I(inode)->cow_inode;
-+		f2fs_truncate_blocks(truncate_inode, i_size, true);
- 
- 		filemap_invalidate_unlock(inode->i_mapping);
- 		f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
-diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index cf095978fad45..b10ab7b6be544 100644
---- a/fs/f2fs/file.c
-+++ b/fs/f2fs/file.c
-@@ -1154,6 +1154,8 @@ int f2fs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		return -EPERM;
- 
- 	if ((attr->ia_valid & ATTR_SIZE)) {
-+		if (f2fs_is_atomic_file(inode))
-+			return -EOPNOTSUPP;
- 		if (mapping_large_folio_support(inode->i_mapping))
- 			return -EOPNOTSUPP;
- 		if (IS_DEVICE_ALIASING(inode))
-@@ -2120,10 +2122,10 @@ static long f2fs_fallocate(struct file *file, int mode,
- 	 * can be used by applications. Atomic files should not either, since
- 	 * these modify the original inode directly and break atomicity.
- 	 */
--	if ((f2fs_compressed_file(inode) || f2fs_is_pinned_file(inode) ||
--	     f2fs_is_atomic_file(inode)) &&
--		(mode & (FALLOC_FL_PUNCH_HOLE | FALLOC_FL_COLLAPSE_RANGE |
--			FALLOC_FL_ZERO_RANGE | FALLOC_FL_INSERT_RANGE))) {
-+	if (f2fs_is_atomic_file(inode) ||
-+	    ((f2fs_compressed_file(inode) || f2fs_is_pinned_file(inode)) &&
-+	     (mode & (FALLOC_FL_PUNCH_HOLE | FALLOC_FL_COLLAPSE_RANGE |
-+			FALLOC_FL_ZERO_RANGE | FALLOC_FL_INSERT_RANGE)))) {
- 		ret = -EOPNOTSUPP;
- 		goto out;
- 	}
-@@ -5698,7 +5700,8 @@ static ssize_t f2fs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 
- 	/* Possibly preallocate the blocks for the write. */
- 	target_size = iocb->ki_pos + iov_iter_count(from);
--	preallocated = f2fs_preallocate_blocks(iocb, from, dio);
-+	preallocated = f2fs_is_atomic_file(inode) ? 0 :
-+			f2fs_preallocate_blocks(iocb, from, dio);
- 	if (preallocated < 0) {
- 		ret = preallocated;
- 	} else {
-@@ -5715,7 +5718,8 @@ static ssize_t f2fs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	}
- 
- 	/* Don't leave any preallocated blocks around past i_size. */
--	if (preallocated && i_size_read(inode) < target_size) {
-+	if (preallocated && !f2fs_is_atomic_file(inode) &&
-+	    i_size_read(inode) < target_size) {
- 		f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
- 		filemap_invalidate_lock(inode->i_mapping);
- 		if (!f2fs_truncate(inode))
+ 	if (!support_inline_data(inode))
+ 		return true;
 
 
 
