@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C28E6606A684
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 28 Dec 2026 14:55:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8236F606A31F
+	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 28 Dec 2026 14:55:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=bB2teios;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=RxKkicAH;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=MYgAfuKe;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLOfrWK1
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=SRS0rj5a;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=mtvab49e;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Lvkx0iiU;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9p5lCD8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Date:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=M81+r3+JgpdiFbaz9RSSbOVJdXOUjKP/dUgHzbtOV+A=; b=bB2teiosfJPFQwJUbHjQxHqQOd
-	/c/Ku8PmhkKQ0XYDl/Ki2l9+A81AXHo/h2onnFy4eV84X12cBtgPW5pbcsLa0MXW+Rgv3YtDwCT4w
-	jwb/LBRvVjiwjgI2hiUJZMWkpIZLcL5+0jjB9Dlb7M6z6RhogLt/W3lQFPEt8eAU/6bE=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=L2Zy2T0ME27mg5OiMGp9IWzk6n8Pm7zXApRyWeBQgao=; b=SRS0rj5aGe7DOllaZG2tmSnBnm
+	hqrxPeOimz65hP20n5ctiakK/J8j1FiYFsDLjE+ACf+bHXTw9Y9+AR8W11NJFbv+ufldxzBIhVwLe
+	dpJb3cslCbsYt+YCZtgMBdLawQVQWDN0QjVnyEOq1i9WsbI+7iEDVoxSi4925d2001n8=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xiC7x-000000001qm-22Yc;
-	Mon, 28 Dec 2026 14:55:09 +0000
+	id 1xiC8P-000000000NK-14Ax;
+	Mon, 28 Dec 2026 14:55:37 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <asj@kernel.org>) id 1xiC7v-000000001qV-2WYs
+ (envelope-from <asj@kernel.org>) id 1xiC7x-000000000LV-1z6G
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 28 Dec 2026 14:55:07 +0000
+ Mon, 28 Dec 2026 14:55:09 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Cc:To:In-Reply-To:References:Message-Id:
  Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender:
  Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
  :Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=WrjOrXMCq9ZQipbaF3vOGKWJOjy3XuwHaqeHZvzhOyY=; b=RxKkicAHTW/JWq2lO8SUj2gv7F
- LbQgeC/ffblUFBYZmR6jPtoz4LHMiq1OTnesfCUjFMb44c8Ydbn23qk7tqZfQ+zbQkyt4/es1CcrJ
- VelkXZ+N3F5E34sM9xGJj3W/oIRtozmwyXa2/DGeGSmxvROMnu66UIonN3Q244pklI24=;
+ bh=fpcrKa2fd0PJu4dIFU+NfAPy/9TFGKWYHFn5reNi1O8=; b=mtvab49epvwE2nzKnZxLZHcW6p
+ raVBBxdhvh6NOhK7uVbYqfMaxAstFuxF8Xu1kYV+GsFQDQavykwo3lVKbY1LdeQw5SyZUzd8Nzi6h
+ xQykhLqmXxe87vJ1mD6jE0BUvaUyt6MPekZ+nEMudhDMmkj1Qvz9+o48IGekI9/XDtRg=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
@@ -45,50 +45,50 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=WrjOrXMCq9ZQipbaF3vOGKWJOjy3XuwHaqeHZvzhOyY=; b=MYgAfuKetjoimbjAenp7b1arQr
- /66bpECVGvGgtS7p5DVgsuRU92kXswwCsnd05x1jiYZEo2p/rU1E2JrelX+T4wqCOAfgcguwdQ61/
- XnanekQ39VJE2knszBo9yyAX4N46V+Wzrrm/OTATYy+SsStSNJWXoFWpdwkWnGuqsk9g=;
+ bh=fpcrKa2fd0PJu4dIFU+NfAPy/9TFGKWYHFn5reNi1O8=; b=Lvkx0iiUPDd7qyzXFuggeijiQe
+ AH4ouZYSJp6appaNtOO+y3sl2Ldg0tWI3Wyjuo/5QfpBmSokFEbJRjGmo2lQGLWmXQlDJnCnCT3o0
+ hacgvBt6Oni5oR5wrPvY0U/KOL+JHCQ9RJ4RThkQuJosC/BaABZyIuOWyjDURHF+JxNk=;
 Received: from tor.source.kernel.org ([172.105.4.254])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xiC7u-000000003jH-0q9W
+ id 1xiC7v-000000003je-4Apx
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 28 Dec 2026 14:55:07 +0000
+ Mon, 28 Dec 2026 14:55:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8ABB061303
+ by tor.source.kernel.org (Postfix) with ESMTP id 645C56132F
  for <linux-f2fs-devel@lists.sourceforge.net>;
+ Mon, 28 Dec 2026 14:55:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5621F00AEA;
  Mon, 28 Dec 2026 14:55:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFFE91F000DC;
- Mon, 28 Dec 2026 14:54:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798469700;
- bh=WrjOrXMCq9ZQipbaF3vOGKWJOjy3XuwHaqeHZvzhOyY=;
+ s=k20260515; t=1798469702;
+ bh=fpcrKa2fd0PJu4dIFU+NfAPy/9TFGKWYHFn5reNi1O8=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=VLOfrWK1UbnM1R59/7r0qWb/xszjzf73XKLKcXyUHAwIkwAI+Zpbkk0atKPmMC5c9
- ELfYg/C5TSb8BBgNOKCMbXiDPhbdXie2lEx6kNsAWpJhD52cJ2mJjyu4/6s0vSR/sr
- GRHDRHkq2DXMtzScWcyu9VcJPLTRegdk4oeY69EIHc1v8JNVvx2FUdGnJO2X/r5sts
- iE4udlmub3XZSJ3u5ZAeutlyQss+dOd6teOg2FYF0VGrYytgyPiRiwjd1y6y7DfC70
- mMZhseIbmh79MXmkvXtrMAhHUhshICiiq+dHY4MuPtxur+9CxaE5XfNHeqDn9azhDr
- Qx3OsGbVfbwGg==
-Date: Mon, 28 Dec 2026 22:54:40 +0800
+ b=S9p5lCD80Sb492aly7f82JWeNYznAWY/fz+R9t/FaoxTAnHrvLD/MAWmtcqfr9mxh
+ pXZJVu7AT800Bd1EyTBztQYEjZijRN+DXyhe0CiHZXFTrR4zh6MWHSKs0s8lf90ruT
+ Kr9DaNbfyO1jlYoIhC/bINa1LdXQA05WzaQq7kX6Xl2g3IfFaVmFx/NFngRUqS5UUZ
+ uUMgBWKRtVQpaET3t7TR9jBoQj+8dqcDHeGAxyOau5gf39I3pe8ydp0hpd9WMhQmRS
+ o2JC84cmD/1pZyvAR+MFuN+clCO9OZmKekkHpRvodyHG0pwoICuqG+SIR/aUBWj/45
+ utXbKeEaXFjtw==
+Date: Mon, 28 Dec 2026 22:54:41 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261228-f_fsid-v4-4-91121a707594@kernel.org>
+Message-Id: <20261228-f_fsid-v4-5-91121a707594@kernel.org>
 References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 In-Reply-To: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 To: fstests@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=732; i=asj@kernel.org;
- h=from:subject:message-id; bh=nIkZshHbt3MKNDVvOkQrLzTx6+vumanQm1kGiOipc5k=;
- b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKkwiFK1+p8q3OHcqvJc6lin09MT9s7NSTrMnzFj0/
- IrG4n33OkpZGMS4GGTFFFnmfjSOf9czo9Hq/MQbMHNYmUCGMHBxCsBEju5gZHiis99FdY3odJ/O
- SW7G2bHdouUaKdN3vrkpulNMb8ppmQSG//XlR37zupjavNKZrGHxpfmXiIFtU55JUbboI99cZ6O
- v/AA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3985; i=asj@kernel.org;
+ h=from:subject:message-id; bh=f/d1KAwxsShOKOKF9L4ri3hcJLoEjstr2cDRZfug8Ek=;
+ b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKkwPfj+qLGBza4fT5TUdM5gvBXpMmRc6q0lhq+Xzz
+ bt0bn9/1FHKwiDGxSArpsgy96Nx/LueGY1W5yfegJnDygQyhIGLUwAmsrSfkeFg8xLX/X/O+HDu
+ cLwZsGNWyLzukDrBrsgN1/4tf/dmS3Uiw//IOxP/Cb48Xmj5tbD8tRnLmwNdP+8tXKqVZWKzxNh
+ zZicvAA==
 X-Developer-Key: i=asj@kernel.org; a=openpgp;
  fpr=9DF1335FEE8C98813ACF91D84993D59F932C2921
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xiC7u-000000003jH-0q9W
-Subject: [f2fs-dev] [PATCH v4 04/19] fstests: add FSNOTIFYWAIT_PROG
+X-Headers-End: 1xiC7v-000000003je-4Apx
+Subject: [f2fs-dev] [PATCH v4 05/19] fstests: add _require_fanotify_fid
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -111,27 +111,166 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Define `FSNOTIFYWAIT_PROG` for an upcoming test case that uses `fsnotifywait`.
+fanotify fid support may not be compiled into the kernel or older
+kernel (<5.1). Add _require_fanotify_fid to skip tests when fanotify
+fid is disabled / unsupported.
 
-Reviewed-by: Darrick J. Wong <djwong@kernel.org>
-Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/config | 1 +
- 1 file changed, 1 insertion(+)
+ common/rc     | 16 ++++++++++++++++
+ src/Makefile  |  1 +
+ src/feature.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
+ 3 files changed, 60 insertions(+), 3 deletions(-)
 
-diff --git a/common/config b/common/config
-index 69e5d83319b8..76b43b8c6ad9 100644
---- a/common/config
-+++ b/common/config
-@@ -242,6 +242,7 @@ export BTRFS_MAP_LOGICAL_PROG=$(type -P btrfs-map-logical)
- export PARTED_PROG="$(type -P parted)"
- export XFS_PROPERTY_PROG="$(type -P xfs_property)"
- export FSCRYPTCTL_PROG="$(type -P fscryptctl)"
-+export FSNOTIFYWAIT_PROG="$(type -P fsnotifywait)"
+diff --git a/common/rc b/common/rc
+index 83a371fd7f48..31c4877fc141 100644
+--- a/common/rc
++++ b/common/rc
+@@ -6453,6 +6453,22 @@ _require_max_file_range_blocks()
+ 	esac
+ }
  
- # udev wait functions.
- #
++# this test requires that the kernel supports fanotify FID
++_require_fanotify_fid()
++{
++	$here/src/feature -F
++	case $? in
++	0)
++		;;
++	1)
++		_notrun "fanotify FID not supported"
++		;;
++	*)
++		_fail "unexpected error testing for fanotify FID support"
++		;;
++	esac
++}
++
+ _require_fanotify_ioerrors()
+ {
+ 	local x
+diff --git a/src/Makefile b/src/Makefile
+index a1fc38d88b8a..a6cfafd57878 100644
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -108,6 +108,7 @@ endif
+ 
+ ifeq ($(HAVE_FANOTIFY_FID),yes)
+      LINUX_TARGETS += fs-monitor
++     LCFLAGS += -DHAVE_FANOTIFY_FID
+ endif
+ 
+ ifeq ($(HAVE_LIBBTRFSUTIL), true)
+diff --git a/src/feature.c b/src/feature.c
+index 7df36acf4caf..c3864ea4fbf3 100644
+--- a/src/feature.c
++++ b/src/feature.c
+@@ -19,6 +19,7 @@
+  *
+  * Test for machine features
+  *   -A  test whether AIO syscalls are available
++ *   -F  test whether fanotify FID syscalls are available
+  *   -r  test whether mount_setattr syscall is supported
+  *   -R  test whether IO_URING syscalls are available
+  *   -o  report a number of online cpus
+@@ -46,6 +47,10 @@
+ #include <liburing.h>
+ #endif
+ 
++#ifdef HAVE_FANOTIFY_FID
++#include <sys/fanotify.h>
++#endif
++
+ #include "vfs/missing.h"
+ 
+ #ifndef USRQUOTA
+@@ -68,7 +73,7 @@ usage(void)
+ 	fprintf(stderr, "Usage: feature [-v] -<q|u|g|p|U|G|P> <filesystem>\n");
+ 	fprintf(stderr, "       feature [-v] -c <file>\n");
+ 	fprintf(stderr, "       feature [-v] -t <file>\n");
+-	fprintf(stderr, "       feature -A | -r | -R | -o | -s | -w\n");
++	fprintf(stderr, "       feature -A | -F | -r | -R | -o | -s | -w\n");
+ 	exit(1);
+ }
+ 
+@@ -224,6 +229,34 @@ check_aio_support(void)
+ #endif
+ }
+ 
++static int
++check_fanotify_fid_support(void)
++{
++#ifdef HAVE_FANOTIFY_FID
++	int fd;
++
++	fd = fanotify_init(FAN_CLASS_NOTIF | FAN_REPORT_FID, O_RDONLY);
++	if (fd >= 0) {
++		close(fd);
++		return 0;
++	}
++
++	/*
++	 * Catch CONFIG_FANOTIFY=n and older kernel < 5.1 where FAN_REPORT_FID
++	 * is not supported.
++	 */
++	if (errno == ENOSYS || errno == EINVAL)
++		return 1;
++
++	fprintf(stderr, "unexpected error from fanotify_init(): %s\n",
++		strerror(errno));
++	return 2;
++#else
++	/* fanotify FID support was unavailable at build time */
++	return 1;
++#endif
++}
++
+ static int
+ check_uring_support(void)
+ {
+@@ -279,6 +312,7 @@ main(int argc, char **argv)
+ {
+ 	int	c;
+ 	int	Aflag = 0;
++	int	Fflag = 0;
+ 	int	cflag = 0;
+ 	int	tflag = 0;
+ 	int	gflag = 0;
+@@ -295,11 +329,14 @@ main(int argc, char **argv)
+ 	int	oflag = 0;
+ 	char	*fs = NULL;
+ 
+-	while ((c = getopt(argc, argv, "ActgGopPqrRsuUvw")) != EOF) {
++	while ((c = getopt(argc, argv, "AFctgGopPqrRsuUvw")) != EOF) {
+ 		switch (c) {
+ 		case 'A':
+ 			Aflag++;
+ 			break;
++		case 'F':
++			Fflag++;
++			break;
+ 		case 'c':
+ 			cflag++;
+ 			break;
+@@ -355,7 +392,7 @@ main(int argc, char **argv)
+ 		if (optind != argc-1)	/* need a device */
+ 			usage();
+ 		fs = argv[argc-1];
+-	} else if (Aflag || rflag || Rflag || wflag || sflag || oflag) {
++	} else if (Aflag || Fflag || rflag || Rflag || wflag || sflag || oflag) {
+ 		if (optind != argc)
+ 			usage();
+ 	} else
+@@ -383,6 +420,9 @@ main(int argc, char **argv)
+ 	if (Aflag)
+ 		return(check_aio_support());
+ 
++	if (Fflag)
++		return(check_fanotify_fid_support());
++
+ 	if (rflag)
+ 		return(check_mount_setattr_support());
+ 
 
 -- 
 2.43.0
