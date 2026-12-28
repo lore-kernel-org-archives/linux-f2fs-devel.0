@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1F5E606A31F
-	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 28 Dec 2026 14:55:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A52C9606A685
+	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 28 Dec 2026 14:55:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ZAubU7xM;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=FJLpSMvZ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=VYT1B+3s;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isxZ6MCZ
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=hx/TrPsP;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=KEP4SBUL;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=XPsypZnN;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWHvUV8k
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Date:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=b4gYgmT7sb3snD2QgorZ2p6lxAobUHl5PF3eGABsthU=; b=ZAubU7xMDIHiDPzPNSE8Hk4aXM
-	wofVtXZYwPkdONjvSkiXHyAINNGFMKtB46lkK7wCaoT0mTg7fo0heqkFhIKcsjCbgZgT8GmlWTpGs
-	y2h25puPdE3S0wctin5JekohBnI97I7CTyffxZp3tke5VHJqjP06Gt1G/XXTIhrZicT8=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=BfqxJZadfgwvSZjJ473u9ScRtcIvE2SJYXXKGugwmH4=; b=hx/TrPsPra5uwlXGcz8ku9RDNc
+	PAVCWi6Ws5tv4jsgpH3Tyl77jimNcH28fl51iToj15qiifkAA/m3LpkdtwQWtlo0CQ2jdnu11/o6e
+	P9l0r2gNK/hNzZ06/GBpP4izpPsqJtt0bQkMM1SL7f5JrVoPo6e5Y7OHt0qUCObZwV/o=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xiC8T-000000000Pq-2YfY;
-	Mon, 28 Dec 2026 14:55:41 +0000
+	id 1xiC8U-000000005Q7-1cVy;
+	Mon, 28 Dec 2026 14:55:42 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <asj@kernel.org>) id 1xiC8L-000000000N4-15p3
+ (envelope-from <asj@kernel.org>) id 1xiC87-000000005Mt-3P1d
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 28 Dec 2026 14:55:33 +0000
+ Mon, 28 Dec 2026 14:55:19 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Cc:To:In-Reply-To:References:Message-Id:
  Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender:
  Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
  :Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=GTlia1+rGkxRYhsPOsHu+GNNd82WW5Z4pWA9HFiTdSk=; b=FJLpSMvZYPRz6TE2oBUXEQ4zvt
- ImKgUHJq7RhELK+rdwIL2Ck97jzcQuyeCPYCuQVVKuxqYRgvHBC65In8HmYqsJqKh6aAcnirHwaQy
- BhVCWYaGcA6fsc7xbznbFEzNdvdswgsPNCdGMKOxohbz6LUd88TZznyBZ+VtBK+c2SA4=;
+ bh=A3WrMqYRmkzThLvPuKqtRLsE1GlsmzrZKy52Q4GcCYU=; b=KEP4SBUL6CPRXyLbGX1nkD5gOd
+ 5ZysifZXW8g0qhs8m4N/VtjkJg25FTJigMF8be44Id0bcPhkIwL1c0fhIzHBaAf91utzcs8VKTeyZ
+ 9h3cpqp7hJHcztNiewMEk0BZU73nnexkYIA3CZfQSXBUzmHCgX6sjQb+t0yLXjcbxT+4=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
@@ -45,51 +45,51 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=GTlia1+rGkxRYhsPOsHu+GNNd82WW5Z4pWA9HFiTdSk=; b=VYT1B+3sl7gIHt5LjMTSHVIEnm
- tvsG3UgWGpRRIQX2Qe7OXsbiHq5Nav0IcLIXCytaZ7fjqn07LZJeilN7/+voLWuXK2AU3FdUb/gKs
- 5XQv8oB4MxmzECtDqzVyCzXbUoIiKUBqNCkrcOl7+vhDUa+3mUsWLH/6VAMBg+JW0qmM=;
-Received: from tor.source.kernel.org ([172.105.4.254])
+ bh=A3WrMqYRmkzThLvPuKqtRLsE1GlsmzrZKy52Q4GcCYU=; b=XPsypZnNbmcuyF3J8s7ouYFPjg
+ /z8CKprJfyJUHYAvak+MNrpXQ5UsfAURJdM077lvwfLKvcIQs9VPZdvIixOYzEakrjClejve87waM
+ kFDAIt+3ZGY4+xTLlU76e2BTodfHmWry5fp50QfeS2vd0Diaw96468sXTZ/mMdrxYQHY=;
+Received: from sea.source.kernel.org ([172.234.252.31])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xiC8J-000000003ic-3wIK
+ id 1xiC7z-000000003hC-0psc
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 28 Dec 2026 14:55:33 +0000
+ Mon, 28 Dec 2026 14:55:11 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 6241A6133E
+ by sea.source.kernel.org (Postfix) with ESMTP id DF905444BF
  for <linux-f2fs-devel@lists.sourceforge.net>;
- Mon, 28 Dec 2026 14:55:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9D2E1F00AEC;
- Mon, 28 Dec 2026 14:55:24 +0000 (UTC)
+ Mon, 28 Dec 2026 14:55:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E15B1F000DA;
+ Mon, 28 Dec 2026 14:55:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798469726;
- bh=GTlia1+rGkxRYhsPOsHu+GNNd82WW5Z4pWA9HFiTdSk=;
+ s=k20260515; t=1798469705;
+ bh=A3WrMqYRmkzThLvPuKqtRLsE1GlsmzrZKy52Q4GcCYU=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=isxZ6MCZR7S6/+2VgkB5Agma95UT/mONIu6z4aUFbl8s0jiURy2poo8AA77LZNMzG
- JMP5DrtRb5V5wBMVk/yzi6y6GAMSDfnczbBz3XQ+bGEtj83gpREbGgg2fOnYzhVugS
- 3B3nNHZ2nnROSSX25PqDbiK6FN7qa7WVoMYAAapJgZ6JojvSUmcbZxtGjHuKoUTvTO
- a/rDkjFsF0jd2bw3scIkzkTYs+ytUzjTLZ4HSXyFEspuk49n6ebJ5wzgbba3QxTOzj
- JQLSGOwZHVMWC87mw/WRwqGvi2FPKoZ8V8i3fiX4RDiHHKuY3T0lcjtpaJqg2z2CL+
- HNfeOsvJCWlAg==
-Date: Mon, 28 Dec 2026 22:54:54 +0800
+ b=fWHvUV8keX8oaqdxy3gsvVjVwugS7N36OFYEiAD9iqv9CUIiIM+YKqpLk/EEmSjUU
+ 3x5py6jv39wWJWgtqHVXKX0AZ5GEafHzaEetbSmtzGy5fqI2mZV2g0xsPXnDdC06qu
+ FxQacKs5Ov0PH+VV9fBGchWW1g4xTKWuuRuQyxez1/uNZFmi8r3K36vLy9guI8hU6H
+ bvXhTWJR6PIlFAnK8aXhv46caJWMBrfCzWqlgfVhJoxKwgseEWbgh552PHvJSgAwY1
+ aDpKlSI2jhNb627VKr77zE/mk38X9yg2xT5L/mEM7WrA6bNVFEmUjMhktSTv3QKOVW
+ 0jtR5lw3mEn+A==
+Date: Mon, 28 Dec 2026 22:54:43 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261228-f_fsid-v4-18-91121a707594@kernel.org>
+Message-Id: <20261228-f_fsid-v4-7-91121a707594@kernel.org>
 References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 In-Reply-To: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 To: fstests@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=449; i=asj@kernel.org;
- h=from:subject:message-id; bh=7kD3AQ94WvPbJj8zgKl694d77WxqpMobn6WJ05QliZs=;
- b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKqyWb+54svCqJ0vb1ZJYL3YBZ7kmzb7oqY1BS0WvF
- 8t9lu3pKGVhEONikBVTZJn70Tj+Xc+MRqvzE2/AzGFlAhnCwMUpABNpjGZkmBdlwyOgxnPadEsz
- u/GeBS+UlE9LnzmiGj3lY9ispsX3bRkZPrm5vtZ5wr7zc4Vam0jCK49wJqVgqRustQVcbiJNi3L
- ZAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5204; i=asj@kernel.org;
+ h=from:subject:message-id; bh=NPLiwUJ7/K0nK1F1GMcittcK6/LJc7UgZNWSCG/TNOE=;
+ b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKsxmftnCtt7f4MDj7Wv+zffKqF2+fM4B/0upH1qer
+ 3+9zi5AtaOUhUGMi0FWTJFl7kfj+Hc9Mxqtzk+8ATOHlQlkCAMXpwBMpIWJ4Q/3msqEC2W5Kj/z
+ HXZOzLzEIOao95F9S4qosmKSy6neL9GMDC+XfL0synrcTlHJteCakjqv2e4+DvbwDvtZd4pu+kf
+ r8AAA
 X-Developer-Key: i=asj@kernel.org; a=openpgp;
  fpr=9DF1335FEE8C98813ACF91D84993D59F932C2921
-X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xiC8J-000000003ic-3wIK
-Subject: [f2fs-dev] [PATCH v4 18/19] fstests:
- _create_loop_device_like_bdev() remove unused variable
+X-Spam-Score: 0.8 (/)
+X-Headers-End: 1xiC7z-000000003hC-0psc
+Subject: [f2fs-dev] [PATCH v4 07/19] fstests: verify fanotify isolation on
+ cloned filesystems
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -112,26 +112,179 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Remove unused local dev.
+Verify that fanotify events are correctly routed to the appropriate
+watcher when cloned filesystems are mounted.
+Helps verify kernel's event notification distinguishes between devices
+sharing the same FSID/UUID.
 
-Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/rc | 1 -
- 1 file changed, 1 deletion(-)
+ tests/generic/901     | 143 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/generic/901.out |   7 +++
+ 2 files changed, 150 insertions(+)
 
-diff --git a/common/rc b/common/rc
-index 1c243e322228..942d3d63e9a2 100644
---- a/common/rc
-+++ b/common/rc
-@@ -4829,7 +4829,6 @@ _create_loop_device_like_bdev()
- {
- 	local file=$1
- 	local bdev=$2
--	local dev
- 	local blksize
- 
- 	test -b "$bdev" || \
+diff --git a/tests/generic/901 b/tests/generic/901
+new file mode 100755
+index 000000000000..d14f0134beef
+--- /dev/null
++++ b/tests/generic/901
+@@ -0,0 +1,143 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Anand Jain <asj@kernel.org>.  All Rights Reserved.
++#
++# FS QA Test No. 901
++# Verify fanotify FID functionality on cloned filesystems by setting up
++# watchers and making sure notifications are in the correct logs files.
++
++. ./common/preamble
++
++_begin_fstest auto quick mount tempfsid
++
++_require_test
++_require_loop
++_require_command "$FSNOTIFYWAIT_PROG" fsnotifywait
++_require_fanotify_fid
++_require_unique_f_fsid
++grep -q "Enforcing" <(getenforce 2>/dev/null) && \
++	_notrun "SELinux is enforcing, fanotify FID may be blocked"
++
++_cleanup()
++{
++	cd /
++	[[ -n $pid1 ]] && { kill -TERM "$pid1" 2> /dev/null; wait $pid1 2> /dev/null; }
++	[[ -n $pid2 ]] && { kill -TERM "$pid2" 2> /dev/null; wait $pid2 2> /dev/null; }
++
++	_unmount $mnt1 $mnt2 >/dev/null 2>&1
++	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
++	rm -rf $TEST_DIR/$seq 2>/dev/null
++	rm -r -f $tmp.*
++}
++
++# Wait until fsnotifywait reports that its watch is established (or exits)
++wait_for_watcher()
++{
++	local pid=$1
++	local log=$2
++	local i
++
++	for ((i = 0; i < 50; i++)); do
++		if grep -qF "Watches established." "$log" 2>/dev/null; then
++			return 0
++		fi
++		if ! kill -0 "$pid" 2>/dev/null; then
++			return 1
++		fi
++		sleep 0.1
++	done
++	return 1
++}
++
++# Transform f_fsid into the hi.lo format used in fanotify FID logs
++fsid_to_fid_parts()
++{
++	local fsid=$1
++	# Pad to 16 hex chars (64-bit), then split into two 32-bit halves
++	local padded=$(printf '%016x' "0x${fsid}")
++	local hi=$(printf '%x' "0x${padded:0:8}")   # strips leading zeros
++	local lo=$(printf '%x' "0x${padded:8:8}")   # strips leading zeros
++	echo "${hi}.${lo}"
++}
++
++rm -rf $TEST_DIR/$seq 2>/dev/null
++mkdir -p $TEST_DIR/$seq
++# Create base loop device and its clone
++devs=()
++_create_cloned_loop_devs devs
++mnt1=$TEST_DIR/$seq/mnt1
++mnt2=$TEST_DIR/$seq/mnt2
++mkdir -p $mnt1
++mkdir -p $mnt2
++
++# Mount both base and clone filesystems using required clone mount options
++_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
++						_fail "Failed to mount dev1"
++_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
++						_fail "Failed to mount dev2"
++
++# Fetch filesystem IDs to verify the kernel can differentiate between them
++fsid1=$(stat -f -c "%i" $mnt1)
++fsid2=$(stat -f -c "%i" $mnt2)
++
++log1=$tmp.fanotify1
++log2=$tmp.fanotify2
++
++pid1=""
++pid2=""
++echo "Setup FID fanotify watchers on both mnt1 and mnt2"
++
++# Start asynchronous fanotify monitors directly so $! tracks fsnotifywait
++stdbuf -oL $FSNOTIFYWAIT_PROG -m -F -S -e create "$mnt1" > "$log1" 2>&1 &
++pid1=$!
++stdbuf -oL $FSNOTIFYWAIT_PROG -m -F -S -e create "$mnt2" > "$log2" 2>&1 &
++pid2=$!
++
++if ! wait_for_watcher "$pid1" "$log1" || \
++   ! wait_for_watcher "$pid2" "$log2"; then
++	cat "$log1"
++	cat "$log2"
++	_fail "$FSNOTIFYWAIT_PROG setup failed"
++fi
++
++echo "Trigger file creation on mnt1"
++touch $mnt1/file_on_mnt1
++sync
++sleep 1
++
++echo "Trigger file creation on mnt2"
++touch $mnt2/file_on_mnt2
++sync
++sleep 1
++
++echo "Verify fsid in the fanotify"
++kill $pid1 $pid2
++wait $pid1 $pid2 2>/dev/null
++pid1=""
++pid2=""
++
++e_fsid1=$(fsid_to_fid_parts "$fsid1")
++e_fsid2=$(fsid_to_fid_parts "$fsid2")
++
++# Dump debug details to the full log
++echo $fsid1 $e_fsid1 $fsid2 $e_fsid2 >> $seqres.full
++cat $log1 >> $seqres.full
++cat $log2 >> $seqres.full
++
++# Ensure monitor 1 only captured events belonging to mnt 1 and fsid 1
++if grep -qF "$e_fsid1" "$log1" && ! grep -qF "$e_fsid2" "$log1"; then
++	echo "SUCCESS: mnt1 events found"
++else
++	[ ! -s "$log1" ] && echo "  - mnt1 received no events."
++	grep -qF "$e_fsid2" "$log1" && echo "  - mnt1 received event from mnt2."
++fi
++
++# Ensure monitor 2 only captured events belonging to mnt 2 and fsid 2
++if grep -qF "$e_fsid2" "$log2" && ! grep -qF "$e_fsid1" "$log2"; then
++	echo "SUCCESS: mnt2 events found"
++else
++	[ ! -s "$log2" ] && echo "  - mnt2 received no events."
++	grep -qF "$e_fsid1" "$log2" && echo "  - mnt2 received event from mnt1."
++fi
++
++_exit 0
+diff --git a/tests/generic/901.out b/tests/generic/901.out
+new file mode 100644
+index 000000000000..414e12d10b27
+--- /dev/null
++++ b/tests/generic/901.out
+@@ -0,0 +1,7 @@
++QA output created by 901
++Setup FID fanotify watchers on both mnt1 and mnt2
++Trigger file creation on mnt1
++Trigger file creation on mnt2
++Verify fsid in the fanotify
++SUCCESS: mnt1 events found
++SUCCESS: mnt2 events found
 
 -- 
 2.43.0
