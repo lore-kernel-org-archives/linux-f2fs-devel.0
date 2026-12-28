@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 848EB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8332606A684
 	for <linux-f2fs-devel@archiver.kernel.org>; Mon, 28 Dec 2026 14:55:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=aisphvhb;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Q7dfSr5r;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=kG2HrwvM;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrH3e/AZ
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=iJdXYIIv;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=PouGqzX6;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=QPo7UaB5;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEzWhbzs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Date:Sender:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=boy6v1LirwHUAAUWCsRtDDJdd0SPsI2ZPKwQhX+aBv0=; b=aisphvhbsHGRL1FOl88z5nZYnu
-	upMntoMgfN8RhSdzbCKK3gB0OGMh7T7PpuIPetzT6PIwQYb1DmsSnPL5140KTRE2rpsimP3SVfsoS
-	KeFs/kmmVjAhn37iMtcutNxyceQ98ZNGdr+bpVmRPTVnsX6gZotOn+UpfF+b8xiVrxv8=;
+	bh=UFh9qKi5geWvaxYlfPLRVhjrxBPcrzk/AfHQnZaCkGM=; b=iJdXYIIvXMEURScw2tsxYJf8eQ
+	jQmToYUZvwWhVoEGPDoZ0johmk70xeNPB+g9NTZUrJwn3IoO67mV1wAFTM6G6cWMN5JU2uRuhkyuM
+	9DCetlZn7TJSDUQMK8bat7rVJTkG2kzoIEgettrHHY3I5r2mzAzbODLXkF9w3WNL3THo=;
 Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
 	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xiC8W-000000007fH-10wc;
+	id 1xiC8W-000000007fX-1cRT;
 	Mon, 28 Dec 2026 14:55:44 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <asj@kernel.org>) id 1xiC7x-000000007d3-3mH9
+ (envelope-from <asj@kernel.org>) id 1xiC8L-000000007eJ-0JVb
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 28 Dec 2026 14:55:09 +0000
+ Mon, 28 Dec 2026 14:55:33 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Cc:To:In-Reply-To:References:Message-Id:
  Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender:
  Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
  :Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=80sUAHsVmKzphMS+lMpvOcXwruk8A1hn9j3lPgXpfik=; b=Q7dfSr5r2maS8OgZZ7NQ0pQXva
- qLPppiAaoGXPRWgA0hxwc/bH9sXUY/w4Y4A8M4PQKAOmf9XmMUW75IPZO5NFpm6aKLaM2Krw+3q8/
- UibMyfTkMbxZ+vxYtzQVef9vAs22IEv9qCCq4nvXk/epjcBZAwf+E668qIfE+O3HSGf4=;
+ bh=J95hVPSQWiyRJPTJ7+NZGQEegBLZpKQSgW3mUc7HtgE=; b=PouGqzX6e9zYqaGcifJl5dA3rd
+ Pfg46+675DhuvN6PcUbyZPD/WyzWGUSo0BqF0cJ7faPsNGX18ia08i8Xq5Wieheg6+GlPCkvORljQ
+ Yo+AzHZcgRZP07i5XhhFBFnhDBhH4yCs3LtTdo39CT+8oT3zfhcqPuAKHoXLSSVMQ/do=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
@@ -45,51 +45,51 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=80sUAHsVmKzphMS+lMpvOcXwruk8A1hn9j3lPgXpfik=; b=kG2HrwvMKcalKGMUVC67BD+gOI
- 6a+WUTuLpgKjko8Yj63JZdvQWwbhkPbxlVpBjboF7BqpBFRljrZ6E4Left/wc+MS4IQO6HBcFebQa
- oh42NFs3aO265MNua1R9oxAIEe30Wuu1fJk8Lc429bucBZWhCLHGpcJ6C74AUnkiQODM=;
-Received: from sea.source.kernel.org ([172.234.252.31])
+ bh=J95hVPSQWiyRJPTJ7+NZGQEegBLZpKQSgW3mUc7HtgE=; b=QPo7UaB5G56hI0u6H/cFiFajjQ
+ ExW0cmm3AtPc/rX1zNvJVgFuBMNwDMhlOmO2EOgtZehLbQDn7a2EqWPORxlj3+yhHtYQW9VRC9F31
+ JR4VsmaaW7fOeSJkwDS87Nhc4wKc6cVB+sF10THD8oi1Z1F3ZUFLJHnkpPudLbSgiJqw=;
+Received: from tor.source.kernel.org ([172.105.4.254])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xiC7x-000000003h8-1RcZ
+ id 1xiC8I-000000003iX-0RvO
  for linux-f2fs-devel@lists.sourceforge.net;
- Mon, 28 Dec 2026 14:55:09 +0000
+ Mon, 28 Dec 2026 14:55:31 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0E2D6444AC
+ by tor.source.kernel.org (Postfix) with ESMTP id 8A8EA6132F
  for <linux-f2fs-devel@lists.sourceforge.net>;
- Mon, 28 Dec 2026 14:55:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 942061F00AEC;
- Mon, 28 Dec 2026 14:55:02 +0000 (UTC)
+ Mon, 28 Dec 2026 14:55:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E005E1F00936;
+ Mon, 28 Dec 2026 14:55:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798469703;
- bh=80sUAHsVmKzphMS+lMpvOcXwruk8A1hn9j3lPgXpfik=;
+ s=k20260515; t=1798469724;
+ bh=J95hVPSQWiyRJPTJ7+NZGQEegBLZpKQSgW3mUc7HtgE=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=UrH3e/AZicIDDqHrWqh/n9NKa/VBTRZLRuMVJ9zdCumt4lki6AqY6ycLYpt7cZ7sR
- 3/vu99H+3b0VpWyUFXzy5UPuLCFMFNCsAfpdaxGAIJUe8UmqZp3b+i3xnNcAW22g5N
- h75xJtblh5OMlosMuQH1tnPczKr1i64VHneLbo8a3q1Jcjc5XbUdqQbQh9fblTPWeR
- mMj1UdNxsVB1Uc0CMZVwgfrdTJwk4hZHmr+GUQV8yVPF/4BJRqFoWuGqrg41Aw3BKk
- A9UQUqU6RuOsfmWmd05zxYblauBcG+g0xOAI0t+gUKoz2lkQpB5VJ6g7dKP5mVw0Cd
- eUM1KVMgMVGcg==
-Date: Mon, 28 Dec 2026 22:54:42 +0800
+ b=cEzWhbzsvr7uLezXK+KGMHT6pcohE0RkpjbsSPiMWeGYrzH1nI7fGzSsmJCB5Lfzd
+ 6aoQ7ZRZ4zt4qIYe4FBGvmpDhj8yWCN+cq0r2QvI2qfPtvporH+rv2z49M3zOl0Wgb
+ zGlXrIBH5CgEi7NIqAWugaSQZcfUUg6PLcL+aTgv5rvFrjnrKoLkTN80OJTgBi9aDa
+ 58ftD+O9gKR5yaAlZZXlHgzFyc58t6DpTL2SDKu2GbcvAsZ66mZ1iuLj6eBAxl89Bp
+ 0MjOWamH1m3cq0vHppnL0HAwYgpLN1mrVyYmY/Ih7bV5UIyCopzarYTU+AV+WcnfiG
+ 4sB/+hCbdwRGA==
+Date: Mon, 28 Dec 2026 22:54:53 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261228-f_fsid-v4-6-91121a707594@kernel.org>
+Message-Id: <20261228-f_fsid-v4-17-91121a707594@kernel.org>
 References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 In-Reply-To: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 To: fstests@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2177; i=asj@kernel.org;
- h=from:subject:message-id; bh=fg0+uMb8i9Z3Jo0lEA0NKk/8oGe0hh8PziWpyH0O0GQ=;
- b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKkxTjwQY3/2vnrlVcdettW3mFzOe7jmzdiXbPBXHU
- +mmzk//dJSyMIhxMciKKbLM/Wgc/65nRqPV+Yk3YOawMoEMYeDiFICJTCtmZGgtmiE9hae2SX5q
- zcv1Irtb+B+f2Zs3j++WEd+H3e/5PTQYGWalX9oqNTOO2e2q2qcPVnOmbMudXFg9cVH07eXBW2Q
- UlnECAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3212; i=asj@kernel.org;
+ h=from:subject:message-id; bh=qFGLZU9CXWMzMBbTsBQDCAMaTBvWPxrPlpmlhjIG0f0=;
+ b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKqy+rDQveisZcLf+0x+L/xmL93M+FvpnVvOYx/csR
+ /1Vb9a0jlIWBjEuBlkxRZa5H43j3/XMaLQ6P/EGzBxWJpAhDFycAjCRR2mMDOvSbMv+niyLtVU/
+ Ole9ZFv6zRlb1ZKXJAVqS7WuTkxym8Hwv0Dr98xrz5cv2yL8xb+FLcVqjVhAnqCZ71ZzlpnHTl8
+ 8yg4A
 X-Developer-Key: i=asj@kernel.org; a=openpgp;
  fpr=9DF1335FEE8C98813ACF91D84993D59F932C2921
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xiC7x-000000003h8-1RcZ
-Subject: [f2fs-dev] [PATCH v4 06/19] fstests: add _require_unique_f_fsid()
- helper
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xiC8I-000000003iX-0RvO
+Subject: [f2fs-dev] [PATCH v4 17/19] fstests: generic/744: migrate to
+ _create_cloned_loop_devs()
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -112,61 +112,119 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a helper to check if the target filesystem supports unique f_fsid
-tracking across cloned or snapshot instances.
-
-Certain filesystems like XFS, Btrfs, and F2FS ensure unique f_fsid
-identifiers per filesystem instance. However, Ext4 derives its f_fsid
-directly from its superblock UUID, which leads to identical f_fsid
-values on cloned images until the UUID is manually modified by userspace.
-
-Introduce _require_unique_f_fsid() to allow test cases requiring strict
-f_fsid uniqueness to skip gracefully on unsupported filesystems.
+Switch generic/744 to use the common _create_cloned_loop_devs() helper
+to format, modify, and clone the underlying loop devices, avoiding
+open-coded clone setup and teardown logic.
 
 Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/rc | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ tests/generic/744 | 70 +++++++++++++++++++++----------------------------------
+ 1 file changed, 27 insertions(+), 43 deletions(-)
 
-diff --git a/common/rc b/common/rc
-index 31c4877fc141..066d20a0440c 100644
---- a/common/rc
-+++ b/common/rc
-@@ -6495,6 +6495,33 @@ _require_fanotify_ioerrors()
- 	_notrun "$FSTYP does not support fanotify ioerrors"
+diff --git a/tests/generic/744 b/tests/generic/744
+index 330d86ce826a..c522d6f46713 100755
+--- a/tests/generic/744
++++ b/tests/generic/744
+@@ -10,71 +10,55 @@
+ . ./common/preamble
+ _begin_fstest auto clone volume tempfsid
+ 
+-_cleanup()
+-{
+-	cd /
+-	rm -r -f $tmp.*
+-
+-	_unmount $mnt2 &> /dev/null
+-	_unmount $mnt1 &> /dev/null
+-	[ -b "$loop_dev2" ] && _destroy_loop_device $loop_dev2
+-	[ -b "$loop_dev1" ] && _destroy_loop_device $loop_dev1
+-	[ -n "$seq" ] && rm -rf $TEST_DIR/$seq
+-}
+-
+ . ./common/filter
+ . ./common/reflink
+ 
+-_require_clone_mount
+ _require_test
+ _require_block_device $TEST_DEV
+ _require_test_reflink
+ _require_cp_reflink
+ _require_loop
+ 
+-clone_filesystem()
++_cleanup()
+ {
+-	local dev1=$1
+-	local dev2=$2
+-
+-	_mkfs_dev $dev1
+-
+-	_mount $dev1 $mnt1
+-	$XFS_IO_PROG -fc 'pwrite -S 0x61 0 9000' $mnt1/foo >> $seqres.full
+-	_unmount $mnt1
++	cd /
++	rm -r -f $tmp.*
+ 
+-	# device dump of $dev1 to $dev2
+-	dd if=$dev1 of=$dev2 conv=fsync status=none || _fail "dd failed: $?"
++	_unmount $mnt2 &> /dev/null
++	_unmount $mnt1 &> /dev/null
++	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
  }
  
-+# Skip the test if the filesystem does not enforce unique f_fsids
-+# natively. Checking this dynamically requires recreating a clone
-+# layout, so we use a static lookup based on FSTYP.
-+#
-+# Across all filesystems, a UUID collision causes libblkid tools to return
-+# non-deterministic device mappings. It is ultimately the responsibility
-+# of the userspace utility or use-case to enforce uniqueness when a clone
-+# diverges. For details, see mailing list thread discussions:
-+#   Link: https://lore.kernel.org/linux-ext4/20260409131238.GC18443@macsyma-wired.lan/
-+_require_unique_f_fsid()
+-[ -n "$seq" ] && rm -rf $TEST_DIR/$seq
+-mkdir $TEST_DIR/$seq
++add_foo()
 +{
-+	case "$FSTYP" in
-+	ext*)
-+		# Ext4 derives f_fsid from the superblock UUID, meaning
-+		# clones share the same f_fsid until their UUIDs
-+		# diverge.
-+		_notrun "Target filesystem ($FSTYP) does not guarantee unique f_fsid on clones."
-+		;;
-+	*)
-+		# Conversely, XFS, Btrfs, and F2FS ensure f_fsid remains
-+		# unique per filesystem instance (often by deriving it
-+		# from the UUID and underlying block device.)
-+		;;
-+	esac
++	local orig_dev="$1"
++	local temp_mnt="$TEST_DIR/$seq/temp_mnt"
++
++	mkdir -p $temp_mnt
++	_mount $(_common_dev_mount_options) $(_clone_mount_options) $orig_dev $temp_mnt
++	$XFS_IO_PROG -fc 'pwrite -S 0x61 0 9000' $temp_mnt/foo >> $seqres.full
++	$XFS_IO_PROG -c 'fsync' $temp_mnt/foo
++	_unmount $temp_mnt
 +}
-+
-+
- # Computes a percentage of the available space in a filesystem and
- # returns that quantity in MB. The percentage must not contain a percent
- # sign ("%").
+ 
++rm -rf $TEST_DIR/$seq 2>/dev/null
++mkdir -p $TEST_DIR/$seq
++# Setup base loop device and its clone
++devs=()
++_create_cloned_loop_devs devs add_foo
+ mnt1=$TEST_DIR/$seq/mnt1
+ mnt2=$TEST_DIR/$seq/mnt2
+-mkdir -p $mnt1 $mnt2
+-
+-loop_file1="$TEST_DIR/$seq/image1"
+-truncate -s 300m "$loop_file1"
+-loop_dev1=$(_create_loop_device "$loop_file1")
+-
+-loop_file2="$TEST_DIR/$seq/image2"
+-truncate -s 300m "$loop_file2"
+-loop_dev2=$(_create_loop_device "$loop_file2")
+-
+-clone_filesystem ${loop_dev1} ${loop_dev2}
++mkdir -p $mnt1
++mkdir -p $mnt2
+ 
+ # Mounting original device
+-_mount $(_common_dev_mount_options) $(_clone_mount_options) $loop_dev1 $mnt1
++_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1
+ $XFS_IO_PROG -fc 'pwrite -S 0x61 0 9000' $mnt1/foo | _filter_xfs_io
+-
+ # Mounting cloned device
+-_mount $(_common_dev_mount_options) $(_clone_mount_options) $loop_dev2 $mnt2 \
++_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 \
+ 					|| _fail "mount of cloned device failed"
+ 
+ # cp reflink across two different filesystems must fail
+ _cp_reflink $mnt1/foo $mnt2/bar 2>&1 | _filter_test_dir
+ 
+-# success, all done
+-status=0
+-exit
++_exit 0
 
 -- 
 2.43.0
