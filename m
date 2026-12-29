@@ -1,90 +1,84 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DD2606A31F
-	for <linux-f2fs-devel@archiver.kernel.org>; Tue, 29 Dec 2026 09:27:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B94606A31F
+	for <linux-f2fs-devel@archiver.kernel.org>; Tue, 29 Dec 2026 12:27:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Jb6miuKD;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=lO3qS5T8;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=faLRj3Or;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRQVIPSv
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Zk/LK+U8;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=T+66CSB6;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=CZ1U6kx6;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJVPwt5V
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:In-Reply-To:MIME-Version:References:
-	Message-ID:To:Date:Sender:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe:List-Id:Subject:MIME-Version:Message-ID:Date:To:Sender:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=weKHUZ1LScxF6Bc8U/xIeo2pBSTJx+cLBg2miOVp1Uw=; b=Jb6miuKDU4+pk2DsSN47Iiw9U0
-	i0fKVRLTlO8wq0q7y80QJvZ0QT1enZJ94dZQaDvZ4eVaZfW0jjwoWKvS19EGT1qrSiT5qi0jfMytu
-	pkmlKBMQJiuaGYjLpaIkLYvd4yjyDr+PApRa/6Mq68COpWo9D5nW3vNunBvcnW1RmGn4=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=+fgoW6gzRx+basz8VubPtMi/GuhwVOeRlbbueXA5KEI=; b=Zk/LK+U8HLawrJ4C3Y4T3KyCnK
+	XRgcL2IVZZNwhpN8xX9hW4Vr+4ox1Cuz+FdOQyoKv5shK9T828YujN6FErD6WfEzlenktPlR0wH2/
+	/C2P4DPC0KKQybZI/PRP/ZOuHVll2TPfXRJEbwdDACkMd4ZBjQpRQdc1pq8LGo5ebqAI=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xiTUh-0000000034t-37Q5;
-	Tue, 29 Dec 2026 09:27:47 +0000
+	id 1xiWIm-000000001iS-1YeV;
+	Tue, 29 Dec 2026 12:27:40 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <zlang@kernel.org>) id 1xiTUc-0000000034k-2UIX
+ (envelope-from <chao@kernel.org>) id 1xiWIk-000000001iM-2py8
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 29 Dec 2026 09:27:42 +0000
+ Tue, 29 Dec 2026 12:27:38 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=In-Reply-To:Content-Type:MIME-Version:References:
- Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-ID:
+ Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=v28WsYkesqA03Qb6U1r96Ihkyb9TgOpVHe+MN2/Vc7c=; b=lO3qS5T8GndTACF3+96KpiMroK
- 9w84c9h3obiL7ryz1ccottrQTahaZ+u4Mq4zpFKPNfLKks0b74DGNaXCHBW9fYK01HPbx8o1DTos2
- QeUpeYXS8/GV7wc9L382/CPVuZYYk9BhtNZevDXCrM/Qh9/a3EZ5f0Fz2A2QVBd1P9Fk=;
+ bh=vVKClbOXjW+5Tw//TcVTdCrwubmQukTYmklpr+wX96s=; b=T+66CSB6exUV2m9F7ozZN+z3bE
+ 4rPBuABDYi6oiSF7G9EdcR946J1Pvf+9Z1wevE87HV7kMzY9jReuZJpzJ8DB/WJ9vLCorRQVJZrU2
+ 4446Gj5TeHkoTLtmm+GFZsGhL+StPEWt6Lw4iIeJEH6NFW3/RRwdDmkBcWFSdsUKzHzU=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To
- :From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From
+ :Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+ References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=v28WsYkesqA03Qb6U1r96Ihkyb9TgOpVHe+MN2/Vc7c=; b=faLRj3OrVFQOQr1wqQYkhF/kq+
- 8ayR5lg635QKnfHIlc7Gma0QCTOb5n/HcYKXZcDhX0iqTfZsYe+m4Pu76SrRMBR8f1CgmEKAkUho8
- 4dM+Y9pD1MyaUPSnt6ffux3Ep/7ypJOFDvipClKm9gD35fI2AU0gv959jM5BZiNNwjks=;
+ bh=vVKClbOXjW+5Tw//TcVTdCrwubmQukTYmklpr+wX96s=; b=CZ1U6kx6R7Pesgv1SbWVBrWXAa
+ ZJs/cqGtskQmhGxAe/xkE7UVw0JMC8EfAztp1jnlsk4+lDtk1NmyuVO4PnBkyoAPIELfiECapwz8f
+ pZtQKWpFQZLksv95DnsRVI2Lf++HZwSmW3N8S5qQDDoZ6uDjQgiz7z85zRQO/nm39yhA=;
 Received: from tor.source.kernel.org ([172.105.4.254])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xiTUa-000000004hE-3qGn
+ id 1xiWIi-000000000tf-3bUL
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 29 Dec 2026 09:27:42 +0000
+ Tue, 29 Dec 2026 12:27:38 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 440E26023E
- for <linux-f2fs-devel@lists.sourceforge.net>;
- Tue, 29 Dec 2026 09:27:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FCBF1F000D9;
- Tue, 29 Dec 2026 09:27:32 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 6F6D560A81;
+ Tue, 29 Dec 2026 12:27:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 257121F000DB;
+ Tue, 29 Dec 2026 12:27:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798536455;
- bh=v28WsYkesqA03Qb6U1r96Ihkyb9TgOpVHe+MN2/Vc7c=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=WRQVIPSv7zVam06HEnSlS9CznqLH9obz56bZyBnzB+jgUPP0DnKqVDiJFRNSBkLNk
- ulGXEhQeVCh0J1pTrywXLdPpnB74YLD3AOc1DNZDbjN1DaMvm/qGKvQj1Q65wY/YXu
- NCypFbtHbez3vsJxbbb47W5xRUqAeYG1GUCQz3PXvBvMdeX5W9kVJJlgcKnh9xA1aZ
- aRu3RrYjFxZVeCMQEaKq/w3urQ5+PqdAeKmeC4MwsMdCzpNPNPUbzIrz9hCnCpax1M
- Gb2DOF7E98GgoFwuz/W6q9zXpHHia3DhDBnCaYOvJBsXKBrHkIqt0wh1tMx8Nj/B9R
- ZZX4HI4eJjxBQ==
-Date: Tue, 29 Dec 2026 17:27:29 +0800
-To: Anand Jain <asj@kernel.org>
-Message-ID: <azN84llDlPwapbhz@zlang-mailbox>
-Mail-Followup-To: Anand Jain <asj@kernel.org>, fstests@vger.kernel.org, 
- linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
- linux-f2fs-devel@lists.sourceforge.net, linux-xfs@vger.kernel.org
-References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
- <20261228-f_fsid-v4-5-91121a707594@kernel.org>
+ s=k20260515; t=1798547249;
+ bh=vVKClbOXjW+5Tw//TcVTdCrwubmQukTYmklpr+wX96s=;
+ h=From:To:Cc:Subject:Date;
+ b=EJVPwt5VF8H2KqtNU+tKxpwaRrve9LXLAOAcBI+VjbUiraKte7fk7JDB8V1DKIIbc
+ luoM/QrDATQUNPpkg61z8SfHf6CY1Ztpw1PvxsWw/lMwdF6ORHRR85sc/wSYi3rWNW
+ OXrbUkmkCYAcB/Y8MtXD076Mhf8STPs567MxhYBOqlNTqCswbfyhLCua56z9BwnBEt
+ pLto2ZMrJ0jPoiTZF6BNHizBx/bzDWZKUkRsnRQ3/QjcMFjs7WfmyW2xT5Psfw5gDc
+ ox5yJl4tmmJ1U0XU3PTU7IQYrnMDvqWNkxbzZx+ehzgBFeizVov5b8L8r9CJASyLXx
+ Trk3pNkXs5/1w==
+To: jaegeuk@kernel.org
+Date: Tue, 29 Dec 2026 12:27:06 +0000
+Message-ID: <20261229122705.1615894-2-chao@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261228-f_fsid-v4-5-91121a707594@kernel.org>
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xiTUa-000000004hE-3qGn
-Subject: Re: [f2fs-dev] [PATCH v4 05/19] fstests: add _require_fanotify_fid
+X-Headers-End: 1xiWIi-000000000tf-3bUL
+Subject: [f2fs-dev] [PATCH v2] f2fs: fix to drop stale dentries when dirsync
+ checkpoint fails
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -94,189 +88,157 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-From: Zorro Lang via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
-Reply-To: Zorro Lang <zlang@kernel.org>
-Cc: linux-xfs@vger.kernel.org, linux-ext4@vger.kernel.org,
- linux-btrfs@vger.kernel.org, fstests@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net
+From: Chao Yu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
+Reply-To: Chao Yu <chao@kernel.org>
+Cc: Hengyu Liang <hengyul@cs.unc.edu>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 28, 2026 at 10:54:41PM +0800, Anand Jain wrote:
-> fanotify fid support may not be compiled into the kernel or older
-> kernel (<5.1). Add _require_fanotify_fid to skip tests when fanotify
-> fid is disabled / unsupported.
-> 
-> Signed-off-by: Anand Jain <asj@kernel.org>
-> ---
+From: Chao Yu <chao@kernel.org>
 
-This version is good to me,
-Reviewed-by: Zorro Lang <zlang@kernel.org>
+Since commit dafb84f092a6 ("f2fs: fix to propagate error from
+f2fs_sync_fs()"), link, unlink, rmdir and rename on a dirsync directory
+return the checkpoint error after the directory has been changed. The VFS
+takes an error to mean that nothing happened, and skips d_delete(),
+d_move(), d_exchange(), S_DEAD, shrink_dcache_parent(), dont_mount(),
+detach_mounts() and clearing I_LINKABLE, so the VFS state no longer
+matches the directory: e.g. a failed rename() leaves new_dentry pointing
+to the overwritten inode whose link count has already been dropped, a
+removed directory can still get new entries via its cwd/fd, and linking
+an O_TMPFILE leaves I_LINKABLE set so a later-unlinked inode can be
+re-linked.
 
->  common/rc     | 16 ++++++++++++++++
->  src/Makefile  |  1 +
->  src/feature.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
->  3 files changed, 60 insertions(+), 3 deletions(-)
-> 
-> diff --git a/common/rc b/common/rc
-> index 83a371fd7f48..31c4877fc141 100644
-> --- a/common/rc
-> +++ b/common/rc
-> @@ -6453,6 +6453,22 @@ _require_max_file_range_blocks()
->  	esac
->  }
->  
-> +# this test requires that the kernel supports fanotify FID
-> +_require_fanotify_fid()
-> +{
-> +	$here/src/feature -F
-> +	case $? in
-> +	0)
-> +		;;
-> +	1)
-> +		_notrun "fanotify FID not supported"
-> +		;;
-> +	*)
-> +		_fail "unexpected error testing for fanotify FID support"
-> +		;;
-> +	esac
-> +}
-> +
->  _require_fanotify_ioerrors()
->  {
->  	local x
-> diff --git a/src/Makefile b/src/Makefile
-> index a1fc38d88b8a..a6cfafd57878 100644
-> --- a/src/Makefile
-> +++ b/src/Makefile
-> @@ -108,6 +108,7 @@ endif
->  
->  ifeq ($(HAVE_FANOTIFY_FID),yes)
->       LINUX_TARGETS += fs-monitor
-> +     LCFLAGS += -DHAVE_FANOTIFY_FID
->  endif
->  
->  ifeq ($(HAVE_LIBBTRFSUTIL), true)
-> diff --git a/src/feature.c b/src/feature.c
-> index 7df36acf4caf..c3864ea4fbf3 100644
-> --- a/src/feature.c
-> +++ b/src/feature.c
-> @@ -19,6 +19,7 @@
->   *
->   * Test for machine features
->   *   -A  test whether AIO syscalls are available
-> + *   -F  test whether fanotify FID syscalls are available
->   *   -r  test whether mount_setattr syscall is supported
->   *   -R  test whether IO_URING syscalls are available
->   *   -o  report a number of online cpus
-> @@ -46,6 +47,10 @@
->  #include <liburing.h>
->  #endif
->  
-> +#ifdef HAVE_FANOTIFY_FID
-> +#include <sys/fanotify.h>
-> +#endif
-> +
->  #include "vfs/missing.h"
->  
->  #ifndef USRQUOTA
-> @@ -68,7 +73,7 @@ usage(void)
->  	fprintf(stderr, "Usage: feature [-v] -<q|u|g|p|U|G|P> <filesystem>\n");
->  	fprintf(stderr, "       feature [-v] -c <file>\n");
->  	fprintf(stderr, "       feature [-v] -t <file>\n");
-> -	fprintf(stderr, "       feature -A | -r | -R | -o | -s | -w\n");
-> +	fprintf(stderr, "       feature -A | -F | -r | -R | -o | -s | -w\n");
->  	exit(1);
->  }
->  
-> @@ -224,6 +229,34 @@ check_aio_support(void)
->  #endif
->  }
->  
-> +static int
-> +check_fanotify_fid_support(void)
-> +{
-> +#ifdef HAVE_FANOTIFY_FID
-> +	int fd;
-> +
-> +	fd = fanotify_init(FAN_CLASS_NOTIF | FAN_REPORT_FID, O_RDONLY);
-> +	if (fd >= 0) {
-> +		close(fd);
-> +		return 0;
-> +	}
-> +
-> +	/*
-> +	 * Catch CONFIG_FANOTIFY=n and older kernel < 5.1 where FAN_REPORT_FID
-> +	 * is not supported.
-> +	 */
-> +	if (errno == ENOSYS || errno == EINVAL)
-> +		return 1;
-> +
-> +	fprintf(stderr, "unexpected error from fanotify_init(): %s\n",
-> +		strerror(errno));
-> +	return 2;
-> +#else
-> +	/* fanotify FID support was unavailable at build time */
-> +	return 1;
-> +#endif
-> +}
-> +
->  static int
->  check_uring_support(void)
->  {
-> @@ -279,6 +312,7 @@ main(int argc, char **argv)
->  {
->  	int	c;
->  	int	Aflag = 0;
-> +	int	Fflag = 0;
->  	int	cflag = 0;
->  	int	tflag = 0;
->  	int	gflag = 0;
-> @@ -295,11 +329,14 @@ main(int argc, char **argv)
->  	int	oflag = 0;
->  	char	*fs = NULL;
->  
-> -	while ((c = getopt(argc, argv, "ActgGopPqrRsuUvw")) != EOF) {
-> +	while ((c = getopt(argc, argv, "AFctgGopPqrRsuUvw")) != EOF) {
->  		switch (c) {
->  		case 'A':
->  			Aflag++;
->  			break;
-> +		case 'F':
-> +			Fflag++;
-> +			break;
->  		case 'c':
->  			cflag++;
->  			break;
-> @@ -355,7 +392,7 @@ main(int argc, char **argv)
->  		if (optind != argc-1)	/* need a device */
->  			usage();
->  		fs = argv[argc-1];
-> -	} else if (Aflag || rflag || Rflag || wflag || sflag || oflag) {
-> +	} else if (Aflag || Fflag || rflag || Rflag || wflag || sflag || oflag) {
->  		if (optind != argc)
->  			usage();
->  	} else
-> @@ -383,6 +420,9 @@ main(int argc, char **argv)
->  	if (Aflag)
->  		return(check_aio_support());
->  
-> +	if (Fflag)
-> +		return(check_fanotify_fid_support());
-> +
->  	if (rflag)
->  		return(check_mount_setattr_support());
->  
-> 
-> -- 
-> 2.43.0
-> 
+Keep returning the error, since the caller asked for a durable change and
+it is not, but update the VFS state to match the completed directory
+change while the VFS still holds the directory and child locks:
+
+- For f2fs_link(), clear I_LINKABLE on the linked inode if set, matching
+  vfs_link().
+- For removed or overwritten entries (unlink, rmdir, and overwritten
+  new_dentry in f2fs_rename()), mark a removed directory S_DEAD, call
+  dont_mount(), and invalidate the dentry with d_invalidate() so cached
+  negative children are shrunk and mounts in other mount namespaces are
+  lazily detached without clearing dentry->d_inode before VFS unlocks it.
+- For f2fs_rename() and f2fs_cross_rename(), call d_move() and
+  d_exchange() so moved directories update d_parent and preserve any
+  submounts, avoiding stale cross-parent aliases (-ESTALE in
+  __d_unalias() and broken lock_two_directories() ancestor checks).
+
+The create family doesn't need this: the dentry has been instantiated
+already, and the VFS doesn't undo that on error.
+
+Fixes: dafb84f092a6 ("f2fs: fix to propagate error from f2fs_sync_fs()")
+Cc: stable@vger.kernel.org
+Reported-by: Hengyu Liang <hengyul@cs.unc.edu>
+Closes: https://lore.kernel.org/linux-f2fs-devel/20261030091524.292463-1-hengyul@cs.unc.edu
+Signed-off-by: Chao Yu <chao@kernel.org>
+---
+v2:
+- Use d_move() / d_exchange() instead of d_drop() for moved dentries in
+  f2fs_rename() and f2fs_cross_rename() to keep d_parent in sync and
+  preserve submounts.
+- Use dont_mount() and d_invalidate() instead of d_drop() for removed or
+  overwritten dentries to shrink cached children and detach mounts in
+  other mount namespaces.
+- Clear I_LINKABLE in f2fs_link() when f2fs_sync_fs() fails.
+ fs/f2fs/namei.c | 42 ++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 38 insertions(+), 4 deletions(-)
+
+diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
+index 1c0911fffc77..4a8170c7572b 100644
+--- a/fs/f2fs/namei.c
++++ b/fs/f2fs/namei.c
+@@ -461,8 +461,14 @@ static int f2fs_link(struct dentry *old_dentry, struct inode *dir,
+ 
+ 	if (IS_DIRSYNC(dir)) {
+ 		err = f2fs_sync_fs(sbi->sb, 1);
+-		if (err)
++		if (err) {
++			if (inode_state_read_once(inode) & I_LINKABLE) {
++				spin_lock(&inode->i_lock);
++				inode_state_clear(inode, I_LINKABLE);
++				spin_unlock(&inode->i_lock);
++			}
+ 			return err;
++		}
+ 	}
+ 	return 0;
+ out:
+@@ -624,6 +630,26 @@ static int __do_unlink(struct inode *dir, struct inode *inode,
+ 	return err;
+ }
+ 
++/*
++ * The directory entry has been removed and only the dirsync checkpoint failed.
++ * The VFS takes the error to mean that nothing happened and skips S_DEAD,
++ * shrink_dcache_parent(), dont_mount(), detach_mounts() and d_delete(), so
++ * mark a removed directory S_DEAD and invalidate the dentry here.
++ */
++static void f2fs_drop_removed_dentry(struct dentry *dentry)
++{
++	struct inode *inode = d_inode(dentry);
++
++	if (!inode)
++		return;
++
++	/* don't allow new entries in a removed directory, as VFS does */
++	if (S_ISDIR(inode->i_mode))
++		inode->i_flags |= S_DEAD;
++	dont_mount(dentry);
++	d_invalidate(dentry);
++}
++
+ static int f2fs_unlink(struct inode *dir, struct dentry *dentry)
+ {
+ 	int err;
+@@ -642,8 +668,11 @@ static int f2fs_unlink(struct inode *dir, struct dentry *dentry)
+ 	if (IS_ENABLED(CONFIG_UNICODE) && IS_CASEFOLDED(dir))
+ 		d_invalidate(dentry);
+ 
+-	if (IS_DIRSYNC(dir))
++	if (IS_DIRSYNC(dir)) {
+ 		err = f2fs_sync_fs(F2FS_I_SB(dir)->sb, 1);
++		if (err)
++			f2fs_drop_removed_dentry(dentry);
++	}
+ out:
+ 	trace_f2fs_unlink_exit(d_inode(dentry), err);
+ 	return err;
+@@ -1154,8 +1183,11 @@ static int f2fs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 
+ 	if (IS_DIRSYNC(old_dir) || IS_DIRSYNC(new_dir)) {
+ 		err = f2fs_sync_fs(sbi->sb, 1);
+-		if (err)
++		if (err) {
++			f2fs_drop_removed_dentry(new_dentry);
++			d_move(old_dentry, new_dentry);
+ 			return err;
++		}
+ 	}
+ 
+ 	f2fs_update_time(sbi, REQ_TIME);
+@@ -1326,8 +1358,10 @@ static int f2fs_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
+ 
+ 	if (IS_DIRSYNC(old_dir) || IS_DIRSYNC(new_dir)) {
+ 		err = f2fs_sync_fs(sbi->sb, 1);
+-		if (err)
++		if (err) {
++			d_exchange(old_dentry, new_dentry);
+ 			return err;
++		}
+ 	}
+ 
+ 	f2fs_update_time(sbi, REQ_TIME);
+-- 
+2.49.0
+
 
 
 _______________________________________________
