@@ -1,137 +1,120 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8CB7606A683
-	for <linux-f2fs-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:45:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BAD606A31F
+	for <linux-f2fs-devel@archiver.kernel.org>; Tue, 29 Dec 2026 21:50:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=maJuWizz;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=jTx0HfKX;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=WWZs+c38;
-	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IE1TFjDi
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=KuTcAJTq;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=HlqF5OP2;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=QJy+ljpO;
+	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WZPgiLq3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:To:Message-ID:Date:From:In-Reply-To:References:MIME-Version:Sender:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=qiFed+i2v4W4BlUeJPFh+44nEUm/dnp3yEh6Zv9g/uE=; b=maJuWizzp0MyyueZ2U7QbWa6B0
-	EdsUd1HjkZLwELKIl5Ffvxc4KjVkl0HQ7d/Cnk2LmxVG3dEZxaeG4QIbuadkWbjWYpNIkSyaV9Vt/
-	b5HUeWkjREH8gC6HGSyzLTKInKWVDW3u8X1WTQHbia5pLs7r6KqTlUcTUDUeBh1scZUc=;
+	Subject:MIME-Version:Message-ID:Date:To:From:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Unsubscribe-Post:List-Owner;
+	bh=843lf5/7z62J46KZhQObhh4yLUY+NrSZB/BgL9Glaog=; b=KuTcAJTqwdBQUanLpltBu6lE5j
+	CowQRf4nzbzFlday+ncEqMRf2baHSIatuMq0/YTqzktKB9U30SFZUpZ5N/Xc5Tm+U96sdBaoVVdII
+	ZQR2ryvtrPTwpth9uShBDFuU2pTv9Bgh1w1YpG1St9V+rNzt48CTlIvMwfkgAdrtV9Ps=;
 Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
 	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xie4c-000000004IC-2ifh;
-	Tue, 29 Dec 2026 20:45:34 +0000
+	id 1xif5X-000000005g0-1aaa;
+	Tue, 29 Dec 2026 21:50:35 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <daeho43@gmail.com>) id 1xie4L-000000004Hw-2BoU
+ (envelope-from <dennylin0707@gmail.com>) id 1xif5I-000000005fm-0Jz6
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 29 Dec 2026 20:45:17 +0000
+ Tue, 29 Dec 2026 21:50:20 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:Content-Type:Cc:To:
- Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version:Sender:
- Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
- :Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-ID:
+ Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=TkfADJqKnx6PhgCLPJVlgk55SLw5/j10cZZefeLVKHA=; b=jTx0HfKXC7OiP6pThFyMjGvpoL
- UhyXEyOWq348vX+iKTZUCtJG4rDPNZqwEHg/zNPiDbcIssDJ42PN3+MxkiVYkX98sdCHonbFWkWEf
- Gs0/00boLn7n6n5xqixhWnwRlpgG6h5OTmaJk3hVgxmnuLE/EWQj/+3AEh4Ag4EkKAl8=;
+ bh=CK3n2vZbs8oxOgvUnCh6yOMXatTVcCod7RX7q7A/wYA=; b=HlqF5OP2t7mYHF85rm5eIn7pia
+ CWyEzR0zD6E7qcm8lFIJXMP7sjBDKbqzmQoT26dsS1dw0otb2CuDvXgyLyq4gd1om7b1Q9X8vnwOo
+ p8GoOjFj6PnrLteMIkFR9+tre23hbbo/Sczzx7Msf+Dkk9qt3j+u7MYcl+yzVlXxgvTU=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From
- :In-Reply-To:References:MIME-Version:Sender:Reply-To:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From
+ :Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+ References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=TkfADJqKnx6PhgCLPJVlgk55SLw5/j10cZZefeLVKHA=; b=WWZs+c38rXNyLC+/Xn3cAGG612
- t+CR1nRIVNJGPJTvNqGy/DkGb1m3WGaM7TXi7d/TUMpcYr7+VKuc8ZgrZYWQ9RY3PWiTwu5S3maqE
- mYhJNw1RhlpSnk7ShF23M9X7mJFCdqEE/pVCN3QFIIhKFOfXKHi0sjpv9Kiw2pqyZyTc=;
-Received: from mail-lf1-f42.google.com ([209.85.167.42])
+ bh=CK3n2vZbs8oxOgvUnCh6yOMXatTVcCod7RX7q7A/wYA=; b=QJy+ljpOtqCIlxYiREzgZmGa9x
+ ayQhCpbZ/3zQNC8KCinIOu38X6dUmSzkMTjJ9Cd9RQS9wZV7l+51acJvGLhthltlBr8OkzeOug7xq
+ loAdMwOXJVJ9VMSin20F7TO8pozkh703V6hGpV0kV9zWsCL5rE27t3QpA3bDbrKnRdBw=;
+Received: from mail-pj2-f10.google.com ([74.125.227.138])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xie4K-000000004as-3dt2
+ id 1xif5H-0000000069l-29x2
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 29 Dec 2026 20:45:17 +0000
-Received: by mail-lf1-f42.google.com with SMTP id
- 2adb3069b0e04-5c5aa85545eso4436072e87.3
+ Tue, 29 Dec 2026 21:50:20 +0000
+Received: by mail-pj2-f10.google.com with SMTP id
+ d9443c01a7336-2f72a58aebaso2343945ad.0
  for <linux-f2fs-devel@lists.sourceforge.net>;
- Tue, 29 Dec 2026 12:45:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798577110; cv=none;
- d=google.com; s=arc-20260327;
- b=CHE36ujPn2rhHky3J3ICYuwzlNsVprPLdyNFfNVVy3L6jNnKJ9foFH5jitsio3o1mY
- fI9HJszMHsyGkRIz2ZRX3UOgz0be1uIAGAoTBofjU+o0kpG3jJ2e5vjmu/zufJKadDUI
- OvUBxH17W7jhBIpa3g4vI4lXScEeH46Co9Etqx6SJ+LW+p0C3WfavxVtwTYFXyVm38Xn
- hPZykWESNYeI1cprW7ZkC1qmpmm+hFOIjDphyRDbdsWLl8P1E5yCG3Uk0YDGqUHvlrsV
- vRbGAfW4s7joOnH3Mdt/FkADBUqi/fN0ePcCogacRTOQwCN0JAbKzTc6KHDRuTtq8KPY
- 3JSQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=TkfADJqKnx6PhgCLPJVlgk55SLw5/j10cZZefeLVKHA=;
- fh=qbeDYe39zIeqJyIUiQImvgE3NahBQJiPvUCcj8eTaHs=;
- b=D5z/BVc2l/anUKFlDp2hpTR5ADqawmYunAR03qr/5O1vdxqOKANm7Z3a4HQ3VQeRlk
- 4prek5xsi7KJOaDAKFmkrt9CZt85Tc6rZvu/SXL2cd7ZO3jDM2hqYaP25JsI/JT2o5Tp
- cfKeau4m4oQ9Y8Mox/wj9Pq9NklHH1WXodNxVunyEYdQYPKxZclLO8W3SrtBeq5QJcwK
- n/yfxKy829MzccsGz5xAmh5HjwYaJVI9P6EehZ8XsljNBvhGSsgu/j5W+kYfx8SmmHp2
- hF+41BL0d68kmfbl9c4yiYA3e0MmYDrGmT1xEK8crqQdfSQqf8IT6UvdxoX1rUN+O2fM
- amXw==; darn=lists.sourceforge.net
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ Tue, 29 Dec 2026 13:50:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798577110; x=1799181910; darn=lists.sourceforge.net;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=TkfADJqKnx6PhgCLPJVlgk55SLw5/j10cZZefeLVKHA=;
- b=IE1TFjDiB+yZgZv8KqcLFlPqUzJk4x864nr++j2Xf0OubfonVcvxRiCBkLrmwXsQ63
- Pek9CdM3Y7lTVQYBAvPGhmHt2YvweW3RjZtF+DOTjKQIvd9M86fgsJC9TAFX+cUjj/g3
- sG7NRimniG+9P1srRlZlUjY9HqFebqh3a58i6W1K8ZF9liEV0PE0WJvp1D/ctWiNDv3Z
- 8ZORMXAYczF0RQna9OjA80Ih6jgfqH/F/wu3XbiyyZ/WDZaNhid/8lhB0jeSvElleZwu
- gwxqPH8xi72JTpoqabt/KtXGad2JXMxt9Q7jCywUler9cFzJDYt/Yn0qZBd/kWPPoToT
- ACmQ==
+ d=gmail.com; s=20260707; t=1798581014; x=1799185814; darn=lists.sourceforge.net;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=CK3n2vZbs8oxOgvUnCh6yOMXatTVcCod7RX7q7A/wYA=;
+ b=WZPgiLq3UFNpfpyV8e+BhoFAhzNJQhgmGMCyWy8SqSxRhVCFgT3pSPcjXIr5y2OqKt
+ uY40WgGEIbPmgdidwj4z5LLs/W6/GzI5cDHQjdwTMFHICHtX2jmBBVhe7GF3ujDnC1JX
+ 8NtMH8v7lcfgUa+gB5cWK8aDl5xvki0hswrv8UMeGCjFQEGftlkMJANnfHR7BBtVJTz5
+ ImGUorcBathtDSEwH9rGMPACbGAzCVhZsaMqiupedUgbGVoT/h7M8hJVMhdcIr0DPFWL
+ 81ia8hcp/Y5+LN+yE80WnsjY2n6yEniVF4Fur5gpKSu9TtdBJSgIBIKn0A88LI6ZMWwK
+ U4yg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798577110; x=1799181910;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=TkfADJqKnx6PhgCLPJVlgk55SLw5/j10cZZefeLVKHA=;
- b=YGvuoJWWc2MtuaH1MUhIO0DDfj0FsLQZ4FAolsuaNSGyfxk1213tz6VjFrzi+fyKe0
- DXmgjTb2foOcTlz4KUddCUPlIqCYehxDyHoBlLipatEDOUxjU3//KUOM7GTKds5fJZmx
- Kt7TKqrOzq9qPfvTg3Q+TVZu/5I2aiDSvq0y7GHU71WFwn0uJGPTtb2Wf1JqDfY8Gte6
- YmlxutLO+dBV8GJgwMvdTZhOToUaiW36lFii+ycoKy3iZmjWhyaUy1vClI4yGLCIcl8P
- 5KrjPIBN7i6hH3t4P/l1DOyan5XHn9kuZyYjhJtM5S9wkiahp7CL0Rfe2XFtHW42r8D+
- 5G4A==
+ d=1e100.net; s=20260707; t=1798581014; x=1799185814;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=CK3n2vZbs8oxOgvUnCh6yOMXatTVcCod7RX7q7A/wYA=;
+ b=di8WOFEsvMQjSdZjOUiEIh4RZJ7FmBKW+5MnQ8NGSDI/CEcr5bpEjKsyNScLIz3q7c
+ 5ubI9k8zsqVN35TWSmsHCb4H5V3UZ1ReLJ+2CPuObOKIzqlnkZk+Os6t3JDfZxfuRngJ
+ 87sRhIqvOvLGyhKq2wBXUh2ccCLNmD8HVBV+HfPNmITWffYPkLEHwTqzTmv4qsaTTfHq
+ C/HU1xBhDW+r3AkLFwlI26Cizxeq9tSRsXYQ/kbNsBdMofuA3Gj6zxAsQthwkjt9Jywv
+ RkjagDKVuDZjSvgtko/F9caFXngEIsc0b3bUAX76EFqOQswS/phlgsP4me1Tbz4Z9KLU
+ gYZQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErE5iSNaASEhSehrQuTnTqveWXptK67sjh8AjFxJdEhMTOEAmzzvn92wsXhCPkyAMaeUTMrM7lM3RWWa/kAzrNUV@lists.sourceforge.net
-X-Gm-Message-State: AB4q+uFDHP889q3MqFdVtj/C3s3WAk3PbwAfzWsD1TdvjH4U+fB7NAFB
- u2NWJ6oF8JnqrN8Np/JkInUZJ2nQVzx7Npo4VSKQ+K2AJvF4XyPN6MOEeFW/PS1kVhGb5Xp8+Qs
- mNpDzTbkmRrTzb+djPtpZY9X6YdowzI4=
-X-Gm-Gg: AZFdTZddTlmReNK8R00dTPE/0WvEGCXS9x7nxsHwi+ahUFD+yKFd0DwVxkISwW8hWeb
- fPzxdQNjfV4t0BK7AM7DR6RMyav17++aZvqhkqJoPL1nB7IMJ/54LMWiSsRGGNQGnAvxTemNCWC
- JN0vTj1Xt62rmNHaE0fRJ2egmEfJwN6Tbq7Y19ASHuTR+sCP+tE550IvF/Mb8WMZs9d+T9u0kbi
- hqJHi/Au3FD76bvWg8aPiMGDiiMZ2HUvJmXNw+O6XYrz2VwvJ/1JK/Mtjx/hKXyhOIZX+7aJVCY
- rNWkcNvodWZUrLihbYK4tuNM+wUQkjkfTurFmspbfT8k458xs1nThbxdTqb+aF6t1Y6+oFYCdHC
- QCtSPHZl9qmTyuroCyazedoClBBgK4MqlJfKG70b8h/Fj/bpWMx6tYd1UI16X9DaL5fZIpCQ1ce
- kRJejxobenbKm3sITm21WOC8h4gHlRN6UoJroKeE5/Oc28Czo=
-X-Received: by 2002:a05:6512:3b8e:b0:5c5:d202:c2ec with SMTP id
- 2adb3069b0e04-5c5d202c54emr3507393e87.9.1798577109822; Tue, 29 Dec 2026
- 12:45:09 -0800 (PST)
+ AL+hErGU01dhgMkpONagvdT6GSJAkAIbtSu5UREeb24nl58AXrRUyjd216GPRQQpn+fTCD6GJqT0q7yekJity6sZhTtg@lists.sourceforge.net
+X-Gm-Message-State: AB4q+uErXPXTL5u/MLbU2Ov57kVXrkkt7x7PMpvGxOjnW3ISO9j6drdn
+ t4TEFQRqBoqw4FxmeIryRoRko0a6Gkw+v9EPZPuTZk2/fJHCOK1Mez6z
+X-Gm-Gg: AZFdTZcYOG8uJpf6ILrRqmN2OjcVmGpVLGdx+dSpXvcp3AHwKEfvCgKUte2p/RdD3XA
+ YEB9ktsDXZJCdvUKqUmsPSqIdNOB42z39K0P1WBbpI4f+fCjV8PE5rWm5RnDJaCgStbHWihjsRR
+ d89ZDJmuvbn88jEyPjLMakqduHzgSi74NqfD4AW8u/XXxtdkdDNujl/tHkNARmhMqqCfxIwNbnw
+ rL0QTt/kfLNppGdhqlGlAkyNLOoS2O+5VJqpB3FSjmLcoqyNJwBd0GwbXkv+jZeLHe7xMuGyhXx
+ 58mp8gdpsnmgDlxVYN/jhw2Xf1B0e1PpI84ePqEiRydEbCaSYG40xQqxvJYxbfW9G9iYn29Z8AX
+ pm3cNNqdM37MctBqDbWvhGb0yJYEP35qDRLKrr+sN/dsco2A4IcfaDITjCkt5N8d7I3uiMTUiNg
+ RkhGDV/LqH61i3uilyYOOPyvjKp9JGL+70roQ6flqTDAkLBnywcNerNmULY6MDNpMP+uZ2MJ04/
+ /DxCzDtDL9wxu6wQP53WKsBJhtkiy2MPKwx20AB7c/wEGZt52ciY6WjjD24D7YlLkrfIVyHNPk3
+ Gzs1H1eEKqaaGwmKGciDmy1H0V2gsJsdx+/MF9tQxGbgZ7hOsMnQnA+Qc32KqAd/MNXhZeP7X9s
+ cTREC+KIMUoKLo6ltaZhlBxGp3/5byLSKWx1+OtS8zENCbFGRzCWerBO0UfdRhf51dLoTLxYzSJ
+ j50JrN1RyH+0P3e7VUGF8vtyLMYNeCTN/j2fH/znIf1Xm6WRabOEdKcK/NEmiXEpvM
+X-Received: by 2002:a17:902:c943:b0:2f1:7ce0:9f41 with SMTP id
+ d9443c01a7336-2f772374c69mr193578915ad.35.1798581013742; 
+ Tue, 29 Dec 2026 13:50:13 -0800 (PST)
+Received: from localhost.localdomain (111-242-155-113.dynamic-ip.hinet.net.
+ [111.242.155.113]) by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f809ace54asm68394215ad.41.2026.12.29.13.50.11
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 29 Dec 2026 13:50:13 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: jaegeuk@kernel.org,
+	chao@kernel.org
+Date: Tue, 29 Dec 2026 21:50:03 +0000
+Message-ID: <20261229215003.15880-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261120110213.68391-1-dennylin0707@gmail.com>
- <CAGEkeHc4+qMch8oRv1iQdXrOHPpr5OLtkUgXT4-2Sby7j7eRjA@mail.gmail.com>
-In-Reply-To: <CAGEkeHc4+qMch8oRv1iQdXrOHPpr5OLtkUgXT4-2Sby7j7eRjA@mail.gmail.com>
-From: Daeho Jeong <daeho43@gmail.com>
-Date: Tue, 29 Dec 2026 12:44:57 -0800
-X-Gm-Features: Aa3M54oeawJ4PRtEwnwiUz_ZewIlHTAk0YAizjrC1n2oSSL_oVR9kSLorGdp0t8
-Message-ID: <CACOAw_xFjVPztPFXfWRYBGujfNXG1KPE81eqxQN-g8qgNVr-cg@mail.gmail.com>
-To: Hungyu Lin <dennylin0707@gmail.com>
 X-Spam-Score: 0.1 (/)
-X-Headers-End: 1xie4K-000000004as-3dt2
-Subject: Re: [f2fs-dev] [PATCH v2] f2fs: read atomic replacements through
- the COW inode
+X-Headers-End: 1xif5H-0000000069l-29x2
+Subject: [f2fs-dev] [PATCH v3] f2fs: read atomic replacements through the
+ COW inode
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -141,50 +124,133 @@ List-Post: <mailto:linux-f2fs-devel@lists.sourceforge.net>
 List-Help: <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>, 
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
-Cc: jaegeuk@kernel.org, linux-f2fs-devel@lists.sourceforge.net,
- linux-kernel@vger.kernel.org, daehojeong@google.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Cc: linux-kernel@vger.kernel.org, dennylin0707@gmail.com, daehojeong@google.com,
+ linux-f2fs-devel@lists.sourceforge.net
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gRnJpLCBEZWMgNCwgMjAyNiBhdCAzOjAz4oCvQU0gSHVuZ3l1IExpbiA8ZGVubnlsaW4wNzA3
-QGdtYWlsLmNvbT4gd3JvdGU6Cj4KPiBPbiBGcmksIE5vdiAyMCwgMjAyNiBhdCAzOjAyIEFNIEh1
-bmd5dSBMaW4gPGRlbm55bGluMDcwN0BnbWFpbC5jb20+IHdyb3RlOgo+ID4gU3RhcnRpbmcgYW4g
-YXRvbWljIHJlcGxhY2VtZW50IGRyb3BzIHRoZSBwYWdlIGNhY2hlIGFuZCByZXNldHMgaV9zaXpl
-LAo+ID4gYnV0IGtlZXBzIHRoZSBvcmlnaW5hbCBibG9jayBtYXBwaW5ncyBzbyB0aGUgb3BlcmF0
-aW9uIGNhbiBiZSBhYm9ydGVkLgo+ID4gQWZ0ZXIgYSBzcGFyc2Ugd3JpdGUgZXh0ZW5kcyB0aGUg
-cmVwbGFjZW1lbnQsIGJ1ZmZlcmVkIHJlYWRzIHN0aWxsIHVzZQo+ID4gdGhvc2Ugb3JpZ2luYWwg
-bWFwcGluZ3MgZm9yIHRoZSBza2lwcGVkIHJhbmdlIGFuZCBjYWNoZSB0aGUgb2xkIGRhdGEuCj4g
-PiBDb21taXQgcmVtb3ZlcyB0aGUgb2xkIGdhcCBtYXBwaW5ncywgYnV0IHRoZSBjYWNoZWQgZGF0
-YSByZW1haW5zIHZpc2libGUKPiA+IGV2ZW4gYWZ0ZXIgcmVvcGVuaW5nIHRoZSBmaWxlLiBBIHN1
-YnNlcXVlbnQgcGFydGlhbCB3cml0ZSB0byB0aGUgZ2FwIGNhbgo+ID4gd3JpdGUgdGhvc2Ugc3Rh
-bGUgYnl0ZXMgYmFjayB0byBkaXNrLgo+Cj4gQ2hhbywgZ2VudGxlIHBpbmcuIFRoaXMgaXMgaW4g
-dGhlIHNhbWUgYXRvbWljIHJlcGxhY2UgYXJlYSBhcyB0aGUgZml4ZXMKPiB5b3UgcG9zdGVkIG9u
-IDEyLzAxLCBhbmQgaXQgc3RpbGwgYXBwbGllcyB0byBkZXYtdGVzdC4gQ291bGQgeW91IHRha2UK
-PiBhIGxvb2s/Cj4KPiBUaGFua3MsCj4gSHVuZ3l1Cj4KCkhpIEh1bmd5dSwKClRoZSBmaXggbG9v
-a3MgZ29vZCB0byBtZSBvbiB0aGUgZGV2IHRyZWUuCgpPbmUgY29uY2VybiBhYm91dCBzdGFibGUu
-IFRoaXMgcmVsaWVzIG9uIGYyZnNfYWJvcnRfYXRvbWljX3dyaXRlKCkgcnVubmluZwp1bmRlciB0
-aGUgaW52YWxpZGF0ZSBsb2NrLCB3aGljaCBvbmx5IGNhbWUgd2l0aCAiZjJmczogc3VwcG9ydCBz
-dWJwYWdlCmJsb2NrcyBpbiBhdG9taWMgd3JpdGVzIi4gV2l0aG91dCB0aGF0IGxvY2s6CgotIEEg
-cmVhZCByYWNpbmcgd2l0aCBhbiBhYm9ydCBjYW4gbWFwIHRoZSBDT1cgYmxvY2tzIGFuZCBicmlu
-ZyB0aGUgYWJvcnRlZAogIGRhdGEgYmFjayBpbnRvIHRoZSBwYWdlIGNhY2hlIGFmdGVyIHRydW5j
-YXRlX2lub2RlX3BhZ2VzKCkuCi0gQWZ0ZXIgYSBzdWNjZXNzZnVsIGNvbW1pdCwgZjJmc19hYm9y
-dF9hdG9taWNfd3JpdGUoKSBjbGVhcnMKICBGSV9BVE9NSUNfQ09NTUlUVEVEIGJlZm9yZSBGSV9B
-VE9NSUNfUkVQTEFDRS4gQSByZWFkIGluIGJldHdlZW4gbWFwcyB0aGUKICBlbXB0aWVkIENPVyBp
-bm9kZSBhbmQgY2FjaGVzIHplcm9lcyBmb3IgY29tbWl0dGVkIGJsb2Nrcy4KCkNvdWxkIHlvdSBu
-b3RlIGluIHRoZSBjaGFuZ2Vsb2cgdGhhdCBhIGJhY2twb3J0IGFsc28gbmVlZHMgdGhlIGludmFs
-aWRhdGUKbG9jayBpbiB0aGUgYWJvcnQgcGF0aCwgYXMgaW4geW91ciB2MT8KClJldmlld2VkLWJ5
-OiBEYWVobyBKZW9uZyA8ZGFlaG9qZW9uZ0Bnb29nbGUuY29tPgoKPgo+IF9fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCj4gTGludXgtZjJmcy1kZXZlbCBtYWls
-aW5nIGxpc3QKPiBMaW51eC1mMmZzLWRldmVsQGxpc3RzLnNvdXJjZWZvcmdlLm5ldAo+IGh0dHBz
-Oi8vbGlzdHMuc291cmNlZm9yZ2UubmV0L2xpc3RzL2xpc3RpbmZvL2xpbnV4LWYyZnMtZGV2ZWwK
-CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpMaW51eC1m
-MmZzLWRldmVsIG1haWxpbmcgbGlzdApMaW51eC1mMmZzLWRldmVsQGxpc3RzLnNvdXJjZWZvcmdl
-Lm5ldApodHRwczovL2xpc3RzLnNvdXJjZWZvcmdlLm5ldC9saXN0cy9saXN0aW5mby9saW51eC1m
-MmZzLWRldmVsCg==
+Starting an atomic replacement drops the page cache and resets i_size,
+but keeps the original block mappings so the operation can be aborted.
+After a sparse write extends the replacement, buffered reads still use
+those original mappings for the skipped range and cache the old data.
+Commit removes the old gap mappings, but the cached data remains visible
+even after reopening the file. A subsequent partial write to the gap can
+write those stale bytes back to disk.
+
+Resolve buffered reads through the COW inode during atomic replacement,
+in both f2fs_read_single_page() and f2fs_read_data_large_folio(), so
+unwritten ranges are read as holes. Keep using the original inode for
+the read bio and its encryption context. Once FI_ATOMIC_COMMITTED is set,
+use the newly committed original mappings again.
+
+f2fs_commit_atomic_write() sets FI_ATOMIC_COMMITTED before it removes
+the old gap mappings. Hold the mapping invalidate lock while committing,
+as f2fs_abort_atomic_write_locked() does, so that buffered reads cannot
+map those blocks in between.
+
+A backport to a kernel without commit d848dac0ab70 ("f2fs: support
+subpage blocks in atomic writes") also needs the invalidate lock in the
+abort path. Without it, a read racing with an abort can map the COW
+blocks after truncate_inode_pages() and bring the aborted data back into
+the page cache. After a commit, f2fs_abort_atomic_write() clears
+FI_ATOMIC_COMMITTED before FI_ATOMIC_REPLACE, and a read in between can
+map the emptied COW inode and cache zeroes for committed blocks.
+
+Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
+Cc: stable@kernel.org # see patch description, needs adjustments for <= 7.4
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+Reviewed-by: Daeho Jeong <daehojeong@google.com>
+---
+v2 -> v3:
+- Note what a backport needs, as asked by Daeho.
+- Add Daeho's Reviewed-by.
+- Rebase onto the f2fs dev branch. No code change.
+
+v1 -> v2:
+- Rebase onto the f2fs dev branch.
+- Also map through the COW inode in f2fs_read_data_large_folio().
+- Drop the invalidate lock from f2fs_abort_atomic_write(); the callers
+  take it since "f2fs: support subpage blocks in atomic writes".
+
+v2: https://lore.kernel.org/linux-f2fs-devel/20261120110213.68391-1-dennylin0707@gmail.com/
+v1: https://lore.kernel.org/linux-f2fs-devel/20261104191621.89561-1-dennylin0707@gmail.com/
+
+ fs/f2fs/data.c    | 14 ++++++++++++--
+ fs/f2fs/segment.c |  2 ++
+ 2 files changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+index 404d0b08cc71..3f1f8cf5b239 100644
+--- a/fs/f2fs/data.c
++++ b/fs/f2fs/data.c
+@@ -2711,6 +2711,14 @@ static inline blk_opf_t f2fs_ra_op_flags(struct readahead_control *rac)
+ 	return rac ? REQ_RAHEAD : 0;
+ }
+ 
++static struct inode *f2fs_read_map_inode(struct inode *inode)
++{
++	if (is_inode_flag_set(inode, FI_ATOMIC_REPLACE) &&
++	    !is_inode_flag_set(inode, FI_ATOMIC_COMMITTED))
++		return F2FS_I(inode)->cow_inode;
++	return inode;
++}
++
+ static int f2fs_read_single_page(struct inode *inode, struct fsverity_info *vi,
+ 				 struct folio *folio, unsigned int nr_pages,
+ 				 struct f2fs_map_blocks *map,
+@@ -2756,7 +2764,8 @@ static int f2fs_read_single_page(struct inode *inode, struct fsverity_info *vi,
+ 	map->m_lblk = block_in_file;
+ 	map->m_len = last_block - block_in_file;
+ 
+-	ret = f2fs_map_blocks(inode, map, F2FS_GET_BLOCK_DEFAULT);
++	ret = f2fs_map_blocks(f2fs_read_map_inode(inode), map,
++			      F2FS_GET_BLOCK_DEFAULT);
+ 	if (ret)
+ 		goto out;
+ got_it:
+@@ -3551,7 +3560,8 @@ static int f2fs_read_data_large_folio(struct inode *inode,
+ 		map.m_lblk = index;
+ 		map.m_len = max_nr_blocks;
+ 
+-		ret = f2fs_map_blocks(inode, &map, F2FS_GET_BLOCK_DEFAULT);
++		ret = f2fs_map_blocks(f2fs_read_map_inode(inode), &map,
++				      F2FS_GET_BLOCK_DEFAULT);
+ 		if (ret)
+ 			goto err_out;
+ got_it:
+diff --git a/fs/f2fs/segment.c b/fs/f2fs/segment.c
+index 6f4bdaec2470..0d43f6ec5f08 100644
+--- a/fs/f2fs/segment.c
++++ b/fs/f2fs/segment.c
+@@ -417,11 +417,13 @@ int f2fs_commit_atomic_write(struct inode *inode)
+ 		return err;
+ 
+ 	f2fs_down_write(&fi->i_gc_rwsem[WRITE]);
++	filemap_invalidate_lock(inode->i_mapping);
+ 	f2fs_lock_op(sbi, &lc);
+ 
+ 	err = __f2fs_commit_atomic_write(inode);
+ 
+ 	f2fs_unlock_op(sbi, &lc);
++	filemap_invalidate_unlock(inode->i_mapping);
+ 	f2fs_up_write(&fi->i_gc_rwsem[WRITE]);
+ 
+ 	return err;
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.43.0
+
+
+
+_______________________________________________
+Linux-f2fs-devel mailing list
+Linux-f2fs-devel@lists.sourceforge.net
+https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
