@@ -1,84 +1,86 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D676F606A31F
-	for <linux-f2fs-devel@archiver.kernel.org>; Tue, 29 Dec 2026 02:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 805C0606A31F
+	for <linux-f2fs-devel@archiver.kernel.org>; Tue, 29 Dec 2026 02:31:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=is5sDk14;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=CC7CQ9jM;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=eSsiPLJ/;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bvb/zo1r
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=DKlf4rVu;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=nBAxoFEB;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=eJnYL4/K;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJSjkAnE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:MIME-Version:Message-ID:Date:To:Sender:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe:List-Id:Subject:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=q0+fXyZsD0Bup74s3SRK+IL21wX1Wem9BLvn56iBrkc=; b=is5sDk14hTgBKr1IDlrIPH5DGB
-	fU1Bcnrzzx0huCWe91e5WJ64hdvwMA6a4t2oETOj81qKLSMtRp4liefBW8j+6Xzg8/OGJyt6btPoI
-	OB49CVd93/QDL+6aAVrEbWO3yLcmgAr0aO5FYc82gbrvoUggm4bs35GTo6haYnGqknC4=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=ZkVhqcbZJnDblGUur8iMm/RAYYm5kmZNRReAbViPADM=; b=DKlf4rVuel0OD7IAowHuG/Lpsd
+	UL0JtyrbVSTrp+4DlbMjkdAP21msMWmfxT6om93Aa350ANBk21Jmpgq0joP3q3NPPdJ93ydP71OJW
+	HDHWoOkZKGXLALDd/l/osFd20EhFsSze4g+sr7C6BkFJvo97Rwbil7cnHHNHcYzxssEo=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xiN05-000000008Lx-2nim;
-	Tue, 29 Dec 2026 02:31:45 +0000
+	id 1xiN07-000000007Nh-10fF;
+	Tue, 29 Dec 2026 02:31:47 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xiN04-000000008Li-1YXx
+ (envelope-from <chao@kernel.org>) id 1xiN05-000000007NY-2pzM
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 29 Dec 2026 02:31:44 +0000
+ Tue, 29 Dec 2026 02:31:45 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-ID:
- Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
+ In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
+ Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=At4/8RCxsMTZC60+m/fOKfmsNu5MNvWG9dkKqHBPR+I=; b=CC7CQ9jMlljQBSy0IH218E+4jn
- 1vnI4xpbJsTKj7wGS5b9gA+47O8qiRth78a04wzapOBkfCdYybddtKAojsheajy4t8toMr2tHop/j
- k2H8fiMglX1Jtw/jDurySXXPuTFC6DOLFqz2mGaFbGVgs4UKNSn7Zv4WDWu87/SBTB2M=;
+ bh=rPsczjuTZG+YZXFH9gccE4SyvS2eiTp/lykRaSzTQ4k=; b=nBAxoFEBsXuJ88mwADqiiErXHB
+ +VuVQHsQ6w1RISL4uIQwvx6YOqUSQEVRLLRp6HCQM+beBzmLxS/jbDQZ+D9JdkLpAw4OTfhy8z4+6
+ vCh80sF6pkBEQZdwg0T+xHrC47JCqMGI0LpeX3HIuRH+yqapRy2J9lg+9PjC21aiPEa0=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From
- :Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
- Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
- References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
+ Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=At4/8RCxsMTZC60+m/fOKfmsNu5MNvWG9dkKqHBPR+I=; b=eSsiPLJ/CV2CbJKhBlEuFjgLpz
- wkfKc+MLuSLxVe2M4ENB51E/0vE8T/FcM6w9FHZndWhZTYH3c6U2k4i4hCA7qcnbr9OqUy5pPTWE4
- YUTPtmeRHgSaTY7gBkbONFqoVMl7CGT76JD/Hd5k2mqdWtdwqfqLjuK4lcMOpSUn/RV8=;
+ bh=rPsczjuTZG+YZXFH9gccE4SyvS2eiTp/lykRaSzTQ4k=; b=eJnYL4/Kg5t8LXI89jTQY6Hrq+
+ LXB0riJ0ZE8HK9RjUlXOGPXCloBjRSQWk4PHbB1mcvV8GZHYa5jvjRZmvgCQKNDDNf47sLbEnaDmw
+ 67EzozBme8Q0bTyRd1e6DrTxPuHw0lZjO1fIKR7qKb0t47YIqG1e/r0Yha368e1Qxcj0=;
 Received: from sea.source.kernel.org ([172.234.252.31])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xiN03-000000002uk-2atT
+ id 1xiN04-000000002ul-3uAW
  for linux-f2fs-devel@lists.sourceforge.net;
- Tue, 29 Dec 2026 02:31:44 +0000
+ Tue, 29 Dec 2026 02:31:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 45B20404B9;
+ by sea.source.kernel.org (Postfix) with ESMTP id A2F9D43200;
+ Tue, 29 Dec 2026 02:31:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80BF71F000DD;
  Tue, 29 Dec 2026 02:31:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 081FD1F000DA;
- Tue, 29 Dec 2026 02:31:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798511498;
- bh=At4/8RCxsMTZC60+m/fOKfmsNu5MNvWG9dkKqHBPR+I=;
- h=From:To:Cc:Subject:Date;
- b=Bvb/zo1rd4XFdtoe+f2EpU+5oSfJzuQN8y4z0plFe41nMvx6QwrVpkdAXW1F5rgPu
- GgMJ2sowu452/AGzNGMIaNeLrTaMPaHhC1RS6BaI72l9X8qPFJgaGgN6uJ8OONveuI
- 6xXlwlhRr/JaRX02lve6nbnD7Li91oGzwm5+IB3mFwNHa4h3pM+ARjoFrCiR490p7z
- /geZ2AScn5jpz5lYoH8UeubBk3+r5KiDEonQ9P6N1mAQj5RStJo5+83Gw3IAMvpbix
- 7/X3b8xqhx/XwECPk9dqWFZFCUN33ebM4kKCZOgVjWy71ILAvEqiaYV6BQoVEWynj5
- ufkXxTip1Xbsw==
+ s=k20260515; t=1798511499;
+ bh=rPsczjuTZG+YZXFH9gccE4SyvS2eiTp/lykRaSzTQ4k=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=ZJSjkAnECbk4C4/3TXJZGATFvI0D432GtnzWqH9LOh+M/d7NSrnWTkAtYc3pPKWlR
+ ANtcJhAZ/V/swG36PRpKBeSNUb8Lig/WbPADOX9cyNii//f8AN1eBXPF9uuc98mweD
+ y/dqVommXQ3ekSROiCoiv0gDsFd1bH9Hm8lyAMQ5KwGy9n4JCQjkb0O94gX+iMUr7T
+ QgyhNouGoOeKdaDMSoZMYbNk5pBG98ga6uiIt+WTeRSUiBCzA0G0qbMaOfsBKb9Eyi
+ T9FW7/xB3b7t7bGyT/kftY9kzrtt+cHzLyUDe4TQEhMUqWlf25z1HcVPBi8OZDGaAp
+ q/AjhPANhaSnw==
 To: jaegeuk@kernel.org
-Date: Tue, 29 Dec 2026 02:31:32 +0000
-Message-ID: <20261229023131.2696015-7-chao@kernel.org>
+Date: Tue, 29 Dec 2026 02:31:33 +0000
+Message-ID: <20261229023131.2696015-8-chao@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261229023131.2696015-7-chao@kernel.org>
+References: <20261229023131.2696015-7-chao@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xiN03-000000002uk-2atT
-Subject: [f2fs-dev] [PATCH v2 1/6] f2fs: fix to do sanity check on
- block_count in sanity_check_raw_super()
+X-Headers-End: 1xiN04-000000002ul-3uAW
+Subject: [f2fs-dev] [PATCH v2 2/6] f2fs: fix to do sanity check on
+ i_current_depth in sanity_check_inode()
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -90,10 +92,9 @@ List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel>,
  <mailto:linux-f2fs-devel-request@lists.sourceforge.net?subject=subscribe>
 From: Chao Yu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
 Reply-To: Chao Yu <chao@kernel.org>
-Cc: syzbot+8b85865808c8908a0d8c@syzkaller.appspotmail.com,
+Cc: syzbot+5c81eb8c0a380fa578b5@syzkaller.appspotmail.com,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net,
- syzbot+942fb6ce3ac2843a1420@syzkaller.appspotmail.com
+ linux-f2fs-devel@lists.sourceforge.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -105,185 +106,135 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Yu <chao@kernel.org>
 
-syzbot reported hung tasks in f2fs_balance_fs() and f2fs_llseek() on
-crafted images whose superblock declares a block_count (e.g. 16384
-blocks) larger than the backing device (5053 blocks / 40427 sectors):
+syzbot reported a kernel BUG in f2fs_evict_inode():
 
-  attempt to access beyond end of device
-  loop0: rw=0, sector=88936, nr_sectors = 8 limit=40427
-
-  INFO: task kworker/u8:12:3318 blocked for more than 143 seconds.
-        Not tainted syzkaller #0
-  Workqueue: writeback wb_workfn (flush-7:0)
+  ------------[ cut here ]------------
+  kernel BUG at fs/f2fs/inode.c:1002!
+  Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
+  CPU: 1 UID: 0 PID: 330 Comm: repro_clean Not tainted 7.4.0-rc1+ #2 PREEMPT(full)
+  RIP: 0010:f2fs_evict_inode+0x14bf/0x1f20
   Call Trace:
    <TASK>
-   __schedule+0x1760/0x5ba0
-   rt_mutex_schedule+0x76/0xf0
-   __rt_mutex_slowlock_locked+0x1f86/0x25f0
-   rwbase_write_lock+0x14c/0x780
-   f2fs_down_write_trace+0x34/0x1f0
-   f2fs_balance_fs+0x5d1/0x810
-   f2fs_write_inode+0x369/0x510
-   __writeback_single_inode+0x6a0/0x1230
-   writeback_sb_inodes+0x9db/0x1aa0
-   __writeback_inodes_wb+0x114/0x250
-   wb_writeback+0x42f/0xad0
-   wb_workfn+0xc98/0x10f0
+   evict+0x354/0x900
+   dispose_list+0xeb/0x1d0
+   evict_inodes+0x397/0x600
+   generic_shutdown_super+0xc2/0x330
+   kill_block_super+0x43/0x130
+   kill_f2fs_super+0x2a4/0x450
+   deactivate_locked_super+0x9c/0xf0
+   cleanup_mnt+0x9f/0x130
+   task_work_run+0x116/0x200
+   exit_to_user_mode_loop+0x1e7/0x5a0
+   do_syscall_64+0x2e8/0x660
    </TASK>
 
-  INFO: task syz.1.23:6086 blocked for more than 143 seconds.
-        Tainted: G        W           syzkaller #0
-  Call Trace:
-   <TASK>
-   __schedule+0x16f3/0x4c20
-   rt_mutex_schedule+0x77/0xf0
-   __rt_mutex_slowlock_locked+0x1e04/0x25e0
-   __rwbase_read_lock+0xbc/0x180
-   down_read+0x127/0x1f0
-   f2fs_llseek+0x1e5/0x1840
-   __x64_sys_lseek+0x155/0x1f0
-   </TASK>
+On a crafted image whose directory inode has i_current_depth exceeding
+MAX_DIR_HASH_DEPTH (e.g. 4294967295 on root inode 3), sanity_check_inode()
+does not validate i_current_depth, so the inode is loaded as valid.
+Later, a read-only path lookup (__f2fs_find_entry()) sees max_depth >
+MAX_DIR_HASH_DEPTH and calls f2fs_i_depth_write() ->
+f2fs_mark_inode_dirty_sync(), which dirties the inode without holding
+mnt_want_write().
 
-In sanity_check_raw_super(), raw_super->block_count is validated only
-against segment_count and never against the backing block device size.
-On an oversized image, mount succeeds and the main area extends past
-the end of the device. When foreground GC (f2fs_balance_fs() ->
-f2fs_gc()) selects a victim segment beyond the device end, every read
-fails in bio_check_eod(). Because no blocks can be migrated
-(seg_freed == 0) and no write error triggers stop_checkpoint, f2fs_gc()
-loops indefinitely while holding gc_lock (and callers such as
-f2fs_fallocate() hold i_rwsem), hanging writeback, checkpoint, and
-concurrent lseek() threads.
+This races with RW -> RO remount:
 
-Validate raw_super->block_count against the backing device capacity
-during mount:
-- For single-device mounts, check in sanity_check_raw_super() using
-  bdev_nr_bytes(sb->s_bdev) >> le32_to_cpu(raw_super->log_blocksize)
-  (since sb->s_blocksize_bits is not yet updated at that point).
-  Also check the end of main area in sanity_check_area_boundary(), as
-  segment0_blkaddr plus segment_count can still exceed the device when
-  block_count doesn't.
-- For multi-device mounts, check each device's expected block count
-  against its bdev size and verify raw_super->block_count against the
-  sum of all device capacities in f2fs_scan_devices().
+  Thread A (remount RO)                  Thread B (path lookup on dir)
+  ---------------------                  -----------------------------
+  reconfigure_super()
+   sb_prepare_remount_readonly(sb)
+    // sets sb->s_readonly_remount = 1
+    // SB_RDONLY is NOT set yet
+   __f2fs_remount()
+    sync_inodes_sb(sb)
+    f2fs_sync_fs(sb, 1)
+     // writes CP w/ CP_UMOUNT_FLAG
+                                         f2fs_lookup()
+                                          __f2fs_find_entry()
+                                           max_depth > MAX_DIR_HASH_DEPTH
+                                           f2fs_i_depth_write()
+                                            f2fs_mark_inode_dirty_sync()
+                                             // f2fs_readonly(sb) is false
+                                             f2fs_inode_dirtied()
+   __f2fs_remount() returns 0
+   WRITE_ONCE(sb->s_flags, ...|SB_RDONLY)
 
-Reported-by: syzbot+8b85865808c8908a0d8c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=8b85865808c8908a0d8c
-Reported-by: syzbot+942fb6ce3ac2843a1420@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=942fb6ce3ac2843a1420
-Fixes: aff063e266cb ("f2fs: add super block operations")
+When the read-only filesystem is later unmounted (or the inode is
+reclaimed), sync_filesystem() is skipped because sb_rdonly(sb) is true,
+and f2fs_post_evict_inode() hits f2fs_bug_on(sbi, FI_DIRTY_INODE).
+
+Fix this by rejecting directory inodes with i_current_depth >
+MAX_DIR_HASH_DEPTH in sanity_check_inode() with -EFSCORRUPTED, and don't
+update i_current_depth in __f2fs_find_entry(), so a read-only lookup path
+never dirties an inode.
+
+i_current_depth shares a union with i_gc_failures, so on a crafted image it
+can still be changed after sanity_check_inode(), e.g. by recover_inode() or
+by GC on a directory tagged w/ F2FS_PIN_FILE. Keep limiting the local
+max_depth in __f2fs_find_entry(), and check current_depth w/ ">=" in
+f2fs_add_regular_entry().
+
+Reported-by: syzbot+5c81eb8c0a380fa578b5@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=5c81eb8c0a380fa578b5
+Fixes: 1f6fa26199bb ("f2fs: remove f2fs_bug_on in terms of max_depth")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
 v2:
-- check the end of main area against device size as well.
+- keep limiting max_depth locally in __f2fs_find_entry(), update Fixes tag.
 
- fs/f2fs/super.c | 57 ++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 56 insertions(+), 1 deletion(-)
+ fs/f2fs/dir.c   | 12 ++++--------
+ fs/f2fs/inode.c |  8 ++++++++
+ 2 files changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index d72369f45e61..30f5043ba741 100644
---- a/fs/f2fs/super.c
-+++ b/fs/f2fs/super.c
-@@ -4028,6 +4028,14 @@ static int __f2fs_commit_super(struct f2fs_sb_info *sbi, struct folio *folio,
- 	return ret;
- }
+diff --git a/fs/f2fs/dir.c b/fs/f2fs/dir.c
+index 243bb5112c8a..7868701c751a 100644
+--- a/fs/f2fs/dir.c
++++ b/fs/f2fs/dir.c
+@@ -398,13 +398,9 @@ struct f2fs_dir_entry *__f2fs_find_entry(struct inode *dir,
+ 	if (nblocks == 0)
+ 		goto out;
  
-+/* sbi->log_blocksize and sb->s_blocksize_bits are not initialized yet */
-+static u64 raw_super_dev_blocks(struct f2fs_sb_info *sbi,
-+				struct f2fs_super_block *raw_super)
-+{
-+	return bdev_nr_bytes(sbi->sb->s_bdev) >>
-+				le32_to_cpu(raw_super->log_blocksize);
-+}
-+
- static inline bool sanity_check_area_boundary(struct f2fs_sb_info *sbi,
- 					struct folio *folio, pgoff_t index)
- {
-@@ -4094,7 +4102,18 @@ static inline bool sanity_check_area_boundary(struct f2fs_sb_info *sbi,
- 			  main_blkaddr, seg_end_blkaddr,
- 			  segment_count_main << log_blocks_per_seg);
- 		return true;
--	} else if (main_end_blkaddr < seg_end_blkaddr) {
-+	}
-+
-+	/* multi-device image is checked in f2fs_scan_devices() */
-+	if (!RDEV(0).path[0] &&
-+	    main_end_blkaddr > raw_super_dev_blocks(sbi, raw_super)) {
-+		f2fs_info(sbi, "MAIN_AREA end (%llu) exceeds device size (%llu blocks)",
-+			  main_end_blkaddr,
-+			  raw_super_dev_blocks(sbi, raw_super));
-+		return true;
-+	}
-+
-+	if (main_end_blkaddr < seg_end_blkaddr) {
- 		int err = 0;
- 		char *res;
+-	max_depth = F2FS_I(dir)->i_current_depth;
+-	if (unlikely(max_depth > MAX_DIR_HASH_DEPTH)) {
+-		f2fs_warn(F2FS_I_SB(dir), "Corrupted max_depth of %llu: %u",
+-			  dir->i_ino, max_depth);
+-		max_depth = MAX_DIR_HASH_DEPTH;
+-		f2fs_i_depth_write(dir, max_depth);
+-	}
++	/* do not trust i_current_depth, it shares space w/ i_gc_failures */
++	max_depth = min_t(unsigned int, F2FS_I(dir)->i_current_depth,
++						MAX_DIR_HASH_DEPTH);
  
-@@ -4255,6 +4274,16 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
- 		return -EFSCORRUPTED;
+ 	for (level = 0; level < max_depth; level++) {
+ 		de = find_in_level(dir, level, fname, dentry_block, use_hash);
+@@ -746,7 +742,7 @@ int f2fs_add_regular_entry(struct inode *dir, const struct f2fs_filename *fname,
+ 	if (time_to_inject(F2FS_I_SB(dir), FAULT_DIR_DEPTH))
+ 		return -ENOSPC;
+ 
+-	if (unlikely(current_depth == MAX_DIR_HASH_DEPTH))
++	if (unlikely(current_depth >= MAX_DIR_HASH_DEPTH))
+ 		return -ENOSPC;
+ 
+ 	/* Increase the depth, if required */
+diff --git a/fs/f2fs/inode.c b/fs/f2fs/inode.c
+index ec34da863202..5eb6495e04a5 100644
+--- a/fs/f2fs/inode.c
++++ b/fs/f2fs/inode.c
+@@ -307,6 +307,14 @@ static bool sanity_check_inode(struct inode *inode,
+ 		return false;
  	}
  
-+	/* multi-device image is checked in f2fs_scan_devices() */
-+	if (!RDEV(0).path[0] &&
-+	    le64_to_cpu(raw_super->block_count) >
-+				raw_super_dev_blocks(sbi, raw_super)) {
-+		f2fs_info(sbi, "block_count (%llu) exceeds device size (%llu blocks)",
-+			  le64_to_cpu(raw_super->block_count),
-+			  raw_super_dev_blocks(sbi, raw_super));
-+		return -EFSCORRUPTED;
++	if (S_ISDIR(inode->i_mode) &&
++	    unlikely(fi->i_current_depth > MAX_DIR_HASH_DEPTH)) {
++		f2fs_warn(sbi, "%s: directory inode (ino=%llx) has corrupted i_current_depth: %u, max: %u",
++			  __func__, inode->i_ino, fi->i_current_depth,
++			  MAX_DIR_HASH_DEPTH);
++		return false;
 +	}
 +
- 	if (__F2FS_HAS_FEATURE(raw_super, F2FS_FEATURE_DEVICE_ALIAS) &&
- 	    (!RDEV(0).path[0] || !RDEV(1).path[0])) {
- 		f2fs_info(sbi, "Device aliasing requires a multi-device configuration");
-@@ -5102,6 +5131,7 @@ static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
- 	unsigned int max_devices = MAX_DEVICES;
- 	unsigned int logical_blksize;
- 	blk_mode_t mode = sb_open_mode(sbi->sb->s_flags);
-+	u64 total_dev_blocks = 0;
- 	int i;
- 
- 	/* Initialize single device information */
-@@ -5174,6 +5204,24 @@ static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
- 		/* to release errored devices */
- 		sbi->s_ndevs = i + 1;
- 
-+		if (max_devices > 1) {
-+			u64 bdev_blocks = bdev_nr_bytes(FDEV(i).bdev) >>
-+					sbi->log_blocksize;
-+			u64 expected_blocks =
-+				((u64)FDEV(i).total_segments <<
-+					sbi->log_blocks_per_seg) +
-+				(i == 0 ?
-+				 le32_to_cpu(raw_super->segment0_blkaddr) : 0);
-+
-+			if (expected_blocks > bdev_blocks) {
-+				f2fs_info(sbi, "Device [%2d] (%s) expected blocks (%llu) exceeds device size (%llu blocks)",
-+					  i, FDEV(i).path, expected_blocks,
-+					  bdev_blocks);
-+				return -EFSCORRUPTED;
-+			}
-+			total_dev_blocks += bdev_blocks;
-+		}
-+
- 		if (logical_blksize != bdev_logical_block_size(FDEV(i).bdev))
- 			sbi->aligned_blksize = false;
- 
-@@ -5201,6 +5249,13 @@ static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
- 			  FDEV(i).total_segments,
- 			  FDEV(i).start_blk, FDEV(i).end_blk);
- 	}
-+	if (max_devices > 1 &&
-+	    le64_to_cpu(raw_super->block_count) > total_dev_blocks) {
-+		f2fs_info(sbi, "block_count (%llu) exceeds total device size (%llu blocks)",
-+			  le64_to_cpu(raw_super->block_count),
-+			  total_dev_blocks);
-+		return -EFSCORRUPTED;
-+	}
- 	return 0;
- }
- 
+ 	if (f2fs_has_extra_attr(inode)) {
+ 		if (!f2fs_sb_has_extra_attr(sbi)) {
+ 			f2fs_warn(sbi, "%s: inode (ino=%llx) is with extra_attr, but extra_attr feature is off",
 -- 
 2.49.0
 
