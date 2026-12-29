@@ -1,31 +1,31 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 278C8606A6B7
-	for <linux-f2fs-devel@archiver.kernel.org>; Tue, 29 Dec 2026 08:53:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 092FC606A6BE
+	for <linux-f2fs-devel@archiver.kernel.org>; Tue, 29 Dec 2026 08:53:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Uwl+VGqo;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=k6MS2mXW;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=LvKPJkhW;
-	dkim=neutral header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TQwBnKYS
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=aI/uBxb8;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=BxfQgNoU;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Sv64iM25;
+	dkim=neutral header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=O7U5h96i
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
 	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
 	:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=fRy3Nt3YJLzc3J+9QbwDO3sVZDiZIQAteLYkxsHWQMA=; b=Uwl+VGqo2mpJCuasUJxiCXkDl2
-	swhJAfZ4O4ijkwJ1swF4NACrn/rRmyU2QKNMpZMoJtHbBlIC2kX9wxVCUi6yy53RYumvHOZjQPPhg
-	5ygkxIXeG1sM8nhGJOY+diDIUa6Q2YDoVW43jDXpIo9BVXObyPcwo03oUxTMAhCZLfFI=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=Cw+UGEzUZNaEMwdht7fcqgNpdDjAOhg/5CvJ6PWvYjg=; b=aI/uBxb8uolWC39Gb5I2xNBZHG
+	InBpMIf9KFKRZxC4Vdw1ITm7aVpZNtTxjOTGo/wv/ZirB5a6Tahz1c+i9aon3HvvgbCq5DcUxaEpC
+	VxDus5PaIN8k5bkiWFrObyn5HHCEF68fLf1Q7tGKj5SQkba/6fnyUZRIYV8mK3muttGc=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xiSxI-000000005Fx-2kYU;
-	Tue, 29 Dec 2026 08:53:16 +0000
+	id 1xiSxK-000000000XJ-1PZX;
+	Tue, 29 Dec 2026 08:53:18 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <foresthhys@163.com>) id 1xiSxG-000000005Fq-3CbN
+ (envelope-from <foresthhys@163.com>) id 1xiSxG-000000000XA-3SFY
  for linux-f2fs-devel@lists.sourceforge.net;
  Tue, 29 Dec 2026 08:53:14 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
@@ -34,9 +34,9 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=BUaBxg4K+CBx/PycdcUSh5hBpL8P9cgSb2h+Uedg/A4=; b=k6MS2mXWs9ThG8x7olKwoCnPsC
- ZItaKIIN/tdkc8ldhnSrL2s3CEpT6krW2jbgs/t3IdS+FEX4eEySEdYfkWj0s4hiTRWqlMC1nhiXz
- UeAenR74JCpxrFuSl+d+Z3ZIwq7hnxEvJkrpRCj0vWLKLASBMY5/xdfac5uNLICeIwRY=;
+ bh=Wb18XVkRxVBFJDtbZ+tz1pMk7eJQ608ooYB2iFrppkA=; b=BxfQgNoUaoCdnwA9DmUBXZkK0P
+ WKBIJsmRg0tM0FmLu2LlvAZAdpHxw7FnwB6rLxik8aQ4L1bSF4WIKnhh4koi6/IdJNU1e83uKLlu+
+ 1ssFOjzH4vfQE/i3L2Leh4BlhVsFGSBR6lY20xRKOonTINWEwPualAmeA4zsIvP9ImVk=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -44,45 +44,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=BUaBxg4K+CBx/PycdcUSh5hBpL8P9cgSb2h+Uedg/A4=; b=LvKPJkhW7eKUBiFmqeRF+GlMPK
- 3eJB6U1EDoV9+vfDSBhoUnOlnwprboqsLqOBPPJwTCS+vz6P/qjqe8oZ1RlsWl+DfosnWweILwjHN
- Y1hK9xMLTWa+cemYaLqCR2F5opXUa28Zc6mkdOH+dsmrCEGlwLtHHkZUbAq/DU8fAsu8=;
-Received: from m16.mail.163.com ([117.135.210.2])
+ bh=Wb18XVkRxVBFJDtbZ+tz1pMk7eJQ608ooYB2iFrppkA=; b=Sv64iM25MwcUjtVJF9uB+lX3Xp
+ XeEpZ5GZEiwlNrV473wix7lvJBUas/Y7evC3G+Ui5d/CrYOMuRIr/xfNEC9H9q8+hMbnILsvKNI9S
+ m9pjmeO3pDib/Lkwd9lc1mBFLO8F1kRWFxcqHjYmNBVU3py6Fry9bAy+G2gxtGhlRJVY=;
+Received: from m16.mail.163.com ([220.197.31.2])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xiSxF-0000000030U-0G2E
+ id 1xiSxF-0000000030V-452F
  for linux-f2fs-devel@lists.sourceforge.net;
  Tue, 29 Dec 2026 08:53:14 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=BU
- aBxg4K+CBx/PycdcUSh5hBpL8P9cgSb2h+Uedg/A4=; b=TQwBnKYSgbQ15+A1iV
- 8BGi97ErmeZBFt1Z2dz5aicok5UTz25ISQb/6+3lw8NIA/WS1Vh88CgkkO0q5yyE
- Cn/uOipNY8V5elxhcBq9VfZ7+dx2fCgpy+R9/u/bHO4m0VCgEYCyPZ43yXppDWTM
- w5Mx7KNzO6U3wcyHDjJ+iSIR4=
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Wb
+ 18XVkRxVBFJDtbZ+tz1pMk7eJQ608ooYB2iFrppkA=; b=O7U5h96ig8I/WhmmgI
+ nFfRjfqApNltIhLMQ1B3peEVJAj36n7ZQy84BMhK9DpbDrEnUcWuMe3jF7JVp3Ab
+ TwqA+P3AO7GHijoxMJgvPgu0aZKkkJbvQokU+T9rmKxEaPyPcw8ym0HnFnRE5N0M
+ GFCCCk8PAMXvbzQzK6NBblrQ8=
 Received: from user-ThinkStation-P920.. (unknown [])
  by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id
- _____wDnb6vndDNr7u+vRA--.16708S3; 
+ _____wDnb6vndDNr7u+vRA--.16708S4; 
  Tue, 29 Dec 2026 16:52:57 +0800 (CST)
 From: Forest Huang <foresthhys@163.com>
 To: Jaegeuk Kim <jaegeuk@kernel.org>,
 	Chao Yu <chao@kernel.org>
-Date: Tue, 29 Dec 2026 16:52:53 +0800
-Message-ID: <20261229085254.3232230-2-foresthhys@163.com>
+Date: Tue, 29 Dec 2026 16:52:54 +0800
+Message-ID: <20261229085254.3232230-3-foresthhys@163.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261229085254.3232230-1-foresthhys@163.com>
 References: <20261229085254.3232230-1-foresthhys@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: _____wDnb6vndDNr7u+vRA--.16708S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJrykGFW7tr1ktry8CFyDJrb_yoW8Ary8pF
- W5KFZxtrykArWxWr92ka1DXas5KrWIgr47WFykW34kAw1qqw1FgrWSkFy3uF15GFyxXF4Y
- qF1UK34UW3yjvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07bbo7NUUUUU=
-X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbCzwn+BmszdOlrHgAA3O
+X-CM-TRANSID: _____wDnb6vndDNr7u+vRA--.16708S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7try7XF48ZF1DKr18Kw15urg_yoW8AF47pF
+ y3Cr15K3s5GryIgF4vyw1avFySgFyxWr4rJF4kXwn7Zr45Xa1SvFZ2ya1Yvr1jqrWfX3Z0
+ qFWUGFyUur4UCF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07bnT5LUUUUU=
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC0An+BmszdOlOQAAA3q
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xiSxF-0000000030U-0G2E
-Subject: [f2fs-dev] [PATCH 1/2] f2fs: remove file privileges during move
- range
+X-Headers-End: 1xiSxF-0000000030V-452F
+Subject: [f2fs-dev] [PATCH 2/2] f2fs: enforce quota limits during move range
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -103,58 +102,53 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-F2FS_IOC_MOVE_RANGE changes the contents of both its source and
-destination, but updates only their timestamps directly. It never applies
-the normal VFS write cleanup, so setuid/setgid bits and file capabilities
-survive replacement of executable contents.
+When move-range installs a block from a different inode,
+__clone_blkaddrs() accounts the destination through
+f2fs_i_blocks_write(..., false). The quota accounting used by that helper
+was introduced with plain user/group quota support and invokes
+dquot_alloc_block_nofail(), which ignores hard quota limits and allows an
+unprivileged move into a file whose quota is already exhausted.
 
-Call file_modified() for both files after validating the ranges and while
-holding the inode locks. This removes file privileges and updates
-timestamps through the normal write path, so the manual timestamp updates
-can be removed.
+Reserve one destination block before changing its mapping and claim that
+reservation when accounting the new block. A reservation failure therefore
+occurs before truncation and returns the quota error without changing the
+destination. Same-inode moves do not change quota usage and retain the
+existing accounting path.
 
-Fixes: 4dd6f977fc77 ("f2fs: support an ioctl to move a range of data blocks")
+Fixes: 0abd675e97e6 ("f2fs: support plain user/group quota")
 Cc: stable@vger.kernel.org
 Signed-off-by: Forest Huang <foresthhys@163.com>
 ---
 
- fs/f2fs/file.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ fs/f2fs/file.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index cf095978fad4..4d99847e843d 100644
+index 4d99847e843d..2546c7d581d4 100644
 --- a/fs/f2fs/file.c
 +++ b/fs/f2fs/file.c
-@@ -3307,6 +3307,16 @@ static int f2fs_move_file_range(struct file *file_in, loff_t pos_in,
- 			!IS_ALIGNED(pos_out, F2FS_BLKSIZE(sbi)))
- 		goto out_unlock;
+@@ -1528,13 +1528,20 @@ static int __clone_blkaddrs(struct inode *src_inode, struct inode *dst_inode,
+ 						dn.ofs_in_node, len - i);
+ 			do {
+ 				dn.data_blkaddr = f2fs_data_blkaddr(&dn);
++				if (do_replace[i] && src_inode != dst_inode) {
++					ret = dquot_reserve_block(dst_inode, 1);
++					if (ret) {
++						f2fs_put_dnode(&dn);
++						return ret;
++					}
++				}
+ 				f2fs_truncate_data_blocks_range(&dn, 1);
  
-+	ret = file_modified(file_out);
-+	if (ret)
-+		goto out_unlock;
-+
-+	if (src != dst) {
-+		ret = file_modified(file_in);
-+		if (ret)
-+			goto out_unlock;
-+	}
-+
- 	ret = f2fs_convert_inline_inode(src);
- 	if (ret)
- 		goto out_unlock;
-@@ -3355,12 +3365,6 @@ static int f2fs_move_file_range(struct file *file_in, loff_t pos_in,
- 	if (ret)
- 		goto out_unlock;
+ 				if (do_replace[i]) {
+ 					f2fs_i_blocks_write(src_inode,
+ 							1, false, false);
+ 					f2fs_i_blocks_write(dst_inode,
+-							1, true, false);
++							1, true, src_inode != dst_inode);
+ 					f2fs_replace_block(sbi, &dn, dn.data_blkaddr,
+ 					blkaddr[i], ni.version, true, false);
  
--	inode_set_mtime_to_ts(src, inode_set_ctime_current(src));
--	f2fs_mark_inode_dirty_sync(src, false);
--	if (src != dst) {
--		inode_set_mtime_to_ts(dst, inode_set_ctime_current(dst));
--		f2fs_mark_inode_dirty_sync(dst, false);
--	}
- 	f2fs_update_time(sbi, REQ_TIME);
- 
- out_unlock:
 -- 
 2.45.2
 
