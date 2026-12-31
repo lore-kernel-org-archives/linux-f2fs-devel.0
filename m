@@ -1,85 +1,87 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44785606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 956A8606A31F
 	for <linux-f2fs-devel@archiver.kernel.org>; Thu, 31 Dec 2026 03:13:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=PjVc4rLI;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=L4qrqbMD;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=PECH5zLh;
-	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cN3/xR4U
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=nITEng5w;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=ficKZASs;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=bRwLTFSn;
+	dkim=neutral header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fv2fHk69
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:Cc:
 	Reply-To:From:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:Subject:MIME-Version:Message-ID:Date:To:Sender:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe:List-Id:Subject:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:To:Sender:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6z3i62f4MuWW46bxcfxIOUhZjeNDUQm9OkODLW1PT3g=; b=PjVc4rLIMdTykqEZ/fX+eCihS0
-	u/a8PsRwpe1WPYsL3uHAsGAJCj4Ij6htKoxiM/VEpXmuHYK/xDzzP0KDOlpIZ3VkWYqMsWNBoQOA3
-	wYCV9tzdXIKgKVvI3mbsszTJZS7wcFni06JclYhJ4usHRe923F5IQG8TKCL7bEBUdfmI=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=gnQ97fCUN78EOYrF/VH1+fcpTIGbCRMMJ5+VRa9a5kA=; b=nITEng5woevvbLj21CrKiiyQDS
+	OhvmkdLf2MVWkl3JUQOrNGLrodtoML/6vTKZqJVTWZOe7SGKvQibQEula++Te/upcGUeTayNd99l4
+	nZKH2wdc1+1Jj6Krb0drc4suQSD1PD+Dx1jYJYI51L/mTap77oIn6rvytGLynoEzkyKA=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <linux-f2fs-devel-bounces@lists.sourceforge.net>)
-	id 1xj6bj-000000007Wt-1UDN;
-	Thu, 31 Dec 2026 03:13:39 +0000
+	id 1xj6bl-000000001BL-1I2a;
+	Thu, 31 Dec 2026 03:13:41 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chao@kernel.org>) id 1xj6bi-000000007Wn-0eq8
+ (envelope-from <chao@kernel.org>) id 1xj6bj-000000001B1-1NFt
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 31 Dec 2026 03:13:38 +0000
+ Thu, 31 Dec 2026 03:13:39 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-ID:
- Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
+ In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
+ Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=PqHbFDGhsmB9Vkmy1tyo9RvCt2LMQ259CX0rh5LPJTw=; b=L4qrqbMDI5lYk0GPNatCJTmsUa
- LfWxNp/0/rMhCnLfeEEDvsS9VUj5iUUBJ4RiJbphx3ixDl2yhlge2vyLL/a0Zqqd+36i3BhH6gjBE
- Wro6aiWzHu4rcf1BVtGdxh/UKOTf77z1QhWmdk61jQut4/Lsvsj2ezCyYdmSX2ZnUKOg=;
+ bh=B+0+s2l9qZOKyEw8psWcOsjjaA4Fan0QiskGyG9YN48=; b=ficKZASs+08CuzAhGHI2lNK1q2
+ Edxq3AyvP7NNRr90SaoiyP9QiMqZR0xog/2CNNX8g+dI5QKe2szCFko2vt+CdbvJixR6af6zxCor7
+ S91SmLjijSe+jKHCQzxTv5dZmy1e4j4CJGiYItMGIjJS5DZHRFZDfHKlycaIoqgZzoyk=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From
- :Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
- Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
- References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
+ Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=PqHbFDGhsmB9Vkmy1tyo9RvCt2LMQ259CX0rh5LPJTw=; b=PECH5zLhIzM4HEOR67PRseR8sY
- qPqLefZ3PC8TOqTrLR41WhH1HPbKKAchxbAa9BqYihgFyatb1kArZiv2lkunqOcIJ8a9+Om5OaTk8
- sk/zCbsQ/WtkvomDgFpITbyFe+gxeqFiLVqqOjBhRKzxwGRtyT/CsSmTB89+s7ZouYpk=;
+ bh=B+0+s2l9qZOKyEw8psWcOsjjaA4Fan0QiskGyG9YN48=; b=bRwLTFSn51n14Ci3EujeBaGDAR
+ lNgbjv0NqM51O+XaFHf9MLtXnccMJYgoELcCrb3cx58BvOjaFKGap0L/UeewVxFr1vfXaxab86eJ6
+ zD+MPwNh/5oFjqAvEsEhInu45KNVjA/ks+m3aK3mHCH9MK96SouubNb2CMQTNX2TD+Sk=;
 Received: from sea.source.kernel.org ([172.234.252.31])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xj6bh-000000002V6-1zK7
+ id 1xj6bi-000000008Jc-3O5q
  for linux-f2fs-devel@lists.sourceforge.net;
- Thu, 31 Dec 2026 03:13:38 +0000
+ Thu, 31 Dec 2026 03:13:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1954044459
+ by sea.source.kernel.org (Postfix) with ESMTP id 535E641FE9
  for <linux-f2fs-devel@lists.sourceforge.net>;
+ Thu, 31 Dec 2026 03:13:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 660D01F000DA;
  Thu, 31 Dec 2026 03:13:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C22D1F000DA;
- Thu, 31 Dec 2026 03:13:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798686812;
- bh=PqHbFDGhsmB9Vkmy1tyo9RvCt2LMQ259CX0rh5LPJTw=;
- h=From:To:Cc:Subject:Date;
- b=cN3/xR4U5kph4onBlrDNM0+GSB8f+OmzDm6y3INz7yugmMMzcmg728bWXu+qrCdyZ
- x+366Zyr8S7btGrZy1MkmWRXva2gHPWywsw2UNcYHMVckZkteVfbuMgxxueJxl5ff/
- 9cUeYLr5zX+eHjaYjtJ0g7190UMvWiI0MAf6qJpYNfwZWSjnQQGOP4bgxatbA+a9/2
- 63PbROhYlzKUQqIwZNhY5klnb89G8SxnTT6FgBOVIiUvU/w11L5cDseEhPKDbi2Bsp
- 4afXRAITjpBsJy+7ZVO7kykk8rEx9h/oc0MRP5JR3sM/UZUC7GWlfsfmvTL++ya+XN
- m9iMxsFOZkteg==
+ s=k20260515; t=1798686813;
+ bh=B+0+s2l9qZOKyEw8psWcOsjjaA4Fan0QiskGyG9YN48=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=fv2fHk69nLjnf34RqtFAxKq4wVYIy67Z1iB7kjnqOCDAPr7NdPPgQ+t9gjsAteam7
+ DTZbzc2ucPBWuesTSEB59ED+F/jDdhg2eJSqKomRjlyOJ8o6BvXnhvZ5Xct8u507f1
+ Lccuch3Xpa3fp2T/KPBXDnHuRatqzkEVBPgUrnAHhiCr8BBIxOk2Esy0eROm9rTDcA
+ alAe6EaK0XR0FMjGqvDDjvv/RGtq5UK8QF1qJts7xFSWj7WT0PgYKgzKX9gUQNig7i
+ kHE8wnjxLHBkTnWwvEDjjv1G8ShI1F0ZuexTsnoNFQE857eLj1DFc2AOEBH+gnZ4oM
+ juMQxwQYSzzpw==
 To: jaegeuk@kernel.org
-Date: Thu, 31 Dec 2026 11:13:18 +0800
-Message-ID: <20261231031319.3201008-1-chao@kernel.org>
+Date: Thu, 31 Dec 2026 11:13:19 +0800
+Message-ID: <20261231031319.3201008-2-chao@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261231031319.3201008-1-chao@kernel.org>
+References: <20261231031319.3201008-1-chao@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xj6bh-000000002V6-1zK7
-Subject: [f2fs-dev] [PATCH 1/2] fsck.f2fs: fix to record all fsynced data
- blocks of a direct node
+X-Headers-End: 1xj6bi-000000008Jc-3O5q
+Subject: [f2fs-dev] [PATCH 2/2] fsck.f2fs: fix to keep the whole
+ roll-forward node chain
 X-BeenThere: linux-f2fs-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -103,64 +105,93 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Yu <chao@kernel.org>
 
-do_record_fsync_data() walks the data indices of each fsynced dnode with:
+traverse_dnodes() only marks the chain nodes of fsynced inodes in
+ckpt_valid_map. The chain also has nodes of other inodes, e.g. dnodes
+written by writeback or after the last fsync. If a segment only holds
+such nodes, it looks free to find_next_free_block(), and fsck may place
+a new node there, e.g. the inode rebuilt by f2fs_rebuild_qf_inode().
 
-	start = start_bidx_of_node(ofs_of_node(node_blk), node_blk);
-	end = start + ADDRS_PER_PAGE(sbi, node_blk, NULL);
-	for (; start < end; start++, ofs_in_node++)
+The new node has the current cp_ver and next_blkaddr = 0, so in the next
+mount find_fsync_dnodes() treats it as the last node of the chain. All
+fsynced dnodes after it are not recovered, without any error.
 
-start_bidx_of_node() parses @node_blk as an inode (ADDRS_PER_INODE(),
-ADDRS_PER_BLOCK() on &node_blk->i), but for a direct node those fields
-are block addresses, so start is garbage. When start + addrs wraps, the
-loop runs zero times and none of the fsynced data blocks in that dnode
-are marked in ckpt_valid_map.
+In a test, fsck wrote the rebuilt quota inodes over the 168th-170th of
+214 chain nodes:
 
-Then if fsck allocates blocks, e.g. to rebuild quota files when
-CP_QUOTA_NEED_FSCK_FLAG is set, it can reuse those blocks. In the next
-mount, roll-forward recovery finds the fsynced data block is valid and
-owned by the quota inode in check_index_in_prev_nodes(), truncates that
-index of the quota file, and gives the block back to the fsynced file.
-The quota file is left with holes, its qtree lookup paths are broken,
-and the next fsck reports:
+FSYNCDBG: BUG reserve_new_block allocates chain node blkaddr 287232 type 3 nid 4 ofs 0
 
-[QUOTA WARNING] Usage inconsistent for ID 105487587:actual (0, 1) != expected (229376, 1)
+and the kernel stopped walking the chain there:
 
-Only the number of addresses is needed here, so walk ofs_in_node from 0
-to ADDRS_PER_PAGE() and drop the start index.
+F2FS-fs (vdd): do_recover_data: dnode: (recoverable: 168, fsynced: 147, total: 168), ...
+
+Mark every recoverable node in the chain in ckpt_valid_map, as the kernel
+walks the whole chain.
 
 Fixes: de7bcc843a0b ("f2fs-tools: fix to skip block allocation for fsynced data")
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
- fsck/mount.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ fsck/mount.c | 30 ++++++++++++++++++++++++------
+ 1 file changed, 24 insertions(+), 6 deletions(-)
 
 diff --git a/fsck/mount.c b/fsck/mount.c
-index 441122f..c6e7bb6 100644
+index c6e7bb6..e838eb6 100644
 --- a/fsck/mount.c
 +++ b/fsck/mount.c
-@@ -3968,8 +3968,7 @@ static int do_record_fsync_data(struct f2fs_sb_info *sbi,
+@@ -3962,14 +3962,10 @@ next:
+ 	return err;
+ }
+ 
+-static int do_record_fsync_data(struct f2fs_sb_info *sbi,
+-					struct f2fs_node *node_blk,
+-					block_t blkaddr)
++static int do_record_fsync_node(struct f2fs_sb_info *sbi, block_t blkaddr)
  {
  	unsigned int segno, offset;
  	struct seg_entry *se;
--	unsigned int ofs_in_node = 0;
--	unsigned int start, end;
-+	unsigned int ofs_in_node, addrs;
- 	int err = 0, recorded = 0;
+-	unsigned int ofs_in_node, addrs;
+-	int err = 0, recorded = 0;
  
  	segno = GET_SEGNO(sbi, blkaddr);
-@@ -3999,10 +3998,9 @@ static int do_record_fsync_data(struct f2fs_sb_info *sbi,
- 		return 0;
+ 	se = get_seg_entry(sbi, segno);
+@@ -3986,6 +3982,20 @@ static int do_record_fsync_data(struct f2fs_sb_info *sbi,
  
- 	/* step 3: recover data indices */
--	start = start_bidx_of_node(ofs_of_node(node_blk), node_blk);
--	end = start + ADDRS_PER_PAGE(sbi, node_blk, NULL);
-+	addrs = ADDRS_PER_PAGE(sbi, node_blk, NULL);
+ 	se->ckpt_valid_blocks++;
+ 	f2fs_set_bit(offset, (char *)se->ckpt_valid_map);
++	return 0;
++}
++
++static int do_record_fsync_data(struct f2fs_sb_info *sbi,
++					struct f2fs_node *node_blk,
++					block_t blkaddr)
++{
++	unsigned int segno, offset;
++	struct seg_entry *se;
++	unsigned int ofs_in_node, addrs;
++	int err = 0, recorded = 0;
++
++	if (do_record_fsync_node(sbi, blkaddr))
++		return 1;
  
--	for (; start < end; start++, ofs_in_node++) {
-+	for (ofs_in_node = 0; ofs_in_node < addrs; ofs_in_node++) {
- 		blkaddr = datablock_addr(node_blk, ofs_in_node);
+ 	MSG(1, "do_record_fsync_data: [node] ino = %u, nid = %u, blkaddr = %u\n",
+ 	    ino_of_node(node_blk), ofs_of_node(node_blk), blkaddr);
+@@ -4068,8 +4078,16 @@ static int traverse_dnodes(struct f2fs_sb_info *sbi,
  
- 		if (!is_valid_data_blkaddr(blkaddr))
+ 		entry = get_fsync_inode(inode_list,
+ 					ino_of_node(node_blk));
+-		if (!entry)
++		if (!entry) {
++			/*
++			 * The kernel walks the whole chain during roll-forward
++			 * recovery, so keep the nodes of non-fsynced inodes
++			 * too, otherwise a new block allocated by fsck can
++			 * overwrite one of them and cut the chain.
++			 */
++			do_record_fsync_node(sbi, blkaddr);
+ 			goto next;
++		}
+ 
+ 		err = do_record_fsync_data(sbi, node_blk, blkaddr);
+ 		if (err) {
 -- 
 2.49.0
 
